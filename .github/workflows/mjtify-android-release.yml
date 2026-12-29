@@ -1,4 +1,5 @@
 name: mjtify Android Release
+# Manual workflow to sync upstream Rustify changes, build signed Release APKs, and publish a GitHub Release.
 
 on:
   workflow_dispatch:
