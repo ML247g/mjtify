@@ -25,7 +25,7 @@ android {
         applicationId = "com.mjtify.app"
         minSdk = 29
         targetSdk = 37
-        versionName = "6.2.1"
+        versionName = "6.2.2"
         val parsedVer = Regex("""(\d+)\.(\d+)(?:\.(\d+))?""").find(versionName ?: "")
         val computedVersionCode = parsedVer?.let {
             it.groupValues[1].toInt() * 10_000 + it.groupValues[2].toInt() * 100 +

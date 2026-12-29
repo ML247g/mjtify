@@ -36,6 +36,8 @@ import com.varuna.rustify.ui.CalendarSpan
 import com.varuna.rustify.ui.currentYear
 import com.varuna.rustify.ui.formatTemplate
 import com.varuna.rustify.ui.startOfSpan
+import com.varuna.rustify.ui.theme.LocalFloatingBottomInset
+import com.varuna.rustify.ui.theme.liquidShape
 import kotlinx.coroutines.Dispatchers
 import com.varuna.rustify.platform.IO
 import kotlinx.coroutines.launch
@@ -148,14 +150,15 @@ fun MetricsScreen(spotifyRepo: SpotifyRepository, onBack: () -> Unit, onMinigame
                         Icon(Icons.Default.FileUpload, contentDescription = stringResource(Res.string.metrics_import), tint = Color.White)
                     }
                 },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = ChartBackground)
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent)
             )
         },
-        containerColor = ChartBackground
+        containerColor = Color.Transparent
     ) { padding ->
+        val bottomPad = maxOf(8.dp, LocalFloatingBottomInset.current + 20.dp)
         LazyColumn(
             Modifier.fillMaxSize().padding(padding),
-            contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp)
+            contentPadding = PaddingValues(start = 16.dp, top = 8.dp, end = 16.dp, bottom = bottomPad)
         ) {
             // Range chips
             item {
@@ -165,7 +168,14 @@ fun MetricsScreen(spotifyRepo: SpotifyRepository, onBack: () -> Unit, onMinigame
                         FilterChip(
                             selected = selectedRange == range,
                             onClick = { selectedRange = range },
-                            label = { Text(label, fontSize = 13.sp, maxLines = 1) }
+                            label = { Text(label, fontSize = 13.sp, maxLines = 1) },
+                            shape = liquidShape(999.dp),
+                            colors = FilterChipDefaults.filterChipColors(
+                                containerColor = Color.White.copy(alpha = 0.06f),
+                                labelColor = Color.LightGray,
+                                selectedContainerColor = ChartGreen.copy(alpha = 0.22f),
+                                selectedLabelColor = Color.White,
+                            ),
                         )
                     }
                 }
@@ -359,7 +369,7 @@ fun MetricsScreen(spotifyRepo: SpotifyRepository, onBack: () -> Unit, onMinigame
                     stringResource(Res.string.metrics_top_artists),
                     stringResource(Res.string.metrics_top_albums)
                 )
-                PrimaryTabRow(selectedTabIndex = selectedTopTab, containerColor = ChartBackground, contentColor = ChartGreen) {
+                PrimaryTabRow(selectedTabIndex = selectedTopTab, containerColor = Color.Transparent, contentColor = ChartGreen) {
                     tabs.forEachIndexed { i, t -> Tab(selected = selectedTopTab == i, onClick = { selectedTopTab = i }, text = { Text(t, fontSize = 13.sp) }) }
                 }
                 Spacer(Modifier.height(8.dp))
@@ -417,7 +427,7 @@ private fun TopRowItem(index: Int, row: TopRow, maxPlays: Int) {
             LinearProgressIndicator(
                 progress = { row.plays.toFloat() / maxPlays },
                 modifier = Modifier.fillMaxWidth().height(3.dp),
-                color = ChartGreen, trackColor = Color(0xFF2A2A2A)
+                color = ChartGreen, trackColor = Color.White.copy(alpha = 0.10f)
             )
         }
         Column(horizontalAlignment = Alignment.End) {
@@ -429,8 +439,8 @@ private fun TopRowItem(index: Int, row: TopRow, maxPlays: Int) {
 
 @Composable
 private fun Cover(url: String, name: String, circle: Boolean) {
-    val shape = if (circle) CircleShape else RoundedCornerShape(4.dp)
-    Box(Modifier.size(40.dp).clip(shape).background(Color(0xFF2A2A2A)), contentAlignment = Alignment.Center) {
+    val shape = if (circle) CircleShape else liquidShape(8.dp)
+    Box(Modifier.size(40.dp).clip(shape).background(Color.White.copy(alpha = 0.08f)), contentAlignment = Alignment.Center) {
         if (url.isNotBlank()) {
             AsyncImage(model = url, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
         } else {

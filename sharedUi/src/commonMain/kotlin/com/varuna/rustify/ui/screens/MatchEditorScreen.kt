@@ -1,7 +1,7 @@
 package com.varuna.rustify.ui.screens
 
-import com.varuna.rustify.ui.theme.AppBackground
 import com.varuna.rustify.ui.theme.AccentColor
+import com.varuna.rustify.ui.theme.LiquidGlassColors
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -151,10 +151,10 @@ fun MatchEditorScreen(
                         Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = null, tint = Color.White)
                     }
                 },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = AppBackground)
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent)
             )
         },
-        containerColor = AppBackground
+        containerColor = Color.Transparent
     ) { padding ->
         LazyColumn(
             modifier = Modifier.fillMaxSize().padding(padding).padding(horizontal = 12.dp)
@@ -179,7 +179,7 @@ fun MatchEditorScreen(
                     singleLine = true,
                     colors = TextFieldDefaults.colors(
                         focusedTextColor = Color.White, unfocusedTextColor = Color.White,
-                        focusedContainerColor = Color(0xFF1E1E1E), unfocusedContainerColor = Color(0xFF1E1E1E),
+                        focusedContainerColor = Color.White.copy(alpha = 0.08f), unfocusedContainerColor = Color.White.copy(alpha = 0.06f),
                         focusedLabelColor = green, focusedIndicatorColor = green
                     )
                 )
@@ -213,7 +213,7 @@ fun MatchEditorScreen(
                     AsyncImage(
                         model = ft?.album?.images?.firstOrNull()?.url,
                         contentDescription = null,
-                        modifier = Modifier.size(46.dp).background(Color(0xFF222222), RoundedCornerShape(6.dp))
+                        modifier = Modifier.size(46.dp).background(Color.White.copy(alpha = 0.08f), RoundedCornerShape(6.dp))
                     )
                     Spacer(Modifier.width(10.dp))
                     Column(Modifier.weight(1f)) {
@@ -335,7 +335,7 @@ private fun SongPickerDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        containerColor = Color(0xFF1E1E1E),
+        containerColor = LiquidGlassColors.dialogContainer,
         title = { Text(stringResource(Res.string.match_editor_find_song), color = Color.White) },
         text = {
             Column(Modifier.fillMaxWidth().heightIn(max = 420.dp)) {
@@ -361,7 +361,7 @@ private fun SongPickerDialog(
                             AsyncImage(
                                 model = t.album?.images?.firstOrNull()?.url,
                                 contentDescription = null,
-                                modifier = Modifier.size(42.dp).background(Color(0xFF222222), RoundedCornerShape(6.dp))
+                                modifier = Modifier.size(42.dp).background(Color.White.copy(alpha = 0.08f), RoundedCornerShape(6.dp))
                             )
                             Spacer(Modifier.width(10.dp))
                             Column(Modifier.weight(1f)) {

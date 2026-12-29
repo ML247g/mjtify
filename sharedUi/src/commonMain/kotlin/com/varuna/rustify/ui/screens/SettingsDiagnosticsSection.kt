@@ -29,7 +29,7 @@ fun DiagnosticsSection(onViewLogs: () -> Unit) {
         Spacer(Modifier.height(12.dp))
         Button(
             onClick = onViewLogs,
-            colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF2A2A2A)),
+            colors = ButtonDefaults.buttonColors(containerColor = Color.White.copy(alpha = 0.08f)),
             modifier = Modifier.fillMaxWidth(),
         ) {
             Text(stringResource(Res.string.settings_view_logs), color = Color.White)

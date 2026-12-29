@@ -1,7 +1,9 @@
 package com.varuna.rustify.ui.screens
 
-import com.varuna.rustify.ui.theme.AppBackground
 import com.varuna.rustify.ui.theme.AccentColor
+import com.varuna.rustify.ui.theme.LocalFloatingBottomInset
+import com.varuna.rustify.ui.theme.liquidCard
+import com.varuna.rustify.ui.theme.liquidShape
 import com.varuna.rustify.audio.CustomDownloads
 import com.varuna.rustify.audio.CustomFormat
 import com.varuna.rustify.audio.CustomProbe
@@ -64,8 +66,6 @@ import coil3.compose.AsyncImage
 import kotlinx.coroutines.launch
 
 private val GREENC get() = AccentColor
-private val BGC get() = AppBackground
-private val CARDC = Color(0xFF1E1E1E)
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -131,14 +131,15 @@ fun CustomDownloadScreen(downloads: CustomDownloads, onBack: () -> Unit) {
                 windowInsets = androidx.compose.foundation.layout.WindowInsets(0, 0, 0, 0),
                 title = { Text(stringResource(Res.string.cd_title), color = Color.White, fontWeight = FontWeight.Bold) },
                 navigationIcon = { IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, null, tint = Color.White) } },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = BGC)
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent)
             )
         },
-        containerColor = BGC
+        containerColor = Color.Transparent
     ) { padding ->
+        val bottomPad = maxOf(16.dp, LocalFloatingBottomInset.current + 20.dp)
         LazyColumn(
             Modifier.fillMaxSize().padding(padding),
-            contentPadding = PaddingValues(16.dp),
+            contentPadding = PaddingValues(start = 16.dp, top = 16.dp, end = 16.dp, bottom = bottomPad),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             item {
@@ -146,9 +147,12 @@ fun CustomDownloadScreen(downloads: CustomDownloads, onBack: () -> Unit) {
                     value = url, onValueChange = { url = it },
                     label = { Text(stringResource(Res.string.cd_url_hint)) },
                     singleLine = true, modifier = Modifier.fillMaxWidth(),
+                    shape = liquidShape(14.dp),
                     colors = OutlinedTextFieldDefaults.colors(
                         focusedTextColor = Color.White, unfocusedTextColor = Color.White,
-                        focusedBorderColor = GREENC, focusedLabelColor = GREENC
+                        focusedBorderColor = GREENC, unfocusedBorderColor = Color.White.copy(alpha = 0.22f),
+                        focusedContainerColor = Color.White.copy(alpha = 0.06f), unfocusedContainerColor = Color.White.copy(alpha = 0.04f),
+                        focusedLabelColor = GREENC
                     )
                 )
             }
@@ -185,7 +189,7 @@ fun CustomDownloadScreen(downloads: CustomDownloads, onBack: () -> Unit) {
                         if (!p.thumbnail.isNullOrBlank()) {
                             AsyncImage(
                                 model = p.thumbnail, contentDescription = null, contentScale = ContentScale.Crop,
-                                modifier = Modifier.size(64.dp).clip(RoundedCornerShape(6.dp)).background(CARDC)
+                                modifier = Modifier.size(64.dp).clip(liquidShape(10.dp)).background(Color.White.copy(alpha = 0.08f))
                             )
                             Spacer(Modifier.width(12.dp))
                         }
@@ -222,9 +226,9 @@ private fun FormatRow(f: CustomFormat, downloadingId: String?, progress: Int, on
     val busy = downloadingId != null
     val thisBusy = downloadingId == f.id
     Card(
-        colors = CardDefaults.cardColors(containerColor = CARDC),
-        shape = RoundedCornerShape(10.dp),
-        modifier = Modifier.fillMaxWidth().clickable(enabled = !busy) { onClick() }
+        colors = CardDefaults.cardColors(containerColor = Color.Transparent),
+        shape = liquidShape(14.dp),
+        modifier = Modifier.fillMaxWidth().liquidCard(radius = 14.dp).clickable(enabled = !busy) { onClick() }
     ) {
         Column(Modifier.padding(horizontal = 14.dp, vertical = 12.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -236,7 +240,7 @@ private fun FormatRow(f: CustomFormat, downloadingId: String?, progress: Int, on
                 LinearProgressIndicator(
                     progress = { progress / 100f },
                     modifier = Modifier.fillMaxWidth().height(3.dp),
-                    color = GREENC, trackColor = Color(0xFF2A2A2A)
+                    color = GREENC, trackColor = Color.White.copy(alpha = 0.12f)
                 )
             }
         }
@@ -260,7 +264,7 @@ fun CustomDownloadSection(downloads: CustomDownloads, onOpen: () -> Unit) {
         Spacer(Modifier.height(8.dp))
         androidx.compose.material3.TextButton(onClick = picker) { Text(stringResource(Res.string.cd_pick_folder), color = GREENC) }
         Spacer(Modifier.height(4.dp))
-        Button(onClick = onOpen, colors = ButtonDefaults.buttonColors(containerColor = GREENC), modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(12.dp)) {
+        Button(onClick = onOpen, colors = ButtonDefaults.buttonColors(containerColor = GREENC), modifier = Modifier.fillMaxWidth(), shape = liquidShape(14.dp)) {
             Text(stringResource(Res.string.cd_title), color = Color.Black, fontWeight = FontWeight.Bold)
         }
     }

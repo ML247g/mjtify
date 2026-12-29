@@ -307,6 +307,7 @@ Ctrl + ↑ ↓: volume</string>
     <string name="look_cover">From the cover</string>
     <string name="look_system">The system’s</string>
     <string name="look_black">Black background (saves battery on OLED)</string>
+    <string name="look_liquid_glass">Liquid Glass (real-time refraction and blur)</string>
     <string name="lights">Lights</string>
     <string name="lights_beat">Keyboard and lights with the beat</string>
     <string name="lights_beat_desc">They pulse with the bass, three times a second at most.</string>

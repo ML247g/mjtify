@@ -15,8 +15,13 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.clickable
-import com.varuna.rustify.ui.theme.AppBackground
 import com.varuna.rustify.ui.theme.AccentColor
+import com.varuna.rustify.ui.theme.LocalFloatingBottomInset
+import com.varuna.rustify.ui.theme.liquidShape
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.calculateEndPadding
+import androidx.compose.foundation.layout.calculateStartPadding
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -99,19 +104,27 @@ fun DownloadsScreen(
                         Icon(Icons.Default.AddLink, contentDescription = stringResource(Res.string.cd_title), tint = AccentColor)
                     }
                 },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = AppBackground)
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent)
             )
         },
-        containerColor = AppBackground,
+        containerColor = Color.Transparent,
         modifier = modifier
     ) { innerPadding ->
+        val layoutDirection = LocalLayoutDirection.current
+        val bottomPad = maxOf(innerPadding.calculateBottomPadding(), LocalFloatingBottomInset.current + 20.dp)
+        val listPadding = PaddingValues(
+            start = innerPadding.calculateStartPadding(layoutDirection),
+            top = innerPadding.calculateTopPadding(),
+            end = innerPadding.calculateEndPadding(layoutDirection),
+            bottom = bottomPad,
+        )
         if (tasks.isEmpty() && kept.isEmpty()) {
             Box(modifier = Modifier.fillMaxSize().padding(innerPadding), contentAlignment = Alignment.Center) {
                 Text(stringResource(Res.string.downloads_no_active), color = Color.Gray, style = MaterialTheme.typography.bodyLarge)
             }
         } else {
             LazyColumn(
-                contentPadding = innerPadding,
+                contentPadding = listPadding,
                 modifier = Modifier.fillMaxSize()
             ) {
                 items(tasks, key = { "task:${it.id}" }) { task ->
@@ -144,7 +157,7 @@ private fun DownloadRow(task: DownloadTask, modifier: Modifier, onRetry: (() -> 
         modifier.fillMaxWidth().clickable(enabled = task.track != null, onClick = onClick).padding(horizontal = 16.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Box(Modifier.size(56.dp).clip(RoundedCornerShape(4.dp)).background(Color(0xFF282828)), contentAlignment = Alignment.Center) {
+        Box(Modifier.size(56.dp).clip(liquidShape(8.dp)).background(Color.White.copy(alpha = 0.08f)), contentAlignment = Alignment.Center) {
             val cover = task.track?.effectiveCoverUrl()
             if (cover != null) AsyncImage(cover, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
             Box(if (cover == null) Modifier else Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.45f)), contentAlignment = Alignment.Center) {
@@ -204,7 +217,7 @@ private fun DownloadRow(task: DownloadTask, modifier: Modifier, onRetry: (() -> 
                     progress = { if (task.status == DownloadStatus.DOWNLOADING) task.progress / 100f else 0f },
                     modifier = Modifier.fillMaxWidth().height(4.dp),
                     color = AccentColor,
-                    trackColor = Color(0xFF333333),
+                    trackColor = Color.White.copy(alpha = 0.14f),
                 )
             }
         }

@@ -13,6 +13,7 @@ import androidx.compose.animation.core.Animatable
 import com.varuna.rustify.ui.theme.AccentColor
 import com.varuna.rustify.ui.theme.LiquidBackdropSurface
 import com.varuna.rustify.ui.theme.LiquidGlassStyle
+import dev.chrisbanes.haze.glass.ContinuousRoundedCornerShape
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.border
 import androidx.compose.foundation.shape.CircleShape
@@ -89,8 +90,8 @@ fun MiniPlayer(
             .padding(horizontal = 14.dp, vertical = 4.dp)
             .swipeSong(hasPrevious, hasNext, onSkipPrevious, onSkipNext)
             .clickable { onClick() },
-        shape = RoundedCornerShape(22.dp),
-        cornerRadiusDp = 22f,
+        shape = ContinuousRoundedCornerShape(24.dp),
+        cornerRadiusDp = 24f,
         style = LiquidGlassStyle.DOCK,
         coverUrl = imgUrl,
     ) {
@@ -108,8 +109,8 @@ fun MiniPlayer(
                 Surface(
                     modifier = Modifier
                         .size(42.dp)
-                        .clip(RoundedCornerShape(10.dp))
-                        .border(1.dp, Color.White.copy(alpha = 0.22f), RoundedCornerShape(10.dp)),
+                        .clip(ContinuousRoundedCornerShape(12.dp))
+                        .border(1.dp, Color.White.copy(alpha = 0.24f), ContinuousRoundedCornerShape(12.dp)),
                     color = Color.White.copy(alpha = 0.08f)
                 ) {
                     if (!imgUrl.isNullOrEmpty()) {

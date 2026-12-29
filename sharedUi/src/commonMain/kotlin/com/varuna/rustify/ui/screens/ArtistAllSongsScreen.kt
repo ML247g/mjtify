@@ -1,8 +1,9 @@
 package com.varuna.rustify.ui.screens
 
-import com.varuna.rustify.ui.theme.AppBackground
 import com.varuna.rustify.ui.theme.AccentColor
+import com.varuna.rustify.ui.theme.LocalFloatingBottomInset
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -56,12 +57,13 @@ fun ArtistAllSongsScreen(
     val tracks = spotifyRepo.artistAllTracksLive(artistId)
     val loading = spotifyRepo.isArtistAllLoading(artistId)
     val listState = rememberLazyListState()
+    val floatingBottomInset = maxOf(16.dp, LocalFloatingBottomInset.current + 20.dp)
 
     LaunchedEffect(artistId) { spotifyRepo.loadArtistAllTracks(artistId) }
 
     Scaffold(
         contentWindowInsets = androidx.compose.foundation.layout.WindowInsets(0, 0, 0, 0),
-        containerColor = AppBackground,
+        containerColor = Color.Transparent,
         topBar = {
             TopAppBar(
                 windowInsets = androidx.compose.foundation.layout.WindowInsets(0, 0, 0, 0),
@@ -79,7 +81,7 @@ fun ArtistAllSongsScreen(
                         Icon(Icons.Default.PlayArrow, contentDescription = stringResource(Res.string.match_play), tint = green)
                     }
                 },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = AppBackground)
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent)
             )
         }
     ) { padding ->
@@ -89,7 +91,11 @@ fun ArtistAllSongsScreen(
             } else if (tracks.isEmpty()) {
                 Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { Text(stringResource(Res.string.common_no_tracks), color = Color.Gray) }
             } else {
-                LazyColumn(state = listState, modifier = Modifier.fillMaxSize()) {
+                LazyColumn(
+                    state = listState,
+                    modifier = Modifier.fillMaxSize(),
+                    contentPadding = PaddingValues(bottom = floatingBottomInset)
+                ) {
                     item {
                         Text(
                             if (tracks.size == 1) stringResource(Res.string.songs_count_one) else stringResource(Res.string.songs_count, tracks.size),
@@ -120,7 +126,7 @@ fun ArtistAllSongsScreen(
                         itemsCount = tracks.size + 1, // +1 for the counter header
                         getDateForItem = { idx -> tracks.getOrNull(idx - 1)?.name?.take(14) ?: "" },
                         onDragStateChanged = {},
-                        modifier = Modifier.align(Alignment.CenterEnd).padding(vertical = 8.dp, horizontal = 2.dp)
+                        modifier = Modifier.align(Alignment.CenterEnd).padding(top = 8.dp, bottom = floatingBottomInset, start = 2.dp, end = 2.dp)
                     )
                 }
             }

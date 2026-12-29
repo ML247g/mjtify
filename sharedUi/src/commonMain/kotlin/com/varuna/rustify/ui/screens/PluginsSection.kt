@@ -24,6 +24,7 @@ import com.varuna.rustify.platform.Log
 import com.varuna.rustify.ui.rememberOpenFile
 import com.varuna.rustify.ui.resources.*
 import com.varuna.rustify.ui.theme.AccentColor
+import com.varuna.rustify.ui.theme.LiquidGlassColors
 import com.varuna.rustify.ui.theme.RustifySwitch
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.DelicateCoroutinesApi
@@ -93,7 +94,7 @@ internal fun PluginsSection(onChanged: () -> Unit) {
     looked?.let { plugin ->
         AlertDialog(
             onDismissRequest = { looked = null },
-            containerColor = Color(0xFF282828),
+            containerColor = LiquidGlassColors.dialogContainer,
             title = { Text(plugin.manifest.name, color = Color.White) },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {

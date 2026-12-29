@@ -7,6 +7,7 @@ import androidx.compose.material.icons.filled.Movie
 import androidx.compose.material.icons.filled.Image
 import androidx.compose.material.icons.filled.Edit
 import com.varuna.rustify.ui.theme.AccentColor
+import com.varuna.rustify.ui.theme.LiquidGlassColors
 import com.varuna.rustify.ui.formatFixedUs
 import com.varuna.rustify.ui.download
 import com.varuna.rustify.ui.toast
@@ -136,7 +137,7 @@ fun TrackOptionsMenuBottomSheet(
         }
         AlertDialog(
             onDismissRequest = { showLyricsOffsetDialog = false },
-            containerColor = Color(0xFF1E1E1E),
+            containerColor = LiquidGlassColors.dialogContainer,
             title = { Text(stringResource(Res.string.lyrics_offset_title), color = Color.White) },
             text = {
                 Column {
@@ -181,7 +182,7 @@ fun TrackOptionsMenuBottomSheet(
         ModalBottomSheet(
             onDismissRequest = onDismiss,
             sheetState = androidx.compose.material3.rememberModalBottomSheetState(skipPartiallyExpanded = true),
-            containerColor = Color(0xFF1E1E1E),
+            containerColor = LiquidGlassColors.sheetContainer,
             contentColor = Color.White
         ) {
             Column(
@@ -202,7 +203,7 @@ fun TrackOptionsMenuBottomSheet(
                         modifier = Modifier
                             .size(56.dp)
                             .clip(RoundedCornerShape(6.dp)),
-                        color = Color.DarkGray
+                        color = Color.White.copy(alpha = 0.08f)
                     ) {
                         if (!trackImageUrl.isNullOrEmpty()) {
                             AsyncImage(
@@ -231,7 +232,7 @@ fun TrackOptionsMenuBottomSheet(
                     }
                 }
 
-                HorizontalDivider(color = Color.DarkGray)
+                HorizontalDivider(color = Color.White.copy(alpha = 0.10f))
                 Spacer(modifier = Modifier.height(8.dp))
 
                 // Menu items
@@ -280,6 +281,7 @@ fun TrackOptionsMenuBottomSheet(
                     if (showBpmFix && bpm != null) {
                         androidx.compose.material3.AlertDialog(
                             onDismissRequest = { showBpmFix = false },
+                            containerColor = LiquidGlassColors.dialogContainer,
                             title = { Text(stringResource(Res.string.track_menu_bpm, bpmText())) },
                             text = { Text(stringResource(Res.string.track_menu_bpm_fix)) },
                             confirmButton = {

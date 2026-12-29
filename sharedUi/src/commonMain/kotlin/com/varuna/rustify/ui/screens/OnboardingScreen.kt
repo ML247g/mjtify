@@ -31,7 +31,9 @@ import com.varuna.rustify.bridge.YtmAccountSession
 import com.varuna.rustify.platform.KeyValueStore
 import com.varuna.rustify.ui.resources.*
 import com.varuna.rustify.ui.theme.AccentColor
-import com.varuna.rustify.ui.theme.AppBackground
+import com.varuna.rustify.ui.theme.LiquidAmbientBackdrop
+import com.varuna.rustify.ui.theme.liquidCard
+import com.varuna.rustify.ui.theme.liquidShape
 import org.jetbrains.compose.resources.stringResource
 
 /** Whether the first run was answered: once, with an account or without. */
@@ -74,7 +76,9 @@ fun OnboardingScreen(
     onDone: () -> Unit,
 ) {
     val ytm = YtmAccountSession
-    Box(Modifier.fillMaxSize().background(AppBackground).systemBarsPadding(), contentAlignment = Alignment.Center) {
+    Box(Modifier.fillMaxSize()) {
+        LiquidAmbientBackdrop(coverUrl = null)
+        Box(Modifier.fillMaxSize().systemBarsPadding(), contentAlignment = Alignment.Center) {
         Column(
             Modifier.widthIn(max = 520.dp).fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 32.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp),
@@ -97,7 +101,12 @@ fun OnboardingScreen(
                 busy = ytm.busy, problem = ytmProblemText(), onConnect = onConnectYtm,
             )
             if (spotifyConnected || ytm.isConnected) {
-                Button(onClick = onDone, colors = ButtonDefaults.buttonColors(containerColor = AccentColor), modifier = Modifier.fillMaxWidth()) {
+                Button(
+                    onClick = onDone,
+                    shape = liquidShape(14.dp),
+                    colors = ButtonDefaults.buttonColors(containerColor = AccentColor),
+                    modifier = Modifier.fillMaxWidth()
+                ) {
                     Text(stringResource(Res.string.onboarding_continue), color = Color.Black, fontWeight = FontWeight.Bold)
                 }
             } else {
@@ -106,13 +115,14 @@ fun OnboardingScreen(
                 }
             }
         }
+        }
     }
 }
 
 /** A service and its account: what connecting brings, or whose it is once connected. */
 @Composable
 private fun Service(name: String, brings: String, connectedAs: String?, busy: Boolean, problem: String?, onConnect: () -> Unit) {
-    Column(Modifier.fillMaxWidth().background(Color(0xFF1E1E1E), RoundedCornerShape(12.dp)).padding(20.dp)) {
+    Column(Modifier.fillMaxWidth().liquidCard(radius = 20.dp).padding(20.dp)) {
         Text(name, color = Color.White, style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold))
         Spacer(Modifier.height(6.dp))
         Text(brings, color = Color.LightGray, fontSize = 13.sp)
@@ -121,7 +131,12 @@ private fun Service(name: String, brings: String, connectedAs: String?, busy: Bo
         if (connectedAs != null) {
             Text(connectedAs, color = AccentColor, fontSize = 14.sp, fontWeight = FontWeight.Bold)
         } else {
-            Button(onClick = onConnect, enabled = !busy, colors = ButtonDefaults.buttonColors(containerColor = AccentColor)) {
+            Button(
+                onClick = onConnect,
+                enabled = !busy,
+                shape = liquidShape(14.dp),
+                colors = ButtonDefaults.buttonColors(containerColor = AccentColor)
+            ) {
                 Text(
                     stringResource(if (busy) Res.string.ytm_account_checking else Res.string.onboarding_start_login),
                     color = Color.Black, fontWeight = FontWeight.Bold,

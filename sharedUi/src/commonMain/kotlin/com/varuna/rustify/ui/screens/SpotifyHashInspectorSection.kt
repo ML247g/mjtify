@@ -213,7 +213,7 @@ private fun HashEntryRow(operationName: String, hash: String) {
             Box(
                 modifier = Modifier
                     .clip(RoundedCornerShape(4.dp))
-                    .background(Color(0xFF2A2A2A))
+                    .background(Color.White.copy(alpha = 0.08f))
                     .border(1.dp, AccentColor.copy(alpha = 0.5f), RoundedCornerShape(4.dp))
                     .padding(horizontal = 6.dp, vertical = 2.dp)
             ) {
@@ -229,7 +229,7 @@ private fun HashEntryRow(operationName: String, hash: String) {
             Box(
                 modifier = Modifier
                     .clip(RoundedCornerShape(4.dp))
-                    .background(Color(0xFF2A2A2A))
+                    .background(Color.White.copy(alpha = 0.08f))
                     .border(1.dp, Color(0xFFEF5350).copy(alpha = 0.5f), RoundedCornerShape(4.dp))
                     .padding(horizontal = 6.dp, vertical = 2.dp)
             ) {

@@ -128,7 +128,7 @@ fun LocalMusicSection() {
                 }
             }
             Spacer(Modifier.height(8.dp))
-            Button(onClick = addDir, colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF2A2A2A))) {
+            Button(onClick = addDir, colors = ButtonDefaults.buttonColors(containerColor = Color.White.copy(alpha = 0.08f))) {
                 Text(stringResource(Res.string.settings_add_folder), color = Color.White)
             }
             DavFolder()
@@ -204,7 +204,7 @@ fun DownloadFolderSection(extra: @Composable () -> Unit = {}) {
             color = Color.Gray, fontSize = 14.sp
         )
         Spacer(Modifier.height(8.dp))
-        Button(onClick = picker, colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF2A2A2A))) {
+        Button(onClick = picker, colors = ButtonDefaults.buttonColors(containerColor = Color.White.copy(alpha = 0.08f))) {
             Text(stringResource(Res.string.settings_select_folder), color = Color.White)
         }
         extra()

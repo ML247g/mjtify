@@ -53,10 +53,11 @@ import com.varuna.rustify.ui.resources.settings_playback_sum
 import com.varuna.rustify.ui.resources.settings_playback
 import com.varuna.rustify.ui.resources.settings_look_sum
 import com.varuna.rustify.ui.resources.settings_look
-import com.varuna.rustify.ui.theme.AppBackground
 import com.varuna.rustify.ui.theme.AccentColor
+import com.varuna.rustify.ui.theme.LiquidGlassColors
 import com.varuna.rustify.ui.theme.LiquidGlassStyle
 import com.varuna.rustify.ui.theme.liquidGlass
+import com.varuna.rustify.ui.theme.liquidShape
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Spacer
@@ -211,7 +212,8 @@ fun SettingsScreen(shell: AppShell, host: ShellHost) {
                 } else {
                     CompositionLocalProvider(LocalSettingsTarget provides Overlays.setting) { CategorySections(category.slot, shell, host) }
                 }
-                Spacer(Modifier.height(if (com.varuna.rustify.ui.isLandscape()) 24.dp else 110.dp))
+                val floatingInset = com.varuna.rustify.ui.theme.LocalFloatingBottomInset.current
+                Spacer(Modifier.height(maxOf(if (com.varuna.rustify.ui.isLandscape()) 24.dp else 110.dp, floatingInset + 24.dp)))
             }
         }
     }
@@ -480,8 +482,8 @@ private fun RustifyLinkSection() {
         val fieldColors = TextFieldDefaults.colors(
             focusedTextColor = Color.White,
             unfocusedTextColor = Color.White,
-            focusedContainerColor = AppBackground,
-            unfocusedContainerColor = AppBackground
+            focusedContainerColor = Color.White.copy(alpha = 0.06f),
+            unfocusedContainerColor = Color.White.copy(alpha = 0.04f)
         )
         val selectionLabel = when {
             wrapperHostCustom -> customOption
@@ -507,7 +509,10 @@ private fun RustifyLinkSection() {
             )
             DropdownMenu(
                 expanded = wrapperMenuExpanded,
-                onDismissRequest = { wrapperMenuExpanded = false }
+                onDismissRequest = { wrapperMenuExpanded = false },
+                containerColor = LiquidGlassColors.menuContainer,
+                border = LiquidGlassColors.menuBorder(),
+                shape = liquidShape(18.dp),
             ) {
                 AppLinksHosts.verifiedHosts.forEach { host ->
                     DropdownMenuItem(

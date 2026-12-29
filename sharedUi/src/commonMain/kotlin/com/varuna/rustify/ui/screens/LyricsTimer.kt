@@ -1,8 +1,8 @@
 package com.varuna.rustify.ui.screens
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -44,6 +44,7 @@ import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.varuna.rustify.ui.playPauseLabel
 import com.varuna.rustify.bridge.FullTrack
+import com.varuna.rustify.bridge.effectiveCoverUrl
 import com.varuna.rustify.bridge.LyricTiming
 import com.varuna.rustify.bridge.LyricsChain
 import com.varuna.rustify.bridge.LyricsResult
@@ -57,6 +58,7 @@ import com.varuna.rustify.player.shownState
 import com.varuna.rustify.ui.rememberSaveTextFile
 import com.varuna.rustify.ui.resources.*
 import com.varuna.rustify.ui.theme.AccentColor
+import com.varuna.rustify.ui.theme.LiquidAmbientBackdrop
 import com.varuna.rustify.ui.toast
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
@@ -100,67 +102,70 @@ internal fun LyricsTimer(track: FullTrack, lyrics: LyricsResult?, player: Player
     }
 
     Dialog(onDismissRequest = { if (timing != null) timing = null else onDismiss() }, properties = DialogProperties(usePlatformDefaultWidth = false, dismissOnClickOutside = false)) {
-        Column(
-            Modifier.fillMaxSize().background(Color(0xFF121212)).safeDrawingPadding().imePadding().padding(16.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
-        ) {
-            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                Column(Modifier.weight(1f)) {
-                    Text(stringResource(Res.string.lyrics_time), color = Color.White, fontSize = 20.sp, fontWeight = FontWeight.Bold)
-                    Text("${track.name} · $artist", color = Color.Gray, fontSize = 12.sp, maxLines = 1)
-                }
-                IconButton(onClick = onDismiss) { Icon(Icons.Default.Close, stringResource(Res.string.settings_close), tint = Color.White) }
-            }
-            val now = timing
-            if (now == null) {
-                Text(stringResource(Res.string.lyrics_time_text), color = Color.Gray, fontSize = 13.sp, modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp))
-                OutlinedTextField(text, { text = it }, Modifier.weight(1f).fillMaxWidth())
-                Row(Modifier.fillMaxWidth().padding(top = 8.dp), horizontalArrangement = Arrangement.SpaceBetween) {
-                    if (lyrics?.providerId == LyricsChain.MINE) TextButton(onClick = {
-                        leaveWith {
-                            chain.dropMine(trackId)
-                            chain.getLyrics(trackId, artist, track.name, track.durationMs / 1000)
-                        }
-                    }) { Text(stringResource(Res.string.lyrics_time_drop), color = Color(0xFFE57373)) }
-                    else TextButton(enabled = text.isNotBlank(), onClick = {
-                        leaveWith { LyricTiming.of(text).result().also { chain.saveMine(trackId, track.name, artist, it) } }
-                    }) { Text(stringResource(Res.string.lyrics_time_text_only)) }
-                    Button(enabled = text.isNotBlank(), onClick = {
-                        // The times there were still count while the lines are the same ones.
-                        val typed = LyricTiming.of(text)
-                        if (typed.lines.map { it.text } != reached.lines.map { it.text.trim() }) reached = typed
-                        timing = reached
-                        player.seekTo(((reached.lines.getOrNull(reached.at - 1)?.timeMs ?: 0) - 3_000).coerceAtLeast(0))
-                        player.play()
-                    }) { Text(stringResource(Res.string.lyrics_time_start)) }
-                }
-            } else {
-                Timing(now, { timing = it; reached = it }, { position.value }, Modifier.weight(1f))
-                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    IconButton(onClick = { player.seekTo((position.value - 5_000).coerceAtLeast(0)) }) { Icon(Icons.Default.Replay5, "-5 s", tint = Color.White) }
-                    IconButton(onClick = { player.togglePlayPause() }) {
-                        Icon(if (state.isPlaying) Icons.Default.Pause else Icons.Default.PlayArrow, playPauseLabel(state.isPlaying), tint = Color.White)
+        Box(Modifier.fillMaxSize()) {
+            LiquidAmbientBackdrop(coverUrl = track.effectiveCoverUrl())
+            Column(
+                Modifier.fillMaxSize().safeDrawingPadding().imePadding().padding(16.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
+                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                    Column(Modifier.weight(1f)) {
+                        Text(stringResource(Res.string.lyrics_time), color = Color.White, fontSize = 20.sp, fontWeight = FontWeight.Bold)
+                        Text("${track.name} · $artist", color = Color.Gray, fontSize = 12.sp, maxLines = 1)
                     }
-                    TextButton(enabled = now.at > 0, onClick = {
-                        val back = now.back()
-                        timing = back
-                        reached = back
-                        // A little before the line, to hear it coming.
-                        player.seekTo(((now.lines[back.at].timeMs ?: position.value) - 3_000).coerceAtLeast(0))
-                    }) { Text(stringResource(Res.string.lyrics_time_back)) }
+                    IconButton(onClick = onDismiss) { Icon(Icons.Default.Close, stringResource(Res.string.settings_close), tint = Color.White) }
                 }
-                Button(
-                    enabled = now.at < now.lines.size,
-                    onClick = { now.tap(position.value).let { timing = it; reached = it } },
-                    modifier = Modifier.widthIn(max = 480.dp).fillMaxWidth().height(96.dp),
-                ) { Text(stringResource(Res.string.lyrics_time_tap), fontSize = 20.sp, fontWeight = FontWeight.Bold) }
-                Row(Modifier.fillMaxWidth().padding(top = 8.dp), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                    TextButton(onClick = { timing = null }) { Text(stringResource(Res.string.lyrics_time_edit)) }
-                    TextButton(enabled = now.isDone, onClick = {
-                        export("${"$artist - ${track.name}".replace(Regex("[\\\\/:*?\"<>|]"), "_")}.lrc") { now.result().toLrc(track.name, artist) }
-                    }) { Text(".lrc") }
-                    Button(enabled = now.isDone, onClick = { leaveWith { now.result().also { chain.saveMine(trackId, track.name, artist, it) } } }) {
-                        Text(if (now.isDone) stringResource(Res.string.lyrics_time_save) else "${now.timed}/${now.lines.size}")
+                val now = timing
+                if (now == null) {
+                    Text(stringResource(Res.string.lyrics_time_text), color = Color.Gray, fontSize = 13.sp, modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp))
+                    OutlinedTextField(text, { text = it }, Modifier.weight(1f).fillMaxWidth())
+                    Row(Modifier.fillMaxWidth().padding(top = 8.dp), horizontalArrangement = Arrangement.SpaceBetween) {
+                        if (lyrics?.providerId == LyricsChain.MINE) TextButton(onClick = {
+                            leaveWith {
+                                chain.dropMine(trackId)
+                                chain.getLyrics(trackId, artist, track.name, track.durationMs / 1000)
+                            }
+                        }) { Text(stringResource(Res.string.lyrics_time_drop), color = Color(0xFFE57373)) }
+                        else TextButton(enabled = text.isNotBlank(), onClick = {
+                            leaveWith { LyricTiming.of(text).result().also { chain.saveMine(trackId, track.name, artist, it) } }
+                        }) { Text(stringResource(Res.string.lyrics_time_text_only)) }
+                        Button(enabled = text.isNotBlank(), onClick = {
+                            // The times there were still count while the lines are the same ones.
+                            val typed = LyricTiming.of(text)
+                            if (typed.lines.map { it.text } != reached.lines.map { it.text.trim() }) reached = typed
+                            timing = reached
+                            player.seekTo(((reached.lines.getOrNull(reached.at - 1)?.timeMs ?: 0) - 3_000).coerceAtLeast(0))
+                            player.play()
+                        }) { Text(stringResource(Res.string.lyrics_time_start)) }
+                    }
+                } else {
+                    Timing(now, { timing = it; reached = it }, { position.value }, Modifier.weight(1f))
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        IconButton(onClick = { player.seekTo((position.value - 5_000).coerceAtLeast(0)) }) { Icon(Icons.Default.Replay5, "-5 s", tint = Color.White) }
+                        IconButton(onClick = { player.togglePlayPause() }) {
+                            Icon(if (state.isPlaying) Icons.Default.Pause else Icons.Default.PlayArrow, playPauseLabel(state.isPlaying), tint = Color.White)
+                        }
+                        TextButton(enabled = now.at > 0, onClick = {
+                            val back = now.back()
+                            timing = back
+                            reached = back
+                            // A little before the line, to hear it coming.
+                            player.seekTo(((now.lines[back.at].timeMs ?: position.value) - 3_000).coerceAtLeast(0))
+                        }) { Text(stringResource(Res.string.lyrics_time_back)) }
+                    }
+                    Button(
+                        enabled = now.at < now.lines.size,
+                        onClick = { now.tap(position.value).let { timing = it; reached = it } },
+                        modifier = Modifier.widthIn(max = 480.dp).fillMaxWidth().height(96.dp),
+                    ) { Text(stringResource(Res.string.lyrics_time_tap), fontSize = 20.sp, fontWeight = FontWeight.Bold) }
+                    Row(Modifier.fillMaxWidth().padding(top = 8.dp), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+                        TextButton(onClick = { timing = null }) { Text(stringResource(Res.string.lyrics_time_edit)) }
+                        TextButton(enabled = now.isDone, onClick = {
+                            export("${"$artist - ${track.name}".replace(Regex("[\\\\/:*?\"<>|]"), "_")}.lrc") { now.result().toLrc(track.name, artist) }
+                        }) { Text(".lrc") }
+                        Button(enabled = now.isDone, onClick = { leaveWith { now.result().also { chain.saveMine(trackId, track.name, artist, it) } } }) {
+                            Text(if (now.isDone) stringResource(Res.string.lyrics_time_save) else "${now.timed}/${now.lines.size}")
+                        }
                     }
                 }
             }

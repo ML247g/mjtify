@@ -3,6 +3,7 @@ package com.varuna.rustify.ui.screens
 import com.varuna.rustify.bridge.LocalAlbums
 import com.varuna.rustify.ui.theme.AppBackground
 import com.varuna.rustify.ui.theme.AccentColor
+import com.varuna.rustify.ui.theme.LocalFloatingBottomInset
 import com.varuna.rustify.ui.toast
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -219,11 +220,11 @@ fun AlbumScreen(
         ?: albumDetails?.images?.maxByOrNull { it.width ?: 0 }?.url
 
     val spotifyGreen = AccentColor
-    val darkBackground = AppBackground
     val gradientColor = Color(0xFF2E2E2E)
+    val floatingBottomInset = maxOf(32.dp, LocalFloatingBottomInset.current + 20.dp)
 
     Scaffold(
-        containerColor = darkBackground,
+        containerColor = Color.Transparent,
         modifier = modifier.fillMaxSize()
     ) { innerPadding ->
         Box(
@@ -237,7 +238,7 @@ fun AlbumScreen(
                     .height(340.dp)
                     .background(
                         Brush.verticalGradient(
-                            colors = listOf(gradientColor, darkBackground)
+                            colors = listOf(gradientColor.copy(alpha = 0.65f), Color.Transparent)
                         )
                     )
             )
@@ -303,7 +304,7 @@ fun AlbumScreen(
             } else {
                 LazyColumn(
                     modifier = Modifier.fillMaxSize(),
-                    contentPadding = PaddingValues(top = 80.dp, bottom = 32.dp)
+                    contentPadding = PaddingValues(top = 80.dp, bottom = floatingBottomInset)
                 ) {
                     item {
                         Column(
@@ -330,7 +331,7 @@ fun AlbumScreen(
                                     Box(
                                         modifier = Modifier
                                             .fillMaxSize()
-                                            .background(Color.DarkGray),
+                                            .background(Color.White.copy(alpha = 0.08f)),
                                         contentAlignment = Alignment.Center
                                     ) {
                                         Text(
@@ -601,7 +602,7 @@ fun AlbumScreen(
                     .fillMaxWidth()
                     .background(
                         androidx.compose.ui.graphics.Brush.verticalGradient(
-                            listOf(AppBackground, Color(0xEB121212), Color.Transparent)
+                            listOf(AppBackground.copy(alpha = 0.92f), AppBackground.copy(alpha = 0.65f), Color.Transparent)
                         )
                     )
                     .padding(top = 40.dp, start = 8.dp, end = 8.dp, bottom = 16.dp),

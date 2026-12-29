@@ -31,7 +31,6 @@ import com.varuna.rustify.ui.LocalAppServices
 import com.varuna.rustify.ui.Microphone
 import com.varuna.rustify.ui.resources.*
 import com.varuna.rustify.ui.theme.AccentColor
-import com.varuna.rustify.ui.theme.AppBackground
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
@@ -109,7 +108,7 @@ fun TunerScreen(player: PlayerController, onBack: () -> Unit) {
     }
     val right = tuned != null && abs(tuned.second) <= IN_TUNE
     Column(
-        Modifier.fillMaxSize().background(AppBackground).padding(16.dp),
+        Modifier.fillMaxSize().padding(16.dp),
         horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {

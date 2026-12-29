@@ -52,6 +52,7 @@ import com.varuna.rustify.ui.LocalAppPlatform
 import com.varuna.rustify.ui.appString
 import com.varuna.rustify.ui.resources.*
 import com.varuna.rustify.ui.theme.AccentColor
+import com.varuna.rustify.ui.theme.LiquidGlassColors
 import com.varuna.rustify.ui.toast
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
@@ -170,7 +171,7 @@ fun PlaylistPicker(
         }
     }
 
-    ModalBottomSheet(onDismissRequest = onDismiss, containerColor = Color(0xFF1E1E1E), contentColor = Color.White) {
+    ModalBottomSheet(onDismissRequest = onDismiss, containerColor = LiquidGlassColors.sheetContainer, contentColor = Color.White) {
         Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp)) {
             Text(
                 stringResource(Res.string.track_menu_add_playlist), Modifier.padding(bottom = 12.dp),
@@ -185,7 +186,7 @@ fun PlaylistPicker(
                 Text(stringResource(Res.string.entity_menu_new_playlist), Modifier.padding(start = 16.dp).weight(1f), color = Color.White)
                 if (adding || playlists == null) CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp, color = AccentColor)
             }
-            HorizontalDivider(color = Color.DarkGray)
+            HorizontalDivider(color = Color.White.copy(alpha = 0.10f))
             if (playlists?.isEmpty() == true) Text(
                 stringResource(if (home == PlaylistHome.SPOTIFY) Res.string.playlist_none_owned else Res.string.playlist_not_found),
                 Modifier.padding(vertical = 24.dp), color = Color.Gray,
@@ -193,7 +194,7 @@ fun PlaylistPicker(
             LazyColumn(Modifier.fillMaxHeight(0.6f)) {
                 items(playlists.orEmpty()) { playlist ->
                     PickerRow(!adding, onClick = { addTo { playlist } }) {
-                        Surface(Modifier.size(40.dp).clip(RoundedCornerShape(4.dp)), color = Color.DarkGray) {
+                        Surface(Modifier.size(40.dp).clip(RoundedCornerShape(4.dp)), color = Color.White.copy(alpha = 0.08f)) {
                             if (playlist.cover.isNullOrEmpty()) Icon(Icons.AutoMirrored.Filled.QueueMusic, null, Modifier.padding(10.dp), tint = Color.Gray)
                             else AsyncImage(playlist.cover, contentDescription = null, contentScale = ContentScale.Crop)
                         }
@@ -242,6 +243,7 @@ internal fun NewPlaylistDialog(onDismiss: () -> Unit, onCreate: (String) -> Unit
     var name by remember { mutableStateOf("") }
     AlertDialog(
         onDismissRequest = onDismiss,
+        containerColor = LiquidGlassColors.dialogContainer,
         title = { Text(stringResource(Res.string.entity_menu_new_playlist)) },
         text = {
             OutlinedTextField(name, { name = it }, singleLine = true, label = { Text(stringResource(Res.string.entity_menu_new_playlist_hint)) })

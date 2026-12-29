@@ -113,7 +113,8 @@ fun SearchScreen(
     val focusManager = LocalFocusManager.current
     val coroutineScope = rememberCoroutineScope()
     val isLandscape = com.varuna.rustify.ui.isLandscape()
-    val bottomPadding = if (isLandscape) 16.dp else 100.dp
+    val floatingInset = com.varuna.rustify.ui.theme.LocalFloatingBottomInset.current
+    val bottomPadding = maxOf(if (isLandscape) 16.dp else 100.dp, floatingInset + 20.dp)
 
     var searchQuery by remember { mutableStateOf("") }
     var activeFilter by remember { mutableStateOf(SearchFilter.ALL) }
@@ -431,8 +432,7 @@ fun SearchScreen(
                                             },
                                             onMoreClick = {
                                                 selectedTrackForMenu = track
-                                            },
-                                            modifier = Modifier.background(AppBackground)
+                                            }
                                         )
                                     }
                                 )

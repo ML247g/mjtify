@@ -1,7 +1,7 @@
 package com.varuna.rustify.ui.screens
 
-import com.varuna.rustify.ui.theme.AppBackground
 import com.varuna.rustify.ui.theme.AccentColor
+import com.varuna.rustify.ui.theme.liquidCard
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
@@ -212,7 +212,7 @@ fun AudioLabScreen(onBack: () -> Unit) {
     }
 
     Scaffold(
-        containerColor = AppBackground,
+        containerColor = Color.Transparent,
         contentWindowInsets = WindowInsets(0),
         topBar = {
             TopAppBar(
@@ -223,7 +223,7 @@ fun AudioLabScreen(onBack: () -> Unit) {
                         Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(Res.string.settings_back), tint = Color.White)
                     }
                 },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = AppBackground)
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent)
             )
         }
     ) { padding ->
@@ -237,7 +237,7 @@ fun AudioLabScreen(onBack: () -> Unit) {
             }
 
             // CPU and path.
-            Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(Color(0xFF1E1E1E)).padding(12.dp)) {
+            Column(Modifier.fillMaxWidth().liquidCard(radius = 12.dp).padding(12.dp)) {
                 Text(stringResource(Res.string.audio_lab_cpu), color = Color.White, fontSize = 15.sp)
                 Text(
                     if (features.isEmpty()) stringResource(Res.string.audio_lab_no_arm) else features.joinToString("  "),
@@ -343,7 +343,7 @@ fun AudioLabScreen(onBack: () -> Unit) {
             }
 
             // Key, from the chroma of the last seconds.
-            Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(Color(0xFF1E1E1E)).padding(12.dp)) {
+            Column(Modifier.fillMaxWidth().liquidCard(radius = 12.dp).padding(12.dp)) {
                 val notes = stringResource(Res.string.audio_lab_notes).split(' ')
                 val keyKernelName = matKernels.firstOrNull { it.first == matBest }?.second.orEmpty()
                 Text(stringResource(Res.string.audio_lab_key_title), color = Color.White, fontSize = 15.sp)
@@ -405,7 +405,7 @@ fun AudioLabScreen(onBack: () -> Unit) {
                     }
                 },
                 enabled = !benching,
-                colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF1E1E1E)),
+                colors = ButtonDefaults.buttonColors(containerColor = Color.White.copy(alpha = 0.08f)),
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Text(stringResource(if (benching) Res.string.audio_lab_measuring else Res.string.audio_lab_measure), color = Color.White)

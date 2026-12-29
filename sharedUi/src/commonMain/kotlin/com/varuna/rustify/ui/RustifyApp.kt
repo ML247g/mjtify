@@ -6,14 +6,26 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.animation.core.tween
+import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.Animatable
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalDensity
 import com.varuna.rustify.ui.theme.AppBackground
 import com.varuna.rustify.ui.theme.AccentColor
 import com.varuna.rustify.ui.theme.LiquidAmbientBackdrop
 import com.varuna.rustify.ui.theme.LiquidBackdropSurface
 import com.varuna.rustify.ui.theme.LiquidGlassStyle
+import com.varuna.rustify.ui.theme.LocalFloatingBottomInset
+import com.varuna.rustify.ui.theme.LocalLiquidHazeState
+import com.varuna.rustify.ui.theme.Look
 import com.varuna.rustify.ui.theme.liquidGlass
+import dev.chrisbanes.haze.glass.ContinuousRoundedCornerShape
+import dev.chrisbanes.haze.glass.hazeGlassContainer
+import dev.chrisbanes.haze.hazeSource
+import dev.chrisbanes.haze.rememberHazeState
 import com.varuna.rustify.bridge.effectiveCoverUrl
 import com.varuna.rustify.platform.IO
 import androidx.compose.foundation.background
@@ -28,6 +40,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Home
@@ -445,166 +458,50 @@ fun RustifyApp(
     com.varuna.rustify.ui.screens.AppOverlays(shell, host)
 
 
-    Box(modifier = Modifier.fillMaxSize()) {
-        LiquidAmbientBackdrop(coverUrl = currentTrack?.effectiveCoverUrl())
-        Scaffold(
-            bottomBar = {
-            if (isTravelScreen) return@Scaffold // Travel draws its own miniplayer over the map.
-            // With no tab bar under it, the miniplayer keeps clear of the system's own bar.
-            val tabs = isBottomNavScreen && !isLandscape
-            Column(modifier = Modifier.fillMaxWidth().then(if (tabs) Modifier else Modifier.navigationBarsPadding())) {
-                OfflineBanner(platform)
-                com.varuna.rustify.ui.screens.PlayingElsewhereNotice()
-                ResumedNotice(audioPlayerService)
-                com.varuna.rustify.ui.components.SelectionBar(spotifyRepo, audioPlayerService)
-                if (currentTrack != null && currentScreen !is Screen.TrackDetail) {
-                    val queueIndex = playerState.queue.indexOfFirst { it.id == currentTrack!!.id }
-// "Previous" is never disabled: on the first track it rewinds, which is what the notification has
-// always done and what the core answers with (`Effect::SeekTo(0)`). Greying it out here was the UI
-// disagreeing with the engine about what the button does -- and the notification button proved which
-// of the two was right.
-                    val hasPrevious = queueIndex >= 0
-                    val hasNext = queueIndex != -1 && queueIndex < playerState.queue.lastIndex
+    val hazeState = rememberHazeState()
+    var floatingBottomPx by remember { mutableIntStateOf(0) }
+    val density = LocalDensity.current
+    val floatingBottomDp = if (isTravelScreen) 0.dp else with(density) { floatingBottomPx.toDp() }
+    val fullBleedUnderDock = currentScreen is Screen.Home ||
+        currentScreen is Screen.Search ||
+        currentScreen is Screen.Library ||
+        currentScreen is Screen.Settings ||
+        currentScreen is Screen.PlaylistDetail ||
+        currentScreen is Screen.AlbumDetail ||
+        currentScreen is Screen.ArtistDetail ||
+        currentScreen is Screen.ArtistAllSongs ||
+        currentScreen is Screen.Downloads ||
+        currentScreen is Screen.NewReleases ||
+        currentScreen is Screen.Metrics
 
-                    MiniPlayer(
-                        track = currentTrack!!,
-                        isPlaying = playerState.isPlaying,
-                        isBuffering = playerState.isBuffering,
-                        positionMs = { playerStateHolder.value.positionMs },
-                        durationMs = playerState.durationMs,
-                        hasPrevious = hasPrevious,
-                        hasNext = hasNext,
-                        onTogglePlayPause = { audioPlayerService.togglePlayPause() },
-                        onSkipPrevious = { audioPlayerService.skipToPrevious() },
-                        onSkipNext = { audioPlayerService.skipToNext() },
-                        onSeek = { audioPlayerService.seekTo(it) },
-                        onClick = {
-                            currentTrack!!.id?.let { id ->
-                                navigationStack.add(Screen.TrackDetail(id))
-                            }
-                        }
-                    )
-                }
-                if (tabs) {
-                    Box(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .navigationBarsPadding()
-                            .padding(horizontal = 14.dp, vertical = 8.dp)
-                    ) {
-                        LiquidBackdropSurface(
-                            modifier = Modifier.fillMaxWidth(),
-                            shape = RoundedCornerShape(30.dp),
-                            cornerRadiusDp = 30f,
-                            style = LiquidGlassStyle.DOCK,
-                            coverUrl = currentTrack?.effectiveCoverUrl(),
-                        ) {
-                            NavigationBar(
-                                containerColor = Color.Transparent,
-                                contentColor = AccentColor,
-                                windowInsets = WindowInsets(0, 0, 0, 0),
-                                tonalElevation = 0.dp,
-                            ) {
-                                NavigationBarItem(
-                                    selected = currentScreen == Screen.Home,
-                                    onClick = {
-                                        if (currentScreen != Screen.Home) {
-                                            navigationStack.removeAll { bottomNavScreens.contains(it) }
-                                            navigationStack.add(Screen.Home)
-                                        }
-                                    },
-                                    icon = { 
-                                        val activeDownloads by services.activeDownloadCount.collectAsState()
-                                        if (activeDownloads > 0 && currentScreen != Screen.Home) {
-                                            androidx.compose.material3.BadgedBox(
-                                                badge = {
-                                                    androidx.compose.material3.Badge(containerColor = Color.Red) {
-                                                        Text(activeDownloads.toString(), color = Color.White)
-                                                    }
-                                                }
-                                            ) {
-                                                Icon(Icons.Default.Home, contentDescription = stringResource(Res.string.nav_home))
-                                            }
-                                        } else {
-                                            Icon(Icons.Default.Home, contentDescription = stringResource(Res.string.nav_home))
-                                        }
-                                    },
-                                    label = { Text(stringResource(Res.string.nav_home)) },
-                                    colors = NavigationBarItemDefaults.colors(
-                                        selectedIconColor = AccentColor,
-                                        selectedTextColor = AccentColor,
-                                        unselectedIconColor = Color.White.copy(alpha = 0.72f),
-                                        unselectedTextColor = Color.White.copy(alpha = 0.72f),
-                                        indicatorColor = AccentColor.copy(alpha = 0.22f)
-                                    )
-                                )
-                                NavigationBarItem(
-                                    selected = currentScreen == Screen.Search,
-                                    onClick = {
-                                        if (currentScreen != Screen.Search) {
-                                            navigationStack.removeAll { bottomNavScreens.contains(it) }
-                                            navigationStack.add(Screen.Search)
-                                        }
-                                    },
-                                    // Held, it finds anything by its name (CommandPalette), as Ctrl+K does.
-                                    icon = {
-                                        Icon(
-                                            Icons.Default.Search, contentDescription = stringResource(Res.string.nav_search),
-                                            modifier = Modifier.pointerInput(Unit) {
-                                                detectTapGestures(
-                                                    onLongPress = { com.varuna.rustify.ui.screens.Overlays.palette = true },
-                                                    onTap = {
-                                                        if (navigationStack.lastOrNull() != Screen.Search) {
-                                                            navigationStack.removeAll { bottomNavScreens.contains(it) }
-                                                            navigationStack.add(Screen.Search)
-                                                        }
-                                                    },
-                                                )
-                                            },
-                                        )
-                                    },
-                                    label = { Text(stringResource(Res.string.nav_search)) },
-                                    colors = NavigationBarItemDefaults.colors(
-                                        selectedIconColor = AccentColor,
-                                        selectedTextColor = AccentColor,
-                                        unselectedIconColor = Color.White.copy(alpha = 0.72f),
-                                        unselectedTextColor = Color.White.copy(alpha = 0.72f),
-                                        indicatorColor = AccentColor.copy(alpha = 0.22f)
-                                    )
-                                )
-                                NavigationBarItem(
-                                    selected = currentScreen == Screen.Library,
-                                    onClick = {
-                                        if (currentScreen != Screen.Library) {
-                                            navigationStack.removeAll { bottomNavScreens.contains(it) }
-                                            navigationStack.add(Screen.Library)
-                                        }
-                                    },
-                                    icon = { Icon(Icons.Default.LibraryMusic, contentDescription = stringResource(Res.string.nav_library)) },
-                                    label = { Text(stringResource(Res.string.nav_library)) },
-                                    colors = NavigationBarItemDefaults.colors(
-                                        selectedIconColor = AccentColor,
-                                        selectedTextColor = AccentColor,
-                                        unselectedIconColor = Color.White.copy(alpha = 0.72f),
-                                        unselectedTextColor = Color.White.copy(alpha = 0.72f),
-                                        indicatorColor = AccentColor.copy(alpha = 0.22f)
-                                    )
-                                )
-                            }
-                        }
-                    }
-                }
-            }
-        },
-        containerColor = Color.Transparent,
-        contentWindowInsets = if (isLandscape || isTravelScreen) WindowInsets(0, 0, 0, 0) else ScaffoldDefaults.contentWindowInsets
-    ) { paddingValues ->
+    val allowHazeSource = Look.liquidGlass &&
+        !isTravelScreen &&
+        currentScreen !is Screen.TravelWithDestination &&
+        currentScreen !is Screen.WebPlayer &&
+        currentScreen !is Screen.TrackDetail
+
+    CompositionLocalProvider(
+        LocalLiquidHazeState provides if (allowHazeSource) hazeState else null,
+        LocalFloatingBottomInset provides floatingBottomDp,
+    ) {
+    Box(modifier = Modifier.fillMaxSize()) {
+        val tabs = isBottomNavScreen && !isLandscape
+        val contentBottomPadding = when {
+            isTravelScreen || currentScreen is Screen.TrackDetail -> 0.dp
+            fullBleedUnderDock -> 0.dp
+            else -> floatingBottomDp
+        }
         val contentModifier = if (isLandscape) {
-            // Above the miniplayer. The song's own screen and the map have none, and take it all.
-            val whole = isTravelScreen || currentScreen is Screen.TrackDetail
-            modifier.fillMaxSize().padding(bottom = if (whole) 0.dp else paddingValues.calculateBottomPadding())
+            modifier.fillMaxSize().padding(bottom = contentBottomPadding)
         } else {
-            modifier.fillMaxSize().padding(paddingValues)
+            modifier.fillMaxSize()
+                .then(if (isTravelScreen) Modifier else Modifier.statusBarsPadding())
+                .padding(bottom = contentBottomPadding)
+                .then(
+                    if (currentScreen is Screen.TrackDetail || (!tabs && currentTrack == null && !isTravelScreen && !fullBleedUnderDock))
+                        Modifier.navigationBarsPadding()
+                    else Modifier
+                )
         }
         val screenKey = currentScreen.key()
 
@@ -1240,95 +1137,273 @@ fun RustifyApp(
             way
         }
         val arrival = remember(currentScreen) { Animatable(0f) }
-        LaunchedEffect(currentScreen) { arrival.animateTo(1f, tween(240, easing = FastOutSlowInEasing)) }
+        LaunchedEffect(currentScreen) {
+            if (currentScreen is Screen.TrackDetail && coming > 0) {
+                arrival.animateTo(1f, spring(dampingRatio = 0.84f, stiffness = 360f))
+            } else {
+                arrival.animateTo(1f, tween(240, easing = FastOutSlowInEasing))
+            }
+        }
         val entering = Modifier.graphicsLayer {
-            val left = 1f - arrival.value
-            alpha = 0.2f + 0.8f * arrival.value
-            if (currentScreen is Screen.TrackDetail && coming > 0) translationY = left * 72.dp.toPx() else translationX = coming * left * 36.dp.toPx()
+            val left = (1f - arrival.value).coerceAtLeast(0f)
+            alpha = (0.2f + 0.8f * arrival.value).coerceIn(0f, 1f)
+            if (currentScreen is Screen.TrackDetail && coming > 0) {
+                translationY = left * 84.dp.toPx()
+                val s = 0.94f + 0.06f * arrival.value
+                scaleX = s
+                scaleY = s
+            } else {
+                translationX = coming * left * 36.dp.toPx()
+            }
         }
 
-        if (isLandscape && isBottomNavScreen) {
-            Row(modifier = contentModifier) {
-                LiquidBackdropSurface(
-                    modifier = Modifier.padding(start = 10.dp, top = 12.dp, bottom = 12.dp).fillMaxHeight(),
-                    shape = RoundedCornerShape(28.dp),
-                    cornerRadiusDp = 28f,
-                    style = LiquidGlassStyle.DOCK,
-                    coverUrl = currentTrack?.effectiveCoverUrl(),
-                ) {
-                    NavigationRail(
-                        containerColor = Color.Transparent,
-                        contentColor = AccentColor,
-                        modifier = Modifier.fillMaxHeight(),
-                        windowInsets = WindowInsets(0, 0, 0, 0)
-                    ) {
-                        Spacer(modifier = Modifier.weight(1f))
-                        NavigationRailItem(
-                            selected = currentScreen == Screen.Home,
-                            onClick = {
-                                if (currentScreen != Screen.Home) {
-                                    navigationStack.removeAll { bottomNavScreens.contains(it) }
-                                    navigationStack.add(Screen.Home)
-                                }
-                            },
-                            icon = { Icon(Icons.Default.Home, contentDescription = stringResource(Res.string.nav_home)) },
-                            label = { Text(stringResource(Res.string.nav_home)) },
-                            colors = NavigationRailItemDefaults.colors(
-                                selectedIconColor = AccentColor,
-                                selectedTextColor = AccentColor,
-                                unselectedIconColor = Color.White.copy(alpha = 0.72f),
-                                unselectedTextColor = Color.White.copy(alpha = 0.72f),
-                                indicatorColor = AccentColor.copy(alpha = 0.22f)
-                            )
-                        )
-                        Spacer(modifier = Modifier.height(12.dp))
-                        NavigationRailItem(
-                            selected = currentScreen == Screen.Search,
-                            onClick = {
-                                if (currentScreen != Screen.Search) {
-                                    navigationStack.removeAll { bottomNavScreens.contains(it) }
-                                    navigationStack.add(Screen.Search)
-                                }
-                            },
-                            icon = { Icon(Icons.Default.Search, contentDescription = stringResource(Res.string.nav_search)) },
-                            label = { Text(stringResource(Res.string.nav_search)) },
-                            colors = NavigationRailItemDefaults.colors(
-                                selectedIconColor = AccentColor,
-                                selectedTextColor = AccentColor,
-                                unselectedIconColor = Color.White.copy(alpha = 0.72f),
-                                unselectedTextColor = Color.White.copy(alpha = 0.72f),
-                                indicatorColor = AccentColor.copy(alpha = 0.22f)
-                            )
-                        )
-                        Spacer(modifier = Modifier.height(12.dp))
-                        NavigationRailItem(
-                            selected = currentScreen == Screen.Library,
-                            onClick = {
-                                if (currentScreen != Screen.Library) {
-                                    navigationStack.removeAll { bottomNavScreens.contains(it) }
-                                    navigationStack.add(Screen.Library)
-                                }
-                            },
-                            icon = { Icon(Icons.Default.LibraryMusic, contentDescription = stringResource(Res.string.nav_library)) },
-                            label = { Text(stringResource(Res.string.nav_library)) },
-                            colors = NavigationRailItemDefaults.colors(
-                                selectedIconColor = AccentColor,
-                                selectedTextColor = AccentColor,
-                                unselectedIconColor = Color.White.copy(alpha = 0.72f),
-                                unselectedTextColor = Color.White.copy(alpha = 0.72f),
-                                indicatorColor = AccentColor.copy(alpha = 0.22f)
-                            )
-                        )
-                        Spacer(modifier = Modifier.weight(1f))
+        // Layer 1: Background + scrollable content captured as the Haze source for real-time refraction.
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .then(if (allowHazeSource) Modifier.hazeSource(hazeState) else Modifier)
+        ) {
+            LiquidAmbientBackdrop(coverUrl = currentTrack?.effectiveCoverUrl())
+            if (isLandscape && isBottomNavScreen) {
+                Row(modifier = contentModifier) {
+                    Spacer(modifier = Modifier.width(96.dp))
+                    Box(modifier = Modifier.weight(1f).fillMaxHeight().then(entering)) {
+                        screenContent()
                     }
                 }
-                Box(modifier = Modifier.weight(1f).fillMaxHeight().then(entering)) {
+            } else {
+                Box(modifier = contentModifier.then(entering)) {
                     screenContent()
                 }
             }
-        } else {
-            Box(modifier = contentModifier.then(entering)) {
-                screenContent()
+        }
+
+        // Landscape NavigationRail floating over Layer 1 so it also refracts live content.
+        if (isLandscape && isBottomNavScreen) {
+            LiquidBackdropSurface(
+                modifier = Modifier
+                    .align(Alignment.CenterStart)
+                    .padding(start = 10.dp, top = 12.dp, bottom = 12.dp)
+                    .fillMaxHeight(),
+                shape = ContinuousRoundedCornerShape(28.dp),
+                cornerRadiusDp = 28f,
+                style = LiquidGlassStyle.DOCK,
+                coverUrl = currentTrack?.effectiveCoverUrl(),
+            ) {
+                NavigationRail(
+                    containerColor = Color.Transparent,
+                    contentColor = AccentColor,
+                    modifier = Modifier.fillMaxHeight(),
+                    windowInsets = WindowInsets(0, 0, 0, 0)
+                ) {
+                    Spacer(modifier = Modifier.weight(1f))
+                    NavigationRailItem(
+                        selected = currentScreen == Screen.Home,
+                        onClick = {
+                            if (currentScreen != Screen.Home) {
+                                navigationStack.removeAll { bottomNavScreens.contains(it) }
+                                navigationStack.add(Screen.Home)
+                            }
+                        },
+                        icon = { Icon(Icons.Default.Home, contentDescription = stringResource(Res.string.nav_home)) },
+                        label = { Text(stringResource(Res.string.nav_home)) },
+                        colors = NavigationRailItemDefaults.colors(
+                            selectedIconColor = AccentColor,
+                            selectedTextColor = AccentColor,
+                            unselectedIconColor = Color.White.copy(alpha = 0.72f),
+                            unselectedTextColor = Color.White.copy(alpha = 0.72f),
+                            indicatorColor = AccentColor.copy(alpha = 0.22f)
+                        )
+                    )
+                    Spacer(modifier = Modifier.height(12.dp))
+                    NavigationRailItem(
+                        selected = currentScreen == Screen.Search,
+                        onClick = {
+                            if (currentScreen != Screen.Search) {
+                                navigationStack.removeAll { bottomNavScreens.contains(it) }
+                                navigationStack.add(Screen.Search)
+                            }
+                        },
+                        icon = { Icon(Icons.Default.Search, contentDescription = stringResource(Res.string.nav_search)) },
+                        label = { Text(stringResource(Res.string.nav_search)) },
+                        colors = NavigationRailItemDefaults.colors(
+                            selectedIconColor = AccentColor,
+                            selectedTextColor = AccentColor,
+                            unselectedIconColor = Color.White.copy(alpha = 0.72f),
+                            unselectedTextColor = Color.White.copy(alpha = 0.72f),
+                            indicatorColor = AccentColor.copy(alpha = 0.22f)
+                        )
+                    )
+                    Spacer(modifier = Modifier.height(12.dp))
+                    NavigationRailItem(
+                        selected = currentScreen == Screen.Library,
+                        onClick = {
+                            if (currentScreen != Screen.Library) {
+                                navigationStack.removeAll { bottomNavScreens.contains(it) }
+                                navigationStack.add(Screen.Library)
+                            }
+                        },
+                        icon = { Icon(Icons.Default.LibraryMusic, contentDescription = stringResource(Res.string.nav_library)) },
+                        label = { Text(stringResource(Res.string.nav_library)) },
+                        colors = NavigationRailItemDefaults.colors(
+                            selectedIconColor = AccentColor,
+                            selectedTextColor = AccentColor,
+                            unselectedIconColor = Color.White.copy(alpha = 0.72f),
+                            unselectedTextColor = Color.White.copy(alpha = 0.72f),
+                            indicatorColor = AccentColor.copy(alpha = 0.22f)
+                        )
+                    )
+                    Spacer(modifier = Modifier.weight(1f))
+                }
+            }
+        }
+
+        // Layer 2: Floating glass chrome (MiniPlayer + Dock + notices) refracting Layer 1 in real time.
+        if (!isTravelScreen) {
+            Column(
+                modifier = Modifier
+                    .align(Alignment.BottomCenter)
+                    .fillMaxWidth()
+                    .onSizeChanged { floatingBottomPx = it.height }
+                    .then(if (tabs) Modifier else Modifier.navigationBarsPadding())
+                    .then(if (Look.liquidGlass) Modifier.hazeGlassContainer(mergeDistance = 12.dp) else Modifier)
+            ) {
+                OfflineBanner(platform)
+                com.varuna.rustify.ui.screens.PlayingElsewhereNotice()
+                ResumedNotice(audioPlayerService)
+                com.varuna.rustify.ui.components.SelectionBar(spotifyRepo, audioPlayerService)
+                if (currentTrack != null && currentScreen !is Screen.TrackDetail) {
+                    val queueIndex = playerState.queue.indexOfFirst { it.id == currentTrack!!.id }
+                    val hasPrevious = queueIndex >= 0
+                    val hasNext = queueIndex != -1 && queueIndex < playerState.queue.lastIndex
+
+                    MiniPlayer(
+                        track = currentTrack!!,
+                        isPlaying = playerState.isPlaying,
+                        isBuffering = playerState.isBuffering,
+                        positionMs = { playerStateHolder.value.positionMs },
+                        durationMs = playerState.durationMs,
+                        hasPrevious = hasPrevious,
+                        hasNext = hasNext,
+                        onTogglePlayPause = { audioPlayerService.togglePlayPause() },
+                        onSkipPrevious = { audioPlayerService.skipToPrevious() },
+                        onSkipNext = { audioPlayerService.skipToNext() },
+                        onSeek = { audioPlayerService.seekTo(it) },
+                        onClick = {
+                            currentTrack!!.id?.let { id ->
+                                navigationStack.add(Screen.TrackDetail(id))
+                            }
+                        }
+                    )
+                }
+                if (tabs) {
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .navigationBarsPadding()
+                            .padding(horizontal = 14.dp, vertical = 8.dp)
+                    ) {
+                        LiquidBackdropSurface(
+                            modifier = Modifier.fillMaxWidth(),
+                            shape = ContinuousRoundedCornerShape(30.dp),
+                            cornerRadiusDp = 30f,
+                            style = LiquidGlassStyle.DOCK,
+                            coverUrl = currentTrack?.effectiveCoverUrl(),
+                        ) {
+                            NavigationBar(
+                                containerColor = Color.Transparent,
+                                contentColor = AccentColor,
+                                windowInsets = WindowInsets(0, 0, 0, 0),
+                                tonalElevation = 0.dp,
+                            ) {
+                                NavigationBarItem(
+                                    selected = currentScreen == Screen.Home,
+                                    onClick = {
+                                        if (currentScreen != Screen.Home) {
+                                            navigationStack.removeAll { bottomNavScreens.contains(it) }
+                                            navigationStack.add(Screen.Home)
+                                        }
+                                    },
+                                    icon = {
+                                        val activeDownloads by services.activeDownloadCount.collectAsState()
+                                        if (activeDownloads > 0 && currentScreen != Screen.Home) {
+                                            androidx.compose.material3.BadgedBox(
+                                                badge = {
+                                                    androidx.compose.material3.Badge(containerColor = Color.Red) {
+                                                        Text(activeDownloads.toString(), color = Color.White)
+                                                    }
+                                                }
+                                            ) {
+                                                Icon(Icons.Default.Home, contentDescription = stringResource(Res.string.nav_home))
+                                            }
+                                        } else {
+                                            Icon(Icons.Default.Home, contentDescription = stringResource(Res.string.nav_home))
+                                        }
+                                    },
+                                    label = { Text(stringResource(Res.string.nav_home)) },
+                                    colors = NavigationBarItemDefaults.colors(
+                                        selectedIconColor = AccentColor,
+                                        selectedTextColor = AccentColor,
+                                        unselectedIconColor = Color.White.copy(alpha = 0.72f),
+                                        unselectedTextColor = Color.White.copy(alpha = 0.72f),
+                                        indicatorColor = AccentColor.copy(alpha = 0.22f)
+                                    )
+                                )
+                                NavigationBarItem(
+                                    selected = currentScreen == Screen.Search,
+                                    onClick = {
+                                        if (currentScreen != Screen.Search) {
+                                            navigationStack.removeAll { bottomNavScreens.contains(it) }
+                                            navigationStack.add(Screen.Search)
+                                        }
+                                    },
+                                    icon = {
+                                        Icon(
+                                            Icons.Default.Search, contentDescription = stringResource(Res.string.nav_search),
+                                            modifier = Modifier.pointerInput(Unit) {
+                                                detectTapGestures(
+                                                    onLongPress = { com.varuna.rustify.ui.screens.Overlays.palette = true },
+                                                    onTap = {
+                                                        if (navigationStack.lastOrNull() != Screen.Search) {
+                                                            navigationStack.removeAll { bottomNavScreens.contains(it) }
+                                                            navigationStack.add(Screen.Search)
+                                                        }
+                                                    },
+                                                )
+                                            },
+                                        )
+                                    },
+                                    label = { Text(stringResource(Res.string.nav_search)) },
+                                    colors = NavigationBarItemDefaults.colors(
+                                        selectedIconColor = AccentColor,
+                                        selectedTextColor = AccentColor,
+                                        unselectedIconColor = Color.White.copy(alpha = 0.72f),
+                                        unselectedTextColor = Color.White.copy(alpha = 0.72f),
+                                        indicatorColor = AccentColor.copy(alpha = 0.22f)
+                                    )
+                                )
+                                NavigationBarItem(
+                                    selected = currentScreen == Screen.Library,
+                                    onClick = {
+                                        if (currentScreen != Screen.Library) {
+                                            navigationStack.removeAll { bottomNavScreens.contains(it) }
+                                            navigationStack.add(Screen.Library)
+                                        }
+                                    },
+                                    icon = { Icon(Icons.Default.LibraryMusic, contentDescription = stringResource(Res.string.nav_library)) },
+                                    label = { Text(stringResource(Res.string.nav_library)) },
+                                    colors = NavigationBarItemDefaults.colors(
+                                        selectedIconColor = AccentColor,
+                                        selectedTextColor = AccentColor,
+                                        unselectedIconColor = Color.White.copy(alpha = 0.72f),
+                                        unselectedTextColor = Color.White.copy(alpha = 0.72f),
+                                        indicatorColor = AccentColor.copy(alpha = 0.22f)
+                                    )
+                                )
+                            }
+                        }
+                    }
+                }
             }
         }
     }

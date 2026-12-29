@@ -51,7 +51,9 @@ import com.varuna.rustify.ui.components.AppMenu
 import com.varuna.rustify.ui.components.AppMenuItem
 import com.varuna.rustify.ui.resources.*
 import com.varuna.rustify.ui.theme.AccentColor
-import com.varuna.rustify.ui.theme.AppBackground
+import com.varuna.rustify.ui.theme.LiquidGlassColors
+import com.varuna.rustify.ui.theme.liquidGlass
+import com.varuna.rustify.ui.theme.liquidShape
 import com.varuna.rustify.util.LinkTarget
 import com.varuna.rustify.util.deepLinkToken
 import kotlinx.coroutines.launch
@@ -124,6 +126,7 @@ internal fun FriendInvitation(host: ShellHost) {
     var name by remember(asked) { mutableStateOf(ui.name.ifBlank { platform.prefs().getString("friends_name").orEmpty() }) }
     AlertDialog(
         onDismissRequest = { Friends.answered() },
+        containerColor = LiquidGlassColors.dialogContainer,
         title = { Text(stringResource(Res.string.friends_add_who, asked.who.name.ifBlank { asked.who.id.take(8) })) },
         text = {
             Column {
@@ -157,7 +160,7 @@ internal fun SendToFriend(thing: Friends.ToSend, onDismiss: () -> Unit) {
     val ui by Friends.ui.collectAsState()
     var words by remember { mutableStateOf("") }
     val friends = ui.friends.filter { it.standing == Standing.FRIEND }
-    ModalBottomSheet(onDismiss, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true), containerColor = Color(0xFF1E1E1E)) {
+    ModalBottomSheet(onDismiss, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true), containerColor = LiquidGlassColors.sheetContainer) {
         Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp).verticalScroll(rememberScrollState())) {
             Text(stringResource(Res.string.friends_send), color = Color.White, fontWeight = FontWeight.Bold, fontSize = 18.sp)
             Text(thing.name, color = Quiet, fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -201,7 +204,7 @@ fun FriendsScreen(chat: String?, player: PlayerController, onChat: (String) -> U
     var about by remember(chat) { mutableStateOf(false) }
     Scaffold(
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
-        containerColor = AppBackground,
+        containerColor = Color.Transparent,
         topBar = {
             TopAppBar(
                 windowInsets = WindowInsets(0, 0, 0, 0),
@@ -217,7 +220,7 @@ fun FriendsScreen(chat: String?, player: PlayerController, onChat: (String) -> U
                 actions = {
                     if (friend != null) IconButton({ about = true }) { Icon(Icons.Default.Info, stringResource(Res.string.friends_about), tint = Color.White) }
                 },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = AppBackground),
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent),
             )
         },
     ) { padding ->
@@ -368,6 +371,7 @@ private fun Identity(ui: Friends.Ui) {
     }
     if (forgetting) AlertDialog(
         onDismissRequest = { forgetting = false },
+        containerColor = LiquidGlassColors.dialogContainer,
         title = { Text(stringResource(Res.string.friends_forget)) },
         text = { Text(stringResource(Res.string.friends_forget_desc)) },
         confirmButton = {
@@ -407,7 +411,7 @@ private fun Chat(friend: Friend, player: PlayerController, onSearch: (String) ->
 
     Column(modifier.imePadding()) {
         SentThings.songOf(friend.now)?.let { song ->
-            Row(Modifier.fillMaxWidth().background(Color(0xFF1C1C1C)).padding(horizontal = 16.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+            Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp).liquidGlass(shape = liquidShape(14.dp)).padding(horizontal = 12.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
                 Text(stringResource(Res.string.friends_plays_now), color = AccentColor, fontSize = 12.sp)
                 Box(Modifier.weight(1f)) { SongCard(song, player, onSearch) }
             }
@@ -469,7 +473,7 @@ private fun Bubble(m: ChatMessage, answered: ChatMessage?, player: PlayerControl
     Column(Modifier.fillMaxWidth(), horizontalAlignment = if (m.mine) Alignment.End else Alignment.Start) {
         Column(
             Modifier.widthIn(max = 420.dp).fillMaxWidth(0.82f).wrapContentWidth(if (m.mine) Alignment.End else Alignment.Start)
-                .clip(RoundedCornerShape(16.dp)).background(if (m.mine) Color(0xFF24402E) else Color(0xFF242424))
+                .liquidGlass(shape = liquidShape(16.dp), active = m.mine)
                 .clickable { open = !open }.padding(horizontal = 12.dp, vertical = 8.dp),
         ) {
             answered?.let { Text("› " + inOneLine(it), color = Quiet, fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis) }
@@ -491,7 +495,7 @@ private fun Bubble(m: ChatMessage, answered: ChatMessage?, player: PlayerControl
         if (open) Row(verticalAlignment = Alignment.CenterVertically) {
             if (onReply != null) {
                 REACTIONS.forEach { r ->
-                    Text(r, fontSize = 20.sp, modifier = Modifier.clip(CircleShape).background(if (m.myReaction == r) Color(0xFF3A3A3A) else Color.Transparent)
+                    Text(r, fontSize = 20.sp, modifier = Modifier.clip(CircleShape).background(if (m.myReaction == r) Color.White.copy(alpha = 0.14f) else Color.Transparent)
                         .clickable { open = false; onReact(if (m.myReaction == r) "" else r) }.padding(6.dp))
                 }
                 IconButton({ open = false; onReply() }) { Icon(Icons.AutoMirrored.Filled.Reply, stringResource(Res.string.friends_reply), tint = Color.White, modifier = Modifier.size(20.dp)) }
@@ -515,7 +519,7 @@ private fun SongCard(song: FullTrack, player: PlayerController, onSearch: (Strin
         }.padding(4.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Box(Modifier.size(44.dp).clip(RoundedCornerShape(6.dp)).background(Color(0xFF333333)), contentAlignment = Alignment.Center) {
+        Box(Modifier.size(44.dp).clip(RoundedCornerShape(6.dp)).background(Color.White.copy(alpha = 0.08f)), contentAlignment = Alignment.Center) {
             val cover = song.effectiveCoverUrl()
             if (cover != null) AsyncImage(cover, null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
             else Icon(if (known) Icons.Default.MusicNote else Icons.Default.Search, null, tint = Quiet)
@@ -540,7 +544,7 @@ private fun AboutFriend(friend: Friend, player: PlayerController, onSearch: (Str
     var leaving by remember { mutableStateOf<Boolean?>(null) }
     val taste = (friend.top?.get("taste") as? JsonPrimitive)?.contentOrNull
     val blend by produceState<TasteBlend?>(null, taste) { value = taste?.let { runCatching { CoreRequests.tasteBlend(it) }.getOrNull() } }
-    ModalBottomSheet(onDismiss, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true), containerColor = Color(0xFF1E1E1E)) {
+    ModalBottomSheet(onDismiss, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true), containerColor = LiquidGlassColors.sheetContainer) {
         Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp).verticalScroll(rememberScrollState())) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Face(friend)
@@ -585,6 +589,7 @@ private fun AboutFriend(friend: Friend, player: PlayerController, onSearch: (Str
         val what = stringResource(if (block) Res.string.friends_block else Res.string.friends_remove)
         AlertDialog(
             onDismissRequest = { leaving = null },
+            containerColor = LiquidGlassColors.dialogContainer,
             title = { Text("$what: ${friend.shown}") },
             text = { Text(stringResource(Res.string.friends_remove_desc)) },
             confirmButton = {

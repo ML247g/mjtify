@@ -276,7 +276,7 @@ fun JojoTimeStop(message: String, onContinue: () -> Unit, onDismiss: () -> Unit)
 @Composable
 fun backendFieldColors() = TextFieldDefaults.colors(
     focusedTextColor = Color.White, unfocusedTextColor = Color.White,
-    focusedContainerColor = AppBackground, unfocusedContainerColor = AppBackground,
+    focusedContainerColor = Color.White.copy(alpha = 0.06f), unfocusedContainerColor = Color.White.copy(alpha = 0.04f),
     focusedLabelColor = AccentColor, focusedIndicatorColor = AccentColor
 )
 

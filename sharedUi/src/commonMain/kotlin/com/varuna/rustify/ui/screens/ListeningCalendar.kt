@@ -37,11 +37,13 @@ import com.varuna.rustify.bridge.ListeningDays
 import com.varuna.rustify.ui.resources.Res
 import com.varuna.rustify.ui.resources.day_open
 import com.varuna.rustify.ui.theme.AccentColor
+import com.varuna.rustify.ui.theme.liquidCard
+import com.varuna.rustify.ui.theme.liquidShape
 import org.jetbrains.compose.resources.stringResource
 import kotlin.time.Instant
 
 // One hue on a dark ground: the darkest is a little, the brightest a lot.
-private val STEPS = listOf(0xFF2A2A2A, 0xFF0E4429, 0xFF006D32, 0xFF1A9A48, 0xFF39D353).map { Color(it) }
+private val STEPS = listOf(Color.White.copy(alpha = 0.10f), Color(0xFF0E4429), Color(0xFF006D32), Color(0xFF1A9A48), Color(0xFF39D353))
 
 /** How much a day shines, 0 (nothing) to 4, against the days with music: [sorted] is theirs. */
 internal fun step(minutes: Long, sorted: List<Long>): Int {
@@ -64,7 +66,11 @@ fun ListeningCalendar(days: ListeningDays) {
     var picked by remember(minutes) { mutableIntStateOf(minutes.lastIndex) }
     val cell = 13.dp
     val cellPx = with(LocalDensity.current) { cell.toPx() }
-    Card(colors = CardDefaults.cardColors(containerColor = Color(0xFF1E1E1E)), shape = RoundedCornerShape(12.dp), modifier = Modifier.fillMaxWidth()) {
+    Card(
+        colors = CardDefaults.cardColors(containerColor = Color.Transparent),
+        shape = liquidShape(16.dp),
+        modifier = Modifier.fillMaxWidth().liquidCard(radius = 16.dp)
+    ) {
         Column(Modifier.padding(12.dp)) {
             Canvas(
                 Modifier.horizontalScroll(scroll).width(cell * weeks).height(cell * 7).pointerInput(minutes) {

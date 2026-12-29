@@ -2,6 +2,8 @@ package com.varuna.rustify.ui.screens
 
 import com.varuna.rustify.ui.playPauseLabel
 import com.varuna.rustify.ui.theme.AccentColor
+import com.varuna.rustify.ui.theme.LiquidAmbientBackdrop
+import com.varuna.rustify.bridge.effectiveCoverUrl
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -458,28 +460,30 @@ private fun sungPath(text: TextLayoutResult, sung: Float): Path {
 @Composable
 internal fun LyricsFullScreen(track: FullTrack, lines: List<LyricLine>, playing: Boolean, onPlayPause: () -> Unit, onDismiss: () -> Unit, lyrics: @Composable () -> Unit) {
     Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
-        Column(
-            Modifier.fillMaxSize().background(com.varuna.rustify.ui.theme.AppBackground).keepScreenOn()
-                .safeDrawingPadding().padding(horizontal = 16.dp, vertical = 12.dp)
-        ) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Column(Modifier.weight(1f)) {
-                    Text(track.name, color = Color.White, fontSize = 18.sp, fontWeight = FontWeight.Bold, maxLines = 1)
-                    Text(track.artists.joinToString(", ") { it.name }, color = Color.LightGray, fontSize = 14.sp, maxLines = 1)
+        Box(Modifier.fillMaxSize().keepScreenOn()) {
+            LiquidAmbientBackdrop(coverUrl = track.effectiveCoverUrl())
+            Column(
+                Modifier.fillMaxSize().safeDrawingPadding().padding(horizontal = 16.dp, vertical = 12.dp)
+            ) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Column(Modifier.weight(1f)) {
+                        Text(track.name, color = Color.White, fontSize = 18.sp, fontWeight = FontWeight.Bold, maxLines = 1)
+                        Text(track.artists.joinToString(", ") { it.name }, color = Color.LightGray, fontSize = 14.sp, maxLines = 1)
+                    }
+                    IconButton(onClick = onPlayPause) {
+                        Icon(
+                            if (playing) Icons.Default.Pause else Icons.Default.PlayArrow, tint = Color.White,
+                            contentDescription = playPauseLabel(playing),
+                        )
+                    }
+                    IconButton(onClick = onDismiss) {
+                        Icon(Icons.Default.Close, contentDescription = stringResource(Res.string.lyrics_close), tint = Color.White)
+                    }
                 }
-                IconButton(onClick = onPlayPause) {
-                    Icon(
-                        if (playing) Icons.Default.Pause else Icons.Default.PlayArrow, tint = Color.White,
-                        contentDescription = playPauseLabel(playing),
-                    )
-                }
-                IconButton(onClick = onDismiss) {
-                    Icon(Icons.Default.Close, contentDescription = stringResource(Res.string.lyrics_close), tint = Color.White)
-                }
+                KaraokeBar(Modifier.padding(top = 4.dp))
+                KaraokeScore(track.id, lines)
+                Box(Modifier.weight(1f).fillMaxWidth()) { lyrics() }
             }
-            KaraokeBar(Modifier.padding(top = 4.dp))
-            KaraokeScore(track.id, lines)
-            Box(Modifier.weight(1f).fillMaxWidth()) { lyrics() }
         }
     }
 }

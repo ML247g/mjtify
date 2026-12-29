@@ -15,7 +15,11 @@ import com.varuna.rustify.ui.components.AppMenu
 import com.varuna.rustify.ui.theme.AppBackground
 import com.varuna.rustify.ui.theme.AccentColor
 import com.varuna.rustify.ui.theme.LiquidGlassStyle
+import com.varuna.rustify.ui.theme.Look
+import com.varuna.rustify.ui.theme.liquidBlurBar
 import com.varuna.rustify.ui.theme.liquidGlass
+import dev.chrisbanes.haze.hazeSource
+import dev.chrisbanes.haze.rememberHazeState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -197,6 +201,8 @@ fun LibraryScreen(
     val orderPrefs = remember(platform) { platform.prefs() }
     var order by remember { mutableStateOf(LibraryOrder.read(orderPrefs)) }
 
+    val listHazeState = rememberHazeState()
+
     // Root Box: content underneath, header (bar+tabs) overlay on top.
     // The header Column translates as a block: when the bar collapses, the tabs
     // slide up to the top of the screen. The content has a FIXED padding-top
@@ -217,6 +223,7 @@ fun LibraryScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(top = visibleHeaderHeightDp)
+                .then(if (Look.liquidGlass) Modifier.hazeSource(listHazeState) else Modifier)
         ) {
             // What was liked or saved without an account is here all the same, and goes to it at the sign-in.
             val nothingWithoutAccount = when (selectedTab) {
@@ -309,12 +316,12 @@ fun LibraryScreen(
             modifier = Modifier
                 .fillMaxWidth()
                 .graphicsLayer { translationY = searchBarOffset }
+                .liquidBlurBar(hazeState = listHazeState)
         ) {
             // Search bar
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .background(darkBackground.copy(alpha = 0.72f))
                     .onGloballyPositioned { coordinates ->
                         val h = coordinates.size.height.toFloat()
                         if (h > 0 && !hasMeasuredSearchBar) {

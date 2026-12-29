@@ -2,6 +2,8 @@ package com.varuna.rustify.ui.screens
 
 import com.varuna.rustify.ui.theme.AppBackground
 import com.varuna.rustify.ui.theme.AccentColor
+import com.varuna.rustify.ui.theme.LocalFloatingBottomInset
+import com.varuna.rustify.ui.theme.liquidChip
 import com.varuna.rustify.ui.formatCount
 import com.varuna.rustify.ui.toast
 import androidx.compose.animation.animateColorAsState
@@ -162,10 +164,10 @@ fun ArtistScreen(
     }
 
     val spotifyGreen = AccentColor
-    val darkBackground = AppBackground
+    val floatingBottomInset = maxOf(32.dp, LocalFloatingBottomInset.current + 20.dp)
 
     Scaffold(
-        containerColor = darkBackground,
+        containerColor = Color.Transparent,
         modifier = modifier.fillMaxSize()
     ) { innerPadding ->
         Box(modifier = Modifier.fillMaxSize().padding(bottom = innerPadding.calculateBottomPadding())) {
@@ -185,7 +187,7 @@ fun ArtistScreen(
             artistDetails?.let { artist ->
                 LazyColumn(
                     modifier = Modifier.fillMaxSize(),
-                    contentPadding = PaddingValues(bottom = 32.dp, top = 80.dp)
+                    contentPadding = PaddingValues(bottom = floatingBottomInset, top = 80.dp)
                 ) {
                     // HEADER (Image + Name + Follow button)
                     item {
@@ -198,7 +200,7 @@ fun ArtistScreen(
                                 modifier = Modifier
                                     .size(160.dp)
                                     .clip(CircleShape),
-                                color = Color.DarkGray
+                                color = Color.White.copy(alpha = 0.08f)
                             ) {
                                 if (!imgUrl.isNullOrEmpty()) {
                                     AsyncImage(
@@ -245,8 +247,8 @@ fun ArtistScreen(
                         item {
                             Button(
                                 onClick = { onViewAllSongs(artistDetails?.name ?: "") },
-                                colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF2A2A2A)),
-                                modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp)
+                                colors = ButtonDefaults.buttonColors(containerColor = Color.Transparent),
+                                modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp).liquidChip()
                             ) {
                                 Text(stringResource(Res.string.artist_all_songs), color = Color.White)
                             }
@@ -448,7 +450,7 @@ fun ArtistScreen(
                     .fillMaxWidth()
                     .background(
                         androidx.compose.ui.graphics.Brush.verticalGradient(
-                            listOf(AppBackground, Color(0xEB121212), Color.Transparent)
+                            listOf(AppBackground.copy(alpha = 0.92f), AppBackground.copy(alpha = 0.65f), Color.Transparent)
                         )
                     )
                     .padding(top = 40.dp, start = 8.dp, end = 8.dp, bottom = 16.dp),

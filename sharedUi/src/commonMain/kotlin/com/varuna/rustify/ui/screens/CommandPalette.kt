@@ -72,7 +72,10 @@ import com.varuna.rustify.ui.LocalAppPlatform
 import com.varuna.rustify.ui.ShellHost
 import com.varuna.rustify.ui.resources.*
 import com.varuna.rustify.ui.theme.AccentColor
-import com.varuna.rustify.ui.theme.AppBackground
+import com.varuna.rustify.ui.theme.LiquidAmbientBackdrop
+import com.varuna.rustify.ui.theme.LiquidGlassStyle
+import com.varuna.rustify.ui.theme.liquidGlass
+import com.varuna.rustify.ui.theme.liquidShape
 import com.varuna.rustify.ui.toast
 import com.varuna.rustify.util.LocalSearch
 import kotlinx.coroutines.launch
@@ -120,7 +123,10 @@ object Overlays {
 @Composable
 private fun WholeScreen(onDismiss: () -> Unit, content: @Composable () -> Unit) =
     Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
-        Box(Modifier.fillMaxSize().background(AppBackground).keepScreenOn().safeDrawingPadding()) { content() }
+        Box(Modifier.fillMaxSize()) {
+            LiquidAmbientBackdrop(coverUrl = null)
+            Box(Modifier.fillMaxSize().keepScreenOn().safeDrawingPadding()) { content() }
+        }
     }
 
 @Composable
@@ -179,7 +185,7 @@ private fun CommandPalette(shell: AppShell, host: ShellHost, onDismiss: () -> Un
 
     Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
         Column(
-            Modifier.padding(16.dp).widthIn(max = 620.dp).fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(Color(0xFF1C1C1C))
+            Modifier.padding(16.dp).widthIn(max = 620.dp).fillMaxWidth().liquidGlass(liquidShape(24.dp), LiquidGlassStyle.SHEET)
                 .onPreviewKeyEvent {
                     if (it.type != KeyEventType.KeyDown) return@onPreviewKeyEvent false
                     when (it.key) {
@@ -207,8 +213,8 @@ private fun CommandPalette(shell: AppShell, host: ShellHost, onDismiss: () -> Un
             LazyColumn(Modifier.fillMaxWidth().heightIn(max = 420.dp).padding(bottom = 10.dp), list) {
                 itemsIndexed(found) { i, command ->
                     Row(
-                        Modifier.fillMaxWidth().padding(horizontal = 10.dp).clip(RoundedCornerShape(12.dp))
-                            .background(if (i == chosen) Color.White.copy(alpha = 0.09f) else Color.Transparent)
+                        Modifier.fillMaxWidth().padding(horizontal = 10.dp).clip(liquidShape(12.dp))
+                            .background(if (i == chosen) Color.White.copy(alpha = 0.10f) else Color.Transparent)
                             .clickable { run(command) }.padding(horizontal = 14.dp, vertical = 11.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {

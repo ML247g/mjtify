@@ -3,6 +3,10 @@ package com.varuna.rustify.ui.screens
 
 import com.varuna.rustify.ui.playPauseLabel
 import com.varuna.rustify.ui.theme.AccentColor
+import com.varuna.rustify.ui.theme.LiquidGlassStyle
+import com.varuna.rustify.ui.theme.liquidCard
+import com.varuna.rustify.ui.theme.liquidGlass
+import com.varuna.rustify.ui.theme.liquidShape
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -105,8 +109,8 @@ private val Green get() = AccentColor
 @Composable
 fun MyDevicesDialog(onDismiss: () -> Unit) {
     Dialog(onDismissRequest = onDismiss) {
-        Surface(shape = RoundedCornerShape(16.dp), color = Color(0xFF161616)) {
-            Column(Modifier.fillMaxWidth().heightIn(max = 620.dp).padding(16.dp)) {
+        Surface(shape = liquidShape(20.dp), color = Color.Transparent) {
+            Column(Modifier.fillMaxWidth().heightIn(max = 620.dp).liquidGlass(shape = liquidShape(20.dp), style = LiquidGlassStyle.SHEET).padding(16.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(
                         stringResource(Res.string.my_devices), color = Color.White, fontSize = 18.sp,
@@ -221,8 +225,8 @@ private fun DeviceCard(d: DeviceStatus, ui: MyDevices.Ui) {
         value = currentTimeMillis()
     }
     Card(
-        colors = CardDefaults.cardColors(containerColor = Color(0xFF242424)), shape = RoundedCornerShape(12.dp),
-        modifier = Modifier.fillMaxWidth().padding(vertical = 6.dp),
+        colors = CardDefaults.cardColors(containerColor = Color.Transparent), shape = liquidShape(14.dp),
+        modifier = Modifier.fillMaxWidth().padding(vertical = 6.dp).liquidCard(radius = 14.dp),
     ) {
         Column(Modifier.padding(14.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -291,7 +295,7 @@ fun PlayingElsewhereNotice() {
     Row(
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp)
-            .background(Color(0xFF2A2A2A), RoundedCornerShape(10.dp))
+            .liquidCard(radius = 12.dp)
             .clickable { open = true }.padding(start = 14.dp),
     ) {
         Icon(Icons.Default.Devices, contentDescription = null, tint = Green, modifier = Modifier.size(18.dp))

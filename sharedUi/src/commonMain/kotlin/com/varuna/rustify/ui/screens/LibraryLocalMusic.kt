@@ -2,6 +2,7 @@
 package com.varuna.rustify.ui.screens
 
 import com.varuna.rustify.ui.theme.AccentColor
+import com.varuna.rustify.ui.theme.LiquidGlassColors
 import com.varuna.rustify.ui.toast
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -369,6 +370,7 @@ fun LibraryLocalMusic(
                 if (showCreateDialog) {
                     AlertDialog(
                         onDismissRequest = { showCreateDialog = false; newPlaylistName = "" },
+                        containerColor = LiquidGlassColors.dialogContainer,
                         title = { Text(stringResource(Res.string.local_playlist_create)) },
                         text = {
                             OutlinedTextField(
@@ -398,6 +400,7 @@ fun LibraryLocalMusic(
                 pendingDelete?.let { pl ->
                     AlertDialog(
                         onDismissRequest = { pendingDelete = null },
+                        containerColor = LiquidGlassColors.dialogContainer,
                         title = { Text(stringResource(Res.string.local_playlist_delete)) },
                         text = { Text(stringResource(Res.string.local_playlist_delete_msg)) },
                         confirmButton = {
@@ -489,6 +492,7 @@ fun LibraryLocalMusic(
                 pendingExclude?.let { folder ->
                     AlertDialog(
                         onDismissRequest = { pendingExclude = null },
+                        containerColor = LiquidGlassColors.dialogContainer,
                         title = { Text(stringResource(Res.string.local_folder_exclude)) },
                         text = { Text(stringResource(Res.string.local_folder_exclude_msg, folder.name)) },
                         confirmButton = {

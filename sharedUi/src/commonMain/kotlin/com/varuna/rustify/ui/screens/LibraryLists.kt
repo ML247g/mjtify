@@ -230,7 +230,8 @@ fun LibraryTracks(
     var isScrollbarDragging by remember { mutableStateOf(false) }
     var selectedTrackForMenu by remember { mutableStateOf<FullTrack?>(null) }
     val isLandscape = com.varuna.rustify.ui.isLandscape()
-    val bottomPadding = if (isLandscape) 16.dp else 100.dp
+    val floatingInset = com.varuna.rustify.ui.theme.LocalFloatingBottomInset.current
+    val bottomPadding = maxOf(if (isLandscape) 16.dp else 100.dp, floatingInset + 20.dp)
 
     // The album is in the
     // fields as well as the title and the artists — remembering "that song from Kid A" and not its
@@ -387,8 +388,7 @@ fun LibraryTracks(
                                         }
                                     },
                                     isScrollbarDragging = isScrollbarDragging,
-                                    onMoreClick = { selectedTrackForMenu = track },
-                                    modifier = Modifier.background(AppBackground)
+                                    onMoreClick = { selectedTrackForMenu = track }
                                 )
                             }
                         )
@@ -452,7 +452,8 @@ fun <T> LibraryContentList(
     }
 
     val isLandscape = com.varuna.rustify.ui.isLandscape()
-    val bottomPadding = if (isLandscape) 16.dp else 100.dp
+    val floatingInset = com.varuna.rustify.ui.theme.LocalFloatingBottomInset.current
+    val bottomPadding = maxOf(if (isLandscape) 16.dp else 100.dp, floatingInset + 20.dp)
     
     Column(modifier = Modifier.fillMaxSize()) {
         // Pull-to-refresh forces a real reload (onRetry runs the network sync) for cached sections,

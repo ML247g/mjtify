@@ -97,6 +97,11 @@ import com.varuna.rustify.ui.PlatformBackHandler
 import com.varuna.rustify.ui.components.soundWord
 import com.varuna.rustify.ui.resources.*
 import com.varuna.rustify.ui.theme.AccentColor
+import com.varuna.rustify.ui.theme.LiquidGlassStyle
+import com.varuna.rustify.ui.theme.liquidCard
+import com.varuna.rustify.ui.theme.liquidChip
+import com.varuna.rustify.ui.theme.liquidGlass
+import com.varuna.rustify.ui.theme.liquidShape
 import com.varuna.rustify.ui.toast
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.currentCoroutineContext
@@ -250,7 +255,7 @@ private fun DrawnMap(map: SoundsMap, player: PlayerController, modifier: Modifie
             Points(scene, names, covers, line)
             covers.forEach { i -> key(i) { Cover(scene, i, middle = i == chosen, named = i != chosen && !deep && chosen?.let { i in map.songs[it].near } == true) } }
             here?.let { Here(scene, it, state.isPlaying) }
-            Row(Modifier.align(Alignment.TopEnd).padding(6.dp).background(Color(0x99101010), CircleShape), verticalAlignment = Alignment.CenterVertically) {
+            Row(Modifier.align(Alignment.TopEnd).padding(6.dp).liquidChip(), verticalAlignment = Alignment.CenterVertically) {
                 if (chosen != null || !whole) IconButton({ if (chosen != null) choose(null); enter(null) }) {
                     Icon(Icons.Default.CenterFocusStrong, contentDescription = stringResource(Res.string.sounds_map_whole), tint = Color.White)
                 }
@@ -468,7 +473,7 @@ private fun Regions(map: SoundsMap, names: List<String>, open: Int?, onOpen: (In
         map.regions.indices.filter { map.regions[it].songs > 0 && names[it].isNotEmpty() }.sortedByDescending { map.regions[it].songs }.forEach { r ->
             val go = stringResource(Res.string.sounds_map_go, names[r])
             Row(
-                Modifier.clip(CircleShape).background(if (r == open) colourOf(r).copy(alpha = 0.3f) else Color(0xFF1C1C1C))
+                Modifier.liquidGlass(shape = liquidShape(999.dp), style = LiquidGlassStyle.CHIP, tint = colourOf(r), active = r == open)
                     .clickable(onClickLabel = go) { onOpen(r) }.padding(horizontal = 12.dp, vertical = 8.dp),
                 verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp),
             ) {
@@ -481,9 +486,9 @@ private fun Regions(map: SoundsMap, names: List<String>, open: Int?, onOpen: (In
 
 @Composable
 private fun SongCard(one: MapSong, onClose: () -> Unit, onPlay: () -> Unit) {
-    Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+    Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp).liquidCard(radius = 16.dp).padding(horizontal = 12.dp, vertical = 10.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            coil3.compose.AsyncImage(one.song.imageUrl, contentDescription = null, modifier = Modifier.size(48.dp).clip(RoundedCornerShape(6.dp)).background(Color(0xFF282828)))
+            coil3.compose.AsyncImage(one.song.imageUrl, contentDescription = null, modifier = Modifier.size(48.dp).clip(RoundedCornerShape(6.dp)).background(Color.White.copy(alpha = 0.08f)))
             Column(Modifier.weight(1f)) {
                 Text(one.song.trackName, color = Color.White, fontSize = 15.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 val more = listOfNotNull(

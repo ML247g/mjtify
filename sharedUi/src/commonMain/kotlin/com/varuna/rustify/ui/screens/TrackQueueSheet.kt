@@ -145,6 +145,7 @@ fun QueueBottomSheet(
                 var name by remember { mutableStateOf(activeQueue.orEmpty()) }
                 AlertDialog(
                     onDismissRequest = { showSaveQueue = false },
+                    containerColor = LiquidGlassColors.dialogContainer,
                     title = { Text(stringResource(Res.string.queue_save_as)) },
                     text = {
                         OutlinedTextField(
@@ -168,6 +169,7 @@ fun QueueBottomSheet(
             if (showSavedQueues) {
                 AlertDialog(
                     onDismissRequest = { showSavedQueues = false },
+                    containerColor = LiquidGlassColors.dialogContainer,
                     title = { Text(stringResource(Res.string.queue_saved)) },
                     text = {
                         if (savedQueues.isEmpty()) {
@@ -228,7 +230,7 @@ fun QueueBottomSheet(
                     val imgUrl = current.album?.images?.minByOrNull { it.width ?: 999 }?.url
                     Surface(
                         modifier = Modifier.size(44.dp).clip(RoundedCornerShape(4.dp)),
-                        color = Color.DarkGray
+                        color = Color.White.copy(alpha = 0.08f)
                     ) {
                         if (!imgUrl.isNullOrEmpty()) {
                             AsyncImage(
@@ -413,7 +415,7 @@ fun QueueBottomSheet(
                                         val imgUrl = track.album?.images?.minByOrNull { it.width ?: 999 }?.url
                                         Surface(
                                             modifier = Modifier.size(40.dp).clip(RoundedCornerShape(4.dp)),
-                                            color = Color.DarkGray
+                                            color = Color.White.copy(alpha = 0.08f)
                                         ) {
                                             if (!imgUrl.isNullOrEmpty()) {
                                                 AsyncImage(

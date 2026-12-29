@@ -1,6 +1,7 @@
 package com.varuna.rustify.ui.screens
 
 import com.varuna.rustify.ui.theme.AccentColor
+import com.varuna.rustify.ui.theme.LiquidGlassColors
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -203,7 +204,7 @@ fun DriveSyncSection(spotifyRepository: SpotifyRepository?, ytmRepository: YtMus
                         }
                     }
                 },
-                colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF2A2A2A)),
+                colors = ButtonDefaults.buttonColors(containerColor = Color.White.copy(alpha = 0.08f)),
                 modifier = Modifier.weight(1f)
             ) {
                 Text(
@@ -214,7 +215,7 @@ fun DriveSyncSection(spotifyRepository: SpotifyRepository?, ytmRepository: YtMus
             Button(
                 onClick = { if (!driveSyncing) driveAuthorizeThen { token -> runDriveSync(token) } },
                 enabled = !driveSyncing,
-                colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF2A2A2A)),
+                colors = ButtonDefaults.buttonColors(containerColor = Color.White.copy(alpha = 0.08f)),
                 modifier = Modifier.weight(1f)
             ) {
                 if (driveSyncing) {
@@ -286,7 +287,7 @@ fun DriveSyncSection(spotifyRepository: SpotifyRepository?, ytmRepository: YtMus
         var showSyncDetails by remember { mutableStateOf(false) }
         Button(
             onClick = { showSyncDetails = true },
-            colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF2A2A2A)),
+            colors = ButtonDefaults.buttonColors(containerColor = Color.White.copy(alpha = 0.08f)),
             modifier = Modifier.fillMaxWidth()
         ) { Text(stringResource(Res.string.settings_drive_details), color = Color.White, fontSize = 12.sp) }
 
@@ -295,7 +296,7 @@ fun DriveSyncSection(spotifyRepository: SpotifyRepository?, ytmRepository: YtMus
             LaunchedEffect(Unit) { cats = withContext(Dispatchers.IO) { RustifyBackup.summarize(platform, auth.device) } }
             AlertDialog(
                 onDismissRequest = { showSyncDetails = false },
-                containerColor = Color(0xFF1E1E1E),
+                containerColor = LiquidGlassColors.dialogContainer,
                 title = { Text(stringResource(Res.string.settings_drive_details), color = Color.White) },
                 text = {
                     Column {
@@ -341,7 +342,7 @@ private fun PassphraseDialog(
     }
     AlertDialog(
         onDismissRequest = onDismiss,
-        containerColor = Color(0xFF1E1E1E),
+        containerColor = LiquidGlassColors.dialogContainer,
         title = { Text(stringResource(Res.string.drive_encrypt), color = Color.White) },
         text = {
             Column {

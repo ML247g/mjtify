@@ -20,6 +20,7 @@ import com.varuna.rustify.sync.ServerLink
 import com.varuna.rustify.ui.*
 import com.varuna.rustify.ui.resources.*
 import com.varuna.rustify.ui.theme.AccentColor
+import com.varuna.rustify.ui.theme.LiquidGlassColors
 import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
@@ -219,6 +220,7 @@ internal fun ServerInvitation() {
     var outcome by remember(asked) { mutableStateOf<ServerLink.Outcome?>(null) }
     AlertDialog(
         onDismissRequest = { MyServer.answered() },
+        containerColor = LiquidGlassColors.dialogContainer,
         title = { Text(stringResource(Res.string.my_server_ask)) },
         text = {
             Column {

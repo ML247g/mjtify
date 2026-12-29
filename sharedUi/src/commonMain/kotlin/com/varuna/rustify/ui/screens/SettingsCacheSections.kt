@@ -253,7 +253,7 @@ fun CacheStorageSection() {
                             }
                         }
                     },
-                    colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF2A2A2A)),
+                    colors = ButtonDefaults.buttonColors(containerColor = Color.White.copy(alpha = 0.08f)),
                     modifier = Modifier.weight(1f)
                 ) {
                     Text(stringResource(Res.string.settings_cleanup_audio), color = Color.White)
@@ -270,7 +270,7 @@ fun CacheStorageSection() {
                         }
                     }
                 },
-                colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF2A2A2A)),
+                colors = ButtonDefaults.buttonColors(containerColor = Color.White.copy(alpha = 0.08f)),
                 modifier = Modifier.weight(1f)
             ) {
                 Text(stringResource(Res.string.settings_cleanup_images), color = Color.White)
@@ -307,12 +307,12 @@ fun LocalDataSection() {
                         }
                     }
                 },
-                colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF2A2A2A)),
+                colors = ButtonDefaults.buttonColors(containerColor = Color.White.copy(alpha = 0.08f)),
                 modifier = Modifier.weight(1f)
             ) { Text(stringResource(Res.string.settings_export), color = Color.White, fontSize = 12.sp) }
             Button(
                 onClick = importLocalLauncher,
-                colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF2A2A2A)),
+                colors = ButtonDefaults.buttonColors(containerColor = Color.White.copy(alpha = 0.08f)),
                 modifier = Modifier.weight(1f)
             ) { Text(stringResource(Res.string.settings_import), color = Color.White, fontSize = 12.sp) }
         }
@@ -357,14 +357,14 @@ fun AdvancedDataSection(onNavigateMatchEditor: (() -> Unit)? = null) {
                         }
                     }
                 },
-                colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF2A2A2A)),
+                colors = ButtonDefaults.buttonColors(containerColor = Color.White.copy(alpha = 0.08f)),
                 modifier = Modifier.weight(1f)
             ) {
                 Text(stringResource(Res.string.settings_export), color = Color.White, fontSize = 12.sp)
             }
             Button(
                 onClick = importLauncher,
-                colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF2A2A2A)),
+                colors = ButtonDefaults.buttonColors(containerColor = Color.White.copy(alpha = 0.08f)),
                 modifier = Modifier.weight(1f)
             ) {
                 Text(stringResource(Res.string.settings_import), color = Color.White, fontSize = 12.sp)

@@ -74,7 +74,6 @@ import com.varuna.rustify.ui.LocalAppServices
 import com.varuna.rustify.ui.components.TrackRowItem
 import com.varuna.rustify.ui.resources.*
 import com.varuna.rustify.ui.theme.AccentColor
-import com.varuna.rustify.ui.theme.AppBackground
 import com.varuna.rustify.ui.toast
 import kotlinx.coroutines.launch
 import kotlin.random.Random
@@ -93,7 +92,7 @@ fun SoundsScreen(player: PlayerController, first: SoundsTab, onBack: () -> Unit)
     var tab by rememberSaveable { mutableStateOf(first) }
     Scaffold(
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
-        containerColor = AppBackground,
+        containerColor = Color.Transparent,
         topBar = {
             TopAppBar(
                 windowInsets = WindowInsets(0, 0, 0, 0),
@@ -103,7 +102,7 @@ fun SoundsScreen(player: PlayerController, first: SoundsTab, onBack: () -> Unit)
                         Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(Res.string.settings_back), tint = Color.White)
                     }
                 },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = AppBackground),
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent),
             )
         },
     ) { padding ->

@@ -1,6 +1,8 @@
 package com.varuna.rustify.update
 
 import com.varuna.rustify.ui.theme.AccentColor
+import com.varuna.rustify.ui.theme.LiquidGlassColors
+import com.varuna.rustify.ui.theme.liquidShape
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -78,8 +80,9 @@ fun UpdateAvailableDialog(info: AppUpdate.UpdateInfo, onDismiss: () -> Unit) {
 
     Dialog(onDismissRequest = { if (!downloading) onDismiss() }) {
         Surface(
-            shape = RoundedCornerShape(16.dp),
-            color = Color(0xFF1E1E1E),
+            shape = liquidShape(24.dp),
+            color = LiquidGlassColors.dialogContainer,
+            border = LiquidGlassColors.menuBorder(),
             modifier = Modifier.fillMaxWidth().heightIn(max = 560.dp)
         ) {
             Column(modifier = Modifier.padding(20.dp)) {
@@ -135,7 +138,7 @@ fun UpdateAvailableDialog(info: AppUpdate.UpdateInfo, onDismiss: () -> Unit) {
                                 progress = { s.progress },
                                 modifier = Modifier.fillMaxWidth(),
                                 color = AccentColor,
-                                trackColor = Color(0xFF333333)
+                                trackColor = Color.White.copy(alpha = 0.14f)
                             )
                             Spacer(Modifier.height(6.dp))
                             Text(
@@ -163,8 +166,8 @@ fun UpdateAvailableDialog(info: AppUpdate.UpdateInfo, onDismiss: () -> Unit) {
                             Button(
                                 onClick = { AppUpdate.installWith(context, s.file, inst) },
                                 modifier = Modifier.fillMaxWidth(),
-                                colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF2A2A2A)),
-                                shape = RoundedCornerShape(10.dp)
+                                colors = ButtonDefaults.buttonColors(containerColor = Color.White.copy(alpha = 0.10f)),
+                                shape = liquidShape(12.dp)
                             ) {
                                 Text(inst.label, color = Color.White, modifier = Modifier.fillMaxWidth())
                             }
@@ -218,7 +221,7 @@ fun UpdateAvailableDialog(info: AppUpdate.UpdateInfo, onDismiss: () -> Unit) {
                             },
                             enabled = !downloading,
                             colors = ButtonDefaults.buttonColors(containerColor = AccentColor),
-                            shape = RoundedCornerShape(10.dp)
+                            shape = liquidShape(12.dp)
                         ) {
                             val label = when (state) {
                                 is DlState.Ready -> stringResource(R.string.update_install)
@@ -232,7 +235,7 @@ fun UpdateAvailableDialog(info: AppUpdate.UpdateInfo, onDismiss: () -> Unit) {
                         Button(
                             onClick = { AppUpdate.openReleasePage(context, info) },
                             colors = ButtonDefaults.buttonColors(containerColor = AccentColor),
-                            shape = RoundedCornerShape(10.dp)
+                            shape = liquidShape(12.dp)
                         ) {
                             Text(stringResource(R.string.update_open_github), color = Color.Black, fontWeight = FontWeight.Bold)
                         }

@@ -49,7 +49,6 @@ import com.varuna.rustify.ui.components.PlaylistPicker
 import com.varuna.rustify.ui.components.TrackRowItem
 import com.varuna.rustify.ui.resources.*
 import com.varuna.rustify.ui.theme.AccentColor
-import com.varuna.rustify.ui.theme.AppBackground
 import com.varuna.rustify.ui.toast
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
@@ -108,7 +107,7 @@ fun BlendScreen(spotifyRepo: SpotifyRepository, onPlay: (List<FullTrack>, Int) -
 
     Scaffold(
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
-        containerColor = AppBackground,
+        containerColor = Color.Transparent,
         topBar = {
             TopAppBar(
                 windowInsets = WindowInsets(0, 0, 0, 0),
@@ -119,7 +118,7 @@ fun BlendScreen(spotifyRepo: SpotifyRepository, onPlay: (List<FullTrack>, Int) -
                     }
                 },
                 actions = { if (busy) CircularProgressIndicator(Modifier.padding(16.dp), strokeWidth = 2.dp, color = AccentColor) },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = AppBackground),
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent),
             )
         },
     ) { padding ->

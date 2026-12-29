@@ -2,6 +2,9 @@
 package com.varuna.rustify.ui.screens
 
 import com.varuna.rustify.ui.theme.AccentColor
+import com.varuna.rustify.ui.theme.LiquidGlassStyle
+import com.varuna.rustify.ui.theme.liquidGlass
+import com.varuna.rustify.ui.theme.liquidShape
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -88,7 +91,7 @@ fun LyricsCardDialog(track: FullTrack, lines: List<String>, startAt: Int, onDism
     val layer = rememberGraphicsLayer()
     Dialog(onDismissRequest = onDismiss) {
         Column(
-            Modifier.widthIn(max = 420.dp).clip(RoundedCornerShape(16.dp)).background(Color(0xFF1E1E1E)).padding(16.dp),
+            Modifier.widthIn(max = 420.dp).liquidGlass(shape = liquidShape(16.dp), style = LiquidGlassStyle.SHEET).padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             Box(

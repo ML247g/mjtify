@@ -1,6 +1,9 @@
 package com.varuna.rustify.ui.screens
 
 import com.varuna.rustify.ui.theme.AccentColor
+import com.varuna.rustify.ui.theme.LiquidGlassStyle
+import com.varuna.rustify.ui.theme.liquidGlass
+import com.varuna.rustify.ui.theme.liquidShape
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
@@ -78,7 +81,7 @@ import org.jetbrains.compose.resources.stringResource
 // While nothing has arrived, grey placeholders of the same shapes stand in for a spinner.
 
 private val Green get() = AccentColor
-private val Placeholder = Color(0xFF2A2A2A)
+private val Placeholder = Color.White.copy(alpha = 0.08f)
 private const val ROWS_PER_PAGE = 4
 private val ListRowHeight = 60.dp
 
@@ -176,8 +179,7 @@ private fun MoodChip(mood: YtmMood, onClick: () -> Unit) {
     val accent = if (mood.color != 0L) Color(mood.color.toInt()) else Green
     Row(
         Modifier
-            .clip(RoundedCornerShape(8.dp))
-            .background(Color(0xFF242424))
+            .liquidGlass(shape = liquidShape(8.dp), style = LiquidGlassStyle.CHIP, tint = accent)
             .clickable(onClick = onClick)
             .height(34.dp),
         verticalAlignment = Alignment.CenterVertically

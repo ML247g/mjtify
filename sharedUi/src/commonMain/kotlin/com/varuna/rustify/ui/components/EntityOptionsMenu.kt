@@ -1,5 +1,6 @@
 package com.varuna.rustify.ui.components
 
+import com.varuna.rustify.ui.theme.LiquidGlassColors
 import com.varuna.rustify.ui.toast
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
@@ -115,7 +116,7 @@ fun EntityOptionsMenuBottomSheet(
         // Main entity options sheet.
         ModalBottomSheet(
             onDismissRequest = onDismiss,
-            containerColor = Color(0xFF1E1E1E),
+            containerColor = LiquidGlassColors.sheetContainer,
             contentColor = Color.White
         ) {
             Column(
@@ -131,7 +132,7 @@ fun EntityOptionsMenuBottomSheet(
                     color = Color.White,
                     modifier = Modifier.padding(bottom = 8.dp)
                 )
-                HorizontalDivider(color = Color.DarkGray)
+                HorizontalDivider(color = Color.White.copy(alpha = 0.10f))
                 Spacer(modifier = Modifier.height(8.dp))
 
                 // Share (always) — plain Spotify URL.

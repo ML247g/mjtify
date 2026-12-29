@@ -2,6 +2,8 @@ package com.varuna.rustify.ui.screens
 
 import com.varuna.rustify.ui.theme.AppBackground
 import com.varuna.rustify.ui.theme.AccentColor
+import com.varuna.rustify.ui.theme.liquidCard
+import com.varuna.rustify.ui.theme.liquidShape
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
@@ -26,7 +28,6 @@ import kotlin.math.cos
 import kotlin.math.sin
 
 internal val ChartGreen get() = AccentColor
-private val ChartCard = Color(0xFF1E1E1E)
 internal val ChartBackground get() = AppBackground
 
 @Composable
@@ -36,9 +37,9 @@ internal fun StatGrid(cells: List<Triple<String, String, Color>>) {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 rowCells.forEach { (value, label, color) ->
                     Card(
-                        colors = CardDefaults.cardColors(containerColor = ChartCard),
-                        shape = RoundedCornerShape(12.dp),
-                        modifier = Modifier.weight(1f)
+                        colors = CardDefaults.cardColors(containerColor = Color.Transparent),
+                        shape = liquidShape(16.dp),
+                        modifier = Modifier.weight(1f).liquidCard(radius = 16.dp)
                     ) {
                         Column(Modifier.fillMaxWidth().padding(vertical = 14.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                             Text(value, color = color, fontSize = 20.sp, fontWeight = FontWeight.Bold, maxLines = 1)
@@ -57,7 +58,11 @@ internal fun StatGrid(cells: List<Triple<String, String, Color>>) {
 @Composable
 internal fun RadialHourClock(values: List<Float>, label: String, color: Color, modifier: Modifier = Modifier) {
     val maxV = (values.maxOrNull() ?: 0f).coerceAtLeast(0.0001f)
-    Card(colors = CardDefaults.cardColors(containerColor = ChartCard), shape = RoundedCornerShape(12.dp), modifier = modifier) {
+    Card(
+        colors = CardDefaults.cardColors(containerColor = Color.Transparent),
+        shape = liquidShape(16.dp),
+        modifier = modifier.liquidCard(radius = 16.dp)
+    ) {
         Column(Modifier.padding(12.dp), horizontalAlignment = Alignment.CenterHorizontally) {
             Box(Modifier.size(140.dp), contentAlignment = Alignment.Center) {
                 Canvas(Modifier.fillMaxSize()) {
@@ -65,7 +70,7 @@ internal fun RadialHourClock(values: List<Float>, label: String, color: Color, m
                     val inner = size.minDimension * 0.20f
                     val outer = size.minDimension * 0.46f
                     // guide ring
-                    drawCircle(color = Color(0xFF333333), radius = outer, center = Offset(cx, cy), style = Stroke(width = 1f))
+                    drawCircle(color = Color.White.copy(alpha = 0.14f), radius = outer, center = Offset(cx, cy), style = Stroke(width = 1f))
                     for (h in 0 until 24) {
                         val frac = (values.getOrElse(h) { 0f } / maxV).coerceIn(0f, 1f)
                         val len = inner + (outer - inner) * frac
@@ -99,7 +104,11 @@ internal fun RadialHourClock(values: List<Float>, label: String, color: Color, m
 @Composable
 internal fun MiniBarChart(values: List<Pair<String, Float>>, color: Color) {
     val maxV = (values.maxOfOrNull { it.second } ?: 0f).coerceAtLeast(0.0001f)
-    Card(colors = CardDefaults.cardColors(containerColor = ChartCard), shape = RoundedCornerShape(12.dp), modifier = Modifier.fillMaxWidth()) {
+    Card(
+        colors = CardDefaults.cardColors(containerColor = Color.Transparent),
+        shape = liquidShape(16.dp),
+        modifier = Modifier.fillMaxWidth().liquidCard(radius = 16.dp)
+    ) {
         Row(Modifier.fillMaxWidth().height(160.dp).padding(12.dp), verticalAlignment = Alignment.Bottom) {
             values.forEach { (lbl, v) ->
                 val frac = (v / maxV).coerceIn(0f, 1f)
@@ -129,7 +138,11 @@ internal fun MiniBarChart(values: List<Pair<String, Float>>, color: Color) {
 @Composable
 internal fun LineChartView(points: List<Float>, color: Color, label: String) {
     val maxV = (points.maxOrNull() ?: 0f).coerceAtLeast(0.0001f)
-    Card(colors = CardDefaults.cardColors(containerColor = ChartCard), shape = RoundedCornerShape(12.dp), modifier = Modifier.fillMaxWidth()) {
+    Card(
+        colors = CardDefaults.cardColors(containerColor = Color.Transparent),
+        shape = liquidShape(16.dp),
+        modifier = Modifier.fillMaxWidth().liquidCard(radius = 16.dp)
+    ) {
         Column(Modifier.padding(12.dp)) {
             Text(label, color = Color.Gray, fontSize = 11.sp)
             Spacer(Modifier.height(6.dp))

@@ -1,6 +1,10 @@
 package com.varuna.rustify.ui.screens
 
 import com.varuna.rustify.ui.theme.AccentColor
+import com.varuna.rustify.ui.theme.LiquidGlassStyle
+import com.varuna.rustify.ui.theme.liquidGlass
+import com.varuna.rustify.ui.theme.liquidShape
+import androidx.compose.material3.AssistChipDefaults
 import androidx.compose.material.icons.filled.Construction
 import androidx.compose.material.icons.filled.SportsEsports
 import androidx.compose.material.icons.filled.Podcasts
@@ -150,11 +154,12 @@ fun SearchEmptyState(
 
 @Composable
 private fun CategoryTile(cat: SearchCategory, onClick: (SearchCategory) -> Unit, modifier: Modifier) {
+    val shape = liquidShape(14.dp)
     Box(
         modifier = modifier
             .height(76.dp)
-            .clip(RoundedCornerShape(8.dp))
-            .background(Brush.linearGradient(listOf(cat.color, cat.color.copy(alpha = 0.55f))))
+            .liquidGlass(shape, LiquidGlassStyle.CARD, tint = cat.color)
+            .background(Brush.linearGradient(listOf(cat.color.copy(alpha = 0.50f), cat.color.copy(alpha = 0.20f))))
             .clickable { onClick(cat) }
             .padding(12.dp)
     ) {
@@ -172,12 +177,12 @@ private fun CategoryTile(cat: SearchCategory, onClick: (SearchCategory) -> Unit,
 @Composable
 private fun RecentRow(item: Recent, onClick: () -> Unit, onRemove: () -> Unit, modifier: Modifier) {
     val query = item.kind == Recent.Kind.QUERY
-    val shape = if (query || item.kind == Recent.Kind.ARTIST) CircleShape else RoundedCornerShape(6.dp)
+    val shape = if (query || item.kind == Recent.Kind.ARTIST) CircleShape else liquidShape(8.dp)
     Row(
         modifier.fillMaxWidth().clickable(onClick = onClick).padding(start = 16.dp, end = 4.dp, top = 5.dp, bottom = 5.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Box(Modifier.size(50.dp).clip(shape).background(Color(0xFF2A2A2A)), contentAlignment = Alignment.Center) {
+        Box(Modifier.size(50.dp).clip(shape).background(Color.White.copy(alpha = 0.08f)), contentAlignment = Alignment.Center) {
             Icon(if (query) Icons.Default.History else Icons.Default.MusicNote, contentDescription = null, tint = Color.Gray, modifier = Modifier.size(22.dp))
             if (item.image.isNotEmpty()) AsyncImage(item.image, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
         }
@@ -205,4 +210,13 @@ private fun Place(name: String, icon: ImageVector, onClick: () -> Unit) = Assist
     onClick = onClick,
     label = { Text(name, color = Color.White) },
     leadingIcon = { Icon(icon, contentDescription = null, tint = AccentColor, modifier = Modifier.size(18.dp)) },
+    shape = liquidShape(999.dp),
+    colors = AssistChipDefaults.assistChipColors(
+        containerColor = Color.White.copy(alpha = 0.08f),
+        labelColor = Color.White,
+    ),
+    border = AssistChipDefaults.assistChipBorder(
+        enabled = true,
+        borderColor = Color.White.copy(alpha = 0.16f),
+    ),
 )

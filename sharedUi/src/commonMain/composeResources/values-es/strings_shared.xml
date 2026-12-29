@@ -305,6 +305,7 @@ Ctrl + ↑ ↓: volumen</string>
     <string name="look_cover">El de la carátula</string>
     <string name="look_system">El del sistema</string>
     <string name="look_black">Fondo negro (ahorra batería en OLED)</string>
+    <string name="look_liquid_glass">Liquid Glass (refracción y desenfoque en tiempo real)</string>
     <string name="lights">Luces</string>
     <string name="lights_beat">Teclado y luces al ritmo</string>
     <string name="lights_beat_desc">Laten con los graves, tres veces por segundo como mucho.</string>

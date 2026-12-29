@@ -31,7 +31,6 @@ import com.varuna.rustify.ui.child
 import com.varuna.rustify.ui.fileUri
 import com.varuna.rustify.ui.fullPath
 import com.varuna.rustify.ui.resources.*
-import com.varuna.rustify.ui.theme.AppBackground
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 
@@ -77,7 +76,7 @@ fun ToolsScreen(tool: Tool?, host: ShellHost, bottomPadding: Dp) {
 
 @Composable
 private fun ToolPage(title: String, bottomPadding: Dp, onBack: () -> Unit, content: @Composable ColumnScope.() -> Unit) {
-    Column(Modifier.fillMaxSize().background(AppBackground)) {
+    Column(Modifier.fillMaxSize()) {
         Row(Modifier.fillMaxWidth().padding(4.dp), verticalAlignment = Alignment.CenterVertically) {
             IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(Res.string.settings_back), tint = Color.White) }
             Text(title, color = Color.White, fontSize = 20.sp, fontWeight = FontWeight.Bold)

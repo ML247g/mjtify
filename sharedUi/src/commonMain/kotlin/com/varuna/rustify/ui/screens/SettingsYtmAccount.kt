@@ -3,6 +3,7 @@ package com.varuna.rustify.ui.screens
 
 import com.varuna.rustify.ui.theme.AppBackground
 import com.varuna.rustify.ui.theme.AccentColor
+import com.varuna.rustify.ui.theme.LiquidGlassColors
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -137,6 +138,7 @@ internal fun YtmConnectDialog(shell: AppShell, onDone: () -> Unit) {
     }
     AlertDialog(
         onDismissRequest = onDone,
+        containerColor = LiquidGlassColors.dialogContainer,
         title = { Text(stringResource(Res.string.ytm_account)) },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) {

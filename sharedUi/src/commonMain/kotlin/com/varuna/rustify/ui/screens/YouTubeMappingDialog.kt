@@ -1,6 +1,7 @@
 package com.varuna.rustify.ui.screens
 
 import com.varuna.rustify.ui.theme.AccentColor
+import com.varuna.rustify.ui.theme.LiquidGlassColors
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
@@ -89,6 +90,7 @@ fun YouTubeMappingDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
+        containerColor = LiquidGlassColors.dialogContainer,
         title = { Text(stringResource(Res.string.track_assign_youtube)) },
         text = {
             Column(modifier = Modifier.fillMaxWidth().heightIn(max = 400.dp)) {

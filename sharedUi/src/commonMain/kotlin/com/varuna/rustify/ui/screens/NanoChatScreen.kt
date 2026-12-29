@@ -1,7 +1,8 @@
 package com.varuna.rustify.ui.screens
 
-import com.varuna.rustify.ui.theme.AppBackground
 import com.varuna.rustify.ui.theme.AccentColor
+import com.varuna.rustify.ui.theme.liquidGlass
+import com.varuna.rustify.ui.theme.liquidShape
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -219,7 +220,7 @@ fun NanoChatScreen(
     }
 
     Scaffold(
-        containerColor = AppBackground,
+        containerColor = Color.Transparent,
         contentWindowInsets = WindowInsets(0),
         topBar = {
             TopAppBar(
@@ -242,7 +243,7 @@ fun NanoChatScreen(
                         }
                     }
                 },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = AppBackground)
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent)
             )
         }
     ) { padding ->
@@ -295,7 +296,7 @@ fun NanoChatScreen(
                     maxLines = 4,
                     colors = TextFieldDefaults.colors(
                         focusedTextColor = Color.White, unfocusedTextColor = Color.White,
-                        focusedContainerColor = Color(0xFF242424), unfocusedContainerColor = Color(0xFF242424),
+                        focusedContainerColor = Color.White.copy(alpha = 0.08f), unfocusedContainerColor = Color.White.copy(alpha = 0.06f),
                         cursorColor = green
                     )
                 )
@@ -314,8 +315,7 @@ private fun Bubble(m: ChatMessage, green: Color, onPlay: (FullTrack) -> Unit, on
         Column(
             Modifier
                 .widthIn(max = 320.dp)
-                .clip(RoundedCornerShape(14.dp))
-                .background(if (m.fromUser) Color(0xFF1F3A2A) else Color(0xFF242424))
+                .liquidGlass(shape = liquidShape(14.dp), tint = green, active = m.fromUser)
                 .padding(12.dp)
         ) {
             m.image?.let {

@@ -30,7 +30,7 @@
 
 ---
 
-**mjtify** reúne en una sola cola de reproducción tu biblioteca de Spotify, YouTube Music, archivos locales (y WebDAV), servidores propios Subsonic/Navidrome/Jellyfin, radio por internet y podcasts — sin anuncios, sin telemetría y con una interfaz propia **Obsidian-Violet Liquid Glass** construida de forma nativa sobre Compose Multiplatform y shaders AGSL en Android 13+.
+**mjtify** reúne en una sola cola de reproducción tu biblioteca de Spotify, YouTube Music, archivos locales (y WebDAV), servidores propios Subsonic/Navidrome/Jellyfin, radio por internet y podcasts — sin anuncios, sin telemetría y con una interfaz propia **Obsidian-Violet Liquid Glass** de refracción en tiempo real construida con Compose Multiplatform y **Haze 2.3.0** (`haze-glass`, `haze-blur`).
 
 > **Aviso:** mjtify es una obra derivada independiente bajo licencia **GPL-3.0**, basada en [PabloSoage/Rustify](https://github.com/PabloSoage/Rustify) (`main` @ `ad15806e`). No está afiliada, patrocinada ni respaldada por Spotify, YouTube ni ningún otro servicio de terceros.
 
@@ -102,7 +102,7 @@ De acuerdo con la sección **5(a) de la licencia GPL-3.0**, este fork deriva de 
 | **Auto-updater** | Redirigido a `ML247g/mjtify` (`UpdateVersion.kt`, `AppUpdate.kt`, `User-Agent: mjtify-Updater`). |
 | **App Links y OAuth** | Retirados los hosts upstream (`rustify-music.github.io`, `pablosoage.github.io`) del manifiesto y de `AppLinksHosts.kt`. |
 | **Firma y CI** | Configuración `signingConfigs.release` dinámica vía `local.properties` / variables de entorno (keystore fuera del repo) y workflow manual `.github/workflows/mjtify-android-release.yml` para sincronizar upstream, compilar APKs firmados y publicar Releases. |
-| **Interfaz** | Capa visual propia **Obsidian-Violet Liquid Glass** (`LiquidGlass.kt` + `RuntimeShader` AGSL en Android 13+, `RenderEffect` blur en Android 12, degradación limpia en Android 10–11): acento lavanda pastel por defecto (`#C4B0FF`), fondo ambiental dinámico según la portada actual, dock flotante, MiniPlayer de cristal, bordes Fresnel especulares y tarjetas/menús translúcidos, conservando todas las pantallas, navegación, 12 idiomas y funciones de Rustify. |
+| **Interfaz** | Capa visual completa **Obsidian-Violet Liquid Glass** (`LiquidGlass.kt` + **Haze `2.3.0`** Apache-2.0 con refracción en tiempo real del contenido desplazable bajo el MiniPlayer y el dock flotante): esquinas continuas (`ContinuousRoundedCornerShape`), aberración cromática sutil, brillo especular y bordes Fresnel, acento lavanda pastel por defecto (`#C4B0FF`), fondo ambiental dinámico según la portada actual, cobertura completa en pantallas, hojas modales, menús y diálogos, e **interruptor en Ajustes → Apariencia** para activar o desactivar Liquid Glass en cualquier momento. Conserva todas las pantallas, navegación, 12 idiomas y funciones de Rustify. |
 
 ---
 

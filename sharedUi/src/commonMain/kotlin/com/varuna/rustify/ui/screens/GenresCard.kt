@@ -1,6 +1,8 @@
 package com.varuna.rustify.ui.screens
 
 import com.varuna.rustify.ui.theme.AccentColor
+import com.varuna.rustify.ui.theme.liquidCard
+import com.varuna.rustify.ui.theme.liquidShape
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -77,9 +79,9 @@ fun GenresCard(artists: List<TopRow>) {
     }
 
     Card(
-        colors = CardDefaults.cardColors(containerColor = Color(0xFF1E1E1E)),
-        shape = RoundedCornerShape(12.dp),
-        modifier = Modifier.fillMaxWidth(),
+        colors = CardDefaults.cardColors(containerColor = Color.Transparent),
+        shape = liquidShape(16.dp),
+        modifier = Modifier.fillMaxWidth().liquidCard(radius = 16.dp),
     ) {
         Column(Modifier.padding(16.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -110,7 +112,7 @@ fun GenresCard(artists: List<TopRow>) {
                     )
                     Text("${genre.percent.toInt().coerceAtLeast(1)}%", color = Color.LightGray, fontSize = 13.sp)
                 }
-                Box(Modifier.fillMaxWidth().padding(top = 3.dp).height(5.dp).clip(RoundedCornerShape(3.dp)).background(Color(0xFF333333))) {
+                Box(Modifier.fillMaxWidth().padding(top = 3.dp).height(5.dp).clip(RoundedCornerShape(3.dp)).background(Color.White.copy(alpha = 0.12f))) {
                     Box(Modifier.fillMaxWidth((genre.percent / most).toFloat().coerceIn(0.02f, 1f)).height(5.dp).background(GREEN))
                 }
             }

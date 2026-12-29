@@ -1,7 +1,8 @@
 package com.varuna.rustify.ui.screens
 
-import com.varuna.rustify.ui.theme.AppBackground
 import com.varuna.rustify.ui.theme.AccentColor
+import com.varuna.rustify.ui.theme.LocalFloatingBottomInset
+import com.varuna.rustify.ui.theme.liquidCard
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -122,7 +123,7 @@ fun NewReleasesScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(AppBackground)
+            .background(Color.Transparent)
     ) {
         Row(
             modifier = Modifier
@@ -159,10 +160,11 @@ fun NewReleasesScreen(
                 )
             }
         } else {
+            val bottomPad = maxOf(12.dp, LocalFloatingBottomInset.current + 20.dp)
             LazyVerticalGrid(
                 columns = GridCells.Fixed(2),
                 state = gridState,
-                contentPadding = PaddingValues(12.dp),
+                contentPadding = PaddingValues(start = 12.dp, top = 12.dp, end = 12.dp, bottom = bottomPad),
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
                 modifier = Modifier.fillMaxSize()
@@ -218,8 +220,8 @@ private fun AlbumCard(name: String, artists: String, image: String?, modifier: M
             modifier = Modifier
                 .fillMaxWidth()
                 .aspectRatio(1f)
-                .clip(RoundedCornerShape(6.dp)),
-            color = Color.DarkGray
+                .liquidCard(radius = 10.dp),
+            color = Color.Transparent
         ) {
             if (!image.isNullOrEmpty()) {
                 AsyncImage(model = image, contentDescription = name, contentScale = ContentScale.Crop)

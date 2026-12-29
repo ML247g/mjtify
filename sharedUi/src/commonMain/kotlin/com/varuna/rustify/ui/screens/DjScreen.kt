@@ -1,7 +1,9 @@
 package com.varuna.rustify.ui.screens
 
-import com.varuna.rustify.ui.theme.AppBackground
 import com.varuna.rustify.ui.theme.AccentColor
+import com.varuna.rustify.ui.theme.liquidCard
+import com.varuna.rustify.ui.theme.liquidChip
+import com.varuna.rustify.ui.theme.liquidShape
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -196,10 +198,10 @@ fun DjScreen(
                         Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(Res.string.settings_back), tint = Color.White)
                     }
                 },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = AppBackground)
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent)
             )
         },
-        containerColor = AppBackground
+        containerColor = Color.Transparent
     ) { padding ->
         Column(
             modifier = Modifier
@@ -211,9 +213,9 @@ fun DjScreen(
             Spacer(Modifier.height(8.dp))
             // Compact chip for the current mode (tap to change it in Settings).
             Card(
-                colors = CardDefaults.cardColors(containerColor = Color(0xFF1E1E1E)),
-                shape = RoundedCornerShape(50),
-                modifier = Modifier.clickable { onOpenSettings() }
+                colors = CardDefaults.cardColors(containerColor = Color.Transparent),
+                shape = liquidShape(999.dp),
+                modifier = Modifier.liquidChip().clickable { onOpenSettings() }
             ) {
                 Row(Modifier.padding(horizontal = 14.dp, vertical = 7.dp), verticalAlignment = Alignment.CenterVertically) {
                     Text(stringResource(Res.string.dj_current_mode, modeLabel), color = green, fontSize = 12.sp, fontWeight = FontWeight.Medium)
@@ -227,9 +229,9 @@ fun DjScreen(
             Spacer(Modifier.height(16.dp))
             // ── Card: ask the DJ (request + mic + actions) ────────────────────────────────────
             Card(
-                colors = CardDefaults.cardColors(containerColor = Color(0xFF1E1E1E)),
-                shape = RoundedCornerShape(16.dp),
-                modifier = Modifier.fillMaxWidth()
+                colors = CardDefaults.cardColors(containerColor = Color.Transparent),
+                shape = liquidShape(16.dp),
+                modifier = Modifier.fillMaxWidth().liquidCard(radius = 16.dp)
             ) {
                 Column(Modifier.padding(16.dp)) {
                     OutlinedTextField(
@@ -245,8 +247,8 @@ fun DjScreen(
                         colors = TextFieldDefaults.colors(
                             focusedTextColor = Color.White,
                             unfocusedTextColor = Color.White,
-                            focusedContainerColor = AppBackground,
-                            unfocusedContainerColor = AppBackground,
+                            focusedContainerColor = Color.White.copy(alpha = 0.08f),
+                            unfocusedContainerColor = Color.White.copy(alpha = 0.05f),
                             focusedLabelColor = green,
                             focusedIndicatorColor = green
                         )
@@ -322,9 +324,9 @@ fun DjScreen(
                 }
             } else {
                 Card(
-                    colors = CardDefaults.cardColors(containerColor = Color(0xFF14261A)),
-                    shape = RoundedCornerShape(16.dp),
-                    modifier = Modifier.fillMaxWidth()
+                    colors = CardDefaults.cardColors(containerColor = Color.Transparent),
+                    shape = liquidShape(16.dp),
+                    modifier = Modifier.fillMaxWidth().liquidCard(radius = 16.dp, tint = green, active = true)
                 ) {
                     Column(Modifier.padding(16.dp)) {
                         if (autoState!!.preparing) {
@@ -362,9 +364,9 @@ fun DjScreen(
             intro?.let { line ->
                 Spacer(Modifier.height(16.dp))
                 Card(
-                    colors = CardDefaults.cardColors(containerColor = Color(0xFF1E1E1E)),
-                    shape = RoundedCornerShape(16.dp),
-                    modifier = Modifier.fillMaxWidth()
+                    colors = CardDefaults.cardColors(containerColor = Color.Transparent),
+                    shape = liquidShape(16.dp),
+                    modifier = Modifier.fillMaxWidth().liquidCard(radius = 16.dp)
                 ) {
                     Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
                         Text("🎧", fontSize = 22.sp)
@@ -392,9 +394,9 @@ fun DjScreen(
                 )
                 Spacer(Modifier.height(8.dp))
                 Card(
-                    colors = CardDefaults.cardColors(containerColor = Color(0xFF1E1E1E)),
-                    shape = RoundedCornerShape(16.dp),
-                    modifier = Modifier.fillMaxWidth()
+                    colors = CardDefaults.cardColors(containerColor = Color.Transparent),
+                    shape = liquidShape(16.dp),
+                    modifier = Modifier.fillMaxWidth().liquidCard(radius = 16.dp)
                 ) {
                     Column(Modifier.padding(vertical = 6.dp)) {
                         resultTracks.take(50).forEachIndexed { i, t ->

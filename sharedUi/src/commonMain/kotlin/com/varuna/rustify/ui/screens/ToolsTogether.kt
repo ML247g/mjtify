@@ -47,7 +47,9 @@ import com.varuna.rustify.sync.MyServer
 import com.varuna.rustify.ui.*
 import com.varuna.rustify.ui.resources.*
 import com.varuna.rustify.ui.theme.AccentColor
-import com.varuna.rustify.ui.theme.AppBackground
+import com.varuna.rustify.ui.theme.LiquidGlassColors
+import com.varuna.rustify.ui.theme.liquidGlass
+import com.varuna.rustify.ui.theme.liquidShape
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -225,7 +227,7 @@ internal fun KidsScreen(player: PlayerController) {
         over = true
         player.pause()
     }
-    Column(Modifier.fillMaxSize().background(AppBackground).padding(12.dp)) {
+    Column(Modifier.fillMaxSize().padding(12.dp)) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Text(if (over) stringResource(Res.string.kids_over) else state.currentTrack?.takeIf { now -> songs.any { it.id == now.id } }?.name.orEmpty(), Modifier.weight(1f), color = Color.White, fontSize = 22.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
             IconButton({ leaving = true }) { Icon(Icons.Default.Lock, stringResource(Res.string.kids_leave), tint = Color.Gray) }
@@ -233,7 +235,7 @@ internal fun KidsScreen(player: PlayerController) {
         if (!over) {
             LazyVerticalGrid(GridCells.Adaptive(140.dp), Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(12.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 itemsIndexed(songs) { i, song ->
-                    Column(Modifier.clip(RoundedCornerShape(18.dp)).background(if (song.id == state.currentTrack?.id) AccentColor.copy(alpha = 0.35f) else Color(0xFF1E1E1E)).clickable { player.loadPlaylist(songs, i) }) {
+                    Column(Modifier.liquidGlass(shape = liquidShape(18.dp), active = song.id == state.currentTrack?.id).clickable { player.loadPlaylist(songs, i) }) {
                         AsyncImage(song.effectiveCoverUrl(), null, Modifier.fillMaxWidth().aspectRatio(1f), contentScale = ContentScale.Crop)
                         Text(song.name, Modifier.padding(8.dp), color = Color.White, fontSize = 15.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     }
@@ -254,7 +256,7 @@ internal fun KidsScreen(player: PlayerController) {
         var waiting by remember { mutableStateOf(false) }
         LaunchedEffect(wrong) { if (wrong >= 3) { waiting = true; delay(10_000L * (wrong - 2)); waiting = false } }
         AlertDialog(
-            onDismissRequest = { leaving = false }, containerColor = Color(0xFF1E1E1E),
+            onDismissRequest = { leaving = false }, containerColor = LiquidGlassColors.dialogContainer,
             title = { Text(stringResource(Res.string.kids_leave)) },
             text = { Column { PinField(pin, stringResource(Res.string.kids_pin)) { pin = it }; if (wrong > 0) Text(stringResource(Res.string.kids_wrong), color = Color(0xFFE57373), fontSize = 12.sp) } },
             confirmButton = { TextButton({ if (KidsMode.leave(platform.prefs(), pin)) leaving = false else { wrong++; pin = "" } }, enabled = pin.length == 4 && !waiting) { Text(stringResource(Res.string.ok), color = AccentColor) } },

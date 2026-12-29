@@ -35,7 +35,7 @@ internal fun AppearanceSettings() {
     Text(stringResource(Res.string.look_colour), color = Color.White)
     FlowRow(Modifier.fillMaxWidth().padding(vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         Look.COLOURS.forEach { colour ->
-            val name = if (colour == Look.GREEN) "" else Look.named(colour)
+            val name = if (colour == Look.DEFAULT) "" else Look.named(colour)
             Box(
                 Modifier.size(36.dp).clip(CircleShape).background(colour)
                     .then(if (Look.choice == name) Modifier.border(3.dp, Color.White, CircleShape) else Modifier)
@@ -50,5 +50,9 @@ internal fun AppearanceSettings() {
     Row(Modifier.fillMaxWidth().clickable { Look.setBlack(prefs, !Look.black) }.padding(top = 8.dp), verticalAlignment = Alignment.CenterVertically) {
         Text(stringResource(Res.string.look_black), color = Color.White, modifier = Modifier.weight(1f))
         Switch(checked = Look.black, onCheckedChange = { Look.setBlack(prefs, it) }, colors = RustifySwitch.colors())
+    }
+    Row(Modifier.fillMaxWidth().clickable { Look.setLiquidGlass(prefs, !Look.liquidGlass) }.padding(top = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+        Text(stringResource(Res.string.look_liquid_glass), color = Color.White, modifier = Modifier.weight(1f))
+        Switch(checked = Look.liquidGlass, onCheckedChange = { Look.setLiquidGlass(prefs, it) }, colors = RustifySwitch.colors())
     }
 }

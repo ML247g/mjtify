@@ -146,7 +146,8 @@ fun HomeScreen(
         // could not be reached; the state of Spotify's sections is now one row among the others.
         run {
             val isLandscape = com.varuna.rustify.ui.isLandscape()
-            val bottomPadding = if (isLandscape) 16.dp else 100.dp
+            val floatingInset = com.varuna.rustify.ui.theme.LocalFloatingBottomInset.current
+            val bottomPadding = maxOf(if (isLandscape) 16.dp else 100.dp, floatingInset + 20.dp)
 
             var menuOpen by remember { mutableStateOf(false) }
             // Jam is reachable from the queue sheet too, but a guest joins before playing anything.

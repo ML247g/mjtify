@@ -81,6 +81,9 @@ kotlin {
             api(libs.compose.ui)
             api(libs.compose.components.resources)
             api(libs.coil.compose)
+            api(libs.haze)
+            api(libs.haze.blur)
+            api(libs.haze.glass)
             implementation(libs.kotlinx.serialization.json)
             implementation(libs.kotlinx.coroutines.core)
             // The queue's drag to reorder (TrackScreen); multiplatform, the same library the APK had.

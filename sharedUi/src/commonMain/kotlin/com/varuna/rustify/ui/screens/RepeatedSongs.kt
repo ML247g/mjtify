@@ -2,6 +2,7 @@
 package com.varuna.rustify.ui.screens
 
 import com.varuna.rustify.ui.theme.AccentColor
+import com.varuna.rustify.ui.theme.LiquidGlassColors
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -60,7 +61,7 @@ fun RepeatedSongsDialog(load: suspend () -> List<FullTrack>, onRemove: (List<Str
     }
     AlertDialog(
         onDismissRequest = onDismiss,
-        containerColor = Color(0xFF1E1E1E),
+        containerColor = LiquidGlassColors.dialogContainer,
         title = { Text(stringResource(Res.string.repeated_title), color = Color.White) },
         text = {
             val found = groups

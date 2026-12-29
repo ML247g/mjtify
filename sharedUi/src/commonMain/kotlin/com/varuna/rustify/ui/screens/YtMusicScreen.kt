@@ -1,6 +1,7 @@
 package com.varuna.rustify.ui.screens
 
 import com.varuna.rustify.ui.theme.AccentColor
+import com.varuna.rustify.ui.theme.LiquidGlassColors
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -289,6 +290,7 @@ private fun PlaylistsSection(
     if (showDialog) {
         AlertDialog(
             onDismissRequest = { showDialog = false; name = "" },
+            containerColor = LiquidGlassColors.dialogContainer,
             title = { Text(stringResource(Res.string.ytm_create_playlist)) },
             text = {
                 OutlinedTextField(

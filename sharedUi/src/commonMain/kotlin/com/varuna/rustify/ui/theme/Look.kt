@@ -30,10 +30,14 @@ object Look {
 
     private const val KEY_ACCENT = "look_accent"
     private const val KEY_BLACK = "look_black"
+    private const val KEY_GLASS = "look_liquid_glass"
 
     var accent by mutableStateOf(DEFAULT)
         private set
     var black by mutableStateOf(false)
+        private set
+    /** Real-time Haze Liquid Glass refraction and frosted surfaces. */
+    var liquidGlass by mutableStateOf(true)
         private set
     /** What the window shows along its top while that is not [AppBackground], for the frame around it on a computer. */
     var top by mutableStateOf<Color?>(null)
@@ -44,6 +48,7 @@ object Look {
 
     fun load(prefs: KeyValueStore, system: Color?) {
         black = prefs.getBoolean(KEY_BLACK, false)
+        liquidGlass = prefs.getBoolean(KEY_GLASS, true)
         choice = prefs.getString(KEY_ACCENT).orEmpty()
         accent = colourOf(choice, system) ?: DEFAULT
     }
@@ -57,6 +62,11 @@ object Look {
     fun setBlack(prefs: KeyValueStore, on: Boolean) {
         prefs.putBoolean(KEY_BLACK, on)
         black = on
+    }
+
+    fun setLiquidGlass(prefs: KeyValueStore, on: Boolean) {
+        prefs.putBoolean(KEY_GLASS, on)
+        liquidGlass = on
     }
 
     /** The cover's colour, when that is the choice; null (a grey cover, nothing playing) falls back to [DEFAULT]. */

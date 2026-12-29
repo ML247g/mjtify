@@ -1,8 +1,8 @@
 // sharedUi/src/commonMain/kotlin/com/varuna/rustify/ui/screens/SettingsDjSection.kt
 package com.varuna.rustify.ui.screens
 
-import com.varuna.rustify.ui.theme.AppBackground
 import com.varuna.rustify.ui.theme.AccentColor
+import com.varuna.rustify.ui.theme.LiquidGlassColors
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -157,6 +157,7 @@ fun DjSettingsSection() {
                             var npKey by remember { mutableStateOf("") }
                             AlertDialog(
                                 onDismissRequest = { showAddProvider = false },
+                                containerColor = LiquidGlassColors.dialogContainer,
                                 confirmButton = {
                                     TextButton(onClick = {
                                         if (npUrl.isNotBlank() && npModel.isNotBlank()) {
@@ -185,8 +186,8 @@ fun DjSettingsSection() {
                         val djFieldColors = TextFieldDefaults.colors(
                             focusedTextColor = Color.White,
                             unfocusedTextColor = Color.White,
-                            focusedContainerColor = AppBackground,
-                            unfocusedContainerColor = AppBackground
+                            focusedContainerColor = Color.White.copy(alpha = 0.08f),
+                            unfocusedContainerColor = Color.White.copy(alpha = 0.06f)
                         )
                         OutlinedTextField(
                             value = djApiBaseUrl,
@@ -233,8 +234,8 @@ fun DjSettingsSection() {
                     val djVoiceFieldColors = TextFieldDefaults.colors(
                         focusedTextColor = Color.White,
                         unfocusedTextColor = Color.White,
-                        focusedContainerColor = AppBackground,
-                        unfocusedContainerColor = AppBackground
+                        focusedContainerColor = Color.White.copy(alpha = 0.08f),
+                        unfocusedContainerColor = Color.White.copy(alpha = 0.06f)
                     )
                     var djVoiceEnabled by remember { mutableStateOf(prefs.getBoolean(com.varuna.rustify.dj.DjSettings.KEY_VOICE_ENABLED, true)) }
                     var djVoiceLang by remember { mutableStateOf(prefs.getString(com.varuna.rustify.dj.DjSettings.KEY_VOICE_LANG) ?: "") }
@@ -289,7 +290,9 @@ fun DjSettingsSection() {
                         )
                         DropdownMenu(
                             expanded = voiceLangExpanded,
-                            onDismissRequest = { voiceLangExpanded = false }
+                            onDismissRequest = { voiceLangExpanded = false },
+                            containerColor = LiquidGlassColors.menuContainer,
+                            border = LiquidGlassColors.menuBorder()
                         ) {
                             voiceLangOptions.forEach { (code, name) ->
                                 DropdownMenuItem(
@@ -325,7 +328,12 @@ fun DjSettingsSection() {
                             modifier = Modifier.menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable).fillMaxWidth(),
                             colors = djVoiceFieldColors
                         )
-                        DropdownMenu(expanded = ttsEngineExpanded, onDismissRequest = { ttsEngineExpanded = false }) {
+                        DropdownMenu(
+                            expanded = ttsEngineExpanded,
+                            onDismissRequest = { ttsEngineExpanded = false },
+                            containerColor = LiquidGlassColors.menuContainer,
+                            border = LiquidGlassColors.menuBorder()
+                        ) {
                             ttsEngineOptions.forEach { (code, name) ->
                                 DropdownMenuItem(
                                     text = { Text(name) },
@@ -365,7 +373,12 @@ fun DjSettingsSection() {
                                     modifier = Modifier.menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable).fillMaxWidth(),
                                     colors = djVoiceFieldColors
                                 )
-                                DropdownMenu(expanded = nativeVoiceExpanded, onDismissRequest = { nativeVoiceExpanded = false }) {
+                                DropdownMenu(
+                                    expanded = nativeVoiceExpanded,
+                                    onDismissRequest = { nativeVoiceExpanded = false },
+                                    containerColor = LiquidGlassColors.menuContainer,
+                                    border = LiquidGlassColors.menuBorder()
+                                ) {
                                     nativeOptions.forEach { (id, name) ->
                                         DropdownMenuItem(
                                             text = { Text(name) },
@@ -403,7 +416,12 @@ fun DjSettingsSection() {
                                     modifier = Modifier.menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable).fillMaxWidth(),
                                     colors = djVoiceFieldColors
                                 )
-                                DropdownMenu(expanded = edgeExpanded, onDismissRequest = { edgeExpanded = false }) {
+                                DropdownMenu(
+                                    expanded = edgeExpanded,
+                                    onDismissRequest = { edgeExpanded = false },
+                                    containerColor = LiquidGlassColors.menuContainer,
+                                    border = LiquidGlassColors.menuBorder()
+                                ) {
                                     edgeVoices.forEach { (id, label) ->
                                         DropdownMenuItem(
                                             text = { Text(label) },
@@ -465,7 +483,12 @@ fun DjSettingsSection() {
                                     modifier = Modifier.menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable).fillMaxWidth(),
                                     colors = djVoiceFieldColors
                                 )
-                                DropdownMenu(expanded = cloudVoiceExpanded, onDismissRequest = { cloudVoiceExpanded = false }) {
+                                DropdownMenu(
+                                    expanded = cloudVoiceExpanded,
+                                    onDismissRequest = { cloudVoiceExpanded = false },
+                                    containerColor = LiquidGlassColors.menuContainer,
+                                    border = LiquidGlassColors.menuBorder()
+                                ) {
                                     com.varuna.rustify.dj.DjSettings.OPENAI_VOICES.forEach { v ->
                                         DropdownMenuItem(
                                             text = {

@@ -2,8 +2,11 @@
 package com.varuna.rustify.ui.screens
 
 import com.varuna.rustify.ui.components.Choice
-import com.varuna.rustify.ui.theme.AppBackground
 import com.varuna.rustify.ui.theme.AccentColor
+import com.varuna.rustify.ui.theme.LiquidGlassStyle
+import com.varuna.rustify.ui.theme.liquidCard
+import com.varuna.rustify.ui.theme.liquidGlass
+import com.varuna.rustify.ui.theme.liquidShape
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -84,15 +87,15 @@ private val Green get() = AccentColor
 /** The games: one song a day for everybody, and the ones of your own. */
 @Composable
 fun MinigamesScreen(onTundle: () -> Unit, onGuess: () -> Unit, onBack: () -> Unit) {
-    Column(Modifier.fillMaxSize().background(AppBackground).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    Column(Modifier.fillMaxSize().padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         GameHeader(stringResource(Res.string.minigames), onBack)
         listOf(
             Triple("Tundle", stringResource(Res.string.tundle_desc), onTundle),
             Triple(stringResource(Res.string.guess_title), stringResource(Res.string.guess_desc), onGuess),
         ).forEach { (name, what, open) ->
             Column(
-                Modifier.widthIn(max = 560.dp).fillMaxWidth().clip(RoundedCornerShape(14.dp))
-                    .background(Brush.linearGradient(listOf(Color(0xFF1B5E3A), Color(0xFF1E1E1E)))).clickable(onClick = open).padding(20.dp),
+                Modifier.widthIn(max = 560.dp).fillMaxWidth()
+                    .liquidCard(radius = 14.dp, tint = AccentColor, active = true).clickable(onClick = open).padding(20.dp),
                 verticalArrangement = Arrangement.spacedBy(4.dp),
             ) {
                 Text(name, color = Color.White, fontSize = 20.sp, fontWeight = FontWeight.Bold)
@@ -174,7 +177,7 @@ fun TundleScreen(ytmRepo: YtMusicRepository, onPlay: (FullTrack) -> Unit, onBack
         }
     }
     Column(
-        Modifier.fillMaxSize().background(AppBackground).verticalScroll(rememberScrollState()).padding(16.dp),
+        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
         horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         val now = game
@@ -196,8 +199,8 @@ fun TundleScreen(ytmRepo: YtMusicRepository, onPlay: (FullTrack) -> Unit, onBack
                         Text(
                             if (tried) now.tries[i] ?: stringResource(Res.string.tundle_skipped) else "",
                             color = if (tried && now.tries[i] != null) Color(0xFFE57373) else Color.Gray, maxLines = 1, fontSize = 14.sp,
-                            modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(8.dp))
-                                .background(if (i == now.tries.size) Color(0xFF3A3A3A) else Color(0xFF1E1E1E)).padding(horizontal = 12.dp, vertical = 8.dp),
+                            modifier = Modifier.fillMaxWidth()
+                                .liquidGlass(shape = liquidShape(8.dp), active = i == now.tries.size).padding(horizontal = 12.dp, vertical = 8.dp),
                         )
                     }
                 }
@@ -223,7 +226,7 @@ fun TundleScreen(ytmRepo: YtMusicRepository, onPlay: (FullTrack) -> Unit, onBack
                         placeholder = { Text(stringResource(Res.string.tundle_type), color = Color.Gray) },
                         colors = TextFieldDefaults.colors(
                             focusedTextColor = Color.White, unfocusedTextColor = Color.White,
-                            focusedContainerColor = Color(0xFF2A2A2A), unfocusedContainerColor = Color(0xFF2A2A2A),
+                            focusedContainerColor = Color.White.copy(alpha = 0.08f), unfocusedContainerColor = Color.White.copy(alpha = 0.06f),
                         ),
                     )
                     suggested.forEach { name -> Name(name) { answer(name) } }
@@ -241,7 +244,7 @@ fun TundleScreen(ytmRepo: YtMusicRepository, onPlay: (FullTrack) -> Unit, onBack
 private fun Name(name: String, enabled: Boolean = true, onClick: () -> Unit) {
     Text(
         name, color = if (enabled) Color.White else Color.Gray, textDecoration = if (enabled) null else TextDecoration.LineThrough,
-        modifier = Modifier.widthIn(max = 480.dp).fillMaxWidth().clip(RoundedCornerShape(10.dp)).background(Color(0xFF2A2A2A))
+        modifier = Modifier.widthIn(max = 480.dp).fillMaxWidth().liquidGlass(shape = liquidShape(10.dp), style = LiquidGlassStyle.CHIP)
             .clickable(enabled = enabled, onClick = onClick).padding(horizontal = 14.dp, vertical = 11.dp),
     )
 }
@@ -255,7 +258,7 @@ private fun TundleOver(game: Tundle, track: FullTrack?, onPlay: (FullTrack) -> U
     // The answer stays out of the card: whoever gets it may still be to play.
     AsyncImage(
         model = track?.effectiveCoverUrl(), contentDescription = null, contentScale = ContentScale.Crop,
-        modifier = Modifier.size(160.dp).clip(RoundedCornerShape(12.dp)).background(Color(0xFF2A2A2A)),
+        modifier = Modifier.size(160.dp).clip(RoundedCornerShape(12.dp)).background(Color.White.copy(alpha = 0.08f)),
     )
     Text("${game.title} — ${game.artist}", color = Color.White, fontSize = 18.sp, fontWeight = FontWeight.Bold)
     if (track != null) TextButton(onClick = { onPlay(track) }) { Text(stringResource(Res.string.tundle_whole), color = Green) }

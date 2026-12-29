@@ -56,7 +56,9 @@ import com.varuna.rustify.ui.components.AppMenu
 import com.varuna.rustify.ui.components.AppMenuItem
 import com.varuna.rustify.ui.resources.*
 import com.varuna.rustify.ui.theme.AccentColor
-import com.varuna.rustify.ui.theme.AppBackground
+import com.varuna.rustify.ui.theme.LiquidGlassColors
+import com.varuna.rustify.ui.theme.liquidGlass
+import com.varuna.rustify.ui.theme.liquidShape
 import com.varuna.rustify.util.LatestWrite
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -194,7 +196,7 @@ internal fun Practising(player: PlayerController, insight: SongInsight?, onTuner
     LaunchedEffect(Unit) { keys.requestFocus() }
 
     BoxWithConstraints(
-        Modifier.fillMaxSize().background(AppBackground)
+        Modifier.fillMaxSize()
             .onKeyEvent { it.type == KeyEventType.KeyDown && pressed(it.key) }.focusRequester(keys).focusTarget(),
     ) {
         val wide = maxWidth > 840.dp
@@ -304,9 +306,8 @@ private fun Stand(bars: List<ChartBar>, notes: List<String>, now: Int, a: Long?,
         itemsIndexed(bars) { i, bar ->
             val looped = a != null && b != null && bar.startMs >= a - 60 && bar.startMs < b - 60
             Column(
-                Modifier.clip(RoundedCornerShape(8.dp))
-                    .background(if (i == now) AccentColor.copy(alpha = 0.35f) else Color(0xFF1E1E1E))
-                    .border(1.dp, if (looped) AccentColor else Color.Transparent, RoundedCornerShape(8.dp))
+                Modifier.liquidGlass(shape = liquidShape(8.dp), active = i == now)
+                    .border(1.dp, if (looped) AccentColor else Color.Transparent, liquidShape(8.dp))
                     .clickable { onBar(i) }.heightIn(min = 58.dp).padding(horizontal = 6.dp, vertical = 4.dp),
             ) {
                 Text(bar.part?.let { stringResource(it.title()) } ?: "${i + 1}", color = if (bar.part != null) AccentColor else Color.Gray, fontSize = 10.sp, maxLines = 1)
@@ -371,6 +372,7 @@ private fun Loops(
     naming?.let { name ->
         AlertDialog(
             onDismissRequest = { naming = null },
+            containerColor = LiquidGlassColors.dialogContainer,
             title = { Text(stringResource(Res.string.practise_loop_save)) },
             text = { OutlinedTextField(name, { naming = it.take(40) }, singleLine = true) },
             confirmButton = {

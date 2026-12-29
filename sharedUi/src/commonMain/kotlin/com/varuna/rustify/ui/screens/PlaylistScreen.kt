@@ -3,6 +3,10 @@ package com.varuna.rustify.ui.screens
 import androidx.compose.material.icons.filled.TableChart
 import com.varuna.rustify.ui.theme.AppBackground
 import com.varuna.rustify.ui.theme.AccentColor
+import com.varuna.rustify.ui.theme.LiquidGlassColors
+import com.varuna.rustify.ui.theme.LocalFloatingBottomInset
+import com.varuna.rustify.ui.theme.liquidCard
+import com.varuna.rustify.ui.theme.liquidShape
 import com.varuna.rustify.ui.toast
 import com.varuna.rustify.bridge.PlaylistRef
 import androidx.compose.foundation.background
@@ -210,11 +214,11 @@ fun PlaylistScreen(
         ?: playlistDetails?.images?.maxByOrNull { it.width ?: 0 }?.url
 
     val spotifyGreen = AccentColor
-    val darkBackground = AppBackground
     val gradientColor = Color(0xFF2E2E2E)
+    val floatingBottomInset = maxOf(32.dp, LocalFloatingBottomInset.current + 20.dp)
 
     Scaffold(
-        containerColor = darkBackground,
+        containerColor = Color.Transparent,
         modifier = modifier.fillMaxSize()
     ) { innerPadding ->
         Box(
@@ -228,7 +232,7 @@ fun PlaylistScreen(
                     .height(340.dp)
                     .background(
                         Brush.verticalGradient(
-                            colors = listOf(gradientColor, darkBackground)
+                            colors = listOf(gradientColor.copy(alpha = 0.65f), Color.Transparent)
                         )
                     )
             )
@@ -315,7 +319,7 @@ fun PlaylistScreen(
                 LazyColumn(
                     state = lazyListState,
                     modifier = Modifier.fillMaxSize(),
-                    contentPadding = PaddingValues(top = 80.dp, bottom = 32.dp)
+                    contentPadding = PaddingValues(top = 80.dp, bottom = floatingBottomInset)
                 ) {
                     item {
                         Column(
@@ -353,7 +357,7 @@ fun PlaylistScreen(
                                         Box(
                                             modifier = Modifier
                                                 .fillMaxSize()
-                                                .background(Color.DarkGray),
+                                                .background(Color.White.copy(alpha = 0.08f)),
                                             contentAlignment = Alignment.Center
                                         ) {
                                             Text(
@@ -652,7 +656,7 @@ fun PlaylistScreen(
                     onDragStateChanged = {},
                     modifier = Modifier
                         .align(Alignment.CenterEnd)
-                        .padding(top = 80.dp, bottom = 32.dp, end = 2.dp)
+                        .padding(top = 80.dp, bottom = floatingBottomInset, end = 2.dp)
                 )
             }
 
@@ -663,7 +667,7 @@ fun PlaylistScreen(
                     .fillMaxWidth()
                     .background(
                         androidx.compose.ui.graphics.Brush.verticalGradient(
-                            listOf(AppBackground, Color(0xEB121212), Color.Transparent)
+                            listOf(AppBackground.copy(alpha = 0.92f), AppBackground.copy(alpha = 0.65f), Color.Transparent)
                         )
                     )
                     .padding(top = 40.dp, start = 8.dp, end = 8.dp, bottom = 16.dp),
@@ -753,7 +757,7 @@ fun PlaylistScreen(
         var editDesc by remember(pl?.id) { mutableStateOf(pl?.description ?: "") }
         AlertDialog(
             onDismissRequest = { showEditDialog = false },
-            containerColor = Color(0xFF1E1E1E),
+            containerColor = LiquidGlassColors.dialogContainer,
             title = { Text(stringResource(Res.string.playlist_edit_title), color = Color.White) },
             text = {
                 Column {
@@ -819,7 +823,7 @@ fun PlaylistScreen(
         var renameText by remember(playlistId, showRenameLocalDialog) { mutableStateOf(currentName) }
         AlertDialog(
             onDismissRequest = { showRenameLocalDialog = false },
-            containerColor = Color(0xFF1E1E1E),
+            containerColor = LiquidGlassColors.dialogContainer,
             title = { Text(stringResource(Res.string.local_playlist_rename), color = Color.White) },
             text = {
                 androidx.compose.material3.OutlinedTextField(
@@ -849,6 +853,7 @@ fun PlaylistScreen(
     if (showDeleteLocalDialog) {
         AlertDialog(
             onDismissRequest = { showDeleteLocalDialog = false },
+            containerColor = LiquidGlassColors.dialogContainer,
             title = { Text(stringResource(Res.string.local_playlist_delete), color = Color.White) },
             text = { Text(stringResource(Res.string.local_playlist_delete_msg), color = Color.LightGray) },
             confirmButton = {
@@ -916,14 +921,14 @@ internal fun FindInPlaylistField(
                     }
                 }
             },
-            shape = RoundedCornerShape(12.dp),
+            shape = liquidShape(12.dp),
             colors = androidx.compose.material3.TextFieldDefaults.colors(
                 focusedTextColor = Color.White, unfocusedTextColor = Color.White,
-                focusedContainerColor = Color(0xFF242424), unfocusedContainerColor = Color(0xFF242424),
+                focusedContainerColor = Color.Transparent, unfocusedContainerColor = Color.Transparent,
                 focusedIndicatorColor = Color.Transparent, unfocusedIndicatorColor = Color.Transparent,
                 cursorColor = AccentColor
             ),
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier.fillMaxWidth().liquidCard(radius = 12.dp)
         )
         if (searchedOf != null && query.isNotBlank()) {
             Text(stringResource(Res.string.playlist_find_loading, searchedOf), color = Color.Gray, fontSize = 12.sp)

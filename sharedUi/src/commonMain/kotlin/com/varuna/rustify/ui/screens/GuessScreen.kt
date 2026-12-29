@@ -1,8 +1,9 @@
 // sharedUi/src/commonMain/kotlin/com/varuna/rustify/ui/screens/GuessScreen.kt
 package com.varuna.rustify.ui.screens
 
-import com.varuna.rustify.ui.theme.AppBackground
 import com.varuna.rustify.ui.theme.AccentColor
+import com.varuna.rustify.ui.theme.liquidGlass
+import com.varuna.rustify.ui.theme.liquidShape
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -104,7 +105,7 @@ fun GuessScreen(onBack: () -> Unit) {
     }
 
     Column(
-        Modifier.fillMaxSize().background(AppBackground).verticalScroll(rememberScrollState()).padding(16.dp),
+        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
         horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
@@ -129,19 +130,21 @@ fun GuessScreen(onBack: () -> Unit) {
                 Box(contentAlignment = Alignment.Center) {
                 AsyncImage(
                     model = if (chosen != null) round.choices[round.right].imageUrl.ifBlank { null } else null, contentDescription = null, contentScale = ContentScale.Crop,
-                    modifier = Modifier.size(200.dp).clip(RoundedCornerShape(12.dp)).background(Color(0xFF2A2A2A)),
+                    modifier = Modifier.size(200.dp).clip(RoundedCornerShape(12.dp)).background(Color.White.copy(alpha = 0.08f)),
                 )
                 if (!sounds) CircularProgressIndicator(color = AccentColor)
                 }
                 round.choices.forEachIndexed { i, choice ->
-                    val colour = when {
-                        chosen == null -> Color(0xFF2A2A2A)
-                        i == round.right -> Color(0xFF1B7A3D)
-                        i == chosen -> Color(0xFF8C2F2F)
-                        else -> Color(0xFF2A2A2A)
+                    val isRight = chosen != null && i == round.right
+                    val isWrong = chosen != null && i == chosen && i != round.right
+                    val tint = when {
+                        isRight -> Color(0xFF1B7A3D)
+                        isWrong -> Color(0xFF8C2F2F)
+                        else -> AccentColor
                     }
                     Column(
-                        Modifier.widthIn(max = 480.dp).fillMaxWidth().clip(RoundedCornerShape(10.dp)).background(colour)
+                        Modifier.widthIn(max = 480.dp).fillMaxWidth()
+                            .liquidGlass(shape = liquidShape(10.dp), tint = tint, active = isRight || isWrong)
                             .clickable(enabled = sounds && chosen == null) {
                                 chosen = i
                                 if (i == round.right) right++

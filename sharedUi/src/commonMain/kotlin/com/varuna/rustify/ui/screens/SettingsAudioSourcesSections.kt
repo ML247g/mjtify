@@ -378,7 +378,7 @@ private fun ReorderableBackendList(
                 Row(
                     modifier = Modifier.fillMaxWidth().height(56.dp)
                         .graphicsLayer { translationY = if (isDragging) dragOffset else 0f }
-                        .background(if (isDragging) Color(0xFF2A2A2A) else Color.Transparent)
+                        .background(if (isDragging) Color.White.copy(alpha = 0.10f) else Color.Transparent)
                         .pointerInput(entry.id) {
                             detectDragGesturesAfterLongPress(
                                 onDragStart = { draggingIndex = currentIndex; dragOffset = 0f },
