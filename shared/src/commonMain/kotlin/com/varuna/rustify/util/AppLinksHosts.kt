@@ -17,12 +17,9 @@ package com.varuna.rustify.util
  */
 object AppLinksHosts {
 
-    /** Verified App Links hosts baked into the manifest. First entry is the default. */
-    val verifiedHosts: List<String> = listOf(
-        "rustify-music.github.io",
-        "pablosoage.github.io",
-    )
+    /** Verified App Links hosts baked into the manifest. Empty for this fork (no upstream host claimed). */
+    val verifiedHosts: List<String> = emptyList()
 
     /** Default wrapper host preselected in the UI when no preference is set yet. */
-    val DEFAULT_HOST: String = verifiedHosts.first()
+    val DEFAULT_HOST: String = verifiedHosts.firstOrNull().orEmpty()
 }

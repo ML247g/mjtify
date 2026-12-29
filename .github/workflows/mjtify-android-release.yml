@@ -1,0 +1,203 @@
+name: mjtify Android Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      sync_upstream:
+        description: "Sincronizar novedades de PabloSoage/Rustify (main) antes de compilar"
+        required: false
+        type: boolean
+        default: true
+      version_name:
+        description: "Nueva versionName opcional (ej. 6.2.1). Dejar vacío para conservar la actual."
+        required: false
+        type: string
+        default: ""
+      tag:
+        description: "Tag del Release opcional (ej. v6.2.1). Dejar vacío para calcularlo automáticamente."
+        required: false
+        type: string
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout mjtify
+        uses: actions/checkout@v5
+        with:
+          ref: mjtify
+          fetch-depth: 0
+
+      - name: Sync upstream and optional version bump
+        env:
+          SYNC_UPSTREAM: ${{ inputs.sync_upstream }}
+          INPUT_VERSION_NAME: ${{ inputs.version_name }}
+          INPUT_TAG: ${{ inputs.tag }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          CHANGED=0
+
+          if [ "$SYNC_UPSTREAM" = "true" ]; then
+            git remote add upstream https://github.com/PabloSoage/Rustify.git 2>/dev/null || \
+              git remote set-url upstream https://github.com/PabloSoage/Rustify.git
+            git fetch upstream main
+            if ! git merge --no-edit upstream/main; then
+              git merge --abort || true
+              echo "::error::Conflicto al fusionar PabloSoage/Rustify (main). Resuelve el conflicto localmente y vuelve a ejecutar."
+              exit 1
+            fi
+            if [ "$(git rev-parse HEAD)" != "$(git rev-parse origin/mjtify)" ]; then
+              CHANGED=1
+            fi
+          fi
+
+          if [ -n "$INPUT_VERSION_NAME" ]; then
+            python3 - <<'PY'
+          import os, re
+          ver = os.environ["INPUT_VERSION_NAME"].strip()
+          if not re.fullmatch(r"\d+\.\d+(?:\.\d+)?[a-zA-Z0-9._-]*", ver):
+              raise SystemExit(f"Invalid version_name: {ver}")
+          for rel in ("app/build.gradle.kts", "wear/build.gradle.kts"):
+              with open(rel, "r", encoding="utf-8") as f:
+                  txt = f.read()
+              new_txt, n = re.subn(r'versionName\s*=\s*"[^"]+"', f'versionName = "{ver}"', txt, count=1)
+              if n != 1:
+                  raise SystemExit(f"Could not update versionName in {rel}")
+              with open(rel, "w", encoding="utf-8") as f:
+                  f.write(new_txt)
+          print(f"Updated versionName to {ver}")
+          PY
+            if ! git diff --quiet app/build.gradle.kts wear/build.gradle.kts; then
+              git add app/build.gradle.kts wear/build.gradle.kts
+              git commit -m "Bump versionName to ${INPUT_VERSION_NAME}"
+              CHANGED=1
+            fi
+          fi
+
+          if [ "$CHANGED" = "1" ]; then
+            git push origin mjtify
+          fi
+
+          VER="$(python3 -c '
+          import re
+          with open("app/build.gradle.kts", "r", encoding="utf-8") as f:
+              txt = f.read()
+          m = re.search(r"versionName\s*=\s*\"([^\"]+)\"", txt)
+          assert m, "versionName not found"
+          print(m.group(1))
+          ')"
+          echo "VERSION_NAME=$VER" >> "$GITHUB_ENV"
+
+          if [ -n "$INPUT_TAG" ]; then
+            TAG="$INPUT_TAG"
+          else
+            TAG="$(VER="$VER" python3 -c '
+          import os, re
+          ver = os.environ["VER"]
+          m = re.fullmatch(r"(\d+\.\d+(?:\.\d+)?)(b|beta)?", ver, re.I)
+          if m:
+              core, pre = m.group(1), m.group(2)
+              print(f"v{core}-beta" if pre else f"v{core}")
+          else:
+              print(ver if ver.startswith("v") else f"v{ver}")
+          ')"
+          fi
+          echo "TAG=$TAG" >> "$GITHUB_ENV"
+          echo "Building version=$VER tag=$TAG"
+
+      - name: Setup Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-linux-android,armv7-linux-androideabi,x86_64-linux-android
+
+      - name: Cache Rust build
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: core_engine
+
+      - name: Setup Java 21
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v5
+
+      - name: Install native build dependencies and Android SDK 37.1
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libclang-dev
+          export LIBCLANG_PATH="$(dirname "$(find /usr/lib -name 'libclang*.so*' | head -n 1)")"
+          echo "LIBCLANG_PATH=$LIBCLANG_PATH" >> "$GITHUB_ENV"
+
+          # Prebuilt cargo-ndk v4.1.2
+          mkdir -p "$HOME/.cargo/bin"
+          curl -fsSL "https://github.com/bbqsrc/cargo-ndk/releases/download/v4.1.2/cargo-ndk-x86_64-unknown-linux-gnu-v4.1.2.tgz" \
+            | tar -xz -C "$HOME/.cargo/bin" cargo-ndk
+          chmod +x "$HOME/.cargo/bin/cargo-ndk"
+          echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
+
+          # Ensure Android SDK platform 37.1, build-tools 37.0.0 and NDK 29.0.14206865
+          SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          if [ ! -x "$SDKMANAGER" ]; then
+            SDKMANAGER="$(which sdkmanager)"
+          fi
+          yes | "$SDKMANAGER" --sdk_root="$ANDROID_HOME" --licenses >/dev/null 2>&1 || true
+          "$SDKMANAGER" --sdk_root="$ANDROID_HOME" \
+            "platform-tools" \
+            "platforms;android-37.1" \
+            "build-tools;37.0.0" \
+            "ndk;29.0.14206865"
+
+      - name: Test and build signed Release APKs
+        env:
+          MJTIFY_KEYSTORE_B64: ${{ secrets.MJTIFY_KEYSTORE_B64 }}
+          MJTIFY_KEYSTORE_PASSWORD: ${{ secrets.MJTIFY_KEYSTORE_PASSWORD }}
+          MJTIFY_KEY_ALIAS: ${{ secrets.MJTIFY_KEY_ALIAS }}
+          MJTIFY_KEY_PASSWORD: ${{ secrets.MJTIFY_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          if [ -z "$MJTIFY_KEYSTORE_B64" ]; then
+            echo "::error::Falta el secret MJTIFY_KEYSTORE_B64."
+            exit 1
+          fi
+          export MJTIFY_KEYSTORE_FILE="$RUNNER_TEMP/mjtify-release.jks"
+          printf '%s' "$MJTIFY_KEYSTORE_B64" | base64 --decode > "$MJTIFY_KEYSTORE_FILE"
+
+          ./gradlew :app:testDebugUnitTest :app:assembleRelease --no-daemon
+
+          mkdir -p release-out
+          for abi in arm64-v8a armeabi-v7a x86_64; do
+            cp "app/build/outputs/apk/release/app-${abi}-release.apk" \
+               "release-out/mjtify-${VERSION_NAME}-android-${abi}.apk"
+          done
+          (cd release-out && sha256sum *.apk > SHA256SUMS.txt)
+          ls -lh release-out
+
+      - name: Remove temporary keystore
+        if: always()
+        run: rm -f "$RUNNER_TEMP/mjtify-release.jks"
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if gh release view "$TAG" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$TAG" release-out/* --clobber -R "$GITHUB_REPOSITORY"
+          else
+            gh release create "$TAG" release-out/* \
+              --target mjtify \
+              --title "mjtify $TAG" \
+              --notes "Release compilado y firmado automáticamente en GitHub Actions para mjtify ($VERSION_NAME)." \
+              -R "$GITHUB_REPOSITORY"
+          fi

@@ -17,6 +17,8 @@ build/
 local.properties
 .idea/
 keystore/
+*.jks
+*.keystore
 Inspection/
 .aider*
 .claude/

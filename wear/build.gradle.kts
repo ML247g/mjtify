@@ -1,9 +1,18 @@
+import java.util.Properties
+
 // Rustify on a Wear OS watch: what the phone plays, its lyrics, and songs kept on the watch to go out without it.
 // The Data Layer only joins apps of the same name and signature, so both are the phone app's.
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.kotlin.serialization)
+}
+
+val localProperties = Properties().apply {
+    val propertiesFile = rootProject.file("local.properties")
+    if (propertiesFile.exists()) {
+        propertiesFile.inputStream().use { load(it) }
+    }
 }
 
 android {
@@ -13,12 +22,34 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.varuna.rustify"
+        applicationId = "com.mjtify.app"
         // Wear OS 3, the first with media sessions of its own.
         minSdk = 30
         targetSdk = 36
         versionCode = 1
         versionName = "6.2.0b"
+    }
+
+    signingConfigs {
+        val storePath = localProperties.getProperty("release_store_file")
+            ?.takeIf { it.isNotBlank() } ?: System.getenv("MJTIFY_KEYSTORE_FILE")
+        val storePass = localProperties.getProperty("release_store_password")
+            ?.takeIf { it.isNotBlank() } ?: System.getenv("MJTIFY_KEYSTORE_PASSWORD")
+        val alias = localProperties.getProperty("release_key_alias")
+            ?.takeIf { it.isNotBlank() } ?: System.getenv("MJTIFY_KEY_ALIAS")
+        val keyPass = localProperties.getProperty("release_key_password")
+            ?.takeIf { it.isNotBlank() } ?: System.getenv("MJTIFY_KEY_PASSWORD")
+        if (!storePath.isNullOrBlank() && !storePass.isNullOrBlank() && !alias.isNullOrBlank() && !keyPass.isNullOrBlank()) {
+            val sf = file(storePath)
+            if (sf.exists()) {
+                create("release") {
+                    storeFile = sf
+                    storePassword = storePass
+                    keyAlias = alias
+                    keyPassword = keyPass
+                }
+            }
+        }
     }
 
     buildTypes {
@@ -27,6 +58,7 @@ android {
             versionNameSuffix = "-debug"
         }
         release {
+            signingConfig = signingConfigs.findByName("release")
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")

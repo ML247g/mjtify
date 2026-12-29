@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Rustify</string>
+    <string name="app_name">mjtify</string>
 
     <string name="settings_extraction_engine">Silnik wyodrębniania</string>
     <string name="settings_ytdlp_desc">Wewnętrzny silnik, który zdobywa bezpośrednie linki bez przerw i blokad. Zaktualizuj go, gdy jakiś utwór zacznie zgłaszać błąd.</string>

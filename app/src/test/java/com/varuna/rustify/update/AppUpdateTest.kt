@@ -8,9 +8,11 @@ import org.junit.Test
 
 class AppUpdateTest {
     @Test
-    fun targetsOfficialMainRepository() {
-        assertEquals("PabloSoage/Rustify", AppUpdate.FULL_REPO)
-        assertTrue(VerifiedDownload.isTrusted("https://github.com/PabloSoage/Rustify/releases/download/v6.2.0/Rustify-6.2.0-android-arm64-v8a.apk", AppUpdate.FULL_REPO))
+    fun targetsForkReleaseRepository() {
+        assertTrue(AppUpdate.ENABLED)
+        assertEquals("ML247g/mjtify", AppUpdate.FULL_REPO)
+        assertTrue(VerifiedDownload.isTrusted("https://github.com/ML247g/mjtify/releases/download/v6.2.0/mjtify-6.2.0-android-arm64-v8a.apk", AppUpdate.FULL_REPO))
+        assertFalse(VerifiedDownload.isTrusted("https://github.com/PabloSoage/Rustify/releases/download/v6.2.0/Rustify-6.2.0-android-arm64-v8a.apk", AppUpdate.FULL_REPO))
         assertFalse(VerifiedDownload.isTrusted("https://github.com/OtherUser/Rustify/releases/download/v6.2.0/a.apk", AppUpdate.FULL_REPO))
     }
 

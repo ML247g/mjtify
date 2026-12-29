@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Rustify</string>
+    <string name="app_name">mjtify</string>
 
     <string name="settings_extraction_engine">Mesin ekstraksi</string>
     <string name="settings_ytdlp_desc">Mesin internal yang mengambil tautan langsung tanpa putus atau blokir. Perbarui jika ada lagu yang mulai galat.</string>

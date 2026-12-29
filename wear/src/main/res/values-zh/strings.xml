@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Rustify</string>
+    <string name="app_name">mjtify</string>
     <string name="looking">正在寻找手机…</string>
     <string name="nothing_plays">手机上没有播放内容</string>
     <string name="phone_far">无法连接手机</string>

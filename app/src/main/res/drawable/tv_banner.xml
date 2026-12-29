@@ -5,7 +5,7 @@
     android:height="180dp">
     <item>
         <shape android:shape="rectangle">
-            <solid android:color="#FF121212" />
+            <solid android:color="#FF1D1A25" />
         </shape>
     </item>
     <item

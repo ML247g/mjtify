@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Rustify</string>
+    <string name="app_name">mjtify</string>
 
     <string name="settings_extraction_engine">Ayıklama motoru</string>
     <string name="settings_ytdlp_desc">Kesintisiz ve engelsiz doğrudan bağlantılar alan dahili motor. Bir şarkı hata vermeye başlarsa güncelle.</string>

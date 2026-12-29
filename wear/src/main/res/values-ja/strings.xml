@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Rustify</string>
+    <string name="app_name">mjtify</string>
     <string name="looking">スマホを探しています…</string>
     <string name="nothing_plays">スマホで再生中の曲はありません</string>
     <string name="phone_far">スマホに接続できません</string>

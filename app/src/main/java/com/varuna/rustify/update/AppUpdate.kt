@@ -29,6 +29,9 @@ import java.util.concurrent.TimeUnit
  */
 object AppUpdate {
 
+    /** Enabled for mjtify, pointing at ML247g/mjtify releases via UpdateVersion. */
+    const val ENABLED = true
+
     const val OWNER = UpdateVersion.DEFAULT_OWNER
     const val REPO = UpdateVersion.DEFAULT_REPO
     const val FULL_REPO = "$OWNER/$REPO"
@@ -90,7 +93,7 @@ object AppUpdate {
         val req = Request.Builder()
             .url(url)
             .header("Accept", "application/vnd.github+json")
-            .header("User-Agent", "Rustify-Updater")
+            .header("User-Agent", "mjtify-Updater")
             .build()
         client.newCall(req).execute().use { resp ->
             if (!resp.isSuccessful) error("GitHub HTTP ${resp.code}")
@@ -126,6 +129,7 @@ object AppUpdate {
      * the newest one. Throws on network/parse failure (callers decide how loud to be).
      */
     suspend fun check(context: Context): UpdateInfo? = withContext(Dispatchers.IO) {
+        if (!ENABLED) return@withContext null
         val installed = installedVersion(context)
 
         // Both endpoints, merged — neither is trustworthy on its own:

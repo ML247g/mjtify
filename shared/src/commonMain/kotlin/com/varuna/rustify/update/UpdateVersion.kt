@@ -9,9 +9,9 @@ package com.varuna.rustify.update
  * and rejects unparseable tags such as `nightly`.
  */
 object UpdateVersion {
-    /** Official Rustify release repository. */
-    const val DEFAULT_OWNER = "PabloSoage"
-    const val DEFAULT_REPO = "Rustify"
+    /** Release repository for this mjtify fork. */
+    const val DEFAULT_OWNER = "ML247g"
+    const val DEFAULT_REPO = "mjtify"
     const val DEFAULT_FULL_REPO = "$DEFAULT_OWNER/$DEFAULT_REPO"
 
     data class Parsed(

@@ -4,7 +4,7 @@
     <string-array name="android_wear_capabilities" translatable="false">
         <item>rustify_watch</item>
     </string-array>
-    <color name="ic_launcher_background">#030303</color>
+    <color name="ic_launcher_background">#1D1A25</color>
     <style name="Theme.Watch" parent="@android:style/Theme.DeviceDefault">
         <item name="android:windowBackground">@android:color/black</item>
         <!-- The interface has pages: it closes itself, from the first of them. -->

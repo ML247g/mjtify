@@ -1,5 +1,7 @@
 # Rustify
 
+> **Obra derivada — `mjtify` (GPL-3.0, §5(a)):** Esta copia es un fork personalizado denominado **mjtify**, basado en `PabloSoage/Rustify` (`main` @ `ad15806e`). Cambios realizados el 2026-12-29: nombre visible `mjtify`, `applicationId = com.mjtify.app` (conservando `namespace = com.varuna.rustify` y paquetes JNI intactos), logotipo original minimalista en tonos morado pastel en sustitución del icono original, auto-updater redirigido a `ML247g/mjtify`, firma release configurable vía `local.properties` (fuera del repositorio) y retirada de hosts App Links upstream. La interfaz original de Rustify se conserva íntegramente. Copyright original (C) 2026 Pablo Soage Rodas. Ver `LICENSE` y `docs/LICENSING.md`.
+
 **Your music is spread over a streaming library, YouTube Music, a folder of files and a few radio and
 podcast apps. Rustify plays all of it from one queue**, on Android, Windows, macOS, Linux, iOS and in a
 browser.

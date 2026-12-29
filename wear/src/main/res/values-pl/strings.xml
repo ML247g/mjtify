@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Rustify</string>
+    <string name="app_name">mjtify</string>
     <string name="looking">Szukanie telefonu…</string>
     <string name="nothing_plays">Na telefonie nic nie gra</string>
     <string name="phone_far">Telefon jest poza zasięgiem</string>

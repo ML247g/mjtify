@@ -22,7 +22,7 @@ android {
     ndkVersion = "29.0.14206865"
 
     defaultConfig {
-        applicationId = "com.varuna.rustify"
+        applicationId = "com.mjtify.app"
         minSdk = 29
         targetSdk = 37
         versionName = "6.2.0b"
@@ -38,7 +38,7 @@ android {
         // E50 (B) — AppAuth requires this placeholder to merge its manifest; our own
         // RedirectUriReceiverActivity (tools:node="replace") uses an https App Link instead, so this
         // custom scheme is effectively unused but must be defined to satisfy the merge.
-        manifestPlaceholders["appAuthRedirectScheme"] = "com.varuna.rustify"
+        manifestPlaceholders["appAuthRedirectScheme"] = "com.mjtify.app"
 
         // Inject Google Drive OAuth credentials dynamically
         val defaultWebClientId = localProperties.getProperty("default_web_client_id", "")
@@ -85,6 +85,28 @@ android {
         abortOnError = false
     }
 
+    signingConfigs {
+        val storePath = localProperties.getProperty("release_store_file")
+            ?.takeIf { it.isNotBlank() } ?: System.getenv("MJTIFY_KEYSTORE_FILE")
+        val storePass = localProperties.getProperty("release_store_password")
+            ?.takeIf { it.isNotBlank() } ?: System.getenv("MJTIFY_KEYSTORE_PASSWORD")
+        val alias = localProperties.getProperty("release_key_alias")
+            ?.takeIf { it.isNotBlank() } ?: System.getenv("MJTIFY_KEY_ALIAS")
+        val keyPass = localProperties.getProperty("release_key_password")
+            ?.takeIf { it.isNotBlank() } ?: System.getenv("MJTIFY_KEY_PASSWORD")
+        if (!storePath.isNullOrBlank() && !storePass.isNullOrBlank() && !alias.isNullOrBlank() && !keyPass.isNullOrBlank()) {
+            val sf = file(storePath)
+            if (sf.exists()) {
+                create("release") {
+                    storeFile = sf
+                    storePassword = storePass
+                    keyAlias = alias
+                    keyPassword = keyPass
+                }
+            }
+        }
+    }
+
     buildTypes {
         debug {
             // Installs beside the release build instead of over it: a phone that has the real app,
@@ -95,6 +117,7 @@ android {
             versionNameSuffix = "-debug"
         }
         release {
+            signingConfig = signingConfigs.findByName("release")
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(
