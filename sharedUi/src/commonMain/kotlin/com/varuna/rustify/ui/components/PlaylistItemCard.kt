@@ -2,6 +2,7 @@ package com.varuna.rustify.ui.components
 
 import com.varuna.rustify.ui.theme.AccentColor
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -41,11 +42,13 @@ fun PlaylistItemCard(
     ) {
         val imageUrl = images?.maxByOrNull { it.width ?: 0 }?.url
         
+        val cardShape = if (isCircle) RoundedCornerShape(70.dp) else RoundedCornerShape(14.dp)
         Surface(
             modifier = Modifier
                 .size(140.dp)
-                .clip(if (isCircle) RoundedCornerShape(70.dp) else RoundedCornerShape(8.dp)),
-            color = MaterialTheme.colorScheme.surfaceVariant
+                .clip(cardShape)
+                .border(1.dp, Color.White.copy(alpha = 0.16f), cardShape),
+            color = Color.White.copy(alpha = 0.08f)
         ) {
             if (!imageUrl.isNullOrEmpty()) {
                 AsyncImage(

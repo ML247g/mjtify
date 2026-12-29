@@ -55,6 +55,8 @@ import com.varuna.rustify.ui.resources.settings_look_sum
 import com.varuna.rustify.ui.resources.settings_look
 import com.varuna.rustify.ui.theme.AppBackground
 import com.varuna.rustify.ui.theme.AccentColor
+import com.varuna.rustify.ui.theme.LiquidGlassStyle
+import com.varuna.rustify.ui.theme.liquidGlass
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Spacer
@@ -186,10 +188,10 @@ fun SettingsScreen(shell: AppShell, host: ShellHost) {
                     }
                 },
                 actions = { if (open == null) shell.SettingsActions(host) },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = AppBackground)
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent)
             )
         },
-        containerColor = AppBackground
+        containerColor = Color.Transparent
     ) { padding ->
         AnimatedContent(
             open, Modifier.fillMaxSize().padding(padding), contentKey = { it?.slot },
@@ -226,7 +228,9 @@ internal fun settingNames(shell: AppShell): List<Pair<String, SettingsSlot>> {
 @Composable
 private fun ColumnScope.SettingsMenu(shell: AppShell, query: String, onQuery: (String) -> Unit, onOpen: (Category, String?) -> Unit) {
     OutlinedTextField(
-        query, onQuery, Modifier.fillMaxWidth().padding(top = 4.dp), singleLine = true, shape = RoundedCornerShape(50),
+        query, onQuery,
+        Modifier.fillMaxWidth().padding(top = 4.dp).liquidGlass(RoundedCornerShape(50), LiquidGlassStyle.CARD),
+        singleLine = true, shape = RoundedCornerShape(50),
         placeholder = { Text(stringResource(Res.string.settings_search), color = Color.Gray) },
         leadingIcon = { Icon(Icons.Default.Search, contentDescription = null, tint = Color.Gray) },
         trailingIcon = {
@@ -234,7 +238,7 @@ private fun ColumnScope.SettingsMenu(shell: AppShell, query: String, onQuery: (S
         },
         colors = TextFieldDefaults.colors(
             focusedTextColor = Color.White, unfocusedTextColor = Color.White,
-            focusedContainerColor = Color(0xFF242424), unfocusedContainerColor = Color(0xFF242424),
+            focusedContainerColor = Color.Transparent, unfocusedContainerColor = Color.Transparent,
             focusedIndicatorColor = Color.Transparent, unfocusedIndicatorColor = Color.Transparent, cursorColor = AccentColor,
         ),
     )

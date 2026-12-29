@@ -39,6 +39,9 @@ import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.animation.animateContentSize
 import com.varuna.rustify.ui.theme.AppBackground
 import com.varuna.rustify.ui.theme.AccentColor
+import com.varuna.rustify.ui.theme.LiquidGlassColors
+import com.varuna.rustify.ui.theme.LiquidGlassStyle
+import com.varuna.rustify.ui.theme.liquidGlass
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
@@ -314,7 +317,7 @@ fun SettingsCard(
     content: @Composable ColumnScope.() -> Unit,
 ) {
     Column(
-        Modifier.padding(top = 8.dp).fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(Color(0xFF1C1C1C)).padding(16.dp),
+        Modifier.padding(top = 8.dp).fillMaxWidth().liquidGlass(RoundedCornerShape(22.dp), LiquidGlassStyle.CARD).padding(16.dp),
         verticalArrangement, horizontalAlignment, content,
     )
 }
@@ -325,7 +328,7 @@ fun SettingsFold(title: String, open: Boolean = false, content: @Composable Colu
     val target = LocalSettingsTarget.current
     var shown by rememberSaveable(title) { mutableStateOf(open || target == title) }
     val turn by animateFloatAsState(if (shown) 180f else 0f)
-    Column(Modifier.padding(top = 8.dp).fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(Color(0xFF1C1C1C))) {
+    Column(Modifier.padding(top = 8.dp).fillMaxWidth().liquidGlass(RoundedCornerShape(22.dp), LiquidGlassStyle.CARD)) {
         Row(
             Modifier.fillMaxWidth().clickable { shown = !shown }.padding(16.dp).settingsTarget(title),
             verticalAlignment = Alignment.CenterVertically,
@@ -371,7 +374,7 @@ fun <T> SettingChoice(title: String, options: List<Pair<T, String>>, chosen: T, 
                 Text(options.firstOrNull { it.first == chosen }?.second.orEmpty(), color = AccentColor, fontSize = 14.sp)
                 Icon(Icons.Default.ArrowDropDown, contentDescription = null, tint = Color.Gray)
             }
-            DropdownMenu(open, { open = false }, containerColor = Color(0xFF282828), shape = RoundedCornerShape(16.dp)) {
+            DropdownMenu(open, { open = false }, containerColor = LiquidGlassColors.menuContainer, border = LiquidGlassColors.menuBorder(), shape = RoundedCornerShape(18.dp)) {
                 options.forEach { (value, name) ->
                     DropdownMenuItem(
                         text = { Text(name, color = if (value == chosen) AccentColor else Color.White) },
@@ -408,7 +411,7 @@ fun SettingLink(title: String, icon: ImageVector? = null, detail: String = "", o
 /** Rows that open something else, together. */
 @Composable
 fun SettingLinks(content: @Composable ColumnScope.() -> Unit) {
-    Column(Modifier.padding(top = 12.dp).fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(Color(0xFF1C1C1C)).padding(4.dp), content = content)
+    Column(Modifier.padding(top = 12.dp).fillMaxWidth().liquidGlass(RoundedCornerShape(22.dp), LiquidGlassStyle.CARD).padding(4.dp), content = content)
 }
 
 // "Advanced" category: access to metrics, the match editor, the audio lab and the on-device chat.

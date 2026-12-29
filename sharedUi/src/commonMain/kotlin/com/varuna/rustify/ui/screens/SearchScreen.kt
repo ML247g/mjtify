@@ -5,6 +5,9 @@ import com.varuna.rustify.ui.components.rowClickable
 import com.varuna.rustify.util.Recent
 import com.varuna.rustify.ui.theme.AppBackground
 import com.varuna.rustify.ui.theme.AccentColor
+import com.varuna.rustify.ui.theme.LiquidGlassStyle
+import com.varuna.rustify.ui.theme.liquidGlass
+import androidx.compose.foundation.shape.CircleShape
 import com.varuna.rustify.ui.toast
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -185,7 +188,7 @@ fun SearchScreen(
     Column(
         modifier = modifier
             .fillMaxSize()
-            .background(darkBackground)
+            .background(Color.Transparent)
     ) {
         // Search Bar Area
         Column(
@@ -202,7 +205,8 @@ fun SearchScreen(
                 modifier = Modifier
                     .fillMaxWidth()
                     .onFocusChanged { typing = it.isFocused }
-                    .clip(RoundedCornerShape(24.dp)),
+                    .liquidGlass(RoundedCornerShape(26.dp), LiquidGlassStyle.CARD),
+                shape = RoundedCornerShape(26.dp),
                 placeholder = {
                     Text(stringResource(Res.string.search_placeholder), color = Color.Gray, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 },
@@ -244,8 +248,8 @@ fun SearchScreen(
                     }
                 },
                 colors = TextFieldDefaults.colors(
-                    focusedContainerColor = Color(0xFF242424),
-                    unfocusedContainerColor = Color(0xFF242424),
+                    focusedContainerColor = Color.Transparent,
+                    unfocusedContainerColor = Color.Transparent,
                     focusedIndicatorColor = Color.Transparent,
                     unfocusedIndicatorColor = Color.Transparent,
                     cursorColor = spotifyGreen
@@ -278,9 +282,11 @@ fun SearchScreen(
                     }
                     
                     Surface(
-                        color = if (isSelected) spotifyGreen else Color(0xFF2A2A2A),
-                        shape = RoundedCornerShape(50),
-                        modifier = Modifier.clickable { activeFilter = filter }
+                        color = if (isSelected) spotifyGreen else Color.Transparent,
+                        shape = CircleShape,
+                        modifier = Modifier
+                            .then(if (isSelected) Modifier else Modifier.liquidGlass(CircleShape, LiquidGlassStyle.CHIP))
+                            .clickable { activeFilter = filter }
                     ) {
                         Text(
                             text = filterName,

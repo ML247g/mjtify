@@ -46,6 +46,8 @@ import com.varuna.rustify.bridge.SongInsight
 import com.varuna.rustify.ui.formatMinSecUs
 import com.varuna.rustify.ui.resources.*
 import com.varuna.rustify.ui.theme.AccentColor
+import com.varuna.rustify.ui.theme.LiquidGlassStyle
+import com.varuna.rustify.ui.theme.liquidGlass
 import org.jetbrains.compose.resources.stringResource
 import kotlin.math.roundToInt
 
@@ -98,8 +100,10 @@ internal fun TrackSeekBar(positionMs: Long, durationMs: Long, insight: SongInsig
         if (facts.isNotEmpty()) {
             Text(
                 facts, color = if (chords) AccentColor else Color(0xFFB8B8B8), fontSize = 12.sp, fontWeight = FontWeight.Medium,
-                modifier = Modifier.clip(RoundedCornerShape(10.dp)).background(Color.White.copy(alpha = 0.07f))
-                    .noRippleClickable { chords = !chords }.padding(horizontal = 10.dp, vertical = 3.dp),
+                modifier = Modifier
+                    .liquidGlass(CircleShape, LiquidGlassStyle.CHIP, active = chords)
+                    .noRippleClickable { chords = !chords }
+                    .padding(horizontal = 10.dp, vertical = 3.dp),
             )
         }
         Text(clock(durationMs), color = Color.LightGray, fontSize = 12.sp)

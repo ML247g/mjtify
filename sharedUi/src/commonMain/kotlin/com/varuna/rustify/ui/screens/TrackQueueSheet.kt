@@ -1,6 +1,7 @@
 package com.varuna.rustify.ui.screens
 
 import com.varuna.rustify.ui.theme.AccentColor
+import com.varuna.rustify.ui.theme.LiquidGlassColors
 import androidx.compose.runtime.rememberUpdatedState
 import com.varuna.rustify.player.QueueRowKeys
 import androidx.compose.foundation.background
@@ -84,7 +85,7 @@ fun QueueBottomSheet(
 ) {
     ModalBottomSheet(
         onDismissRequest = onDismiss,
-        containerColor = Color(0xFF1E1E1E),
+        containerColor = LiquidGlassColors.sheetContainer,
         contentColor = Color.White
     ) {
         Column(
@@ -372,7 +373,7 @@ fun QueueBottomSheet(
                                     Row(
                                         modifier = Modifier
                                             .fillMaxWidth()
-                                            .background(if (isDragging) Color(0xFF2A2A2A) else Color(0xFF1E1E1E))
+                                            .background(if (isDragging) AccentColor.copy(alpha = 0.22f) else Color.Transparent)
                                             .clickable {
                                                 track.id?.let { id ->
                                                     // Pass the row's real position so tapping a repeated

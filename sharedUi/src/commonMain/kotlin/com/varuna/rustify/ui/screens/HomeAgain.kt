@@ -2,6 +2,8 @@
 package com.varuna.rustify.ui.screens
 
 import com.varuna.rustify.ui.theme.AccentColor
+import com.varuna.rustify.ui.theme.LiquidGlassStyle
+import com.varuna.rustify.ui.theme.liquidGlass
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -105,7 +107,8 @@ fun QuickAccess(shortcuts: List<ListenAgain.Shortcut>, actions: HomeAgainActions
 @Composable
 fun AskForSound(onClick: () -> Unit) {
     Row(
-        Modifier.padding(horizontal = 16.dp, vertical = 8.dp).fillMaxWidth().clip(RoundedCornerShape(24.dp)).background(Color(0xFF2A2A2A))
+        Modifier.padding(horizontal = 16.dp, vertical = 8.dp).fillMaxWidth()
+            .liquidGlass(RoundedCornerShape(24.dp), LiquidGlassStyle.CARD)
             .clickable(onClick = onClick).padding(horizontal = 16.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -118,7 +121,7 @@ fun AskForSound(onClick: () -> Unit) {
 @Composable
 private fun QuickTile(tile: Tile, modifier: Modifier) {
     Row(
-        modifier.height(56.dp).clip(RoundedCornerShape(6.dp)).background(Color(0xFF2A2A2A)).clickable(onClick = tile.open),
+        modifier.height(56.dp).liquidGlass(RoundedCornerShape(14.dp), LiquidGlassStyle.CARD).clickable(onClick = tile.open),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (tile.icon != null) {

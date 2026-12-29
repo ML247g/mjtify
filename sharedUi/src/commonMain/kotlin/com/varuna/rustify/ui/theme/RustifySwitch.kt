@@ -16,8 +16,8 @@ object RustifySwitch {
     fun colors(): SwitchColors = SwitchDefaults.colors(
         checkedThumbColor = Color.White,
         checkedTrackColor = AccentColor,
-        uncheckedThumbColor = Color(0xFFB3B3B3),
-        uncheckedTrackColor = Color(0xFF3E3E3E),
-        uncheckedBorderColor = Color(0xFF3E3E3E)
+        uncheckedThumbColor = Color(0xFFE0DCEB),
+        uncheckedTrackColor = Color.White.copy(alpha = 0.14f),
+        uncheckedBorderColor = Color.White.copy(alpha = 0.24f)
     )
 }

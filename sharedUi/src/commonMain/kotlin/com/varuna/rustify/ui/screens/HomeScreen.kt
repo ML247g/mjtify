@@ -5,6 +5,8 @@ import com.varuna.rustify.ui.components.AppMenuItem
 import com.varuna.rustify.ui.components.AppMenu
 import com.varuna.rustify.ui.theme.AppBackground
 import com.varuna.rustify.ui.theme.AccentColor
+import com.varuna.rustify.ui.theme.LiquidGlassStyle
+import com.varuna.rustify.ui.theme.liquidGlass
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.background
@@ -124,9 +126,9 @@ fun HomeScreen(
     youtube: HomeYouTube? = null,
 ) {
     val darkBackground = AppBackground
-    val gradientColor = Color(0xFF2E2E2E)
+    val gradientColor = AccentColor.copy(alpha = 0.14f)
 
-    Box(modifier = modifier.fillMaxSize().background(darkBackground)) {
+    Box(modifier = modifier.fillMaxSize().background(Color.Transparent)) {
         // Aesthetic Top Gradient Background
         Box(
             modifier = Modifier
@@ -473,7 +475,7 @@ private fun ConnectCard(title: String, body: String, action: String, onClick: ()
         modifier = Modifier
             .fillMaxWidth()
             .padding(16.dp)
-            .background(Color(0xFF1E1E1E), androidx.compose.foundation.shape.RoundedCornerShape(12.dp))
+            .liquidGlass(androidx.compose.foundation.shape.RoundedCornerShape(22.dp), LiquidGlassStyle.CARD)
             .padding(20.dp)
     ) {
         Text(title, color = Color.White, style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold))
@@ -492,7 +494,7 @@ private fun OfflineNotice(showingCached: Boolean, detail: String, onRetry: () ->
         modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = 16.dp, vertical = 8.dp)
-            .background(Color(0xFF2A2A2A), androidx.compose.foundation.shape.RoundedCornerShape(10.dp))
+            .liquidGlass(androidx.compose.foundation.shape.RoundedCornerShape(16.dp), LiquidGlassStyle.CARD)
             .padding(horizontal = 14.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
@@ -610,8 +612,8 @@ fun ContinueListeningRow(
                             contentScale = ContentScale.Crop,
                             modifier = Modifier
                                 .size(140.dp)
-                                .clip(RoundedCornerShape(8.dp))
-                                .background(Color(0xFF2A2A2A))
+                                .clip(RoundedCornerShape(14.dp))
+                                .background(Color.White.copy(alpha = 0.08f))
                         )
                         if (resumingId == session.id) {
                             Box(

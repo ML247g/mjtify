@@ -2,6 +2,10 @@ package com.varuna.rustify.ui.screens
 
 import com.varuna.rustify.ui.playPauseLabel
 import com.varuna.rustify.ui.theme.AccentColor
+import com.varuna.rustify.ui.theme.LiquidGlassStyle
+import com.varuna.rustify.ui.theme.liquidGlass
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.border
 import com.varuna.rustify.bridge.TrackRef
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -275,7 +279,10 @@ fun TrackScreenControls(
         val playSize = if (compactControls) 64.dp else 72.dp
         Row(
             verticalAlignment = Alignment.CenterVertically,
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp)
+            modifier = Modifier
+                .fillMaxWidth()
+                .liquidGlass(RoundedCornerShape(32.dp), LiquidGlassStyle.DOCK)
+                .padding(horizontal = 8.dp, vertical = 10.dp)
         ) {
             // Left Group
             Row(
@@ -350,7 +357,8 @@ fun TrackScreenControls(
                         .size(playSize)
                         .clickable(onClick = onPlayPause),
                     shape = CircleShape,
-                    color = if (isBuffering) AccentColor.copy(alpha = 0.4f) else AccentColor
+                    color = if (isBuffering) AccentColor.copy(alpha = 0.4f) else AccentColor,
+                    border = BorderStroke(1.5.dp, Color.White.copy(alpha = 0.45f)),
                 ) {
                     Box(
                         modifier = Modifier.fillMaxSize(),
@@ -521,8 +529,9 @@ fun TrackCoverSimple(
         modifier = Modifier
             .size(size)
             .graphicsLayer { scaleX = scale.value; scaleY = scale.value }
-            .clip(RoundedCornerShape(12.dp)),
-        color = Color.DarkGray
+            .clip(RoundedCornerShape(20.dp))
+            .border(1.dp, Color.White.copy(alpha = 0.22f), RoundedCornerShape(20.dp)),
+        color = Color.White.copy(alpha = 0.08f)
     ) {
         if (!imgUrl.isNullOrEmpty()) {
             AsyncImage(

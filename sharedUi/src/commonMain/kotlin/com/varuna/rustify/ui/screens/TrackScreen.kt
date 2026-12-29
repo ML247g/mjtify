@@ -2,6 +2,9 @@ package com.varuna.rustify.ui.screens
 
 import com.varuna.rustify.ui.theme.AppBackground
 import com.varuna.rustify.ui.theme.AccentColor
+import com.varuna.rustify.ui.theme.LiquidGlassStyle
+import com.varuna.rustify.ui.theme.liquidGlass
+import androidx.compose.foundation.shape.CircleShape
 import com.varuna.rustify.bridge.TrackRef
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.tween
@@ -361,7 +364,7 @@ fun TrackScreen(
                             }
                             services.CanvasVideo(url = canvasUrl!!, fitWidth = canvasFitWidth)
                         } else if (!imgUrl.isNullOrEmpty()) {
-                            com.varuna.rustify.ui.SoftCover(imgUrl, alpha = 0.5f, Modifier.fillMaxSize())
+                            com.varuna.rustify.ui.SoftCover(imgUrl, alpha = 0.62f, Modifier.fillMaxSize())
                         }
 
                         // Say what happened on the Video tab instead of quietly showing the cover.
@@ -415,7 +418,7 @@ fun TrackScreen(
                                                 )
                                             } else {
                                                 Brush.verticalGradient(
-                                                    colors = listOf(Color.Transparent, darkBackground.copy(alpha = 0.8f), darkBackground),
+                                                    colors = listOf(Color.Transparent, darkBackground.copy(alpha = 0.58f), darkBackground.copy(alpha = 0.94f)),
                                                     startY = 0f,
                                                     endY = 1500f
                                                 )
@@ -559,8 +562,7 @@ fun TrackScreen(
                                     if (mediaTabs.size > 1) {
                                         Row(
                                             modifier = Modifier
-                                                .clip(RoundedCornerShape(20.dp))
-                                                .background(Color.White.copy(alpha = 0.10f))
+                                                .liquidGlass(CircleShape, LiquidGlassStyle.CHIP)
                                                 .padding(2.dp)
                                         ) {
                                             mediaTabs.forEach { (mode, label) ->
@@ -594,7 +596,10 @@ fun TrackScreen(
                                         horizontalArrangement = Arrangement.SpaceBetween,
                                         verticalAlignment = Alignment.CenterVertically
                                     ) {
-                                        IconButton(onClick = onBackClick) {
+                                        IconButton(
+                                            onClick = onBackClick,
+                                            modifier = Modifier.liquidGlass(CircleShape, LiquidGlassStyle.CHIP)
+                                        ) {
                                             Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(Res.string.settings_back), tint = Color.White)
                                         }
                                         if (isLandscape) tabSelector() else Spacer(Modifier.weight(1f))
@@ -602,7 +607,10 @@ fun TrackScreen(
                                         SpeedButton(audioPlayerService)
                                         SleepTimerButton(audioPlayerService)
                                         trackToShow.let {
-                                            IconButton(onClick = { showOptionsMenu = true }) {
+                                            IconButton(
+                                                onClick = { showOptionsMenu = true },
+                                                modifier = Modifier.liquidGlass(CircleShape, LiquidGlassStyle.CHIP)
+                                            ) {
                                                 Icon(Icons.Default.MoreVert, contentDescription = stringResource(Res.string.cd_more_options), tint = Color.White)
                                             }
                                         }

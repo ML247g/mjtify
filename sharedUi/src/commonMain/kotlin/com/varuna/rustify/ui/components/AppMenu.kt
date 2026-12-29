@@ -17,11 +17,19 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
 import com.varuna.rustify.ui.theme.AccentColor
+import com.varuna.rustify.ui.theme.LiquidGlassColors
 
 /** The menu a button opens, the same everywhere. */
 @Composable
 fun AppMenu(open: Boolean, onClose: () -> Unit, content: @Composable ColumnScope.() -> Unit) {
-    DropdownMenu(open, onClose, containerColor = Color(0xFF282828), shape = RoundedCornerShape(18.dp), content = content)
+    DropdownMenu(
+        open,
+        onClose,
+        containerColor = LiquidGlassColors.menuContainer,
+        border = LiquidGlassColors.menuBorder(),
+        shape = RoundedCornerShape(20.dp),
+        content = content,
+    )
 }
 
 /** One thing to do or, with [chosen], one of several to choose. [badge] counts what is waiting there. */
@@ -38,4 +46,4 @@ fun AppMenuItem(label: String, icon: ImageVector? = null, chosen: Boolean = fals
 }
 
 @Composable
-fun AppMenuDivider() = HorizontalDivider(Modifier.padding(horizontal = 14.dp, vertical = 6.dp), color = Color(0xFF3A3A3A))
+fun AppMenuDivider() = HorizontalDivider(Modifier.padding(horizontal = 14.dp, vertical = 6.dp), color = Color.White.copy(alpha = 0.12f))

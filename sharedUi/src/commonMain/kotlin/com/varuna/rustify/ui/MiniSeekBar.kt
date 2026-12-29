@@ -111,7 +111,7 @@ internal fun MiniSeekBar(
         val x = if (durationMs > 0) size.width * (shown.toFloat() / durationMs).coerceIn(0f, 1f) else 0f
         val thick = (if (dragging) 4.dp else 3.dp).toPx()
         val round = CornerRadius(thick / 2)
-        drawRoundRect(Color.Gray.copy(alpha = 0.3f), size = Size(size.width, thick), cornerRadius = round)
+        drawRoundRect(Color.White.copy(alpha = 0.18f), size = Size(size.width, thick), cornerRadius = round)
         drawRoundRect(AccentColor, size = Size(x, thick), cornerRadius = round)
         if (dragging) {
             val r = 6.dp.toPx()

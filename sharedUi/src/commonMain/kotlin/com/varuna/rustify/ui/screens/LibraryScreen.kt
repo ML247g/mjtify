@@ -14,6 +14,8 @@ import com.varuna.rustify.ui.components.AppMenuItem
 import com.varuna.rustify.ui.components.AppMenu
 import com.varuna.rustify.ui.theme.AppBackground
 import com.varuna.rustify.ui.theme.AccentColor
+import com.varuna.rustify.ui.theme.LiquidGlassStyle
+import com.varuna.rustify.ui.theme.liquidGlass
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -203,7 +205,7 @@ fun LibraryScreen(
     Box(
         modifier = modifier
             .fillMaxSize()
-            .background(darkBackground)
+            .background(Color.Transparent)
             .clipToBounds()
             .nestedScroll(nestedScrollConnection)
     ) {
@@ -312,7 +314,7 @@ fun LibraryScreen(
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .background(darkBackground)
+                    .background(darkBackground.copy(alpha = 0.72f))
                     .onGloballyPositioned { coordinates ->
                         val h = coordinates.size.height.toFloat()
                         if (h > 0 && !hasMeasuredSearchBar) {
@@ -326,7 +328,8 @@ fun LibraryScreen(
                     onValueChange = { globalSearchQuery = it },
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(horizontal = 16.dp, vertical = 8.dp),
+                        .padding(horizontal = 16.dp, vertical = 8.dp)
+                        .liquidGlass(RoundedCornerShape(24.dp), LiquidGlassStyle.CARD),
                     shape = RoundedCornerShape(24.dp),
                     placeholder = { Text(stringResource(Res.string.search_placeholder), color = Color.Gray) },
                     leadingIcon = {
@@ -378,8 +381,8 @@ fun LibraryScreen(
                         }
                     },
                     colors = TextFieldDefaults.colors(
-                        focusedContainerColor = Color(0xFF242424),
-                        unfocusedContainerColor = Color(0xFF242424),
+                        focusedContainerColor = Color.Transparent,
+                        unfocusedContainerColor = Color.Transparent,
                         focusedIndicatorColor = Color.Transparent,
                         unfocusedIndicatorColor = Color.Transparent,
                         cursorColor = AccentColor
@@ -391,7 +394,7 @@ fun LibraryScreen(
             // Tabs
             androidx.compose.material3.SecondaryScrollableTabRow(
                 selectedTabIndex = tabIndex(tabs, selectedTab),
-                containerColor = darkBackground,
+                containerColor = Color.Transparent,
                 contentColor = Color.White,
                 indicator = {
                     TabRowDefaults.SecondaryIndicator(

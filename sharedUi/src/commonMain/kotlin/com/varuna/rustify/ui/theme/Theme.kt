@@ -38,13 +38,13 @@ fun RustifyTheme(
             // A chosen chip and the empty part of a slider.
             secondaryContainer = accent.copy(alpha = 0.32f).compositeOver(background),
             onSecondaryContainer = LightText,
-            // Menus, sheets and dialogs.
-            surfaceContainerLow = Color(0xFF1E1E1E),
+            // Menus, sheets and dialogs (obsidian-glass containers).
+            surfaceContainerLow = Color(0xFF151220),
             surfaceContainer = DarkSurface,
-            surfaceContainerHigh = Color(0xFF232323),
-            surfaceContainerHighest = Color(0xFF2E2E2E),
-            outline = Color(0xFF5A5A5A),
-            outlineVariant = Color(0xFF3A3A3A),
+            surfaceContainerHigh = Color(0xFF1E1A2E),
+            surfaceContainerHighest = Color(0xFF2A2540),
+            outline = Color(0x55FFFFFF),
+            outlineVariant = Color(0x24FFFFFF),
         )
     }
 
@@ -56,11 +56,11 @@ fun RustifyTheme(
     )
 }
 
-/** Menus and text fields, chips, and then the larger ones. */
+/** Menus and text fields, chips, and then the larger liquid glass containers. */
 private val SHAPES = Shapes(
-    extraSmall = RoundedCornerShape(14.dp),
+    extraSmall = RoundedCornerShape(16.dp),
     small = RoundedCornerShape(50),
-    medium = RoundedCornerShape(16.dp),
-    large = RoundedCornerShape(20.dp),
-    extraLarge = RoundedCornerShape(24.dp),
+    medium = RoundedCornerShape(20.dp),
+    large = RoundedCornerShape(24.dp),
+    extraLarge = RoundedCornerShape(28.dp),
 )
