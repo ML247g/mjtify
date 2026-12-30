@@ -91,7 +91,7 @@ interface AppShell {
 
 /** The categories of Settings, at each of which the platform draws what only it has ([AppShell.SettingsSections]). */
 enum class SettingsSlot {
-    LOOK, PLAYBACK, SOUND, DJ, SOURCES, DOWNLOADS, ACCOUNTS, DEVICES, BACKUP, ADVANCED,
+    LOOK, ARTWORK, PLAYBACK, SOUND, DJ, SOURCES, DOWNLOADS, ACCOUNTS, DEVICES, BACKUP, ADVANCED,
 
     /** Not a category: the end of [DOWNLOADS], what the app takes up. */
     STORAGE,

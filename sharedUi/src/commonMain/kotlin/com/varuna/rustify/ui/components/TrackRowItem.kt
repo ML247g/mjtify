@@ -1,5 +1,9 @@
 package com.varuna.rustify.ui.components
 
+import com.varuna.rustify.ui.theme.ContainerHighest
+import com.varuna.rustify.ui.theme.LightText
+import com.varuna.rustify.ui.theme.MutedText
+import com.varuna.rustify.ui.theme.SecondaryText
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.graphics.graphicsLayer
@@ -102,11 +106,11 @@ fun TrackRowItem(
             val heard = isListened && !isCurrentTrack && !choosing
             if (choosing && TrackSelection.canHold(track)) Icon(
                 if (chosen) Icons.Default.CheckCircle else Icons.Default.RadioButtonUnchecked, contentDescription = null,
-                tint = if (chosen) AccentColor else Color.Gray, modifier = Modifier.size(20.dp)
+                tint = if (chosen) AccentColor else MutedText, modifier = Modifier.size(20.dp)
             ) else if (isCurrentTrack) PlayingBars(Modifier.size(16.dp)) else Text(
                 text = index.toString(),
                 style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Medium),
-                color = if (heard) AccentColor else Color.Gray,
+                color = if (heard) AccentColor else MutedText,
                 maxLines = 1,
                 softWrap = false
             )
@@ -137,7 +141,7 @@ fun TrackRowItem(
             modifier = Modifier
                 .size(44.dp)
                 .clip(RoundedCornerShape(4.dp)),
-            color = Color.DarkGray
+            color = ContainerHighest
         ) {
             if (!trackImageUrl.isNullOrEmpty()) {
                 SubcomposeAsyncImage(
@@ -168,7 +172,7 @@ fun TrackRowItem(
             Text(
                 text = track.name,
                 style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.SemiBold),
-                color = if (isCurrentTrack) AccentColor else Color.White,
+                color = if (isCurrentTrack) AccentColor else LightText,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
@@ -182,7 +186,7 @@ fun TrackRowItem(
                     Box(
                         modifier = Modifier
                             .padding(end = 6.dp)
-                            .background(Color.Gray.copy(alpha = 0.6f), RoundedCornerShape(2.dp))
+                            .background(MutedText.copy(alpha = 0.6f), RoundedCornerShape(2.dp))
                             .padding(horizontal = 4.dp, vertical = 1.dp)
                     ) {
                         Text(
@@ -196,7 +200,7 @@ fun TrackRowItem(
                 Text(
                     text = track.artists.joinToString(", ") { it.name },
                     style = MaterialTheme.typography.bodyMedium,
-                    color = Color.LightGray,
+                    color = SecondaryText,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f)
@@ -206,7 +210,7 @@ fun TrackRowItem(
                 Text(
                     text = formatDuration(track.durationMs),
                     style = MaterialTheme.typography.bodyMedium,
-                    color = Color.Gray
+                    color = MutedText
                 )
             }
         }
@@ -234,7 +238,7 @@ fun TrackRowItem(
                 Icon(
                     imageVector = Icons.Default.MoreVert,
                     contentDescription = stringResource(Res.string.cd_more_options),
-                    tint = Color.LightGray,
+                    tint = SecondaryText,
                     modifier = Modifier.size(22.dp)
                 )
             }
@@ -258,9 +262,11 @@ fun formatDuration(ms: Int): String {
 fun SpotifyLikeButton(
     isLiked: Boolean,
     onClick: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    touchSize: androidx.compose.ui.unit.Dp = 36.dp,
 ) {
     val touch = LocalHapticFeedback.current
+    val colors = com.varuna.rustify.ui.theme.design.LocalDesignTokens.current.colors
     // A small jump when it is saved, and none for the rows that were saved already.
     val size = remember { Animatable(1f) }
     val before = remember { mutableStateOf(isLiked) }
@@ -273,19 +279,19 @@ fun SpotifyLikeButton(
     }
     IconButton(
         onClick = { touch.performHapticFeedback(HapticFeedbackType.LongPress); onClick() },
-        modifier = modifier.size(36.dp).graphicsLayer { scaleX = size.value; scaleY = size.value }
+        modifier = modifier.size(touchSize).graphicsLayer { scaleX = size.value; scaleY = size.value }
     ) {
         if (isLiked) {
             Box(
                 modifier = Modifier
                     .size(22.dp)
-                    .background(AccentColor, CircleShape),
+                    .background(colors.primary, CircleShape),
                 contentAlignment = Alignment.Center
             ) {
                 Icon(
                     imageVector = Icons.Default.Check,
                     contentDescription = stringResource(Res.string.cd_liked),
-                    tint = Color.Black,
+                    tint = colors.onPrimary,
                     modifier = Modifier.size(14.dp)
                 )
             }
@@ -293,7 +299,7 @@ fun SpotifyLikeButton(
             Icon(
                 imageVector = Icons.Default.Add,
                 contentDescription = stringResource(Res.string.cd_like),
-                tint = Color.Gray,
+                tint = colors.textSecondary,
                 modifier = Modifier.size(24.dp)
             )
         }
@@ -305,13 +311,13 @@ private fun TrackPlaceholder(track: FullTrack) {
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color.Gray),
+            .background(MutedText),
         contentAlignment = Alignment.Center
     ) {
         Text(
             text = track.name.take(1).uppercase(),
             style = MaterialTheme.typography.bodyMedium,
-            color = Color.White
+            color = LightText
         )
     }
 }

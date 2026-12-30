@@ -3,6 +3,7 @@
 
 package com.varuna.rustify.ui.screens
 
+import com.varuna.rustify.ui.theme.LightText
 import com.varuna.rustify.ui.theme.AccentColor
 import android.annotation.SuppressLint
 import android.content.Context
@@ -89,7 +90,7 @@ internal fun StreamCacheSection(context: Context) {
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
             Text(
                 stringResource(R.string.settings_stream_cache_using, formatBytes(bytes)),
-                color = Color.White,
+                color = LightText,
                 fontSize = 13.sp,
                 modifier = Modifier.weight(1f)
             )
@@ -244,7 +245,7 @@ internal fun HeadsetButtonSection(context: Context) {
         selected: com.varuna.rustify.player.HeadsetButton.Action,
         onPick: (com.varuna.rustify.player.HeadsetButton.Action) -> Unit
     ) {
-        Text(title, color = Color.White, fontSize = 14.sp)
+        Text(title, color = LightText, fontSize = 14.sp)
         Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             hb.CHOICES.forEach { a ->
                 androidx.compose.material3.FilterChip(

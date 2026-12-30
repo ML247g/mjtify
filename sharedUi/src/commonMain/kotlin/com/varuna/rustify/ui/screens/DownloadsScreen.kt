@@ -1,5 +1,8 @@
 package com.varuna.rustify.ui.screens
 
+import com.varuna.rustify.ui.theme.LightText
+import com.varuna.rustify.ui.theme.MutedText
+import com.varuna.rustify.ui.theme.SecondaryText
 import androidx.compose.material.icons.filled.Refresh
 import com.varuna.rustify.util.RecentDownloads
 import com.varuna.rustify.bridge.effectiveCoverUrl
@@ -87,10 +90,10 @@ fun DownloadsScreen(
         topBar = {
             TopAppBar(
                 windowInsets = androidx.compose.foundation.layout.WindowInsets(0, 0, 0, 0),
-                title = { Text(stringResource(Res.string.home_downloads), color = Color.White) },
+                title = { Text(stringResource(Res.string.home_downloads), color = LightText) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(Res.string.settings_back), tint = Color.White)
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(Res.string.settings_back), tint = LightText)
                     }
                 },
                 actions = {
@@ -120,7 +123,7 @@ fun DownloadsScreen(
         )
         if (tasks.isEmpty() && kept.isEmpty()) {
             Box(modifier = Modifier.fillMaxSize().padding(innerPadding), contentAlignment = Alignment.Center) {
-                Text(stringResource(Res.string.downloads_no_active), color = Color.Gray, style = MaterialTheme.typography.bodyLarge)
+                Text(stringResource(Res.string.downloads_no_active), color = MutedText, style = MaterialTheme.typography.bodyLarge)
             }
         } else {
             LazyColumn(
@@ -136,7 +139,7 @@ fun DownloadsScreen(
                 }
                 if (kept.isNotEmpty()) item(key = "recent") {
                     Text(
-                        stringResource(Res.string.downloads_recent), color = Color.White, fontWeight = FontWeight.Bold,
+                        stringResource(Res.string.downloads_recent), color = LightText, fontWeight = FontWeight.Bold,
                         style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp),
                     )
                 }
@@ -157,14 +160,14 @@ private fun DownloadRow(task: DownloadTask, modifier: Modifier, onRetry: (() -> 
         modifier.fillMaxWidth().clickable(enabled = task.track != null, onClick = onClick).padding(horizontal = 16.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Box(Modifier.size(56.dp).clip(liquidShape(8.dp)).background(Color.White.copy(alpha = 0.08f)), contentAlignment = Alignment.Center) {
+        Box(Modifier.size(56.dp).clip(liquidShape(8.dp)).background(LightText.copy(alpha = 0.08f)), contentAlignment = Alignment.Center) {
             val cover = task.track?.effectiveCoverUrl()
             if (cover != null) AsyncImage(cover, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
             Box(if (cover == null) Modifier else Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.45f)), contentAlignment = Alignment.Center) {
                 when (task.status) {
                     DownloadStatus.COMPLETE -> Icon(Icons.Default.CheckCircle, contentDescription = stringResource(Res.string.track_menu_download_complete), tint = AccentColor)
                     DownloadStatus.ERROR -> Icon(Icons.Default.Error, contentDescription = stringResource(Res.string.general_error), tint = Color(0xFFFF6B6B))
-                    else -> Icon(Icons.Default.FileDownload, contentDescription = stringResource(Res.string.a11y_downloading), tint = Color.White)
+                    else -> Icon(Icons.Default.FileDownload, contentDescription = stringResource(Res.string.a11y_downloading), tint = LightText)
                 }
             }
         }
@@ -174,7 +177,7 @@ private fun DownloadRow(task: DownloadTask, modifier: Modifier, onRetry: (() -> 
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = task.title,
-                color = Color.White,
+                color = LightText,
                 style = MaterialTheme.typography.bodyLarge,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
@@ -183,7 +186,7 @@ private fun DownloadRow(task: DownloadTask, modifier: Modifier, onRetry: (() -> 
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
                     text = task.artist,
-                    color = Color.LightGray,
+                    color = SecondaryText,
                     style = MaterialTheme.typography.bodyMedium,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
@@ -217,16 +220,16 @@ private fun DownloadRow(task: DownloadTask, modifier: Modifier, onRetry: (() -> 
                     progress = { if (task.status == DownloadStatus.DOWNLOADING) task.progress / 100f else 0f },
                     modifier = Modifier.fillMaxWidth().height(4.dp),
                     color = AccentColor,
-                    trackColor = Color.White.copy(alpha = 0.14f),
+                    trackColor = LightText.copy(alpha = 0.14f),
                 )
             }
         }
         if (task.status == DownloadStatus.ERROR && onRetry != null) IconButton(onClick = onRetry) {
-            Icon(Icons.Default.Refresh, contentDescription = stringResource(Res.string.general_retry), tint = Color.White)
+            Icon(Icons.Default.Refresh, contentDescription = stringResource(Res.string.general_retry), tint = LightText)
         }
         // Stops one that is going, and takes a failed one off the list.
         if (task.status != DownloadStatus.COMPLETE) IconButton(onClick = onCancel) {
-            Icon(Icons.Default.Close, contentDescription = stringResource(Res.string.cancel), tint = Color.LightGray)
+            Icon(Icons.Default.Close, contentDescription = stringResource(Res.string.cancel), tint = SecondaryText)
         }
     }
 }

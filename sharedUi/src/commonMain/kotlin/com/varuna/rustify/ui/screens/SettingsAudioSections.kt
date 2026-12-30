@@ -1,6 +1,8 @@
 // sharedUi/src/commonMain/kotlin/com/varuna/rustify/ui/screens/SettingsAudioSections.kt
 package com.varuna.rustify.ui.screens
 
+import com.varuna.rustify.ui.theme.LightText
+import com.varuna.rustify.ui.theme.MutedText
 import com.varuna.rustify.ui.theme.AccentColor
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -173,7 +175,7 @@ fun EqualizerSection() {
             bands.forEach { band ->
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     val label = if (band.centerHz >= 1000) "${band.centerHz / 1000}k" else "${band.centerHz}"
-                    Text(label, color = Color.Gray, fontSize = 11.sp, modifier = Modifier.width(44.dp))
+                    Text(label, color = MutedText, fontSize = 11.sp, modifier = Modifier.width(44.dp))
                     Slider(
                         value = band.levelMb.toFloat(),
                         valueRange = band.minMb.toFloat()..band.maxMb.toFloat(),
@@ -184,7 +186,7 @@ fun EqualizerSection() {
                         },
                         modifier = Modifier.weight(1f)
                     )
-                    Text("${band.levelMb / 100} dB", color = Color.Gray, fontSize = 11.sp, modifier = Modifier.width(48.dp))
+                    Text("${band.levelMb / 100} dB", color = MutedText, fontSize = 11.sp, modifier = Modifier.width(48.dp))
                 }
             }
         }
@@ -221,7 +223,7 @@ fun SongJoinSection() {
                     colors = SliderDefaults.colors(thumbColor = AccentColor, activeTrackColor = AccentColor),
                     modifier = Modifier.weight(1f),
                 )
-                Text("$seconds s", color = Color.Gray, fontSize = 13.sp, modifier = Modifier.padding(start = 10.dp))
+                Text("$seconds s", color = MutedText, fontSize = 13.sp, modifier = Modifier.padding(start = 10.dp))
             }
         }
         Hint(stringResource(when (join) {
@@ -347,7 +349,7 @@ fun AutoEqSection() {
         } else {
             val key = d.key
             val current = profiles[key]
-            Text(stringResource(Res.string.settings_autoeq_device, d.name), color = Color.White, fontSize = 14.sp)
+            Text(stringResource(Res.string.settings_autoeq_device, d.name), color = LightText, fontSize = 14.sp)
             if (current != null) {
                 Text(stringResource(Res.string.settings_autoeq_using, current.name, current.source), color = AccentColor, fontSize = 13.sp)
                 androidx.compose.material3.TextButton(onClick = {
@@ -386,8 +388,8 @@ fun AutoEqSection() {
                     }.padding(vertical = 6.dp)
                 ) {
                     Column {
-                        Text(entry.name, color = Color.White, fontSize = 14.sp)
-                        Text(entry.source, color = Color.Gray, fontSize = 12.sp)
+                        Text(entry.name, color = LightText, fontSize = 14.sp)
+                        Text(entry.source, color = MutedText, fontSize = 12.sp)
                     }
                 }
             }
@@ -437,7 +439,7 @@ fun BlocklistSection() {
         }
         lists.artists.forEach { a ->
             Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
-                Text(stringResource(Res.string.settings_blocklist_artist, a.name), color = Color.White, fontSize = 14.sp, modifier = Modifier.weight(1f))
+                Text(stringResource(Res.string.settings_blocklist_artist, a.name), color = LightText, fontSize = 14.sp, modifier = Modifier.weight(1f))
                 androidx.compose.material3.TextButton(onClick = { bl.toggleArtist(prefs, a.id, a.name) }) {
                     Text(stringResource(Res.string.settings_blocklist_unblock), color = AccentColor)
                 }
@@ -446,8 +448,8 @@ fun BlocklistSection() {
         lists.tracks.forEach { t ->
             Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
                 Column(modifier = Modifier.weight(1f)) {
-                    Text(t.name, color = Color.White, fontSize = 14.sp)
-                    if (t.detail.isNotBlank()) Text(t.detail, color = Color.Gray, fontSize = 12.sp)
+                    Text(t.name, color = LightText, fontSize = 14.sp)
+                    if (t.detail.isNotBlank()) Text(t.detail, color = MutedText, fontSize = 12.sp)
                 }
                 androidx.compose.material3.TextButton(onClick = {
                     bl.toggleTrack(prefs, FullTrack(id = t.id, name = t.name))
@@ -472,7 +474,7 @@ fun StereoToolsSection() {
     fun toggle(label: StringResource, desc: StringResource, on: Boolean, set: (Boolean) -> Unit) {
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
             Column(modifier = Modifier.weight(1f)) {
-                Text(stringResource(label), color = Color.White, fontSize = 14.sp)
+                Text(stringResource(label), color = LightText, fontSize = 14.sp)
                 Hint(stringResource(desc))
             }
             Switch(checked = on, onCheckedChange = set, colors = RustifySwitch.colors())
@@ -486,7 +488,7 @@ fun StereoToolsSection() {
         toggle(Res.string.settings_stereo_crossfeed, Res.string.settings_stereo_crossfeed_desc, s.crossfeed) { update(s.copy(crossfeed = it)) }
         toggle(Res.string.settings_stereo_mono, Res.string.settings_stereo_mono_desc, s.mono) { update(s.copy(mono = it)) }
         toggle(Res.string.settings_stereo_voice, Res.string.settings_stereo_voice_desc, s.voiceReduction) { update(s.copy(voiceReduction = it)) }
-        Text(stringResource(Res.string.settings_stereo_balance, s.balance), color = Color.White, fontSize = 14.sp)
+        Text(stringResource(Res.string.settings_stereo_balance, s.balance), color = LightText, fontSize = 14.sp)
         Slider(
             value = s.balance.toFloat(),
             onValueChange = { update(s.copy(balance = (it / 5).toInt() * 5)) },

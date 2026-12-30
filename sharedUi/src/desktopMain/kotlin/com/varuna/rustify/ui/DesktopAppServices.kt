@@ -86,6 +86,15 @@ class DesktopAppServices(
     override fun CanvasVideo(url: String, fitWidth: Boolean) = DesktopVideo.Canvas(url, fitWidth)
 
     @Composable
+    override fun AnimatedCoverVideo(
+        url: String,
+        isHls: Boolean,
+        playing: Boolean,
+        onFirstFrame: () -> Unit,
+        onError: () -> Unit,
+    ) = DesktopVideo.InlineArtwork(url, playing, onFirstFrame, onError)
+
+    @Composable
     override fun PlayerVideo(video: Pair<String, String?>) = DesktopVideo.Player(video.first)
 
     // The autonomous DJ is the shared controller, as on the phone.

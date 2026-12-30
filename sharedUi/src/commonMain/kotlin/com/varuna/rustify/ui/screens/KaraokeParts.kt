@@ -1,5 +1,6 @@
 package com.varuna.rustify.ui.screens
 
+import com.varuna.rustify.ui.theme.SecondaryText
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -79,12 +80,12 @@ internal fun KaraokeBar(modifier: Modifier = Modifier, onOn: () -> Unit = {}) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             KaraokeChip(onOn = onOn)
             val said = karaokeSaid(state)
-            if (on && said != null) Text(said, color = Color.LightGray, fontSize = 12.sp, lineHeight = 16.sp, modifier = Modifier.weight(1f))
+            if (on && said != null) Text(said, color = SecondaryText, fontSize = 12.sp, lineHeight = 16.sp, modifier = Modifier.weight(1f))
             if (on && state == Karaoke.State.Ready) {
                 val level = Karaoke.mix.collectAsState().value.voice
-                Text(stringResource(Res.string.karaoke_voice), color = Color.LightGray, fontSize = 13.sp)
+                Text(stringResource(Res.string.karaoke_voice), color = SecondaryText, fontSize = 13.sp)
                 Slider(level * 100f, { Karaoke.setVoice(prefs, it.toInt()) }, valueRange = 0f..100f, modifier = Modifier.weight(1f))
-                Text("${(level * 100).toInt()} %", color = Color.LightGray, fontSize = 12.sp, modifier = Modifier.width(44.dp))
+                Text("${(level * 100).toInt()} %", color = SecondaryText, fontSize = 12.sp, modifier = Modifier.width(44.dp))
             }
         }
         AnimatedVisibility(on && (state is Karaoke.State.Working || state == Karaoke.State.FetchingModel)) {

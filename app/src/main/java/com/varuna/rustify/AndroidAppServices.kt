@@ -67,6 +67,59 @@ class AndroidAppServices(context: Context) : AppServices {
     override fun systemAccent(): androidx.compose.ui.graphics.Color? =
         if (android.os.Build.VERSION.SDK_INT >= 31) androidx.compose.ui.graphics.Color(app.getColor(android.R.color.system_accent1_200)) else null
 
+    override fun systemColorTokens(dark: Boolean): com.varuna.rustify.ui.theme.design.SystemColorTokens? {
+        if (android.os.Build.VERSION.SDK_INT < 31) return null
+        return if (dark) {
+            com.varuna.rustify.ui.theme.design.SystemColorTokens(
+                primary = androidx.compose.ui.graphics.Color(app.getColor(android.R.color.system_accent1_200)),
+                secondary = androidx.compose.ui.graphics.Color(app.getColor(android.R.color.system_accent2_200)),
+                tertiary = androidx.compose.ui.graphics.Color(app.getColor(android.R.color.system_accent3_200)),
+            )
+        } else {
+            com.varuna.rustify.ui.theme.design.SystemColorTokens(
+                primary = androidx.compose.ui.graphics.Color(app.getColor(android.R.color.system_accent1_600)),
+                secondary = androidx.compose.ui.graphics.Color(app.getColor(android.R.color.system_accent2_600)),
+                tertiary = androidx.compose.ui.graphics.Color(app.getColor(android.R.color.system_accent3_600)),
+            )
+        }
+    }
+
+    override fun supportsRealtimeBlur(): Boolean = android.os.Build.VERSION.SDK_INT >= 31
+
+    private val audioManager by lazy {
+        app.getSystemService(Context.AUDIO_SERVICE) as android.media.AudioManager
+    }
+
+    override fun volumeLevel(): Float? = runCatching {
+        val max = audioManager.getStreamMaxVolume(android.media.AudioManager.STREAM_MUSIC).coerceAtLeast(1)
+        (audioManager.getStreamVolume(android.media.AudioManager.STREAM_MUSIC).toFloat() / max).coerceIn(0f, 1f)
+    }.getOrNull()
+
+    override fun setVolumeLevel(level: Float) {
+        runCatching {
+            val max = audioManager.getStreamMaxVolume(android.media.AudioManager.STREAM_MUSIC).coerceAtLeast(1)
+            val target = kotlin.math.round(level.coerceIn(0f, 1f) * max).toInt().coerceIn(0, max)
+            audioManager.setStreamVolume(android.media.AudioManager.STREAM_MUSIC, target, 0)
+        }
+    }
+
+    override fun volumeFlow(): kotlinx.coroutines.flow.Flow<Float> = kotlinx.coroutines.flow.callbackFlow {
+        val emitCurrent = {
+            volumeLevel()?.let { trySend(it) }
+            Unit
+        }
+        emitCurrent()
+        val observer = object : android.database.ContentObserver(android.os.Handler(android.os.Looper.getMainLooper())) {
+            override fun onChange(selfChange: Boolean) = emitCurrent()
+        }
+        val registered = runCatching {
+            app.contentResolver.registerContentObserver(android.provider.Settings.System.CONTENT_URI, true, observer)
+        }.isSuccess
+        awaitClose {
+            if (registered) runCatching { app.contentResolver.unregisterContentObserver(observer) }
+        }
+    }
+
     private val deviceLights by lazy { com.varuna.rustify.player.DeviceLights(app) }
     override fun lights(choice: com.varuna.rustify.ui.Lights.Choice, playing: Boolean) = deviceLights.show(choice, playing)
 
@@ -153,6 +206,80 @@ class AndroidAppServices(context: Context) : AppServices {
 
     @Composable
     override fun CanvasVideo(url: String, fitWidth: Boolean) = CanvasVideoPlayer(url, fitWidth)
+
+    @Composable
+    override fun AnimatedCoverVideo(
+        url: String,
+        isHls: Boolean,
+        playing: Boolean,
+        onFirstFrame: () -> Unit,
+        onError: () -> Unit,
+    ) = com.varuna.rustify.ui.screens.AnimatedArtworkCoverPlayer(
+        url = url,
+        isHls = isHls,
+        playing = playing,
+        onFirstFrame = onFirstFrame,
+        onError = onError,
+    )
+
+    override fun artworkConstraints(): com.varuna.rustify.animatedartwork.DeviceArtworkConstraints {
+        val cm = app.getSystemService(Context.CONNECTIVITY_SERVICE) as? android.net.ConnectivityManager
+        val pm = app.getSystemService(Context.POWER_SERVICE) as? android.os.PowerManager
+        val metered = runCatching { cm?.isActiveNetworkMetered == true }.getOrDefault(false)
+        val batterySaver = runCatching { pm?.isPowerSaveMode == true }.getOrDefault(false)
+        return com.varuna.rustify.animatedartwork.DeviceArtworkConstraints(
+            isMeteredNetwork = metered,
+            isBatterySaverOn = batterySaver,
+            supportsVideoPlayback = true,
+        )
+    }
+
+    override fun artworkConstraintsFlow(): kotlinx.coroutines.flow.Flow<com.varuna.rustify.animatedartwork.DeviceArtworkConstraints> =
+        kotlinx.coroutines.flow.callbackFlow {
+            val emit = {
+                trySend(artworkConstraints())
+                Unit
+            }
+            emit()
+            val cm = app.getSystemService(Context.CONNECTIVITY_SERVICE) as? android.net.ConnectivityManager
+            val networkCallback = object : android.net.ConnectivityManager.NetworkCallback() {
+                override fun onAvailable(network: android.net.Network) = emit()
+                override fun onLost(network: android.net.Network) = emit()
+                override fun onCapabilitiesChanged(
+                    network: android.net.Network,
+                    networkCapabilities: android.net.NetworkCapabilities,
+                ) = emit()
+            }
+            val networkRegistered = runCatching {
+                cm?.registerDefaultNetworkCallback(networkCallback)
+            }.isSuccess && cm != null
+
+            val powerReceiver = object : android.content.BroadcastReceiver() {
+                override fun onReceive(context: Context?, intent: android.content.Intent?) = emit()
+            }
+            val powerFilter = android.content.IntentFilter(android.os.PowerManager.ACTION_POWER_SAVE_MODE_CHANGED)
+            val powerRegistered = runCatching {
+                androidx.core.content.ContextCompat.registerReceiver(
+                    app,
+                    powerReceiver,
+                    powerFilter,
+                    androidx.core.content.ContextCompat.RECEIVER_NOT_EXPORTED,
+                )
+            }.isSuccess
+
+            awaitClose {
+                if (networkRegistered) runCatching { cm?.unregisterNetworkCallback(networkCallback) }
+                if (powerRegistered) runCatching { app.unregisterReceiver(powerReceiver) }
+            }
+        }
+
+    override suspend fun animatedArtworkCacheBytes(): Long = withContext(Dispatchers.IO) {
+        com.varuna.rustify.animatedartwork.AnimatedArtworkVideoCache.sizeBytes(app)
+    }
+
+    override suspend fun clearAnimatedArtworkCache() = withContext(Dispatchers.IO) {
+        com.varuna.rustify.animatedartwork.AnimatedArtworkVideoCache.clear(app)
+    }
 
     @Composable
     override fun PlayerVideo(video: Pair<String, String?>) {

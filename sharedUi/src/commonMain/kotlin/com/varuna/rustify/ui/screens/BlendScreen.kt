@@ -1,5 +1,7 @@
 package com.varuna.rustify.ui.screens
 
+import com.varuna.rustify.ui.theme.LightText
+import com.varuna.rustify.ui.theme.MutedText
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -111,10 +113,10 @@ fun BlendScreen(spotifyRepo: SpotifyRepository, onPlay: (List<FullTrack>, Int) -
         topBar = {
             TopAppBar(
                 windowInsets = WindowInsets(0, 0, 0, 0),
-                title = { Text(stringResource(Res.string.blend), color = Color.White, fontWeight = FontWeight.Bold) },
+                title = { Text(stringResource(Res.string.blend), color = LightText, fontWeight = FontWeight.Bold) },
                 navigationIcon = {
                     IconButton(onClick = { if (blend != null) blend = null else onBack() }) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(Res.string.settings_back), tint = Color.White)
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(Res.string.settings_back), tint = LightText)
                     }
                 },
                 actions = { if (busy) CircularProgressIndicator(Modifier.padding(16.dp), strokeWidth = 2.dp, color = AccentColor) },
@@ -125,8 +127,8 @@ fun BlendScreen(spotifyRepo: SpotifyRepository, onPlay: (List<FullTrack>, Int) -
         val made = blend
         if (made != null) BlendOf(made, spotifyRepo, onPlay, Modifier.padding(padding))
         else LazyColumn(Modifier.fillMaxSize().padding(padding).padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            item { Text(stringResource(Res.string.blend_desc), color = Color.Gray, fontSize = 14.sp) }
-            item { Text("1. " + stringResource(Res.string.blend_give), color = Color.White, fontWeight = FontWeight.Bold, modifier = Modifier.padding(top = 12.dp)) }
+            item { Text(stringResource(Res.string.blend_desc), color = MutedText, fontSize = 14.sp) }
+            item { Text("1. " + stringResource(Res.string.blend_give), color = LightText, fontWeight = FontWeight.Bold, modifier = Modifier.padding(top = 12.dp)) }
             item {
                 OutlinedTextField(name, { name = it.take(40) }, Modifier.fillMaxWidth(), singleLine = true, label = { Text(stringResource(Res.string.blend_name)) })
             }
@@ -136,8 +138,8 @@ fun BlendScreen(spotifyRepo: SpotifyRepository, onPlay: (List<FullTrack>, Int) -
                     OutlinedButton(onClick = { share(copy = true) }) { Text(stringResource(Res.string.blend_copy)) }
                 }
             }
-            item { Text(stringResource(Res.string.blend_what_goes), color = Color.Gray, fontSize = 12.sp) }
-            item { Text("2. " + stringResource(Res.string.blend_take), color = Color.White, fontWeight = FontWeight.Bold, modifier = Modifier.padding(top = 12.dp)) }
+            item { Text(stringResource(Res.string.blend_what_goes), color = MutedText, fontSize = 12.sp) }
+            item { Text("2. " + stringResource(Res.string.blend_take), color = LightText, fontWeight = FontWeight.Bold, modifier = Modifier.padding(top = 12.dp)) }
             item {
                 OutlinedTextField(theirs, { theirs = it }, Modifier.fillMaxWidth(), maxLines = 3, label = { Text(stringResource(Res.string.blend_paste_here)) })
             }
@@ -161,12 +163,12 @@ private fun BlendOf(blend: TasteBlend, spotifyRepo: SpotifyRepository, onPlay: (
                 Text("${blend.alike}%", color = AccentColor, fontSize = 64.sp, fontWeight = FontWeight.Black)
                 Text(
                     if (blend.name.isBlank()) stringResource(Res.string.blend_alike) else stringResource(Res.string.blend_alike_with, blend.name),
-                    color = Color.White, fontSize = 16.sp,
+                    color = LightText, fontSize = 16.sp,
                 )
                 Text(
                     if (blend.artists.isEmpty()) stringResource(Res.string.blend_no_artists)
                     else stringResource(Res.string.blend_artists, blend.artists.joinToString(", ")),
-                    color = Color.Gray, fontSize = 13.sp, textAlign = TextAlign.Center, modifier = Modifier.padding(top = 8.dp),
+                    color = MutedText, fontSize = 13.sp, textAlign = TextAlign.Center, modifier = Modifier.padding(top = 8.dp),
                 )
                 Row(Modifier.padding(top = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     Button(onClick = { onPlay(songs, 0) }) {

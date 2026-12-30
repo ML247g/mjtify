@@ -1,5 +1,8 @@
 package com.varuna.rustify.ui.screens
 
+import com.varuna.rustify.ui.theme.LightText
+import com.varuna.rustify.ui.theme.MutedText
+import com.varuna.rustify.ui.theme.SecondaryText
 import com.varuna.rustify.bridge.LocalAlbums
 import com.varuna.rustify.ui.theme.AppBackground
 import com.varuna.rustify.ui.theme.AccentColor
@@ -261,7 +264,7 @@ fun AlbumScreen(
                     Text(
                         text = stringResource(Res.string.common_something_wrong), 
                         style = MaterialTheme.typography.titleLarge, 
-                        color = Color.White
+                        color = LightText
                     )
                     Spacer(modifier = Modifier.height(8.dp))
                     Text(
@@ -298,7 +301,7 @@ fun AlbumScreen(
                         },
                         colors = ButtonDefaults.buttonColors(containerColor = spotifyGreen)
                     ) {
-                        Text(stringResource(Res.string.general_retry), color = Color.White)
+                        Text(stringResource(Res.string.general_retry), color = LightText)
                     }
                 }
             } else {
@@ -331,13 +334,13 @@ fun AlbumScreen(
                                     Box(
                                         modifier = Modifier
                                             .fillMaxSize()
-                                            .background(Color.White.copy(alpha = 0.08f)),
+                                            .background(LightText.copy(alpha = 0.08f)),
                                         contentAlignment = Alignment.Center
                                     ) {
                                         Text(
                                             text = albumName.take(1).uppercase(),
                                             style = MaterialTheme.typography.headlineLarge,
-                                            color = Color.White
+                                            color = LightText
                                         )
                                     }
                                 }
@@ -371,7 +374,7 @@ fun AlbumScreen(
                                     style = MaterialTheme.typography.headlineMedium.copy(
                                         fontWeight = FontWeight.ExtraBold
                                     ),
-                                    color = Color.White,
+                                    color = LightText,
                                     maxLines = 1,
                                     modifier = Modifier.bouncingMarquee()
                                 )
@@ -381,7 +384,7 @@ fun AlbumScreen(
                                 Text(
                                     text = descriptionText,
                                     style = MaterialTheme.typography.bodyMedium,
-                                    color = Color.LightGray,
+                                    color = SecondaryText,
                                     maxLines = 1,
                                     modifier = Modifier.bouncingMarquee()
                                 )
@@ -396,18 +399,18 @@ fun AlbumScreen(
                                         Text(
                                             text = subtitleText,
                                             style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Bold),
-                                            color = Color.White
+                                            color = LightText
                                         )
                                         Text(
                                             text = " • ",
                                             style = MaterialTheme.typography.bodySmall,
-                                            color = Color.Gray
+                                            color = MutedText
                                         )
                                     }
                                     Text(
                                         text = (albumDetails?.totalTracks ?: tracks.size).let { n -> pluralStringResource(Res.plurals.track_count, n, n) },
                                         style = MaterialTheme.typography.bodySmall,
-                                        color = Color.Gray
+                                        color = MutedText
                                     )
                                 }
                             }
@@ -480,7 +483,7 @@ fun AlbumScreen(
                                     .padding(32.dp),
                                 contentAlignment = Alignment.Center
                             ) {
-                                Text(stringResource(Res.string.common_no_tracks), color = Color.Gray)
+                                Text(stringResource(Res.string.common_no_tracks), color = MutedText)
                             }
                         }
                     } else {
@@ -498,7 +501,7 @@ fun AlbumScreen(
                             item(key = "find_no_results") {
                                 Text(
                                     stringResource(Res.string.album_find_none, findQuery),
-                                    color = Color.Gray,
+                                    color = MutedText,
                                     modifier = Modifier.padding(horizontal = 16.dp, vertical = 24.dp)
                                 )
                             }
@@ -558,7 +561,7 @@ fun AlbumScreen(
                                             Icon(
                                                 imageVector = Icons.AutoMirrored.Filled.PlaylistAdd,
                                                 contentDescription = stringResource(Res.string.track_menu_add_queue),
-                                                tint = Color.White
+                                                tint = LightText
                                             )
                                         }
                                     }
@@ -610,7 +613,7 @@ fun AlbumScreen(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 IconButton(onClick = onBackClick) {
-                    Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(Res.string.settings_back), tint = Color.White)
+                    Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(Res.string.settings_back), tint = LightText)
                 }
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     albumDetails?.takeUnless { albumId.startsWith("local_album:") }?.let { album ->
@@ -619,12 +622,12 @@ fun AlbumScreen(
                             Icon(
                                 imageVector = if (saved) Icons.Default.Favorite else Icons.Default.FavoriteBorder,
                                 contentDescription = stringResource(Res.string.cd_save_album),
-                                tint = if (saved) AccentColor else Color.White
+                                tint = if (saved) AccentColor else LightText
                             )
                         }
                     }
                     IconButton(onClick = { showEntityMenu = true }) {
-                        Icon(Icons.Default.MoreVert, contentDescription = stringResource(Res.string.cd_more_options), tint = Color.White)
+                        Icon(Icons.Default.MoreVert, contentDescription = stringResource(Res.string.cd_more_options), tint = LightText)
                     }
                 }
             }

@@ -1,6 +1,8 @@
 // sharedUi/src/commonMain/kotlin/com/varuna/rustify/ui/screens/ToolsSound.kt
 package com.varuna.rustify.ui.screens
 
+import com.varuna.rustify.ui.theme.LightText
+import com.varuna.rustify.ui.theme.MutedText
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -120,7 +122,7 @@ internal fun ColumnScope.NoiseTool(player: PlayerController) {
                 FilterChip(on, { Noise.set(services, sound.copy(beats = if (on) null else wave.beats.copy(pulsed = beats?.pulsed == true))) }, {
                     Column(Modifier.padding(vertical = 4.dp)) {
                         Text(stringResource(name))
-                        Text("${wave.range} Hz", fontSize = 11.sp, color = Color.Gray)
+                        Text("${wave.range} Hz", fontSize = 11.sp, color = MutedText)
                     }
                 })
             }
@@ -183,7 +185,7 @@ private fun ColumnScope.WorkAndRest(player: PlayerController) {
         }
         WorkTimer.now?.let {
             val left = formatMinSec(it.leftMs / 60_000, it.leftMs / 1000 % 60)
-            Text(stringResource(if (it.working) Res.string.work_left else Res.string.work_rest_left, left), color = Color.White, fontSize = 18.sp, fontWeight = FontWeight.Bold)
+            Text(stringResource(if (it.working) Res.string.work_left else Res.string.work_rest_left, left), color = LightText, fontSize = 18.sp, fontWeight = FontWeight.Bold)
             TextButton({ WorkTimer.stop() }) { Text(stringResource(Res.string.work_stop), color = AccentColor) }
         }
     }
@@ -247,7 +249,7 @@ internal fun ColumnScope.HearingTool(player: PlayerController) {
             LinearProgressIndicator({ found.size / (Hearing.HZ.size * 2f) }, Modifier.fillMaxWidth(), color = AccentColor)
             Text(
                 stringResource(if (at < Hearing.HZ.size) Res.string.hearing_left else Res.string.hearing_right) + " · ${Hearing.HZ[at % Hearing.HZ.size]} Hz",
-                Modifier.padding(vertical = 12.dp), color = Color.White, fontSize = 18.sp, fontWeight = FontWeight.Bold,
+                Modifier.padding(vertical = 12.dp), color = LightText, fontSize = 18.sp, fontWeight = FontWeight.Bold,
             )
             if (failed) Text(stringResource(Res.string.common_something_wrong), color = Color(0xFFE57373), fontSize = 12.sp)
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -271,8 +273,8 @@ internal fun ColumnScope.HearingTool(player: PlayerController) {
                 Row(Modifier.fillMaxWidth().padding(vertical = 6.dp), horizontalArrangement = Arrangement.SpaceBetween) {
                     now[ear].forEachIndexed { i, db ->
                         Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                            Text(oneDecimal(db), color = Color.White, fontSize = 13.sp)
-                            Text(Hearing.HZ[i].let { if (it >= 1_000) "${it / 1_000}k" else "$it" }, color = Color.Gray, fontSize = 11.sp)
+                            Text(oneDecimal(db), color = LightText, fontSize = 13.sp)
+                            Text(Hearing.HZ[i].let { if (it >= 1_000) "${it / 1_000}k" else "$it" }, color = MutedText, fontSize = 11.sp)
                         }
                     }
                 }
@@ -349,7 +351,7 @@ internal fun ColumnScope.AbxTool(player: PlayerController) {
     }
     if (pair != null) SettingsCard {
         if (answers.size < Abx.ROUNDS) {
-            Text(stringResource(Res.string.abx_round, answers.size + 1, Abx.ROUNDS), color = Color.White, fontSize = 18.sp, fontWeight = FontWeight.Bold)
+            Text(stringResource(Res.string.abx_round, answers.size + 1, Abx.ROUNDS), color = LightText, fontSize = 18.sp, fontWeight = FontWeight.Bold)
             Row(Modifier.padding(vertical = 10.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 OutlinedButton({ play(wholeIsA) }) { Text("A") }
                 OutlinedButton({ play(!wholeIsA) }) { Text("B") }
@@ -368,10 +370,10 @@ internal fun ColumnScope.AbxTool(player: PlayerController) {
         } else {
             val right = answers.count { it }
             val chance = Abx.byChance(right, answers.size)
-            Text(stringResource(Res.string.abx_right, right, answers.size), color = Color.White, fontSize = 18.sp, fontWeight = FontWeight.Bold)
+            Text(stringResource(Res.string.abx_right, right, answers.size), color = LightText, fontSize = 18.sp, fontWeight = FontWeight.Bold)
             Hint(stringResource(if (chance < 0.05) Res.string.abx_heard else Res.string.abx_not_heard, oneDecimal((chance * 100).toFloat())))
         }
-        TextButton({ player.endSample(); pair = null; answers.clear() }) { Text(stringResource(Res.string.abx_leave), color = Color.Gray) }
+        TextButton({ player.endSample(); pair = null; answers.clear() }) { Text(stringResource(Res.string.abx_leave), color = MutedText) }
     }
 }
 
@@ -409,16 +411,16 @@ internal fun ColumnScope.HumTool(host: ShellHost) {
     SettingsCard {
         Hint(stringResource(Res.string.hum_desc))
         Spacer(Modifier.height(8.dp))
-        if (microphone == null) Text(stringResource(Res.string.feature_not_on_platform), color = Color.Gray)
+        if (microphone == null) Text(stringResource(Res.string.feature_not_on_platform), color = MutedText)
         else Button({ listening = true }, enabled = !listening) { Text(stringResource(if (listening) Res.string.hum_listening else Res.string.hum_start)) }
         if (listening) {
-            Text(note.ifEmpty { "–" }, color = Color.White, fontSize = 34.sp, fontWeight = FontWeight.Bold)
+            Text(note.ifEmpty { "–" }, color = LightText, fontSize = 34.sp, fontWeight = FontWeight.Bold)
             LinearProgressIndicator(Modifier.fillMaxWidth(), color = AccentColor)
         }
     }
     found?.let { list ->
         SettingsCard {
-            if (list.isEmpty()) Text(stringResource(Res.string.hum_none), color = Color.Gray)
+            if (list.isEmpty()) Text(stringResource(Res.string.hum_none), color = MutedText)
             list.forEachIndexed { i, (song, hummed) ->
                 TrackRowItem(i + 1, song, null, onClick = { host.player.playSample(song, (hummed.atMs - 1_000).coerceAtLeast(0)) })
             }

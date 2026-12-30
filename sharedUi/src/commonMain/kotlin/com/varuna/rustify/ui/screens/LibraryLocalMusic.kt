@@ -1,6 +1,10 @@
 @file:OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
 package com.varuna.rustify.ui.screens
 
+import com.varuna.rustify.ui.theme.ContainerHighest
+import com.varuna.rustify.ui.theme.LightText
+import com.varuna.rustify.ui.theme.MutedText
+import com.varuna.rustify.ui.theme.SecondaryText
 import com.varuna.rustify.ui.theme.AccentColor
 import com.varuna.rustify.ui.theme.LiquidGlassColors
 import com.varuna.rustify.ui.toast
@@ -148,13 +152,13 @@ fun LibraryLocalMusic(
         if (localMusicDirs.isEmpty() && dav == null) {
             Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    Text(stringResource(Res.string.library_local_not_configured), color = Color.Gray)
+                    Text(stringResource(Res.string.library_local_not_configured), color = MutedText)
                     Spacer(modifier = Modifier.height(16.dp))
                     Button(
                         onClick = onOpenSettings,
                         colors = ButtonDefaults.buttonColors(containerColor = AccentColor)
                     ) {
-                        Text(stringResource(Res.string.library_local_configure_btn), color = Color.White)
+                        Text(stringResource(Res.string.library_local_configure_btn), color = LightText)
                     }
                 }
             }
@@ -168,7 +172,7 @@ fun LibraryLocalMusic(
             }
         } else if (filteredTracks.isEmpty()) {
             Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                Text(stringResource(Res.string.library_local_no_tracks), color = Color.Gray)
+                Text(stringResource(Res.string.library_local_no_tracks), color = MutedText)
             }
         } else when (selectedGroup) {
             "Tracks" -> {
@@ -320,7 +324,7 @@ fun LibraryLocalMusic(
                                 Spacer(Modifier.width(12.dp))
                                 Text(
                                     stringResource(Res.string.local_playlist_create),
-                                    color = Color.White, fontSize = 16.sp, fontWeight = FontWeight.Medium
+                                    color = LightText, fontSize = 16.sp, fontWeight = FontWeight.Medium
                                 )
                             }
                         }
@@ -336,7 +340,7 @@ fun LibraryLocalMusic(
                                 Spacer(Modifier.width(12.dp))
                                 Text(
                                     stringResource(Res.string.m3u_import),
-                                    color = Color.White, fontSize = 16.sp, fontWeight = FontWeight.Medium
+                                    color = LightText, fontSize = 16.sp, fontWeight = FontWeight.Medium
                                 )
                             }
                         }
@@ -447,12 +451,12 @@ fun LibraryLocalMusic(
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             if (at != root) {
-                                Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(Res.string.settings_back), tint = Color.Gray)
+                                Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(Res.string.settings_back), tint = MutedText)
                                 Spacer(Modifier.width(8.dp))
                             }
                             Text(
                                 at.removePrefix("/storage/emulated/0").ifEmpty { "/" },
-                                color = Color.Gray, fontSize = 13.sp, maxLines = 1,
+                                color = MutedText, fontSize = 13.sp, maxLines = 1,
                                 overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
                             )
                         }
@@ -468,11 +472,11 @@ fun LibraryLocalMusic(
                             Icon(Icons.Default.Folder, contentDescription = null, tint = AccentColor, modifier = Modifier.size(40.dp))
                             Spacer(Modifier.width(12.dp))
                             Column(Modifier.weight(1f)) {
-                                Text(folder.name, color = Color.White, fontSize = 16.sp, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
-                                Text(pluralStringResource(Res.plurals.track_count, folder.trackCount, folder.trackCount), color = Color.Gray, fontSize = 13.sp)
+                                Text(folder.name, color = LightText, fontSize = 16.sp, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
+                                Text(pluralStringResource(Res.plurals.track_count, folder.trackCount, folder.trackCount), color = MutedText, fontSize = 13.sp)
                             }
                             IconButton(onClick = { pendingExclude = folder }) {
-                                Icon(Icons.Default.VisibilityOff, contentDescription = stringResource(Res.string.local_folder_exclude), tint = Color.Gray)
+                                Icon(Icons.Default.VisibilityOff, contentDescription = stringResource(Res.string.local_folder_exclude), tint = MutedText)
                             }
                         }
                     }
@@ -535,7 +539,7 @@ fun LibraryLocalMusic(
                     }
                     if (favs.isEmpty()) {
                         Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                            Text(stringResource(Res.string.local_favorites_empty), color = Color.Gray)
+                            Text(stringResource(Res.string.local_favorites_empty), color = MutedText)
                         }
                     }
                     VerticalScrollbarWithTooltip(
@@ -581,14 +585,14 @@ private fun LocalPlaylistRow(
             Text(
                 text = playlist.name,
                 style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.SemiBold),
-                color = Color.White,
+                color = LightText,
                 maxLines = 1
             )
             Spacer(modifier = Modifier.height(4.dp))
             Text(
                 text = pluralStringResource(Res.plurals.track_count, playlist.trackIds.size, playlist.trackIds.size),
                 style = MaterialTheme.typography.bodyMedium,
-                color = Color.LightGray,
+                color = SecondaryText,
                 maxLines = 1
             )
         }
@@ -599,7 +603,7 @@ private fun LocalPlaylistRow(
             Icon(
                 imageVector = Icons.Default.Delete,
                 contentDescription = stringResource(Res.string.local_playlist_delete),
-                tint = Color.LightGray
+                tint = SecondaryText
             )
         }
     }
@@ -623,11 +627,11 @@ private fun LocalPlaylistCoverGrid(tracks: List<FullTrack>) {
     }
     Surface(
         modifier = Modifier.size(56.dp).clip(RoundedCornerShape(4.dp)),
-        color = Color.DarkGray
+        color = ContainerHighest
     ) {
         when (covers.size) {
             0 -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                Text("♪", color = Color.White, fontSize = 22.sp)
+                Text("♪", color = LightText, fontSize = 22.sp)
             }
             1 -> AsyncImage(
                 model = covers[0],

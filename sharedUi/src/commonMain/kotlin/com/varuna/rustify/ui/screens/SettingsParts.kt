@@ -63,6 +63,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -274,11 +275,15 @@ fun JojoTimeStop(message: String, onContinue: () -> Unit, onDismiss: () -> Unit)
 }
 
 @Composable
-fun backendFieldColors() = TextFieldDefaults.colors(
-    focusedTextColor = Color.White, unfocusedTextColor = Color.White,
-    focusedContainerColor = Color.White.copy(alpha = 0.06f), unfocusedContainerColor = Color.White.copy(alpha = 0.04f),
-    focusedLabelColor = AccentColor, focusedIndicatorColor = AccentColor
-)
+fun backendFieldColors(): androidx.compose.material3.TextFieldColors {
+    val c = com.varuna.rustify.ui.theme.design.LocalDesignTokens.current.colors
+    return TextFieldDefaults.colors(
+        focusedTextColor = c.textPrimary, unfocusedTextColor = c.textPrimary,
+        focusedContainerColor = if (c.isDark) Color.White.copy(alpha = 0.06f) else c.containerLow,
+        unfocusedContainerColor = if (c.isDark) Color.White.copy(alpha = 0.04f) else c.containerLowest,
+        focusedLabelColor = c.primary, focusedIndicatorColor = c.primary,
+    )
+}
 
 /** The name of the setting searched for, which shows itself when its category opens. */
 val LocalSettingsTarget = staticCompositionLocalOf<String?> { null }
@@ -326,15 +331,16 @@ fun SettingsCard(
 @Composable
 fun SettingsFold(title: String, open: Boolean = false, content: @Composable ColumnScope.() -> Unit) {
     val target = LocalSettingsTarget.current
+    val c = com.varuna.rustify.ui.theme.design.LocalDesignTokens.current.colors
     var shown by rememberSaveable(title) { mutableStateOf(open || target == title) }
     val turn by animateFloatAsState(if (shown) 180f else 0f)
     Column(Modifier.padding(top = 8.dp).fillMaxWidth().liquidGlass(RoundedCornerShape(22.dp), LiquidGlassStyle.CARD)) {
         Row(
-            Modifier.fillMaxWidth().clickable { shown = !shown }.padding(16.dp).settingsTarget(title),
+            Modifier.fillMaxWidth().heightIn(min = 48.dp).clickable { shown = !shown }.padding(16.dp).settingsTarget(title),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             SettingName(title, Modifier.weight(1f))
-            Icon(Icons.Default.KeyboardArrowDown, contentDescription = null, tint = Color.Gray, modifier = Modifier.rotate(turn))
+            Icon(Icons.Default.KeyboardArrowDown, contentDescription = null, tint = c.textMuted, modifier = Modifier.rotate(turn))
         }
         AnimatedVisibility(shown) { Column(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, bottom = 16.dp), content = content) }
     }
@@ -343,7 +349,7 @@ fun SettingsFold(title: String, open: Boolean = false, content: @Composable Colu
 /** A setting's name, where what sets it is not a [SettingSwitchRow]. */
 @Composable
 fun SettingName(text: String, modifier: Modifier = Modifier) {
-    Text(text, color = Color.White, fontSize = 15.sp, modifier = modifier.settingsTarget(text))
+    Text(text, color = com.varuna.rustify.ui.theme.design.LocalDesignTokens.current.colors.textPrimary, fontSize = 15.sp, modifier = modifier.settingsTarget(text))
 }
 
 /** Where there is room to read them, [Hint]s are whole. */
@@ -356,7 +362,7 @@ fun Hint(text: String, modifier: Modifier = Modifier) {
     var open by remember(text, whole) { mutableStateOf(whole) }
     var longer by remember(text) { mutableStateOf(false) }
     Text(
-        text, color = Color(0xFF9A9A9A), fontSize = 12.sp, lineHeight = 17.sp,
+        text, color = com.varuna.rustify.ui.theme.design.LocalDesignTokens.current.colors.textMuted, fontSize = 12.sp, lineHeight = 17.sp,
         maxLines = if (open) Int.MAX_VALUE else 2, overflow = TextOverflow.Ellipsis,
         onTextLayout = { if (!open) longer = it.hasVisualOverflow },
         modifier = modifier.animateContentSize().then(if (longer) Modifier.noRippleClickable { open = !open } else Modifier),
@@ -367,18 +373,19 @@ fun Hint(text: String, modifier: Modifier = Modifier) {
 @Composable
 fun <T> SettingChoice(title: String, options: List<Pair<T, String>>, chosen: T, onChoose: (T) -> Unit) {
     var open by remember { mutableStateOf(false) }
-    Row(Modifier.fillMaxWidth().clickable { open = true }.padding(vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+    val c = com.varuna.rustify.ui.theme.design.LocalDesignTokens.current.colors
+    Row(Modifier.fillMaxWidth().heightIn(min = 48.dp).clickable { open = true }.padding(vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
         SettingName(title, Modifier.weight(1f))
         Box {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(options.firstOrNull { it.first == chosen }?.second.orEmpty(), color = AccentColor, fontSize = 14.sp)
-                Icon(Icons.Default.ArrowDropDown, contentDescription = null, tint = Color.Gray)
+                Text(options.firstOrNull { it.first == chosen }?.second.orEmpty(), color = c.primary, fontSize = 14.sp)
+                Icon(Icons.Default.ArrowDropDown, contentDescription = null, tint = c.textMuted)
             }
             DropdownMenu(open, { open = false }, containerColor = LiquidGlassColors.menuContainer, border = LiquidGlassColors.menuBorder(), shape = RoundedCornerShape(18.dp)) {
                 options.forEach { (value, name) ->
                     DropdownMenuItem(
-                        text = { Text(name, color = if (value == chosen) AccentColor else Color.White) },
-                        trailingIcon = { if (value == chosen) Icon(Icons.Default.Check, contentDescription = null, tint = AccentColor) },
+                        text = { Text(name, color = if (value == chosen) c.primary else c.textPrimary) },
+                        trailingIcon = { if (value == chosen) Icon(Icons.Default.Check, contentDescription = null, tint = c.primary) },
                         onClick = { open = false; onChoose(value) },
                     )
                 }
@@ -390,21 +397,22 @@ fun <T> SettingChoice(title: String, options: List<Pair<T, String>>, chosen: T, 
 /** A row that opens something else. */
 @Composable
 fun SettingLink(title: String, icon: ImageVector? = null, detail: String = "", onClick: () -> Unit) {
+    val c = com.varuna.rustify.ui.theme.design.LocalDesignTokens.current.colors
     Row(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).clickable(onClick = onClick).padding(horizontal = 12.dp, vertical = 11.dp),
+        Modifier.fillMaxWidth().heightIn(min = 48.dp).clip(RoundedCornerShape(12.dp)).clickable(onClick = onClick).padding(horizontal = 12.dp, vertical = 11.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (icon != null) {
-            Box(Modifier.size(38.dp).clip(RoundedCornerShape(12.dp)).background(AccentColor.copy(alpha = 0.14f)), contentAlignment = Alignment.Center) {
-                Icon(icon, contentDescription = null, tint = AccentColor, modifier = Modifier.size(21.dp))
+            Box(Modifier.size(38.dp).clip(RoundedCornerShape(12.dp)).background(c.primary.copy(alpha = 0.14f)), contentAlignment = Alignment.Center) {
+                Icon(icon, contentDescription = null, tint = c.primary, modifier = Modifier.size(21.dp))
             }
             Spacer(Modifier.width(14.dp))
         }
         Column(Modifier.weight(1f)) {
-            Text(title, color = Color.White, fontSize = 15.sp, fontWeight = FontWeight.Medium)
-            if (detail.isNotEmpty()) Text(detail, color = Color(0xFF9A9A9A), fontSize = 12.sp, lineHeight = 16.sp, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            Text(title, color = c.textPrimary, fontSize = 15.sp, fontWeight = FontWeight.Medium)
+            if (detail.isNotEmpty()) Text(detail, color = c.textMuted, fontSize = 12.sp, lineHeight = 16.sp, maxLines = 2, overflow = TextOverflow.Ellipsis)
         }
-        Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null, tint = Color(0xFF6A6A6A))
+        Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null, tint = c.textMuted)
     }
 }
 
@@ -442,7 +450,7 @@ fun AdvancedLinks(
 @Composable
 fun SettingSwitchRow(title: String, desc: String, checked: Boolean, onChange: (Boolean) -> Unit) {
     Row(
-        Modifier.fillMaxWidth().toggleable(checked, role = Role.Switch, onValueChange = onChange).padding(vertical = 4.dp),
+        Modifier.fillMaxWidth().heightIn(min = 48.dp).toggleable(checked, role = Role.Switch, onValueChange = onChange).padding(vertical = 4.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(Modifier.weight(1f).padding(end = 16.dp)) {

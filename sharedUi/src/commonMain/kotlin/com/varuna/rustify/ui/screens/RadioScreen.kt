@@ -1,5 +1,7 @@
 package com.varuna.rustify.ui.screens
 
+import com.varuna.rustify.ui.theme.LightText
+import com.varuna.rustify.ui.theme.MutedText
 import com.varuna.rustify.ui.theme.AccentColor
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -96,7 +98,7 @@ fun RadioScreen(
             verticalAlignment = Alignment.CenterVertically
         ) {
             IconButton(onClick = onBackClick) {
-                Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(Res.string.settings_back), tint = Color.White)
+                Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(Res.string.settings_back), tint = LightText)
             }
             Spacer(Modifier.width(4.dp))
             Column(modifier = Modifier.weight(1f)) {
@@ -109,7 +111,7 @@ fun RadioScreen(
                 Text(
                     text = trackName,
                     style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                    color = Color.White,
+                    color = LightText,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )
@@ -123,7 +125,7 @@ fun RadioScreen(
             tracks.isEmpty() -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                 Text(
                     text = stringResource(Res.string.radio_empty),
-                    color = Color.Gray,
+                    color = MutedText,
                     modifier = Modifier.padding(24.dp)
                 )
             }
@@ -147,9 +149,9 @@ fun RadioScreen(
                         onClick = { audioPlayerService.enqueueAll(tracks) },
                         modifier = Modifier.weight(1f)
                     ) {
-                        Icon(Icons.AutoMirrored.Filled.QueueMusic, contentDescription = null, tint = Color.White)
+                        Icon(Icons.AutoMirrored.Filled.QueueMusic, contentDescription = null, tint = LightText)
                         Spacer(Modifier.width(4.dp))
-                        Text(stringResource(Res.string.track_menu_add_queue), color = Color.White)
+                        Text(stringResource(Res.string.track_menu_add_queue), color = LightText)
                     }
                 }
 

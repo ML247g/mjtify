@@ -1,6 +1,8 @@
 // sharedUi/src/commonMain/kotlin/com/varuna/rustify/ui/screens/MyServerSection.kt
 package com.varuna.rustify.ui.screens
 
+import com.varuna.rustify.ui.theme.LightText
+import com.varuna.rustify.ui.theme.MutedText
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -157,18 +159,18 @@ private fun Work(door: MyServer.Door, spotifyRepository: SpotifyRepository?, ytm
         Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
             code.drawn?.let { DrawnCode(it, stringResource(Res.string.my_server_invite)) }
             Spacer(Modifier.height(8.dp))
-            code.address?.let { Text(it, color = Color.White, fontSize = 13.sp) }
+            code.address?.let { Text(it, color = LightText, fontSize = 13.sp) }
             OnlyHere(code.address)
-            Text(code.code, color = Color.White, fontSize = 24.sp, fontWeight = FontWeight.Bold, fontFamily = FontFamily.Monospace)
+            Text(code.code, color = LightText, fontSize = 24.sp, fontWeight = FontWeight.Bold, fontFamily = FontFamily.Monospace)
         }
         Hint(stringResource(Res.string.my_server_invite_desc))
     }
     OutlinedButton({ go { pairing = MyServer.invitation(door) ?: throw IllegalStateException("401") } }, enabled = !busy) {
-        Text(stringResource(Res.string.my_server_invite), color = Color.White)
+        Text(stringResource(Res.string.my_server_invite), color = LightText)
     }
     if (far) {
         spotifyRepository?.linkableCookie()?.let { cookie ->
-            OutlinedButton({ go { given = ServerLink.give(door, cookie) } }, enabled = !busy) { Text(stringResource(Res.string.my_server_spotify), color = Color.White) }
+            OutlinedButton({ go { given = ServerLink.give(door, cookie) } }, enabled = !busy) { Text(stringResource(Res.string.my_server_spotify), color = LightText) }
             given?.let { Said(it, Res.string.server_link_wrong_token) }
         }
         TextButton({ go { MyServer.leave(prefs) } }, enabled = !busy) { Text(stringResource(Res.string.my_server_leave), color = Wrong) }
@@ -199,7 +201,7 @@ private fun Players(door: MyServer.Door) {
             Text(value, color = AccentColor, fontFamily = FontFamily.Monospace, fontSize = 13.sp)
         }
     }
-    TextButton({ ask(renew = true) }, contentPadding = PaddingValues(0.dp)) { Text(stringResource(Res.string.my_server_renew), color = Color.Gray) }
+    TextButton({ ask(renew = true) }, contentPadding = PaddingValues(0.dp)) { Text(stringResource(Res.string.my_server_renew), color = MutedText) }
 }
 
 /** Said where others are asked to come to a server that answers to its own machine alone. */

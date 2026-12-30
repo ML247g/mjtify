@@ -1,5 +1,6 @@
 package com.varuna.rustify.ui.screens
 
+import com.varuna.rustify.ui.theme.LightText
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -71,7 +72,7 @@ internal fun AlarmSettings() {
             FilterChip(selected = alarm.days and bit != 0, onClick = { set(alarm.copy(days = alarm.days xor bit)) }, label = { Text(weekdayName(day).take(3)) })
         }
     }
-    Text(stringResource(Res.string.alarm_wakes_with), color = Color.White, fontSize = 14.sp, modifier = Modifier.padding(top = 8.dp))
+    Text(stringResource(Res.string.alarm_wakes_with), color = LightText, fontSize = 14.sp, modifier = Modifier.padding(top = 8.dp))
     FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
         FilterChip(selected = alarm.station == null, onClick = { set(alarm.copy(station = null)) }, label = { Text(stringResource(Res.string.alarm_last)) })
         // The one chosen stays on offer after it is no longer followed.
@@ -81,7 +82,7 @@ internal fun AlarmSettings() {
     }
     if (services.alarmSetsVolume()) {
         var volume by remember(alarm.volume) { mutableFloatStateOf(alarm.volume.toFloat()) }
-        Text(stringResource(Res.string.alarm_volume, volume.toInt()), color = Color.White, fontSize = 14.sp, modifier = Modifier.padding(top = 8.dp))
+        Text(stringResource(Res.string.alarm_volume, volume.toInt()), color = LightText, fontSize = 14.sp, modifier = Modifier.padding(top = 8.dp))
         Slider(volume, { volume = it }, Modifier.fillMaxWidth(), valueRange = 10f..100f, onValueChangeFinished = { set(alarm.copy(volume = volume.toInt())) })
     }
 }

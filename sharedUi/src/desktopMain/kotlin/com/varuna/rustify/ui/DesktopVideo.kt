@@ -167,6 +167,51 @@ object DesktopVideo {
         }
     }
 
+    /** Inline looping artwork cropped to fill the square cover frame; stops ffmpeg immediately when paused or disposed. */
+    @Composable
+    fun InlineArtwork(
+        url: String,
+        playing: Boolean,
+        onFirstFrame: () -> Unit,
+        onError: () -> Unit,
+    ) {
+        var picture by remember(url) { mutableStateOf<ImageBitmap?>(null) }
+        var signaledFirst by remember(url) { mutableStateOf(false) }
+
+        LaunchedEffect(url, playing) {
+            if (!available()) {
+                onError()
+                return@LaunchedEffect
+            }
+            if (!playing) return@LaunchedEffect
+            val started = System.currentTimeMillis()
+            val result = runCatching {
+                var produced = false
+                decode(url, 0, loop = true) { frame, at ->
+                    delay((at - (System.currentTimeMillis() - started)).coerceAtLeast(0))
+                    picture = frame.toBitmap()
+                    produced = true
+                    if (!signaledFirst) {
+                        signaledFirst = true
+                        onFirstFrame()
+                    }
+                    true
+                }
+                produced
+            }
+            result.onFailure {
+                if (it is CancellationException) throw it
+                Log.w(TAG, "inline artwork failed", it)
+                onError()
+            }.onSuccess { produced ->
+                if (!produced) onError()
+            }
+        }
+        picture?.let {
+            Image(it, null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
+        }
+    }
+
     /**
      * The song's video, following the engine: a frame waits until the song reaches it, so pausing the song
      * holds the picture, and a jump further than [RESTART_AFTER_MS] starts the decoder again from there.

@@ -1,6 +1,10 @@
 // sharedUi/src/commonMain/kotlin/com/varuna/rustify/ui/screens/SettingsAudioSourcesSections.kt
 package com.varuna.rustify.ui.screens
 
+import com.varuna.rustify.ui.theme.LightText
+import com.varuna.rustify.ui.theme.MutedText
+import com.varuna.rustify.ui.theme.OnAccent
+import com.varuna.rustify.ui.theme.SecondaryText
 import com.varuna.rustify.ui.resources.dz_tp_no_arl
 import com.varuna.rustify.ui.resources.dz_tp_arl_expired
 import com.varuna.rustify.ui.resources.dz_tp_not_there
@@ -274,7 +278,7 @@ private fun AddonsSection(onAddonsChanged: () -> Unit) {
                 modifier = Modifier.fillMaxWidth().padding(vertical = 6.dp)
             ) {
                 Column(modifier = Modifier.weight(1f)) {
-                    Text(addon.name, color = Color.White, fontSize = 15.sp, fontWeight = FontWeight.Medium)
+                    Text(addon.name, color = LightText, fontSize = 15.sp, fontWeight = FontWeight.Medium)
                     Text(
                         "${addon.id} · ${addon.version}",
                         color = Color(0xFF888888),
@@ -378,7 +382,7 @@ private fun ReorderableBackendList(
                 Row(
                     modifier = Modifier.fillMaxWidth().height(56.dp)
                         .graphicsLayer { translationY = if (isDragging) dragOffset else 0f }
-                        .background(if (isDragging) Color.White.copy(alpha = 0.10f) else Color.Transparent)
+                        .background(if (isDragging) LightText.copy(alpha = 0.10f) else Color.Transparent)
                         .pointerInput(entry.id) {
                             detectDragGesturesAfterLongPress(
                                 onDragStart = { draggingIndex = currentIndex; dragOffset = 0f },
@@ -401,15 +405,15 @@ private fun ReorderableBackendList(
                         .padding(vertical = 6.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Icon(Icons.Default.DragHandle, contentDescription = null, tint = Color.Gray, modifier = Modifier.size(20.dp))
+                    Icon(Icons.Default.DragHandle, contentDescription = null, tint = MutedText, modifier = Modifier.size(20.dp))
                     Spacer(Modifier.width(12.dp))
                     Column(modifier = Modifier.weight(1f)) {
-                        Text(AudioSourceRegistry.nameOf(entry.id) ?: stringResource(sourceName(entry.id)), color = Color.White, fontSize = 15.sp, fontWeight = FontWeight.Medium)
+                        Text(AudioSourceRegistry.nameOf(entry.id) ?: stringResource(sourceName(entry.id)), color = LightText, fontSize = 15.sp, fontWeight = FontWeight.Medium)
                         val badges = buildList {
                             if (caps?.canStream == true) add(stringResource(Res.string.backend_stream))
                             if (caps?.canDownload == true) add(stringResource(Res.string.backend_download))
                         }
-                        if (badges.isNotEmpty()) Text(badges.joinToString(" · "), color = Color.Gray, fontSize = 12.sp)
+                        if (badges.isNotEmpty()) Text(badges.joinToString(" · "), color = MutedText, fontSize = 12.sp)
                     }
                     Switch(checked = entry.enabled, onCheckedChange = { checked ->
                         if (checked && entry.id == SubsonicAudioSource.ID) {
@@ -422,7 +426,7 @@ private fun ReorderableBackendList(
                         } else {
                             val mutable = order.toMutableList(); mutable[currentIndex] = entry.copy(enabled = checked); order = mutable; onOrderChanged(order)
                         }
-                    }, colors = SwitchDefaults.colors(checkedThumbColor = Color.White, checkedTrackColor = AccentColor))
+                    }, colors = SwitchDefaults.colors(checkedThumbColor = LightText, checkedTrackColor = AccentColor))
                 }
             }
         }
@@ -467,7 +471,7 @@ fun InvidiousBackendSection() {
             listOf("auto" to stringResource(Res.string.inv_mode_auto), "fixed" to stringResource(Res.string.inv_mode_fixed)).forEach { (code, label) ->
                 Row(Modifier.weight(1f).clickable { mode = code; inv.setMode(store, code) }, verticalAlignment = Alignment.CenterVertically) {
                     RadioButton(selected = mode == code, onClick = null, colors = RadioButtonDefaults.colors(selectedColor = green))
-                    Text(label, color = Color.White, fontSize = 12.sp)
+                    Text(label, color = LightText, fontSize = 12.sp)
                 }
             }
         }
@@ -476,7 +480,7 @@ fun InvidiousBackendSection() {
                 label = { Text(stringResource(Res.string.inv_fixed_url_label)) }, singleLine = true, modifier = Modifier.fillMaxWidth(), colors = backendFieldColors())
         } else {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(stringResource(Res.string.inv_instances), color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
+                Text(stringResource(Res.string.inv_instances), color = LightText, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
                 if (loading) CircularProgressIndicator(Modifier.size(16.dp), strokeWidth = 2.dp, color = green)
                 TextButton(onClick = { refresh(true) }) { Text(stringResource(Res.string.inv_refresh), color = green, fontSize = 12.sp) }
             }
@@ -488,8 +492,8 @@ fun InvidiousBackendSection() {
                     val healthText = if (h != null) stringResource(Res.string.inv_health_fmt, h.toInt()) else stringResource(Res.string.inv_health_unknown)
                     val anonText = if (inst.isAnon) stringResource(Res.string.inv_anon_suffix) else ""
                     Column(Modifier.weight(1f)) {
-                        Text(inst.baseUrl.removePrefix("https://"), color = Color.White, fontSize = 12.sp, maxLines = 1)
-                        Text(healthText + anonText, color = Color.Gray, fontSize = 10.sp)
+                        Text(inst.baseUrl.removePrefix("https://"), color = LightText, fontSize = 12.sp, maxLines = 1)
+                        Text(healthText + anonText, color = MutedText, fontSize = 10.sp)
                     }
                     Text(when { pings.containsKey(inst.baseUrl) && pings[inst.baseUrl] == null -> "⏳"; pings[inst.baseUrl] == true -> "✅"; pings[inst.baseUrl] == false -> "❌"; else -> "" }, fontSize = 12.sp)
                     TextButton(onClick = { scope.launch { pings = pings + (inst.baseUrl to null); val ok = InvidiousInstances.probe(env, inst); pings = pings + (inst.baseUrl to ok) } }) {
@@ -505,20 +509,20 @@ fun InvidiousBackendSection() {
         }
         customList.forEach { c ->
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                Text(c, color = Color.White, fontSize = 11.sp, modifier = Modifier.weight(1f), maxLines = 1)
+                Text(c, color = LightText, fontSize = 11.sp, modifier = Modifier.weight(1f), maxLines = 1)
                 TextButton(onClick = { inv.removeCustomInstance(store, c); customList = inv.customInstances(store) }) { Text(stringResource(Res.string.inv_remove), color = Color(0xFFCC3333), fontSize = 11.sp) }
             }
         }
         Spacer(Modifier.height(8.dp))
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
-                Text(stringResource(Res.string.inv_allow_anon), color = Color.White, fontSize = 13.sp)
+                Text(stringResource(Res.string.inv_allow_anon), color = LightText, fontSize = 13.sp)
                 Hint(stringResource(Res.string.inv_allow_anon_desc))
             }
             Switch(checked = anonOn, onCheckedChange = { anonOn = it; inv.setAllowAnonNetworks(store, it) }, colors = com.varuna.rustify.ui.theme.RustifySwitch.colors())
         }
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-            Text(stringResource(Res.string.inv_tor_route), color = Color.White, fontSize = 13.sp, modifier = Modifier.weight(1f))
+            Text(stringResource(Res.string.inv_tor_route), color = LightText, fontSize = 13.sp, modifier = Modifier.weight(1f))
             Switch(checked = torOn, onCheckedChange = { torOn = it; inv.setTorEnabled(store, it) }, colors = com.varuna.rustify.ui.theme.RustifySwitch.colors())
         }
 
@@ -538,7 +542,7 @@ fun InvidiousBackendSection() {
             }
         }, enabled = !invTpBusy) { Text(stringResource(Res.string.dz_test_playback), color = green) }
         if (invTpBusy) { Spacer(Modifier.height(6.dp)); CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp, color = green) }
-        if (invTpStatus.isNotBlank()) { Spacer(Modifier.height(6.dp)); Text(invTpStatus, color = Color.White, fontSize = 12.sp) }
+        if (invTpStatus.isNotBlank()) { Spacer(Modifier.height(6.dp)); Text(invTpStatus, color = LightText, fontSize = 12.sp) }
     }
 }
 
@@ -590,7 +594,7 @@ fun DeezerBackendSection() {
             listOf("single" to stringResource(Res.string.dz_mode_single), "source" to stringResource(Res.string.dz_mode_source)).forEach { (code, label) ->
                 Row(Modifier.weight(1f).clickable { arlMode = code; dz.setArlMode(store, code) }, verticalAlignment = Alignment.CenterVertically) {
                     RadioButton(selected = arlMode == code, onClick = null, colors = RadioButtonDefaults.colors(selectedColor = green))
-                    Text(label, color = Color.White, fontSize = 12.sp)
+                    Text(label, color = LightText, fontSize = 12.sp)
                 }
             }
         }
@@ -620,16 +624,16 @@ fun DeezerBackendSection() {
                     }
                 },
                 enabled = !busy,
-                colors = ButtonDefaults.buttonColors(containerColor = green, contentColor = Color.Black),
+                colors = ButtonDefaults.buttonColors(containerColor = green, contentColor = OnAccent),
                 modifier = Modifier.fillMaxWidth()
             ) { Text(stringResource(Res.string.dz_fetch_arls), fontWeight = FontWeight.SemiBold) }
             Hint(stringResource(Res.string.dz_source_hint))
 
             if (entries.isNotEmpty()) {
                 Spacer(Modifier.height(8.dp))
-                Text(stringResource(Res.string.dz_found_fmt, entries.size), color = Color.White, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+                Text(stringResource(Res.string.dz_found_fmt, entries.size), color = LightText, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
                 if (fetchedAt > 0L) {
-                    Text(stringResource(Res.string.dz_fetched_fmt, relativeTimeSpan(fetchedAt)), color = Color.Gray, fontSize = 10.sp)
+                    Text(stringResource(Res.string.dz_fetched_fmt, relativeTimeSpan(fetchedAt)), color = MutedText, fontSize = 10.sp)
                 }
                 // Legend: ✅ plays (premium) · ⚠️ authenticates but does not play (free account) · ❌ invalid.
                 Text(stringResource(Res.string.deezer_arl_legend), color = Color(0xFF888888), fontSize = 10.sp)
@@ -638,8 +642,8 @@ fun DeezerBackendSection() {
                     val chk = entryStatus[e.arl]
                     Row(Modifier.fillMaxWidth().padding(vertical = 3.dp), verticalAlignment = Alignment.CenterVertically) {
                         Column(Modifier.weight(1f)) {
-                            Text((e.country.ifBlank { "—" }) + "  " + mask(e.arl), color = Color.White, fontSize = 11.sp, maxLines = 1)
-                            if (e.updated.isNotBlank()) Text(stringResource(Res.string.dz_updated_fmt, e.updated), color = Color.Gray, fontSize = 9.sp)
+                            Text((e.country.ifBlank { "—" }) + "  " + mask(e.arl), color = LightText, fontSize = 11.sp, maxLines = 1)
+                            if (e.updated.isNotBlank()) Text(stringResource(Res.string.dz_updated_fmt, e.updated), color = MutedText, fontSize = 9.sp)
                             if (chk != null) Text(chk.detail, color = if (chk.canStream) green else Color(0xFFFFB74D), fontSize = 9.sp, maxLines = 1)
                         }
                         Text(
@@ -658,24 +662,24 @@ fun DeezerBackendSection() {
                         if (workingArl == e.arl) {
                             Text(stringResource(Res.string.dz_in_use), color = green, fontSize = 11.sp, modifier = Modifier.padding(start = 4.dp))
                         } else {
-                            TextButton(onClick = { dz.setWorkingArl(store, e.arl); workingArl = e.arl }) { Text(stringResource(Res.string.dz_use), color = Color.White, fontSize = 11.sp) }
+                            TextButton(onClick = { dz.setWorkingArl(store, e.arl); workingArl = e.arl }) { Text(stringResource(Res.string.dz_use), color = LightText, fontSize = 11.sp) }
                         }
                     }
                 }
             }
         }
         Spacer(Modifier.height(8.dp))
-        Text(stringResource(Res.string.dz_quality), color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+        Text(stringResource(Res.string.dz_quality), color = LightText, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
         Row(Modifier.fillMaxWidth()) {
             listOf("flac" to "FLAC", "mp3_320" to "MP3 320", "mp3_128" to "MP3 128").forEach { (code, label) ->
                 Row(Modifier.weight(1f).clickable { quality = code; dz.setQuality(store, code) }, verticalAlignment = Alignment.CenterVertically) {
                     RadioButton(selected = quality == code, onClick = null, colors = RadioButtonDefaults.colors(selectedColor = green))
-                    Text(label, color = Color.White, fontSize = 11.sp)
+                    Text(label, color = LightText, fontSize = 11.sp)
                 }
             }
         }
         if (busy) { Spacer(Modifier.height(6.dp)); CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp, color = green) }
-        if (status.isNotBlank()) { Spacer(Modifier.height(6.dp)); Text(status, color = Color.White, fontSize = 12.sp) }
+        if (status.isNotBlank()) { Spacer(Modifier.height(6.dp)); Text(status, color = LightText, fontSize = 12.sp) }
 
         // End-to-end playback tester: resolves the current track via Deezer (auth + ISRC match +
         // get_url) without requiring Deezer to be the only backend. Reports the served format
@@ -708,7 +712,7 @@ fun DeezerBackendSection() {
         }, enabled = !tpBusy) { Text(stringResource(Res.string.dz_test_playback), color = green) }
         Hint(stringResource(Res.string.dz_test_playback_hint))
         if (tpBusy) { Spacer(Modifier.height(6.dp)); CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp, color = green) }
-        if (tpStatus.isNotBlank()) { Spacer(Modifier.height(6.dp)); Text(tpStatus, color = Color.White, fontSize = 12.sp) }
+        if (tpStatus.isNotBlank()) { Spacer(Modifier.height(6.dp)); Text(tpStatus, color = LightText, fontSize = 12.sp) }
 
         Spacer(Modifier.height(6.dp))
         Text(stringResource(Res.string.dz_footer), color = Color(0xFF888888), fontSize = 11.sp)
@@ -770,7 +774,7 @@ fun SubsonicBackendSection() {
         if (status.isNotEmpty()) {
             val deniedMsg = stringResource(Res.string.settings_local_network_permission_denied)
             val isDenied = status == deniedMsg
-            Text(status, color = if (isDenied) Color(0xFFE57373) else Color.LightGray, fontSize = 12.sp)
+            Text(status, color = if (isDenied) Color(0xFFE57373) else SecondaryText, fontSize = 12.sp)
             if (isDenied) {
                 TextButton(onClick = { platform.openAppSettings() }) {
                     Text(stringResource(Res.string.settings_open_app_settings), color = AccentColor, fontSize = 12.sp)

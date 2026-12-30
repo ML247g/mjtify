@@ -1,6 +1,10 @@
 // sharedUi/src/commonMain/kotlin/com/varuna/rustify/ui/screens/ReportProblem.kt
 package com.varuna.rustify.ui.screens
 
+import com.varuna.rustify.ui.theme.LightText
+import com.varuna.rustify.ui.theme.MutedText
+import com.varuna.rustify.ui.theme.OnAccent
+import com.varuna.rustify.ui.theme.SecondaryText
 import com.varuna.rustify.ui.theme.AccentColor
 import com.varuna.rustify.ui.theme.LiquidGlassColors
 import com.varuna.rustify.ui.theme.liquidGlass
@@ -52,8 +56,8 @@ import org.jetbrains.compose.resources.stringResource
 @Composable
 fun ReportProblemButton(modifier: Modifier = Modifier) {
     var open by remember { mutableStateOf(false) }
-    Button(onClick = { open = true }, colors = ButtonDefaults.buttonColors(containerColor = Color.White.copy(alpha = 0.08f)), modifier = modifier.fillMaxWidth()) {
-        Text(stringResource(Res.string.report_problem), color = Color.White)
+    Button(onClick = { open = true }, colors = ButtonDefaults.buttonColors(containerColor = LightText.copy(alpha = 0.08f)), modifier = modifier.fillMaxWidth()) {
+        Text(stringResource(Res.string.report_problem), color = LightText)
     }
     if (open) ReportProblemDialog { open = false }
 }
@@ -67,13 +71,13 @@ fun CrashPrompt() {
     if (asking) AlertDialog(
         onDismissRequest = { asking = false; ProblemReport.forgetCrash(platform) },
         containerColor = LiquidGlassColors.dialogContainer,
-        title = { Text(stringResource(Res.string.report_crash_title), color = Color.White) },
-        text = { Text(stringResource(Res.string.report_crash_text), color = Color.LightGray) },
+        title = { Text(stringResource(Res.string.report_crash_title), color = LightText) },
+        text = { Text(stringResource(Res.string.report_crash_text), color = SecondaryText) },
         confirmButton = {
             TextButton(onClick = { asking = false; reporting = true }) { Text(stringResource(Res.string.report_problem), color = AccentColor) }
         },
         dismissButton = {
-            TextButton(onClick = { asking = false; ProblemReport.forgetCrash(platform) }) { Text(stringResource(Res.string.cancel), color = Color.LightGray) }
+            TextButton(onClick = { asking = false; ProblemReport.forgetCrash(platform) }) { Text(stringResource(Res.string.cancel), color = SecondaryText) }
         },
     )
     if (reporting) ReportProblemDialog { reporting = false; ProblemReport.forgetCrash(platform) }
@@ -95,8 +99,8 @@ fun ReportProblemDialog(onDismiss: () -> Unit) {
     val sent = stringResource(Res.string.report_sent)
     val notSent = stringResource(Res.string.report_not_sent)
     val fields = TextFieldDefaults.colors(
-        focusedTextColor = Color.White, unfocusedTextColor = Color.White,
-        focusedContainerColor = Color.White.copy(alpha = 0.08f), unfocusedContainerColor = Color.White.copy(alpha = 0.06f),
+        focusedTextColor = LightText, unfocusedTextColor = LightText,
+        focusedContainerColor = LightText.copy(alpha = 0.08f), unfocusedContainerColor = LightText.copy(alpha = 0.06f),
     )
     Dialog(onDismissRequest = onDismiss) {
         Column(
@@ -105,24 +109,24 @@ fun ReportProblemDialog(onDismiss: () -> Unit) {
                 .verticalScroll(rememberScrollState()).padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            Text(stringResource(Res.string.report_problem), color = Color.White, fontSize = 18.sp, fontWeight = FontWeight.Bold)
+            Text(stringResource(Res.string.report_problem), color = LightText, fontSize = 18.sp, fontWeight = FontWeight.Bold)
             OutlinedTextField(what, { what = it }, Modifier.fillMaxWidth(), label = { Text(stringResource(Res.string.report_what)) }, minLines = 3, maxLines = 6, colors = fields)
             if (ProblemReport.RELAY.isNotEmpty()) {
                 OutlinedTextField(contact, { contact = it }, Modifier.fillMaxWidth(), label = { Text(stringResource(Res.string.report_contact)) }, singleLine = true, colors = fields)
             }
             SettingSwitchRow(stringResource(Res.string.report_with_log), stringResource(Res.string.report_with_log_desc), withLog) { withLog = it }
-            Text(stringResource(Res.string.report_preview), color = Color.Gray, fontSize = 12.sp)
+            Text(stringResource(Res.string.report_preview), color = MutedText, fontSize = 12.sp)
             Box(
                 Modifier.fillMaxWidth().heightIn(max = 180.dp).clip(RoundedCornerShape(8.dp)).background(Color.Black)
                     .verticalScroll(rememberScrollState()).horizontalScroll(rememberScrollState()).padding(8.dp)
-            ) { Text(report, color = Color.LightGray, fontSize = 10.sp, fontFamily = FontFamily.Monospace, softWrap = false) }
+            ) { Text(report, color = SecondaryText, fontSize = 10.sp, fontFamily = FontFamily.Monospace, softWrap = false) }
             FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
-                TextButton(onClick = onDismiss) { Text(stringResource(Res.string.cancel), color = Color.LightGray) }
+                TextButton(onClick = onDismiss) { Text(stringResource(Res.string.cancel), color = SecondaryText) }
                 TextButton(onClick = { platform.openUrl(ProblemReport.issueAddress(report)) }) { Text("GitHub", color = AccentColor) }
                 TextButton(onClick = { platform.share(report) }) { Text(stringResource(Res.string.log_share), color = AccentColor) }
                 if (ProblemReport.RELAY.isNotEmpty()) Button(
                     enabled = !sending && what.isNotBlank(),
-                    colors = ButtonDefaults.buttonColors(containerColor = AccentColor, contentColor = Color.Black),
+                    colors = ButtonDefaults.buttonColors(containerColor = AccentColor, contentColor = OnAccent),
                     onClick = {
                         sending = true
                         scope.launch {

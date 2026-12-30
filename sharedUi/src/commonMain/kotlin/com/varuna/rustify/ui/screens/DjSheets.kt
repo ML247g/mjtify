@@ -1,6 +1,9 @@
 // sharedUi/src/commonMain/kotlin/com/varuna/rustify/ui/screens/DjSheets.kt
 package com.varuna.rustify.ui.screens
 
+import com.varuna.rustify.ui.theme.LightText
+import com.varuna.rustify.ui.theme.MutedText
+import com.varuna.rustify.ui.theme.SecondaryText
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -77,7 +80,7 @@ internal fun QueueShare(player: PlayerController) {
         }?.onFailure { platform.toast(Res.string.set_not_one) }
     }
     Box {
-        IconButton({ open = true }) { Icon(Icons.Default.IosShare, stringResource(Res.string.set_share), tint = Color.White) }
+        IconButton({ open = true }) { Icon(Icons.Default.IosShare, stringResource(Res.string.set_share), tint = LightText) }
         AppMenu(open, { open = false }) {
             if (songs.isNotEmpty()) AppMenuItem(stringResource(Res.string.set_save), Icons.Default.GetApp) {
                 open = false
@@ -158,10 +161,10 @@ internal fun MashupSheet(track: FullTrack, player: PlayerController, onDismiss: 
             other = null
         }
     }
-    ModalBottomSheet(onDismissRequest = onDismiss, containerColor = LiquidGlassColors.sheetContainer, contentColor = Color.White) {
+    ModalBottomSheet(onDismissRequest = onDismiss, containerColor = LiquidGlassColors.sheetContainer, contentColor = LightText) {
         Column(Modifier.fillMaxWidth().padding(vertical = 8.dp)) {
             Text(stringResource(if (voiceOfThis) Res.string.mashup_voice_of else Res.string.mashup_music_of, track.name), Modifier.padding(horizontal = 16.dp), fontSize = 20.sp, fontWeight = FontWeight.Bold, maxLines = 2)
-            Text(stringResource(if (voiceOfThis) Res.string.mashup_pick_music else Res.string.mashup_pick_voice), Modifier.padding(horizontal = 16.dp, vertical = 4.dp), color = Color.Gray, fontSize = 13.sp)
+            Text(stringResource(if (voiceOfThis) Res.string.mashup_pick_music else Res.string.mashup_pick_voice), Modifier.padding(horizontal = 16.dp, vertical = 4.dp), color = MutedText, fontSize = 13.sp)
             TextButton({ voiceOfThis = !voiceOfThis }, Modifier.padding(horizontal = 4.dp), enabled = other == null) { Text(stringResource(Res.string.mashup_swap), color = AccentColor) }
             val said = when (val now = making) {
                 null -> null
@@ -169,14 +172,14 @@ internal fun MashupSheet(track: FullTrack, player: PlayerController, onDismiss: 
                 is Making.Mixing -> stringResource(Res.string.mashup_mixing)
                 is Making.Failed -> stringResource(if ("tempo" in now.why) Res.string.mashup_tempos else if ("beat" in now.why || "bars" in now.why) Res.string.practise_no_beat else Res.string.common_something_wrong)
             }
-            said?.let { Text(it, Modifier.padding(horizontal = 16.dp, vertical = 4.dp), color = Color.LightGray, fontSize = 13.sp) }
+            said?.let { Text(it, Modifier.padding(horizontal = 16.dp, vertical = 4.dp), color = SecondaryText, fontSize = 13.sp) }
             val part = when (val now = making) {
                 is Making.Apart -> (now.state as? Karaoke.State.Working)?.part
                 is Making.Mixing -> now.part
                 else -> null
             }
             if (part != null) LinearProgressIndicator({ part }, Modifier.fillMaxWidth().padding(16.dp), color = AccentColor)
-            if (songs.isEmpty()) Text(stringResource(Res.string.mashup_queue), Modifier.padding(16.dp), color = Color.Gray)
+            if (songs.isEmpty()) Text(stringResource(Res.string.mashup_queue), Modifier.padding(16.dp), color = MutedText)
             if (other == null) LazyColumn(Modifier.fillMaxHeight(0.6f)) {
                 itemsIndexed(songs) { i, song -> TrackRowItem(i + 1, song, fallbackCoverUrl = null, onClick = { other = song }) }
             }

@@ -1,5 +1,6 @@
 package com.varuna.rustify.ui.screens
 
+import com.varuna.rustify.ui.theme.LightText
 import com.varuna.rustify.ui.theme.AccentColor
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -88,7 +89,7 @@ fun SpotifyKeepUpSection(repo: SpotifyRepository) {
 private fun KeepUpSwitch(label: String, checked: Boolean, bold: Boolean = false, onChange: (Boolean) -> Unit) {
     Row(modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
         Text(
-            label, color = Color.White, fontSize = if (bold) 15.sp else 14.sp,
+            label, color = LightText, fontSize = if (bold) 15.sp else 14.sp,
             fontWeight = if (bold) FontWeight.Bold else FontWeight.Normal,
             modifier = Modifier.weight(1f)
         )

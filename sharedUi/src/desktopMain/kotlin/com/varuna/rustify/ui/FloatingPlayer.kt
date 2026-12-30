@@ -124,7 +124,7 @@ object FloatingPlayer {
                 Column(Modifier.weight(1f).padding(start = 10.dp)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Column(Modifier.weight(1f)) {
-                            Line(track?.name ?: "Rustify", Color.White, FontWeight.Bold)
+                            Line(track?.name ?: com.varuna.rustify.ui.theme.BrandIdentity.APP_NAME, Color.White, FontWeight.Bold)
                             Line(track?.artists.orEmpty().joinToString(", ") { it.name }, Color.LightGray)
                         }
                         Key(Icons.Default.SkipPrevious, stringResource(Res.string.widget_previous), track != null) { player.skipToPrevious() }

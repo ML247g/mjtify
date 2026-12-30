@@ -76,6 +76,7 @@ fun OnboardingScreen(
     onDone: () -> Unit,
 ) {
     val ytm = YtmAccountSession
+    val colors = com.varuna.rustify.ui.theme.design.LocalDesignTokens.current.colors
     Box(Modifier.fillMaxSize()) {
         LiquidAmbientBackdrop(coverUrl = null)
         Box(Modifier.fillMaxSize().systemBarsPadding(), contentAlignment = Alignment.Center) {
@@ -84,10 +85,10 @@ fun OnboardingScreen(
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
             Text(
-                stringResource(Res.string.onboarding_title), color = Color.White,
+                stringResource(Res.string.onboarding_title), color = colors.textPrimary,
                 style = MaterialTheme.typography.headlineMedium.copy(fontWeight = FontWeight.Bold),
             )
-            Text(stringResource(Res.string.onboarding_subtitle), color = Color.LightGray, fontSize = 14.sp)
+            Text(stringResource(Res.string.onboarding_subtitle), color = colors.textSecondary, fontSize = 14.sp)
             Service(
                 stringResource(Res.string.provider_spotify), stringResource(Res.string.onboarding_spotify_desc),
                 connectedAs = if (spotifyConnected) stringResource(Res.string.onboarding_connected) else null,
@@ -104,14 +105,14 @@ fun OnboardingScreen(
                 Button(
                     onClick = onDone,
                     shape = liquidShape(14.dp),
-                    colors = ButtonDefaults.buttonColors(containerColor = AccentColor),
+                    colors = ButtonDefaults.buttonColors(containerColor = colors.primary, contentColor = colors.onPrimary),
                     modifier = Modifier.fillMaxWidth()
                 ) {
-                    Text(stringResource(Res.string.onboarding_continue), color = Color.Black, fontWeight = FontWeight.Bold)
+                    Text(stringResource(Res.string.onboarding_continue), fontWeight = FontWeight.Bold)
                 }
             } else {
                 TextButton(onClick = onDone, modifier = Modifier.fillMaxWidth()) {
-                    Text(stringResource(Res.string.onboarding_skip), color = AccentColor)
+                    Text(stringResource(Res.string.onboarding_skip), color = colors.primary)
                 }
             }
         }
@@ -122,24 +123,25 @@ fun OnboardingScreen(
 /** A service and its account: what connecting brings, or whose it is once connected. */
 @Composable
 private fun Service(name: String, brings: String, connectedAs: String?, busy: Boolean, problem: String?, onConnect: () -> Unit) {
+    val colors = com.varuna.rustify.ui.theme.design.LocalDesignTokens.current.colors
     Column(Modifier.fillMaxWidth().liquidCard(radius = 20.dp).padding(20.dp)) {
-        Text(name, color = Color.White, style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold))
+        Text(name, color = colors.textPrimary, style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold))
         Spacer(Modifier.height(6.dp))
-        Text(brings, color = Color.LightGray, fontSize = 13.sp)
-        if (!problem.isNullOrBlank()) Text(problem, color = Color(0xFFFFB74D), fontSize = 12.sp, modifier = Modifier.padding(top = 6.dp))
+        Text(brings, color = colors.textSecondary, fontSize = 13.sp)
+        if (!problem.isNullOrBlank()) Text(problem, color = colors.warning, fontSize = 12.sp, modifier = Modifier.padding(top = 6.dp))
         Spacer(Modifier.height(14.dp))
         if (connectedAs != null) {
-            Text(connectedAs, color = AccentColor, fontSize = 14.sp, fontWeight = FontWeight.Bold)
+            Text(connectedAs, color = colors.primary, fontSize = 14.sp, fontWeight = FontWeight.Bold)
         } else {
             Button(
                 onClick = onConnect,
                 enabled = !busy,
                 shape = liquidShape(14.dp),
-                colors = ButtonDefaults.buttonColors(containerColor = AccentColor)
+                colors = ButtonDefaults.buttonColors(containerColor = colors.primary, contentColor = colors.onPrimary)
             ) {
                 Text(
                     stringResource(if (busy) Res.string.ytm_account_checking else Res.string.onboarding_start_login),
-                    color = Color.Black, fontWeight = FontWeight.Bold,
+                    fontWeight = FontWeight.Bold,
                 )
             }
         }

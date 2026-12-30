@@ -1,45 +1,176 @@
-// The track screen's two video surfaces, Android's side of AppServices.CanvasVideo and PlayerVideo:
-// ExoPlayer on a SurfaceView, which only Android has (the desktop's are docs serie-4.x/27 §video).
+// The track screen's video surfaces, Android's side of AppServices.AnimatedCoverVideo,
+// CanvasVideo and PlayerVideo: ExoPlayer with isolated caching and lifecycle-safe decoder release.
 package com.varuna.rustify.ui.screens
 
+import android.view.SurfaceView
+import android.view.TextureView
+import androidx.annotation.OptIn
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.viewinterop.AndroidView
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.media3.common.C
+import androidx.media3.common.MediaItem
+import androidx.media3.common.PlaybackException
+import androidx.media3.common.Player
+import androidx.media3.common.VideoSize
+import androidx.media3.common.util.UnstableApi
+import androidx.media3.exoplayer.ExoPlayer
+import androidx.media3.exoplayer.hls.HlsMediaSource
+import androidx.media3.exoplayer.source.MediaSource
+import androidx.media3.exoplayer.source.ProgressiveMediaSource
+import com.varuna.rustify.animatedartwork.AnimatedArtworkVideoCache
 import com.varuna.rustify.player.AudioPlayerService
 import com.varuna.rustify.player.shownState
 
+@OptIn(UnstableApi::class)
+private fun buildArtworkMediaSource(
+    context: android.content.Context,
+    url: String,
+    isHls: Boolean,
+): MediaSource {
+    val factory = AnimatedArtworkVideoCache.dataSourceFactory(context)
+    val item = MediaItem.fromUri(url)
+    return if (isHls) {
+        HlsMediaSource.Factory(factory).createMediaSource(item)
+    } else {
+        ProgressiveMediaSource.Factory(factory).createMediaSource(item)
+    }
+}
+
 /**
- * Renders a looping, muted mp4 canvas in an independent ExoPlayer + SurfaceView.
- * The player is fully owned by this composable and released on dispose.
+ * Renders an inline animated album cover (Apple Music HLS `.m3u8` or Spotify Canvas `.mp4`)
+ * inside a [TextureView] so it clips cleanly to rounded corners, scrolls smoothly inside
+ * `verticalScroll`, and crossfades over the static cover art without layout jumps.
+ *
+ * Explicitly stops decoding and releases the surface on `ON_STOP` and fully releases the
+ * [ExoPlayer] instance on dispose.
+ */
+@OptIn(UnstableApi::class)
+@Composable
+fun AnimatedArtworkCoverPlayer(
+    url: String,
+    isHls: Boolean,
+    playing: Boolean,
+    onFirstFrame: () -> Unit,
+    onError: () -> Unit,
+) {
+    val context = LocalContext.current
+    val lifecycleOwner = LocalLifecycleOwner.current
+    val latestPlaying by rememberUpdatedState(playing)
+    val latestOnFirstFrame by rememberUpdatedState(onFirstFrame)
+    val latestOnError by rememberUpdatedState(onError)
+    var textureViewRef by remember(url) { mutableStateOf<TextureView?>(null) }
+
+    val exoPlayer = remember(url, isHls) {
+        ExoPlayer.Builder(context).build().apply {
+            repeatMode = Player.REPEAT_MODE_ONE
+            volume = 0f
+            videoScalingMode = C.VIDEO_SCALING_MODE_SCALE_TO_FIT_WITH_CROPPING
+            setMediaSource(buildArtworkMediaSource(context, url, isHls))
+            playWhenReady = latestPlaying
+            addListener(object : Player.Listener {
+                override fun onRenderedFirstFrame() {
+                    latestOnFirstFrame()
+                }
+
+                override fun onPlayerError(error: PlaybackException) {
+                    latestOnError()
+                }
+            })
+            prepare()
+        }
+    }
+
+    LaunchedEffect(playing) {
+        if (lifecycleOwner.lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)) {
+            exoPlayer.playWhenReady = playing
+        }
+    }
+
+    DisposableEffect(lifecycleOwner, exoPlayer) {
+        val observer = LifecycleEventObserver { _, event ->
+            when (event) {
+                Lifecycle.Event.ON_STOP -> {
+                    exoPlayer.playWhenReady = false
+                    exoPlayer.stop()
+                    exoPlayer.clearVideoSurface()
+                }
+                Lifecycle.Event.ON_START -> {
+                    textureViewRef?.let { exoPlayer.setVideoTextureView(it) }
+                    if (exoPlayer.playbackState == Player.STATE_IDLE) {
+                        exoPlayer.prepare()
+                    }
+                    exoPlayer.playWhenReady = latestPlaying
+                }
+                else -> Unit
+            }
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose {
+            lifecycleOwner.lifecycle.removeObserver(observer)
+            exoPlayer.clearVideoSurface()
+            exoPlayer.release()
+        }
+    }
+
+    AndroidView(
+        modifier = Modifier.fillMaxSize(),
+        factory = { ctx ->
+            TextureView(ctx).also { tv ->
+                textureViewRef = tv
+                exoPlayer.setVideoTextureView(tv)
+            }
+        },
+        update = { tv ->
+            if (textureViewRef !== tv) {
+                textureViewRef = tv
+                exoPlayer.setVideoTextureView(tv)
+            }
+        },
+    )
+}
+
+/**
+ * Renders a looping, muted Canvas/editorial video in an independent ExoPlayer + SurfaceView.
+ * Uses [AnimatedArtworkVideoCache] and explicitly supports HLS (`.m3u8`) as well as MP4.
+ * Stops decoding on `ON_STOP` and releases the player on dispose.
  *
  * [fitWidth] = true (default): scale to the screen width preserving aspect ratio (may leave bars
  * top/bottom, but never stretches). false: fill the whole screen (can stretch).
  */
-@androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
+@OptIn(UnstableApi::class)
 @Composable
 fun CanvasVideoPlayer(url: String, fitWidth: Boolean = true) {
     val context = LocalContext.current
+    val lifecycleOwner = LocalLifecycleOwner.current
     var ratio by remember(url) { mutableStateOf<Float?>(null) }
+    var surfaceViewRef by remember(url) { mutableStateOf<SurfaceView?>(null) }
+    val isHls = remember(url) { url.substringBefore('?').substringBefore('#').endsWith(".m3u8", ignoreCase = true) }
 
-    val exoPlayer = remember(url) {
-        androidx.media3.exoplayer.ExoPlayer.Builder(context).build().apply {
-            setMediaItem(androidx.media3.common.MediaItem.fromUri(url))
-            repeatMode = androidx.media3.common.Player.REPEAT_MODE_ONE
+    val exoPlayer = remember(url, isHls) {
+        ExoPlayer.Builder(context).build().apply {
+            setMediaSource(buildArtworkMediaSource(context, url, isHls))
+            repeatMode = Player.REPEAT_MODE_ONE
             volume = 0f
             playWhenReady = true
-            addListener(object : androidx.media3.common.Player.Listener {
-                override fun onVideoSizeChanged(videoSize: androidx.media3.common.VideoSize) {
+            addListener(object : Player.Listener {
+                override fun onVideoSizeChanged(videoSize: VideoSize) {
                     if (videoSize.width > 0 && videoSize.height > 0) {
                         ratio = videoSize.width.toFloat() / videoSize.height.toFloat()
                     }
@@ -49,8 +180,28 @@ fun CanvasVideoPlayer(url: String, fitWidth: Boolean = true) {
         }
     }
 
-    DisposableEffect(url) {
+    DisposableEffect(lifecycleOwner, exoPlayer) {
+        val observer = LifecycleEventObserver { _, event ->
+            when (event) {
+                Lifecycle.Event.ON_STOP -> {
+                    exoPlayer.playWhenReady = false
+                    exoPlayer.stop()
+                    exoPlayer.clearVideoSurface()
+                }
+                Lifecycle.Event.ON_START -> {
+                    surfaceViewRef?.let { exoPlayer.setVideoSurfaceView(it) }
+                    if (exoPlayer.playbackState == Player.STATE_IDLE) {
+                        exoPlayer.prepare()
+                    }
+                    exoPlayer.playWhenReady = true
+                }
+                else -> Unit
+            }
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
         onDispose {
+            lifecycleOwner.lifecycle.removeObserver(observer)
+            exoPlayer.clearVideoSurface()
             exoPlayer.release()
         }
     }
@@ -59,10 +210,11 @@ fun CanvasVideoPlayer(url: String, fitWidth: Boolean = true) {
         AndroidView(
             modifier = mod,
             factory = { ctx ->
-                android.view.SurfaceView(ctx).also {
-                    exoPlayer.setVideoSurfaceView(it)
+                SurfaceView(ctx).also { sv ->
+                    surfaceViewRef = sv
+                    exoPlayer.setVideoSurfaceView(sv)
                 }
-            }
+            },
         )
     }
 
@@ -87,23 +239,23 @@ fun YouTubeVideoPlayer(videoUrlPair: Pair<String, String?>, audioPlayerService: 
 
     DisposableEffect(videoUrlPair) {
         audioPlayerService.switchToVideoStream(videoUrlPair.first, videoUrlPair.second)
-        onDispose { 
+        onDispose {
             audioPlayerService.switchToAudioStream()
             // clear the surface view when leaving so the player doesn't hold onto a stale surface
             AudioPlayerService.exoPlayerInstance?.clearVideoSurface()
         }
     }
-    
+
     Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
         AndroidView(
             modifier = Modifier
                 .fillMaxWidth()
                 .then(if (videoRatio != null) Modifier.aspectRatio(videoRatio) else Modifier),
-            factory = { ctx -> 
-                android.view.SurfaceView(ctx).also { 
+            factory = { ctx ->
+                SurfaceView(ctx).also {
                     AudioPlayerService.exoPlayerInstance?.setVideoSurfaceView(it)
-                } 
-            }
+                }
+            },
         )
     }
 }

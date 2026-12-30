@@ -1,5 +1,8 @@
 package com.varuna.rustify.ui.screens
 
+import com.varuna.rustify.ui.theme.LightText
+import com.varuna.rustify.ui.theme.MutedText
+import com.varuna.rustify.ui.theme.OnAccent
 import com.varuna.rustify.ui.theme.AccentColor
 import com.varuna.rustify.ui.theme.LiquidGlassColors
 import androidx.compose.foundation.background
@@ -145,10 +148,10 @@ fun MatchEditorScreen(
         topBar = {
             TopAppBar(
                 windowInsets = androidx.compose.foundation.layout.WindowInsets(0, 0, 0, 0),
-                title = { Text(stringResource(Res.string.match_editor_title), color = Color.White, fontWeight = FontWeight.Bold) },
+                title = { Text(stringResource(Res.string.match_editor_title), color = LightText, fontWeight = FontWeight.Bold) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = null, tint = Color.White)
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = null, tint = LightText)
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent)
@@ -163,7 +166,7 @@ fun MatchEditorScreen(
                 Spacer(Modifier.height(8.dp))
                 Button(
                     onClick = { showAdd = true },
-                    colors = ButtonDefaults.buttonColors(containerColor = green, contentColor = Color.Black),
+                    colors = ButtonDefaults.buttonColors(containerColor = green, contentColor = OnAccent),
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     Icon(Icons.Default.Add, contentDescription = null, modifier = Modifier.size(18.dp))
@@ -178,8 +181,8 @@ fun MatchEditorScreen(
                     label = { Text(stringResource(Res.string.match_editor_search_hint)) },
                     singleLine = true,
                     colors = TextFieldDefaults.colors(
-                        focusedTextColor = Color.White, unfocusedTextColor = Color.White,
-                        focusedContainerColor = Color.White.copy(alpha = 0.08f), unfocusedContainerColor = Color.White.copy(alpha = 0.06f),
+                        focusedTextColor = LightText, unfocusedTextColor = LightText,
+                        focusedContainerColor = LightText.copy(alpha = 0.08f), unfocusedContainerColor = LightText.copy(alpha = 0.06f),
                         focusedLabelColor = green, focusedIndicatorColor = green
                     )
                 )
@@ -194,7 +197,7 @@ fun MatchEditorScreen(
                     }
                 }
                 Spacer(Modifier.height(8.dp))
-                Text("${filtered.size} / ${mappings.size} matches", color = Color.Gray, fontSize = 12.sp)
+                Text("${filtered.size} / ${mappings.size} matches", color = MutedText, fontSize = 12.sp)
                 Spacer(Modifier.height(4.dp))
             }
 
@@ -213,14 +216,14 @@ fun MatchEditorScreen(
                     AsyncImage(
                         model = ft?.album?.images?.firstOrNull()?.url,
                         contentDescription = null,
-                        modifier = Modifier.size(46.dp).background(Color.White.copy(alpha = 0.08f), RoundedCornerShape(6.dp))
+                        modifier = Modifier.size(46.dp).background(LightText.copy(alpha = 0.08f), RoundedCornerShape(6.dp))
                     )
                     Spacer(Modifier.width(10.dp))
                     Column(Modifier.weight(1f)) {
-                        Text(ft?.name ?: tid, color = Color.White, fontSize = 14.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        Text(ft?.name ?: tid, color = LightText, fontSize = 14.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
                         Text(
                             ft?.artists?.joinToString(", ") { it.name } ?: "…",
-                            color = Color.Gray, fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis
+                            color = MutedText, fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis
                         )
                         Text(
                             "YT: $ytId · " + stringResource(if (isUser) Res.string.match_chosen else Res.string.match_auto),
@@ -263,7 +266,7 @@ fun MatchEditorScreen(
                             durationMs = 0, isrc = "", artists = emptyList(), album = null
                         )
                     }) {
-                        Icon(Icons.Default.Edit, contentDescription = stringResource(Res.string.match_edit), tint = Color.White)
+                        Icon(Icons.Default.Edit, contentDescription = stringResource(Res.string.match_edit), tint = LightText)
                     }
                     // Delete.
                     IconButton(onClick = { editorScope.launch { MatchStore.remove(platform.filesDir, audioPlayerService, tid); mappings = MatchStore.readAll(platform.filesDir).toList() } }) {
@@ -277,7 +280,7 @@ fun MatchEditorScreen(
                     Text(
                         if (mappings.isEmpty()) stringResource(Res.string.match_none_saved)
                         else stringResource(Res.string.match_none_found),
-                        color = Color.Gray, fontSize = 13.sp, modifier = Modifier.padding(vertical = 24.dp)
+                        color = MutedText, fontSize = 13.sp, modifier = Modifier.padding(vertical = 24.dp)
                     )
                 }
             }
@@ -336,7 +339,7 @@ private fun SongPickerDialog(
     AlertDialog(
         onDismissRequest = onDismiss,
         containerColor = LiquidGlassColors.dialogContainer,
-        title = { Text(stringResource(Res.string.match_editor_find_song), color = Color.White) },
+        title = { Text(stringResource(Res.string.match_editor_find_song), color = LightText) },
         text = {
             Column(Modifier.fillMaxWidth().heightIn(max = 420.dp)) {
                 OutlinedTextField(
@@ -348,7 +351,7 @@ private fun SongPickerDialog(
                 )
                 Button(
                     onClick = { search() },
-                    colors = ButtonDefaults.buttonColors(containerColor = green, contentColor = Color.Black),
+                    colors = ButtonDefaults.buttonColors(containerColor = green, contentColor = OnAccent),
                     modifier = Modifier.padding(top = 8.dp).align(Alignment.End)
                 ) { Text(stringResource(Res.string.common_search)) }
                 Spacer(Modifier.height(8.dp))
@@ -361,16 +364,16 @@ private fun SongPickerDialog(
                             AsyncImage(
                                 model = t.album?.images?.firstOrNull()?.url,
                                 contentDescription = null,
-                                modifier = Modifier.size(42.dp).background(Color.White.copy(alpha = 0.08f), RoundedCornerShape(6.dp))
+                                modifier = Modifier.size(42.dp).background(LightText.copy(alpha = 0.08f), RoundedCornerShape(6.dp))
                             )
                             Spacer(Modifier.width(10.dp))
                             Column(Modifier.weight(1f)) {
-                                Text(t.name, color = Color.White, fontSize = 14.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                                Text(t.artists.joinToString(", ") { it.name }, color = Color.Gray, fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                Text(t.name, color = LightText, fontSize = 14.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                Text(t.artists.joinToString(", ") { it.name }, color = MutedText, fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
                             }
                         }
                     }
-                    if (searching) item { Text(stringResource(Res.string.common_searching), color = Color.Gray, modifier = Modifier.padding(8.dp)) }
+                    if (searching) item { Text(stringResource(Res.string.common_searching), color = MutedText, modifier = Modifier.padding(8.dp)) }
                 }
             }
         },

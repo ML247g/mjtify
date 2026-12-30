@@ -1,6 +1,9 @@
 // sharedUi/src/commonMain/kotlin/com/varuna/rustify/ui/screens/RepeatedSongs.kt
 package com.varuna.rustify.ui.screens
 
+import com.varuna.rustify.ui.theme.LightText
+import com.varuna.rustify.ui.theme.MutedText
+import com.varuna.rustify.ui.theme.SecondaryText
 import com.varuna.rustify.ui.theme.AccentColor
 import com.varuna.rustify.ui.theme.LiquidGlassColors
 import androidx.compose.foundation.layout.Column
@@ -62,19 +65,19 @@ fun RepeatedSongsDialog(load: suspend () -> List<FullTrack>, onRemove: (List<Str
     AlertDialog(
         onDismissRequest = onDismiss,
         containerColor = LiquidGlassColors.dialogContainer,
-        title = { Text(stringResource(Res.string.repeated_title), color = Color.White) },
+        title = { Text(stringResource(Res.string.repeated_title), color = LightText) },
         text = {
             val found = groups
             when {
-                failed != null -> Text(failed!!, color = Color.Gray)
+                failed != null -> Text(failed!!, color = MutedText)
                 found == null -> CircularProgressIndicator(color = AccentColor)
-                found.isEmpty() -> Text(stringResource(Res.string.repeated_none), color = Color.LightGray)
+                found.isEmpty() -> Text(stringResource(Res.string.repeated_none), color = SecondaryText)
                 else -> LazyColumn(Modifier.heightIn(max = 420.dp)) {
                     items(found) { group ->
                         val out = removable(group)
                         Column(Modifier.fillMaxWidth().padding(vertical = 6.dp)) {
-                            Text("${group.first().name} (×${group.size})", color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
-                            Text(group.first().artists.joinToString(", ") { it.name } + about(group.first()), color = Color.Gray, fontSize = 12.sp)
+                            Text("${group.first().name} (×${group.size})", color = LightText, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+                            Text(group.first().artists.joinToString(", ") { it.name } + about(group.first()), color = MutedText, fontSize = 12.sp)
                             if (out.isEmpty()) Text(stringResource(Res.string.repeated_same), color = Color(0xFFFFB74D), fontSize = 12.sp)
                             out.forEach { song ->
                                 Row(verticalAlignment = Alignment.CenterVertically) {
@@ -82,7 +85,7 @@ fun RepeatedSongsDialog(load: suspend () -> List<FullTrack>, onRemove: (List<Str
                                         song.id in ticked, { on -> ticked = if (on) ticked + song.id!! else ticked - song.id!! },
                                         colors = CheckboxDefaults.colors(checkedColor = AccentColor),
                                     )
-                                    Text(song.name + about(song), color = Color.LightGray, fontSize = 13.sp)
+                                    Text(song.name + about(song), color = SecondaryText, fontSize = 13.sp)
                                 }
                             }
                         }
@@ -95,7 +98,7 @@ fun RepeatedSongsDialog(load: suspend () -> List<FullTrack>, onRemove: (List<Str
                 Text(stringResource(Res.string.repeated_remove, ticked.size), color = Color(0xFFE57373))
             }
         },
-        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(Res.string.cancel), color = Color.LightGray) } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(Res.string.cancel), color = SecondaryText) } },
     )
 }
 

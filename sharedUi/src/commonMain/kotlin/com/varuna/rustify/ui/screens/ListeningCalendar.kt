@@ -1,6 +1,8 @@
 // sharedUi/src/commonMain/kotlin/com/varuna/rustify/ui/screens/ListeningCalendar.kt
 package com.varuna.rustify.ui.screens
 
+import com.varuna.rustify.ui.theme.LightText
+import com.varuna.rustify.ui.theme.SecondaryText
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.horizontalScroll
@@ -43,7 +45,7 @@ import org.jetbrains.compose.resources.stringResource
 import kotlin.time.Instant
 
 // One hue on a dark ground: the darkest is a little, the brightest a lot.
-private val STEPS = listOf(Color.White.copy(alpha = 0.10f), Color(0xFF0E4429), Color(0xFF006D32), Color(0xFF1A9A48), Color(0xFF39D353))
+private val STEPS = listOf(LightText.copy(alpha = 0.10f), Color(0xFF0E4429), Color(0xFF006D32), Color(0xFF1A9A48), Color(0xFF39D353))
 
 /** How much a day shines, 0 (nothing) to 4, against the days with music: [sorted] is theirs. */
 internal fun step(minutes: Long, sorted: List<Long>): Int {
@@ -85,13 +87,13 @@ fun ListeningCalendar(days: ListeningDays) {
                 minutes.forEachIndexed { i, m ->
                     val corner = Offset((i + before) / 7 * cellPx, (i + before) % 7 * cellPx)
                     drawRoundRect(STEPS[step(m, heard).coerceAtMost(4)], corner, side, round)
-                    if (i == picked) drawRoundRect(Color.White, corner, side, round, style = Stroke(cellPx * 0.1f))
+                    if (i == picked) drawRoundRect(LightText, corner, side, round, style = Stroke(cellPx * 0.1f))
                 }
             }
             val day = Instant.fromEpochMilliseconds((first + picked) * 86_400_000).toString().take(10)
             val listened = minutes.getOrElse(picked) { 0 }
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                Text("$day · ${formatListened(listened * 60_000)}", color = Color.LightGray, fontSize = 12.sp, modifier = Modifier.weight(1f))
+                Text("$day · ${formatListened(listened * 60_000)}", color = SecondaryText, fontSize = 12.sp, modifier = Modifier.weight(1f))
                 if (listened > 0) TextButton(onClick = { Overlays.day = first + picked }) {
                     Text(stringResource(Res.string.day_open), color = AccentColor, fontSize = 12.sp)
                 }

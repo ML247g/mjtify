@@ -1,6 +1,8 @@
 @file:OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
 package com.varuna.rustify.ui.screens
 
+import com.varuna.rustify.ui.theme.LightText
+import com.varuna.rustify.ui.theme.MutedText
 import com.varuna.rustify.ui.theme.AppBackground
 import com.varuna.rustify.ui.theme.AccentColor
 import com.varuna.rustify.ui.toast
@@ -263,7 +265,7 @@ fun LibraryTracks(
                     Box(modifier = Modifier.fillMaxWidth().height(240.dp)) {
                         Text(
                             text = stringResource(Res.string.library_no_liked),
-                            color = Color.Gray,
+                            color = MutedText,
                             modifier = Modifier.align(Alignment.Center)
                         )
                     }
@@ -368,7 +370,7 @@ fun LibraryTracks(
                                         Icon(
                                             imageVector = Icons.AutoMirrored.Filled.PlaylistAdd,
                                             contentDescription = stringResource(Res.string.track_menu_add_queue),
-                                            tint = Color.White
+                                            tint = LightText
                                         )
                                     }
                                 }
@@ -482,7 +484,7 @@ fun <T> LibraryContentList(
                         onClick = onRetry,
                         colors = ButtonDefaults.buttonColors(containerColor = AccentColor)
                     ) {
-                        Text(stringResource(Res.string.general_retry), color = Color.White)
+                        Text(stringResource(Res.string.general_retry), color = LightText)
                     }
                 }
             } else if (filteredItems != null) {
@@ -493,7 +495,7 @@ fun <T> LibraryContentList(
                     if (filteredItems.isEmpty()) {
                         item {
                             Box(modifier = Modifier.fillMaxWidth().height(200.dp), contentAlignment = Alignment.Center) {
-                                Text(text = emptyMessage, color = Color.Gray)
+                                Text(text = emptyMessage, color = MutedText)
                             }
                         }
                     } else {

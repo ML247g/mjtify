@@ -1,6 +1,7 @@
 // sharedUi/src/commonMain/kotlin/com/varuna/rustify/ui/components/Choice.kt
 package com.varuna.rustify.ui.components
 
+import com.varuna.rustify.ui.theme.LightText
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Row
@@ -29,7 +30,7 @@ fun Choice(options: List<String>, chosen: Int, modifier: Modifier = Modifier, on
             val on = i == chosen
             val back by animateColorAsState(if (on) AccentColor else Color.Transparent)
             Text(
-                name, color = if (on) Color.Black else Color.White, fontSize = 14.sp, maxLines = 1,
+                name, color = if (on) Color.Black else LightText, fontSize = 14.sp, maxLines = 1,
                 fontWeight = if (on) FontWeight.Bold else FontWeight.Normal,
                 modifier = Modifier.clip(CircleShape).background(back).selectable(on, role = Role.Tab) { onChoose(i) }.padding(horizontal = 18.dp, vertical = 9.dp),
             )

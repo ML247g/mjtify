@@ -3,6 +3,9 @@
 
 package com.varuna.rustify.ui.screens
 
+import com.varuna.rustify.ui.theme.ContainerHighest
+import com.varuna.rustify.ui.theme.LightText
+import com.varuna.rustify.ui.theme.MutedText
 import com.varuna.rustify.ui.theme.AccentColor
 import android.annotation.SuppressLint
 import android.content.Context
@@ -69,11 +72,11 @@ internal fun AndroidAutoPreviewSection(context: Context) {
     SettingsCard {
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f).padding(end = 16.dp)) {
-                Text(stringResource(R.string.settings_auto_preview), color = Color.White, fontSize = 14.sp)
+                Text(stringResource(R.string.settings_auto_preview), color = LightText, fontSize = 14.sp)
                 Hint(stringResource(R.string.settings_auto_preview_hint))
             }
             Switch(checked = enabled, onCheckedChange = { enabled = it; prefs.edit { putBoolean("debug_auto_preview", it) } },
-                colors = SwitchDefaults.colors(checkedThumbColor = Color.White, checkedTrackColor = AccentColor))
+                colors = SwitchDefaults.colors(checkedThumbColor = LightText, checkedTrackColor = AccentColor))
         }
         if (enabled) {
             Spacer(Modifier.height(12.dp))
@@ -103,7 +106,7 @@ internal fun AndroidAutoPreviewSection(context: Context) {
                 ) {
                     // Cover art (as it would appear in the car); falls back to a ▸/♪ icon.
                     Box(
-                        modifier = Modifier.size(40.dp).clip(RoundedCornerShape(6.dp)).background(Color(0xFF2A2A2A)),
+                        modifier = Modifier.size(40.dp).clip(RoundedCornerShape(6.dp)).background(ContainerHighest),
                         contentAlignment = Alignment.Center
                     ) {
                         if (!art.isNullOrBlank()) {
@@ -112,15 +115,15 @@ internal fun AndroidAutoPreviewSection(context: Context) {
                                 modifier = Modifier.fillMaxSize(), contentScale = ContentScale.Crop
                             )
                         } else {
-                            Text(if (node.browsable) "▸" else "♪", color = Color.Gray, fontSize = 16.sp)
+                            Text(if (node.browsable) "▸" else "♪", color = MutedText, fontSize = 16.sp)
                         }
                     }
                     Spacer(Modifier.width(12.dp))
                     Column(Modifier.weight(1f)) {
-                        Text(node.title, color = Color.White, fontSize = 14.sp, maxLines = 1)
-                        if (node.subtitle.isNotBlank()) Text(node.subtitle, color = Color.Gray, fontSize = 12.sp, maxLines = 1)
+                        Text(node.title, color = LightText, fontSize = 14.sp, maxLines = 1)
+                        if (node.subtitle.isNotBlank()) Text(node.subtitle, color = MutedText, fontSize = 12.sp, maxLines = 1)
                     }
-                    if (node.browsable) Text("›", color = Color.Gray, fontSize = 18.sp)
+                    if (node.browsable) Text("›", color = MutedText, fontSize = 18.sp)
                 }
             }
         }
@@ -141,7 +144,7 @@ internal fun TravelMapSection(context: Context) {
     SettingsCard {
         Text(
             stringResource(R.string.travel_maptiler_key),
-            color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.SemiBold
+            color = LightText, fontSize = 14.sp, fontWeight = FontWeight.SemiBold
         )
         Spacer(Modifier.height(4.dp))
         Hint(stringResource(R.string.travel_maptiler_key_desc))
@@ -156,7 +159,7 @@ internal fun TravelMapSection(context: Context) {
             placeholder = { Text("abcDEF123456", color = Color(0xFF555555), fontSize = 13.sp) },
             modifier = Modifier.fillMaxWidth(),
             colors = TextFieldDefaults.colors(
-                focusedTextColor = Color.White, unfocusedTextColor = Color.White,
+                focusedTextColor = LightText, unfocusedTextColor = LightText,
                 focusedContainerColor = Color(0xFF2C2C2E), unfocusedContainerColor = Color(0xFF2C2C2E),
                 focusedIndicatorColor = green, focusedLabelColor = green, cursorColor = green
             )
@@ -168,7 +171,7 @@ internal fun TravelMapSection(context: Context) {
     SettingsCard {
         Text(
             stringResource(R.string.travel_google_key),
-            color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.SemiBold
+            color = LightText, fontSize = 14.sp, fontWeight = FontWeight.SemiBold
         )
         Spacer(Modifier.height(4.dp))
         Hint(stringResource(R.string.travel_google_key_desc))
@@ -188,7 +191,7 @@ internal fun TravelMapSection(context: Context) {
             placeholder = { Text("AIzaSy...", color = Color(0xFF555555), fontSize = 13.sp) },
             modifier = Modifier.fillMaxWidth(),
             colors = TextFieldDefaults.colors(
-                focusedTextColor = Color.White, unfocusedTextColor = Color.White,
+                focusedTextColor = LightText, unfocusedTextColor = LightText,
                 focusedContainerColor = Color(0xFF2C2C2E), unfocusedContainerColor = Color(0xFF2C2C2E),
                 focusedIndicatorColor = green, focusedLabelColor = green, cursorColor = green
             )

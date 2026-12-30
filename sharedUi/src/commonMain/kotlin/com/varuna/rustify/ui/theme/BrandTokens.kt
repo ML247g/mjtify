@@ -17,29 +17,29 @@ object BrandIdentity {
 }
 
 /**
- * Base colour palette sampled from the official mjtify logo (`#1D1A25` obsidian canvas and
- * pastel lavender equalizer-bar monogram ramp `#76679E`..`#E4DAFD`).
+ * Base colour palette sampled from the official mjtify crystal logo (`#000000` obsidian backdrop
+ * and faceted amethyst/lavender prism ramp `#11062E` → `#3B1F96` → `#7958EB` → `#CFC4FA` → `#E7E1FD`).
  */
 object BrandPalette {
-    // Obsidian surfaces
-    val ObsidianDeep = Color(0xFF0E0C16)
-    val ObsidianCanvas = Color(0xFF1D1A25)
-    val ObsidianSurface = Color(0xFF1A1726)
-    val ObsidianSurfaceVariant = Color(0xFF28243A)
-    val ObsidianContainerLow = Color(0xFF151220)
-    val ObsidianContainerHigh = Color(0xFF1E1A2E)
-    val ObsidianContainerHighest = Color(0xFF2A2540)
+    // Obsidian surfaces calibrated to the faceted crystal logo
+    val ObsidianDeep = Color(0xFF0A0812)
+    val ObsidianCanvas = Color(0xFF120D1F)
+    val ObsidianSurface = Color(0xFF171226)
+    val ObsidianSurfaceVariant = Color(0xFF241D3B)
+    val ObsidianContainerLow = Color(0xFF120E1E)
+    val ObsidianContainerHigh = Color(0xFF1D1730)
+    val ObsidianContainerHighest = Color(0xFF2A2146)
 
-    // Lavender monogram ramp
-    val LavenderShadow = Color(0xFF76679E)
-    /** Deep lavender tuned for WCAG >= 4.5:1 contrast on light surfaces (Phase 3 Material You). */
-    val LavenderDeep = Color(0xFF5D4C8A)
-    val LavenderRich = Color(0xFFB69EF6)
-    val LavenderCore = Color(0xFFC3ACFA)
-    val LavenderBright = Color(0xFFC9B3FC)
-    val LavenderSheen = Color(0xFFDCCFFA)
-    val LavenderGlow = Color(0xFFE4DAFD)
-    val OnLavender = Color(0xFF12101B)
+    // Amethyst / lavender crystal ramp
+    val LavenderShadow = Color(0xFF3B1F96)
+    /** Deep amethyst tuned for WCAG >= 4.5:1 contrast on light surfaces. */
+    val LavenderDeep = Color(0xFF5636C7)
+    val LavenderRich = Color(0xFF7958EB)
+    val LavenderCore = Color(0xFFC3B5FC)
+    val LavenderBright = Color(0xFFCFC4FA)
+    val LavenderSheen = Color(0xFFDCD3FD)
+    val LavenderGlow = Color(0xFFE7E1FD)
+    val OnLavender = Color(0xFF120B24)
 
     // Text and outlines
     val TextPrimary = Color(0xFFFFFFFF)

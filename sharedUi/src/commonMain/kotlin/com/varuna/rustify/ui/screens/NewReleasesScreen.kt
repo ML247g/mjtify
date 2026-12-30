@@ -1,5 +1,7 @@
 package com.varuna.rustify.ui.screens
 
+import com.varuna.rustify.ui.theme.LightText
+import com.varuna.rustify.ui.theme.MutedText
 import com.varuna.rustify.ui.theme.AccentColor
 import com.varuna.rustify.ui.theme.LocalFloatingBottomInset
 import com.varuna.rustify.ui.theme.liquidCard
@@ -132,13 +134,13 @@ fun NewReleasesScreen(
             verticalAlignment = Alignment.CenterVertically
         ) {
             IconButton(onClick = onBackClick) {
-                Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(Res.string.settings_back), tint = Color.White)
+                Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(Res.string.settings_back), tint = LightText)
             }
             Spacer(Modifier.width(4.dp))
             Text(
                 text = stringResource(Res.string.new_releases_title),
                 style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
-                color = Color.White
+                color = LightText
             )
         }
 
@@ -155,7 +157,7 @@ fun NewReleasesScreen(
                         failure != null -> failure!!
                         else -> stringResource(Res.string.new_releases_empty)
                     },
-                    color = Color.Gray,
+                    color = MutedText,
                     textAlign = androidx.compose.ui.text.style.TextAlign.Center
                 )
             }
@@ -230,7 +232,7 @@ private fun AlbumCard(name: String, artists: String, image: String?, modifier: M
         Spacer(Modifier.height(6.dp))
         Text(
             text = name,
-            color = Color.White,
+            color = LightText,
             fontWeight = FontWeight.SemiBold,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
@@ -238,7 +240,7 @@ private fun AlbumCard(name: String, artists: String, image: String?, modifier: M
         )
         Text(
             text = artists,
-            color = Color.Gray,
+            color = MutedText,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
             style = MaterialTheme.typography.bodySmall

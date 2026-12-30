@@ -61,10 +61,9 @@ class EnginePlayerController(
     /** Asks the system which output that is; [output] follows. */
     private val refreshOutput: suspend () -> Unit = {},
 ) : PlayerController {
-    /** Off, shuffle, repeat one: the phone's single button cycles through them in that order. */
-    private enum class Mode { OFF, SHUFFLE, REPEAT }
-
-    private val mode = MutableStateFlow(Mode.OFF)
+    /** Independent shuffle and repeat-one flags; [cyclePlaybackMode] keeps the OFF -> SHUFFLE -> REPEAT -> OFF cycle. */
+    private val shuffleOn = MutableStateFlow(false)
+    private val repeatOn = MutableStateFlow(false)
 
     private data class CastUiOverride(
         val isPlaying: Boolean = false,
@@ -79,10 +78,10 @@ class EnginePlayerController(
     private val _castOverride = MutableStateFlow<CastUiOverride?>(null)
 
     override val state: StateFlow<AudioPlayerState> =
-        combine(player.ui, mode, _castOverride) { ui, m, cast -> ui.toState(m, cast) }
-            .stateIn(scope, SharingStarted.Eagerly, player.ui.value.toState(mode.value, null))
+        combine(player.ui, shuffleOn, repeatOn, _castOverride) { ui, shuf, rep, cast -> ui.toState(shuf, rep, cast) }
+            .stateIn(scope, SharingStarted.Eagerly, player.ui.value.toState(shuffleOn.value, repeatOn.value, null))
 
-    private fun PlayerUi.toState(m: Mode, cast: CastUiOverride?) = AudioPlayerState(
+    private fun PlayerUi.toState(shuf: Boolean, rep: Boolean, cast: CastUiOverride?) = AudioPlayerState(
         currentTrack = cast?.currentTrack ?: current,
         isPlaying = cast?.isPlaying ?: playing,
         isBuffering = cast?.isBuffering ?: loading,
@@ -90,8 +89,8 @@ class EnginePlayerController(
         errorMessage = cast?.errorMessage ?: error.orEmpty(),
         queue = queue,
         originalQueue = beforeShuffle ?: queue,
-        isShuffle = m == Mode.SHUFFLE,
-        isRepeat = m == Mode.REPEAT,
+        isShuffle = shuf,
+        isRepeat = rep,
         positionMs = cast?.positionMs ?: positionMs,
         durationMs = (cast?.currentTrack ?: current)?.durationMs?.toLong() ?: durationMs ?: 0L,
     )
@@ -119,8 +118,8 @@ class EnginePlayerController(
         player.playAll(tracks, initialIndex, startPositionMs)
         // Choosing a song from a list plays that list in its order, as on the phone: the opposite
         // of asking for a random one. Only [shufflePlay] keeps it.
-        if (mode.value == Mode.SHUFFLE) {
-            if (keepShuffle) shuffleRest() else mode.value = Mode.OFF
+        if (shuffleOn.value) {
+            if (keepShuffle) shuffleRest() else shuffleOn.value = false
         }
     }
 
@@ -130,10 +129,13 @@ class EnginePlayerController(
         queueContext = context
         context?.let { RecentContexts.touch(platform.prefs(), it.id) }
         forgetShuffle()
-        if (mode.value == Mode.REPEAT) player.setRepeat("off")
+        if (repeatOn.value) {
+            player.setRepeat("off")
+            repeatOn.value = false
+        }
         player.playAll(inShuffledOrder(tracks, current = null), 0)
         beforeShuffle = tracks
-        mode.value = Mode.SHUFFLE
+        shuffleOn.value = true
     }
 
     // An audition of one recording, as the phone's (AudioPlayerService.playPreview): that video, out
@@ -291,25 +293,47 @@ class EnginePlayerController(
         player.editQueue(listOf(current) + rest, 0)
     }
 
+    private fun restoreQueueOrder() {
+        val ui = player.ui.value
+        val original = beforeShuffle
+        val at = original?.indexOfFirst { it === ui.current } ?: -1
+        if (original != null && at >= 0) player.editQueue(original, at)
+        forgetShuffle()
+    }
+
+    override fun toggleShuffle() {
+        if (!shuffleOn.value) {
+            shuffleRest()
+            shuffleOn.value = true
+        } else {
+            restoreQueueOrder()
+            shuffleOn.value = false
+        }
+    }
+
+    override fun toggleRepeat() {
+        val next = !repeatOn.value
+        player.setRepeat(if (next) "one" else "off")
+        repeatOn.value = next
+    }
+
     override fun cyclePlaybackMode() {
-        when (mode.value) {
-            Mode.OFF -> {
+        when {
+            !shuffleOn.value && !repeatOn.value -> {
                 shuffleRest()
-                mode.value = Mode.SHUFFLE
+                shuffleOn.value = true
+                repeatOn.value = false
             }
-            Mode.SHUFFLE -> {
-                // Back to the order it had, at the song playing, unless the queue changed since.
-                val ui = player.ui.value
-                val original = beforeShuffle
-                val at = original?.indexOfFirst { it === ui.current } ?: -1
-                if (original != null && at >= 0) player.editQueue(original, at)
-                forgetShuffle()
+            shuffleOn.value && !repeatOn.value -> {
+                restoreQueueOrder()
                 player.setRepeat("one")
-                mode.value = Mode.REPEAT
+                shuffleOn.value = false
+                repeatOn.value = true
             }
-            Mode.REPEAT -> {
+            else -> {
                 player.setRepeat("off")
-                mode.value = Mode.OFF
+                shuffleOn.value = false
+                repeatOn.value = false
             }
         }
     }
@@ -391,9 +415,12 @@ class EnginePlayerController(
         if (playOrder == null) {
             forgetShuffle()
         } else {
-            if (mode.value == Mode.REPEAT) player.setRepeat("off")
+            if (repeatOn.value) {
+                player.setRepeat("off")
+                repeatOn.value = false
+            }
             beforeShuffle = tracks
-            mode.value = Mode.SHUFFLE
+            shuffleOn.value = true
         }
     }
 

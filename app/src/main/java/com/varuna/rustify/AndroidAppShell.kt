@@ -67,10 +67,13 @@ class AndroidAppShell(context: Context) : AppShell {
     @Composable
     override fun SystemBars(landscape: Boolean) {
         val view = LocalView.current
-        DisposableEffect(landscape) {
+        val isDark = com.varuna.rustify.ui.theme.design.LocalDesignTokens.current.isDark
+        DisposableEffect(landscape, isDark) {
             val window = (view.context as? ComponentActivity)?.window
             val insetsController = window?.let { WindowCompat.getInsetsController(it, view) }
             if (insetsController != null) {
+                insetsController.isAppearanceLightStatusBars = !isDark
+                insetsController.isAppearanceLightNavigationBars = !isDark
                 if (landscape) {
                     insetsController.hide(WindowInsetsCompat.Type.systemBars())
                     insetsController.systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE

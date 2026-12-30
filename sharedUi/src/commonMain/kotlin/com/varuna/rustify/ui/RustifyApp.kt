@@ -1,7 +1,9 @@
 package com.varuna.rustify.ui
 
+import com.varuna.rustify.ui.theme.LightText
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.foundation.layout.displayCutoutPadding
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.ui.graphics.graphicsLayer
@@ -474,7 +476,9 @@ fun RustifyApp(
         currentScreen is Screen.NewReleases ||
         currentScreen is Screen.Metrics
 
-    val allowHazeSource = Look.liquidGlass &&
+    val designTokens = com.varuna.rustify.ui.theme.design.LocalDesignTokens.current
+    val navColors = designTokens.colors
+    val allowHazeSource = designTokens.surfaces.useBlur &&
         !isTravelScreen &&
         currentScreen !is Screen.TravelWithDestination &&
         currentScreen !is Screen.WebPlayer &&
@@ -492,7 +496,9 @@ fun RustifyApp(
             else -> floatingBottomDp
         }
         val contentModifier = if (isLandscape) {
-            modifier.fillMaxSize().padding(bottom = contentBottomPadding)
+            modifier.fillMaxSize()
+                .then(if (isTravelScreen) Modifier else Modifier.displayCutoutPadding())
+                .padding(bottom = contentBottomPadding)
         } else {
             modifier.fillMaxSize()
                 .then(if (isTravelScreen) Modifier else Modifier.statusBarsPadding())
@@ -1208,11 +1214,11 @@ fun RustifyApp(
                         icon = { Icon(Icons.Default.Home, contentDescription = stringResource(Res.string.nav_home)) },
                         label = { Text(stringResource(Res.string.nav_home)) },
                         colors = NavigationRailItemDefaults.colors(
-                            selectedIconColor = AccentColor,
-                            selectedTextColor = AccentColor,
-                            unselectedIconColor = Color.White.copy(alpha = 0.72f),
-                            unselectedTextColor = Color.White.copy(alpha = 0.72f),
-                            indicatorColor = AccentColor.copy(alpha = 0.22f)
+                            selectedIconColor = navColors.primary,
+                            selectedTextColor = navColors.primary,
+                            unselectedIconColor = navColors.textSecondary,
+                            unselectedTextColor = navColors.textSecondary,
+                            indicatorColor = navColors.secondaryContainer,
                         )
                     )
                     Spacer(modifier = Modifier.height(12.dp))
@@ -1227,11 +1233,11 @@ fun RustifyApp(
                         icon = { Icon(Icons.Default.Search, contentDescription = stringResource(Res.string.nav_search)) },
                         label = { Text(stringResource(Res.string.nav_search)) },
                         colors = NavigationRailItemDefaults.colors(
-                            selectedIconColor = AccentColor,
-                            selectedTextColor = AccentColor,
-                            unselectedIconColor = Color.White.copy(alpha = 0.72f),
-                            unselectedTextColor = Color.White.copy(alpha = 0.72f),
-                            indicatorColor = AccentColor.copy(alpha = 0.22f)
+                            selectedIconColor = navColors.primary,
+                            selectedTextColor = navColors.primary,
+                            unselectedIconColor = navColors.textSecondary,
+                            unselectedTextColor = navColors.textSecondary,
+                            indicatorColor = navColors.secondaryContainer,
                         )
                     )
                     Spacer(modifier = Modifier.height(12.dp))
@@ -1246,11 +1252,11 @@ fun RustifyApp(
                         icon = { Icon(Icons.Default.LibraryMusic, contentDescription = stringResource(Res.string.nav_library)) },
                         label = { Text(stringResource(Res.string.nav_library)) },
                         colors = NavigationRailItemDefaults.colors(
-                            selectedIconColor = AccentColor,
-                            selectedTextColor = AccentColor,
-                            unselectedIconColor = Color.White.copy(alpha = 0.72f),
-                            unselectedTextColor = Color.White.copy(alpha = 0.72f),
-                            indicatorColor = AccentColor.copy(alpha = 0.22f)
+                            selectedIconColor = navColors.primary,
+                            selectedTextColor = navColors.primary,
+                            unselectedIconColor = navColors.textSecondary,
+                            unselectedTextColor = navColors.textSecondary,
+                            indicatorColor = navColors.secondaryContainer,
                         )
                     )
                     Spacer(modifier = Modifier.weight(1f))
@@ -1258,7 +1264,7 @@ fun RustifyApp(
             }
         }
 
-        // Layer 2: Floating glass chrome (MiniPlayer + Dock + notices) refracting Layer 1 in real time.
+        // Layer 2: Floating chrome (MiniPlayer + Dock + notices) refracting Layer 1 when enabled.
         if (!isTravelScreen) {
             Column(
                 modifier = Modifier
@@ -1266,7 +1272,7 @@ fun RustifyApp(
                     .fillMaxWidth()
                     .onSizeChanged { floatingBottomPx = it.height }
                     .then(if (tabs) Modifier else Modifier.navigationBarsPadding())
-                    .then(if (Look.liquidGlass) Modifier.hazeGlassContainer(mergeDistance = 12.dp) else Modifier)
+                    .then(if (designTokens.surfaces.useGlassRefraction) Modifier.hazeGlassContainer(mergeDistance = 12.dp) else Modifier)
             ) {
                 OfflineBanner(platform)
                 com.varuna.rustify.ui.screens.PlayingElsewhereNotice()
@@ -1330,7 +1336,7 @@ fun RustifyApp(
                                             androidx.compose.material3.BadgedBox(
                                                 badge = {
                                                     androidx.compose.material3.Badge(containerColor = Color.Red) {
-                                                        Text(activeDownloads.toString(), color = Color.White)
+                                                        Text(activeDownloads.toString(), color = LightText)
                                                     }
                                                 }
                                             ) {
@@ -1342,11 +1348,11 @@ fun RustifyApp(
                                     },
                                     label = { Text(stringResource(Res.string.nav_home)) },
                                     colors = NavigationBarItemDefaults.colors(
-                                        selectedIconColor = AccentColor,
-                                        selectedTextColor = AccentColor,
-                                        unselectedIconColor = Color.White.copy(alpha = 0.72f),
-                                        unselectedTextColor = Color.White.copy(alpha = 0.72f),
-                                        indicatorColor = AccentColor.copy(alpha = 0.22f)
+                                        selectedIconColor = navColors.primary,
+                                        selectedTextColor = navColors.primary,
+                                        unselectedIconColor = navColors.textSecondary,
+                                        unselectedTextColor = navColors.textSecondary,
+                                        indicatorColor = navColors.secondaryContainer,
                                     )
                                 )
                                 NavigationBarItem(
@@ -1375,11 +1381,11 @@ fun RustifyApp(
                                     },
                                     label = { Text(stringResource(Res.string.nav_search)) },
                                     colors = NavigationBarItemDefaults.colors(
-                                        selectedIconColor = AccentColor,
-                                        selectedTextColor = AccentColor,
-                                        unselectedIconColor = Color.White.copy(alpha = 0.72f),
-                                        unselectedTextColor = Color.White.copy(alpha = 0.72f),
-                                        indicatorColor = AccentColor.copy(alpha = 0.22f)
+                                        selectedIconColor = navColors.primary,
+                                        selectedTextColor = navColors.primary,
+                                        unselectedIconColor = navColors.textSecondary,
+                                        unselectedTextColor = navColors.textSecondary,
+                                        indicatorColor = navColors.secondaryContainer,
                                     )
                                 )
                                 NavigationBarItem(
@@ -1393,11 +1399,11 @@ fun RustifyApp(
                                     icon = { Icon(Icons.Default.LibraryMusic, contentDescription = stringResource(Res.string.nav_library)) },
                                     label = { Text(stringResource(Res.string.nav_library)) },
                                     colors = NavigationBarItemDefaults.colors(
-                                        selectedIconColor = AccentColor,
-                                        selectedTextColor = AccentColor,
-                                        unselectedIconColor = Color.White.copy(alpha = 0.72f),
-                                        unselectedTextColor = Color.White.copy(alpha = 0.72f),
-                                        indicatorColor = AccentColor.copy(alpha = 0.22f)
+                                        selectedIconColor = navColors.primary,
+                                        selectedTextColor = navColors.primary,
+                                        unselectedIconColor = navColors.textSecondary,
+                                        unselectedTextColor = navColors.textSecondary,
+                                        indicatorColor = navColors.secondaryContainer,
                                     )
                                 )
                             }
@@ -1430,9 +1436,10 @@ private fun OfflineBanner(platform: AppPlatform) {
         }
     }
     if (!offline) return
+    val colors = com.varuna.rustify.ui.theme.design.LocalDesignTokens.current.colors
     Text(
         stringResource(Res.string.offline_banner),
-        color = Color.White,
+        color = colors.textPrimary,
         fontSize = 12.sp,
         textAlign = androidx.compose.ui.text.style.TextAlign.Center,
         modifier = Modifier
@@ -1451,6 +1458,7 @@ private fun OfflineBanner(platform: AppPlatform) {
 private fun ResumedNotice(audioPlayerService: com.varuna.rustify.player.PlayerController) {
     val resumed by audioPlayerService.resumedAt.collectAsState()
     val at = resumed ?: return
+    val colors = com.varuna.rustify.ui.theme.design.LocalDesignTokens.current.colors
     LaunchedEffect(at) {
         kotlinx.coroutines.delay(8_000)
         audioPlayerService.dismissResumed()
@@ -1465,12 +1473,12 @@ private fun ResumedNotice(audioPlayerService: com.varuna.rustify.player.PlayerCo
     ) {
         Text(
             stringResource(Res.string.resumed_at, formatPlace(at.second)),
-            color = Color.White,
+            color = colors.textPrimary,
             fontSize = 13.sp,
             modifier = Modifier.weight(1f)
         )
         androidx.compose.material3.TextButton(onClick = { audioPlayerService.startOver() }) {
-            Text(stringResource(Res.string.start_over), color = AccentColor)
+            Text(stringResource(Res.string.start_over), color = colors.primary)
         }
     }
 }

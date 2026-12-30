@@ -1,5 +1,8 @@
 package com.varuna.rustify.ui.screens
 
+import com.varuna.rustify.ui.theme.LightText
+import com.varuna.rustify.ui.theme.MutedText
+import com.varuna.rustify.ui.theme.SecondaryText
 import androidx.compose.material.icons.filled.TableChart
 import com.varuna.rustify.ui.theme.AppBackground
 import com.varuna.rustify.ui.theme.AccentColor
@@ -255,7 +258,7 @@ fun PlaylistScreen(
                     Text(
                         text = stringResource(Res.string.common_something_wrong), 
                         style = MaterialTheme.typography.titleLarge, 
-                        color = Color.White
+                        color = LightText
                     )
                     Spacer(modifier = Modifier.height(8.dp))
                     Text(
@@ -285,7 +288,7 @@ fun PlaylistScreen(
                         },
                         colors = ButtonDefaults.buttonColors(containerColor = spotifyGreen)
                     ) {
-                        Text(stringResource(Res.string.general_retry), color = Color.White)
+                        Text(stringResource(Res.string.general_retry), color = LightText)
                     }
                 }
             } else {
@@ -357,13 +360,13 @@ fun PlaylistScreen(
                                         Box(
                                             modifier = Modifier
                                                 .fillMaxSize()
-                                                .background(Color.White.copy(alpha = 0.08f)),
+                                                .background(LightText.copy(alpha = 0.08f)),
                                             contentAlignment = Alignment.Center
                                         ) {
                                             Text(
                                                 text = playlistName.take(1).uppercase(),
                                                 style = MaterialTheme.typography.headlineLarge,
-                                                color = Color.White
+                                                color = LightText
                                             )
                                         }
                                     }
@@ -393,7 +396,7 @@ fun PlaylistScreen(
                                     style = MaterialTheme.typography.headlineMedium.copy(
                                         fontWeight = FontWeight.ExtraBold
                                     ),
-                                    color = Color.White,
+                                    color = LightText,
                                     maxLines = 1,
                                     modifier = Modifier.bouncingMarquee()
                                 )
@@ -404,7 +407,7 @@ fun PlaylistScreen(
                                     Text(
                                         text = stringResource(Res.string.local_playlist_label) + " · " + pluralStringResource(Res.plurals.track_count, count, count),
                                         style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Bold),
-                                        color = Color.LightGray
+                                        color = SecondaryText
                                     )
                                 } else {
                                     Spacer(modifier = Modifier.height(8.dp))
@@ -414,7 +417,7 @@ fun PlaylistScreen(
                                     Text(
                                         text = descriptionText,
                                         style = MaterialTheme.typography.bodyMedium,
-                                        color = Color.LightGray,
+                                        color = SecondaryText,
                                         maxLines = 1,
                                         modifier = Modifier.bouncingMarquee()
                                     )
@@ -429,18 +432,18 @@ fun PlaylistScreen(
                                             Text(
                                                 text = subtitleText,
                                                 style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Bold),
-                                                color = Color.White
+                                                color = LightText
                                             )
                                             Text(
                                                 text = " • ",
                                                 style = MaterialTheme.typography.bodySmall,
-                                                color = Color.Gray
+                                                color = MutedText
                                             )
                                         }
                                         Text(
                                             text = (playlistDetails?.totalTracks ?: tracks.size).let { n -> pluralStringResource(Res.plurals.track_count, n, n) },
                                             style = MaterialTheme.typography.bodySmall,
-                                            color = Color.Gray
+                                            color = MutedText
                                         )
                                     }
                                 }
@@ -518,7 +521,7 @@ fun PlaylistScreen(
                                     text = if (isLocal)
                                         stringResource(Res.string.local_playlist_empty)
                                     else "No tracks found",
-                                    color = Color.Gray
+                                    color = MutedText
                                 )
                             }
                         }
@@ -536,7 +539,7 @@ fun PlaylistScreen(
                             item(key = "find_no_results") {
                                 Text(
                                     stringResource(Res.string.playlist_find_none, findQuery),
-                                    color = Color.Gray,
+                                    color = MutedText,
                                     modifier = Modifier.padding(horizontal = 16.dp, vertical = 24.dp)
                                 )
                             }
@@ -572,7 +575,7 @@ fun PlaylistScreen(
                                             Icon(
                                                 imageVector = Icons.AutoMirrored.Filled.PlaylistAdd,
                                                 contentDescription = stringResource(Res.string.track_menu_add_queue),
-                                                tint = Color.White
+                                                tint = LightText
                                             )
                                         }
                                     }
@@ -617,8 +620,8 @@ fun PlaylistScreen(
                                     verticalAlignment = Alignment.CenterVertically
                                 ) {
                                     Column(Modifier.weight(1f)) {
-                                        Text(stringResource(Res.string.playlist_recommended), color = Color.White, fontSize = 20.sp, fontWeight = FontWeight.Bold)
-                                        Text(stringResource(Res.string.playlist_recommended_hint), color = Color.Gray, fontSize = 12.sp)
+                                        Text(stringResource(Res.string.playlist_recommended), color = LightText, fontSize = 20.sp, fontWeight = FontWeight.Bold)
+                                        Text(stringResource(Res.string.playlist_recommended_hint), color = MutedText, fontSize = 12.sp)
                                     }
                                     androidx.compose.material3.TextButton(onClick = { recommendRound++ }) {
                                         Text(stringResource(Res.string.playlist_recommended_more), color = spotifyGreen)
@@ -675,7 +678,7 @@ fun PlaylistScreen(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 IconButton(onClick = onBackClick) {
-                    Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(Res.string.settings_back), tint = Color.White)
+                    Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(Res.string.settings_back), tint = LightText)
                 }
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     if (isLocal) {
@@ -686,20 +689,20 @@ fun PlaylistScreen(
                             val m3u = spotifyRepo.exportM3u(playlistId) ?: return@IconButton
                             exportM3u("${name.replace(Regex("[\\\\/:*?\"<>|]"), "_")}.m3u8") { m3u }
                         }) {
-                            Icon(Icons.Default.IosShare, contentDescription = stringResource(Res.string.m3u_export), tint = Color.White)
+                            Icon(Icons.Default.IosShare, contentDescription = stringResource(Res.string.m3u_export), tint = LightText)
                         }
                         IconButton(onClick = { showRenameLocalDialog = true }) {
-                            Icon(Icons.Default.Edit, contentDescription = stringResource(Res.string.local_playlist_rename), tint = Color.White)
+                            Icon(Icons.Default.Edit, contentDescription = stringResource(Res.string.local_playlist_rename), tint = LightText)
                         }
                         IconButton(onClick = { showDeleteLocalDialog = true }) {
-                            Icon(Icons.Default.Delete, contentDescription = stringResource(Res.string.local_playlist_delete), tint = Color.White)
+                            Icon(Icons.Default.Delete, contentDescription = stringResource(Res.string.local_playlist_delete), tint = LightText)
                         }
                     }
                     // Edit/Follow are Spotify-only: they appear only when playlistDetails is present
                     // (null for local playlists), so they are hidden automatically.
                     if (!isLocal && meId != null && playlistDetails?.owner?.id == meId) {
                         IconButton(onClick = { showEditDialog = true }) {
-                            Icon(Icons.Default.Edit, contentDescription = stringResource(Res.string.cd_edit_playlist), tint = Color.White)
+                            Icon(Icons.Default.Edit, contentDescription = stringResource(Res.string.cd_edit_playlist), tint = LightText)
                         }
                     }
                     playlistDetails?.let { pl ->
@@ -714,21 +717,21 @@ fun PlaylistScreen(
                             Icon(
                                 imageVector = if (followed) Icons.Default.Favorite else Icons.Default.FavoriteBorder,
                                 contentDescription = stringResource(Res.string.cd_follow_playlist),
-                                tint = if (followed) AccentColor else Color.White
+                                tint = if (followed) AccentColor else LightText
                             )
                         }
                     }
                     val csvName = localPlaylist?.name ?: playlistDetails?.name ?: playlistName
                     // The whole list, not the part of it loaded so far.
                     IconButton(onClick = { exportCsv(csvName) { if (isLocal) tracks else spotifyRepo.getAllPlaylistTracks(playlistId) } }) {
-                        Icon(Icons.Default.TableChart, contentDescription = stringResource(Res.string.export_csv), tint = Color.White)
+                        Icon(Icons.Default.TableChart, contentDescription = stringResource(Res.string.export_csv), tint = LightText)
                     }
                     // Where removing can work: a local playlist or one you own.
                     if (isLocal || (meId != null && playlistDetails?.owner?.id == meId)) IconButton(onClick = { showRepeated = true }) {
-                        Icon(Icons.Default.ContentCopy, contentDescription = stringResource(Res.string.repeated_title), tint = Color.White)
+                        Icon(Icons.Default.ContentCopy, contentDescription = stringResource(Res.string.repeated_title), tint = LightText)
                     }
                     IconButton(onClick = { showEntityMenu = true }) {
-                        Icon(Icons.Default.MoreVert, contentDescription = stringResource(Res.string.cd_more_options), tint = Color.White)
+                        Icon(Icons.Default.MoreVert, contentDescription = stringResource(Res.string.cd_more_options), tint = LightText)
                     }
                 }
             }
@@ -758,7 +761,7 @@ fun PlaylistScreen(
         AlertDialog(
             onDismissRequest = { showEditDialog = false },
             containerColor = LiquidGlassColors.dialogContainer,
-            title = { Text(stringResource(Res.string.playlist_edit_title), color = Color.White) },
+            title = { Text(stringResource(Res.string.playlist_edit_title), color = LightText) },
             text = {
                 Column {
                     androidx.compose.material3.OutlinedTextField(
@@ -791,7 +794,7 @@ fun PlaylistScreen(
             },
             dismissButton = {
                 TextButton(onClick = { showEditDialog = false }) {
-                    Text(stringResource(Res.string.common_cancel), color = Color.Gray)
+                    Text(stringResource(Res.string.common_cancel), color = MutedText)
                 }
             }
         )
@@ -824,7 +827,7 @@ fun PlaylistScreen(
         AlertDialog(
             onDismissRequest = { showRenameLocalDialog = false },
             containerColor = LiquidGlassColors.dialogContainer,
-            title = { Text(stringResource(Res.string.local_playlist_rename), color = Color.White) },
+            title = { Text(stringResource(Res.string.local_playlist_rename), color = LightText) },
             text = {
                 androidx.compose.material3.OutlinedTextField(
                     value = renameText,
@@ -844,7 +847,7 @@ fun PlaylistScreen(
             },
             dismissButton = {
                 TextButton(onClick = { showRenameLocalDialog = false }) {
-                    Text(stringResource(Res.string.cancel), color = Color.Gray)
+                    Text(stringResource(Res.string.cancel), color = MutedText)
                 }
             }
         )
@@ -854,8 +857,8 @@ fun PlaylistScreen(
         AlertDialog(
             onDismissRequest = { showDeleteLocalDialog = false },
             containerColor = LiquidGlassColors.dialogContainer,
-            title = { Text(stringResource(Res.string.local_playlist_delete), color = Color.White) },
-            text = { Text(stringResource(Res.string.local_playlist_delete_msg), color = Color.LightGray) },
+            title = { Text(stringResource(Res.string.local_playlist_delete), color = LightText) },
+            text = { Text(stringResource(Res.string.local_playlist_delete_msg), color = SecondaryText) },
             confirmButton = {
                 TextButton(onClick = {
                     showDeleteLocalDialog = false
@@ -866,7 +869,7 @@ fun PlaylistScreen(
             },
             dismissButton = {
                 TextButton(onClick = { showDeleteLocalDialog = false }) {
-                    Text(stringResource(Res.string.cancel), color = Color.Gray)
+                    Text(stringResource(Res.string.cancel), color = MutedText)
                 }
             }
         )
@@ -912,18 +915,18 @@ internal fun FindInPlaylistField(
             value = query,
             onValueChange = onQueryChange,
             singleLine = true,
-            placeholder = { Text(stringResource(hint), color = Color.Gray) },
-            leadingIcon = { Icon(Icons.Default.Search, contentDescription = null, tint = Color.Gray) },
+            placeholder = { Text(stringResource(hint), color = MutedText) },
+            leadingIcon = { Icon(Icons.Default.Search, contentDescription = null, tint = MutedText) },
             trailingIcon = {
                 if (query.isNotEmpty()) {
                     IconButton(onClick = { onQueryChange("") }) {
-                        Icon(Icons.Default.Clear, contentDescription = stringResource(Res.string.playlist_find_clear), tint = Color.Gray)
+                        Icon(Icons.Default.Clear, contentDescription = stringResource(Res.string.playlist_find_clear), tint = MutedText)
                     }
                 }
             },
             shape = liquidShape(12.dp),
             colors = androidx.compose.material3.TextFieldDefaults.colors(
-                focusedTextColor = Color.White, unfocusedTextColor = Color.White,
+                focusedTextColor = LightText, unfocusedTextColor = LightText,
                 focusedContainerColor = Color.Transparent, unfocusedContainerColor = Color.Transparent,
                 focusedIndicatorColor = Color.Transparent, unfocusedIndicatorColor = Color.Transparent,
                 cursorColor = AccentColor
@@ -931,7 +934,7 @@ internal fun FindInPlaylistField(
             modifier = Modifier.fillMaxWidth().liquidCard(radius = 12.dp)
         )
         if (searchedOf != null && query.isNotBlank()) {
-            Text(stringResource(Res.string.playlist_find_loading, searchedOf), color = Color.Gray, fontSize = 12.sp)
+            Text(stringResource(Res.string.playlist_find_loading, searchedOf), color = MutedText, fontSize = 12.sp)
         }
     }
 }

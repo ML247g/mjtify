@@ -1,6 +1,9 @@
 // sharedUi/src/commonMain/kotlin/com/varuna/rustify/ui/screens/SettingsCacheSections.kt
 package com.varuna.rustify.ui.screens
 
+import com.varuna.rustify.ui.theme.LightText
+import com.varuna.rustify.ui.theme.MutedText
+import com.varuna.rustify.ui.theme.OnAccent
 import com.varuna.rustify.ui.theme.AccentColor
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
@@ -218,19 +221,19 @@ fun CacheStorageSection() {
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Text(stringResource(Res.string.settings_cleanup), color = Color.White, fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
+            Text(stringResource(Res.string.settings_cleanup), color = LightText, fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
             val totalSizeMb = wholeCacheSize / (1024 * 1024)
-            Text("$totalSizeMb MB", color = Color.Gray, fontSize = 14.sp)
+            Text("$totalSizeMb MB", color = MutedText, fontSize = 14.sp)
         }
         if (hasAudioCache) {
             Spacer(modifier = Modifier.height(4.dp))
-            Text(stringResource(Res.string.cache_split_fmt, (audioCacheSize / (1024 * 1024)).toInt(), (imageCacheSize / (1024 * 1024)).toInt()), color = Color.Gray, fontSize = 12.sp)
+            Text(stringResource(Res.string.cache_split_fmt, (audioCacheSize / (1024 * 1024)).toInt(), (imageCacheSize / (1024 * 1024)).toInt()), color = MutedText, fontSize = 12.sp)
         }
 
         // Configurable maximum cache size.
         Spacer(modifier = Modifier.height(12.dp))
         var cacheMaxMb by remember { mutableIntStateOf(platform.prefs().getInt("cache_max_mb", 500)) }
-        Text(stringResource(Res.string.settings_cache_max, cacheMaxMb), color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.Medium)
+        Text(stringResource(Res.string.settings_cache_max, cacheMaxMb), color = LightText, fontSize = 13.sp, fontWeight = FontWeight.Medium)
         Slider(
             value = cacheMaxMb.toFloat(),
             onValueChange = { cacheMaxMb = ((it / 50).toInt() * 50).coerceIn(100, 4096) },
@@ -253,10 +256,10 @@ fun CacheStorageSection() {
                             }
                         }
                     },
-                    colors = ButtonDefaults.buttonColors(containerColor = Color.White.copy(alpha = 0.08f)),
+                    colors = ButtonDefaults.buttonColors(containerColor = LightText.copy(alpha = 0.08f)),
                     modifier = Modifier.weight(1f)
                 ) {
-                    Text(stringResource(Res.string.settings_cleanup_audio), color = Color.White)
+                    Text(stringResource(Res.string.settings_cleanup_audio), color = LightText)
                 }
             }
             Button(
@@ -270,10 +273,10 @@ fun CacheStorageSection() {
                         }
                     }
                 },
-                colors = ButtonDefaults.buttonColors(containerColor = Color.White.copy(alpha = 0.08f)),
+                colors = ButtonDefaults.buttonColors(containerColor = LightText.copy(alpha = 0.08f)),
                 modifier = Modifier.weight(1f)
             ) {
-                Text(stringResource(Res.string.settings_cleanup_images), color = Color.White)
+                Text(stringResource(Res.string.settings_cleanup_images), color = LightText)
             }
         }
     }
@@ -307,14 +310,14 @@ fun LocalDataSection() {
                         }
                     }
                 },
-                colors = ButtonDefaults.buttonColors(containerColor = Color.White.copy(alpha = 0.08f)),
+                colors = ButtonDefaults.buttonColors(containerColor = LightText.copy(alpha = 0.08f)),
                 modifier = Modifier.weight(1f)
-            ) { Text(stringResource(Res.string.settings_export), color = Color.White, fontSize = 12.sp) }
+            ) { Text(stringResource(Res.string.settings_export), color = LightText, fontSize = 12.sp) }
             Button(
                 onClick = importLocalLauncher,
-                colors = ButtonDefaults.buttonColors(containerColor = Color.White.copy(alpha = 0.08f)),
+                colors = ButtonDefaults.buttonColors(containerColor = LightText.copy(alpha = 0.08f)),
                 modifier = Modifier.weight(1f)
-            ) { Text(stringResource(Res.string.settings_import), color = Color.White, fontSize = 12.sp) }
+            ) { Text(stringResource(Res.string.settings_import), color = LightText, fontSize = 12.sp) }
         }
     }
 }
@@ -337,7 +340,7 @@ fun AdvancedDataSection(onNavigateMatchEditor: (() -> Unit)? = null) {
     SettingsCard {
         Text(
             stringResource(Res.string.settings_youtube_mappings),
-            color = Color.White,
+            color = LightText,
             fontSize = 16.sp,
             fontWeight = FontWeight.SemiBold
         )
@@ -357,17 +360,17 @@ fun AdvancedDataSection(onNavigateMatchEditor: (() -> Unit)? = null) {
                         }
                     }
                 },
-                colors = ButtonDefaults.buttonColors(containerColor = Color.White.copy(alpha = 0.08f)),
+                colors = ButtonDefaults.buttonColors(containerColor = LightText.copy(alpha = 0.08f)),
                 modifier = Modifier.weight(1f)
             ) {
-                Text(stringResource(Res.string.settings_export), color = Color.White, fontSize = 12.sp)
+                Text(stringResource(Res.string.settings_export), color = LightText, fontSize = 12.sp)
             }
             Button(
                 onClick = importLauncher,
-                colors = ButtonDefaults.buttonColors(containerColor = Color.White.copy(alpha = 0.08f)),
+                colors = ButtonDefaults.buttonColors(containerColor = LightText.copy(alpha = 0.08f)),
                 modifier = Modifier.weight(1f)
             ) {
-                Text(stringResource(Res.string.settings_import), color = Color.White, fontSize = 12.sp)
+                Text(stringResource(Res.string.settings_import), color = LightText, fontSize = 12.sp)
             }
         }
         if (onNavigateMatchEditor != null) {
@@ -375,7 +378,7 @@ fun AdvancedDataSection(onNavigateMatchEditor: (() -> Unit)? = null) {
             // Structured editor: named list with edit/preview/delete and manual add.
             Button(
                 onClick = onNavigateMatchEditor,
-                colors = ButtonDefaults.buttonColors(containerColor = AccentColor, contentColor = Color.Black),
+                colors = ButtonDefaults.buttonColors(containerColor = AccentColor, contentColor = OnAccent),
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Text(stringResource(Res.string.settings_edit_matches), fontSize = 12.sp, fontWeight = FontWeight.SemiBold)

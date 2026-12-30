@@ -1,5 +1,7 @@
 package com.varuna.rustify.ui.screens
 
+import com.varuna.rustify.ui.theme.LightText
+import com.varuna.rustify.ui.theme.MutedText
 import com.varuna.rustify.ui.theme.AccentColor
 import com.varuna.rustify.ui.theme.LiquidGlassColors
 import androidx.compose.foundation.background
@@ -140,7 +142,7 @@ fun YouTubeMappingDialog(
                                     .clickable { selectedTrackId = yt.id }
                                     .background(
                                         when {
-                                            selectedTrackId == yt.id -> Color.White.copy(alpha = 0.1f)
+                                            selectedTrackId == yt.id -> LightText.copy(alpha = 0.1f)
                                             yt.id == currentAltId && currentAltId.isNotBlank() -> AccentColor.copy(alpha = 0.14f)
                                             else -> Color.Transparent
                                         }
@@ -160,7 +162,7 @@ fun YouTubeMappingDialog(
                                         yt.title + (if (yt.id == currentAltId && currentAltId.isNotBlank()) "  · actual" else ""),
                                         maxLines = 1, overflow = TextOverflow.Ellipsis, fontWeight = FontWeight.Bold, fontSize = 14.sp
                                     )
-                                    Text(yt.author, fontSize = 12.sp, color = Color.Gray)
+                                    Text(yt.author, fontSize = 12.sp, color = MutedText)
                                 }
                                 
                                 // Preview play button

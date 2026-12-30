@@ -105,17 +105,22 @@ internal fun MiniSeekBar(
             setProgress { go(it.toLong().coerceIn(0L, durationMs)); true }
         }
 
+    val colors = com.varuna.rustify.ui.theme.design.LocalDesignTokens.current.colors
+    val activeBar = colors.primary
+    val inactiveBar = colors.textPrimary.copy(alpha = if (colors.isDark) 0.18f else 0.16f)
+    val thumbColor = colors.textPrimary
+
     Canvas(modifier.then(gestures)) {
         val dragging = seek.dragMs != null
         val shown = seek.dragMs ?: seek.askedMs ?: position()
         val x = if (durationMs > 0) size.width * (shown.toFloat() / durationMs).coerceIn(0f, 1f) else 0f
         val thick = (if (dragging) 4.dp else 3.dp).toPx()
         val round = CornerRadius(thick / 2)
-        drawRoundRect(Color.White.copy(alpha = 0.18f), size = Size(size.width, thick), cornerRadius = round)
-        drawRoundRect(AccentColor, size = Size(x, thick), cornerRadius = round)
+        drawRoundRect(inactiveBar, size = Size(size.width, thick), cornerRadius = round)
+        drawRoundRect(activeBar, size = Size(x, thick), cornerRadius = round)
         if (dragging) {
             val r = 6.dp.toPx()
-            drawCircle(Color.White, r, Offset(x.coerceIn(r, (size.width - r).coerceAtLeast(r)), r))
+            drawCircle(thumbColor, r, Offset(x.coerceIn(r, (size.width - r).coerceAtLeast(r)), r))
         }
     }
 }

@@ -1,6 +1,7 @@
 // sharedUi/src/commonMain/kotlin/com/varuna/rustify/ui/screens/KaraokeScore.kt
 package com.varuna.rustify.ui.screens
 
+import com.varuna.rustify.ui.theme.MutedText
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.EmojiEvents
@@ -84,10 +85,10 @@ internal fun KaraokeScore(trackId: String?, lines: List<LyricLine>) {
             FilterChip(on, { on = !on }, { Text(stringResource(Res.string.karaoke_score)) }, leadingIcon = { Icon(Icons.Default.EmojiEvents, null, Modifier.size(18.dp)) })
             if (on) FilterChip(two, { two = !two }, { Text(stringResource(Res.string.karaoke_two)) }, leadingIcon = { Icon(Icons.Default.Group, null, Modifier.size(18.dp)) })
             if (on) scores.take(if (two) 2 else 1).forEachIndexed { i, score ->
-                Text(if (two) "${i + 1}: $score" else "$score", color = if (!two || i == turn) AccentColor else Color.Gray, fontSize = 20.sp, fontWeight = FontWeight.Bold)
+                Text(if (two) "${i + 1}: $score" else "$score", color = if (!two || i == turn) AccentColor else MutedText, fontSize = 20.sp, fontWeight = FontWeight.Bold)
             }
             Spacer(Modifier.weight(1f))
-            best.firstOrNull()?.let { Text(stringResource(Res.string.guess_best, it.score), color = Color.Gray, fontSize = 12.sp) }
+            best.firstOrNull()?.let { Text(stringResource(Res.string.guess_best, it.score), color = MutedText, fontSize = 12.sp) }
         }
         if (on) LinearProgressIndicator({ hit }, Modifier.fillMaxWidth().padding(vertical = 4.dp), color = AccentColor)
         if (on) Hint(stringResource(if (refused) Res.string.what_song_no_mic else Res.string.karaoke_score_hint))

@@ -245,4 +245,71 @@ mod tests {
     fn test_empty_response_is_none() {
         assert_eq!(parse_response_url(&[]), None);
     }
+
+    #[cfg(feature = "mock-env")]
+    mod mock_env_tests {
+        use super::*;
+        use crate::env::mock::{self, MockEnv};
+        use crate::env::HttpResponse;
+
+        #[tokio::test]
+        async fn get_track_canvas_unauthenticated_returns_auth_error_without_http() {
+            let _guard = mock::lock_and_reset();
+            let result = SpotifyClient::<MockEnv>::new()
+                .get_track_canvas("abc123")
+                .await;
+            assert!(matches!(result, Err(SpotifyError::NotAuthenticated)));
+            assert!(mock::state().requests.is_empty());
+        }
+
+        #[tokio::test]
+        async fn get_track_canvas_404_falls_back_to_none() {
+            let _guard = mock::lock_and_reset();
+            mock::on_url(
+                CANVAZ_ENDPOINT,
+                HttpResponse {
+                    status: 404,
+                    headers: vec![],
+                    body: vec![],
+                },
+            );
+            let client = SpotifyClient::<MockEnv>::new();
+            client
+                .restore_session("test_sp_dc", Some("tok"), Some(u64::MAX / 2))
+                .await
+                .unwrap();
+
+            let result = client.get_track_canvas("abc123").await.unwrap();
+            assert_eq!(result, None);
+            assert_eq!(mock::state().requests.len(), 1);
+            assert_eq!(mock::state().requests[0].url, CANVAZ_ENDPOINT);
+        }
+
+        #[tokio::test]
+        async fn get_track_canvas_200_parses_protobuf_url() {
+            let _guard = mock::lock_and_reset();
+            let mut canvaz = Vec::new();
+            encode_len_field(1, b"id1", &mut canvaz);
+            encode_len_field(2, b"https://canvaz.scdn.co/x.mp4", &mut canvaz);
+            let mut resp = Vec::new();
+            encode_len_field(1, &canvaz, &mut resp);
+
+            mock::on_url(
+                CANVAZ_ENDPOINT,
+                HttpResponse {
+                    status: 200,
+                    headers: vec![("Content-Type".into(), "application/protobuf".into())],
+                    body: resp,
+                },
+            );
+            let client = SpotifyClient::<MockEnv>::new();
+            client
+                .restore_session("test_sp_dc", Some("tok"), Some(u64::MAX / 2))
+                .await
+                .unwrap();
+
+            let result = client.get_track_canvas("spotify:track:abc123").await.unwrap();
+            assert_eq!(result.as_deref(), Some("https://canvaz.scdn.co/x.mp4"));
+        }
+    }
 }

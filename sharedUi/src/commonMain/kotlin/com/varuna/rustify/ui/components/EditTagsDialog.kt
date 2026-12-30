@@ -1,5 +1,6 @@
 package com.varuna.rustify.ui.components
 
+import com.varuna.rustify.ui.theme.LightText
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -70,7 +71,7 @@ fun EditTagsDialog(trackId: String, onSaved: () -> Unit, onDismiss: () -> Unit) 
     AlertDialog(
         onDismissRequest = { if (!saving) onDismiss() },
         containerColor = LiquidGlassColors.dialogContainer,
-        title = { Text(stringResource(Res.string.tags_edit), color = Color.White) },
+        title = { Text(stringResource(Res.string.tags_edit), color = LightText) },
         text = {
             val t = tags
             if (t == null) CircularProgressIndicator() else Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {

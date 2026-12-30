@@ -1,5 +1,7 @@
 package com.varuna.rustify.ui.screens
 
+import com.varuna.rustify.ui.theme.LightText
+import com.varuna.rustify.ui.theme.MutedText
 import com.varuna.rustify.ui.toast
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -124,10 +126,10 @@ fun YtMusicSearchScreen(
         topBar = {
             TopAppBar(
                 windowInsets = androidx.compose.foundation.layout.WindowInsets(0, 0, 0, 0),
-                title = { Text(stringResource(Res.string.ytm_title), color = Color.White, maxLines = 1) },
+                title = { Text(stringResource(Res.string.ytm_title), color = LightText, maxLines = 1) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(Res.string.settings_back), tint = Color.White)
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(Res.string.settings_back), tint = LightText)
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent)
@@ -140,27 +142,27 @@ fun YtMusicSearchScreen(
                 onValueChange = { query = it; runSearch(it) },
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
                 shape = RoundedCornerShape(24.dp),
-                placeholder = { Text(stringResource(Res.string.ytm_search_placeholder), color = Color.Gray) },
-                leadingIcon = { Icon(Icons.Default.Search, null, tint = Color.White) },
+                placeholder = { Text(stringResource(Res.string.ytm_search_placeholder), color = MutedText) },
+                leadingIcon = { Icon(Icons.Default.Search, null, tint = LightText) },
                 trailingIcon = {
                     if (query.isNotEmpty()) {
                         IconButton(onClick = { query = ""; runSearch("") }) {
-                            Icon(Icons.Default.Clear, stringResource(Res.string.downloads_clear), tint = Color.White)
+                            Icon(Icons.Default.Clear, stringResource(Res.string.downloads_clear), tint = LightText)
                         }
                     } else {
                         // Paste a YTM link from the clipboard.
                         IconButton(onClick = { pasteYtmLink() }) {
-                            Icon(Icons.Default.Add, stringResource(Res.string.ytm_paste_link), tint = Color.White)
+                            Icon(Icons.Default.Add, stringResource(Res.string.ytm_paste_link), tint = LightText)
                         }
                     }
                 },
                 colors = TextFieldDefaults.colors(
-                    focusedContainerColor = Color.White.copy(alpha = 0.08f),
-                    unfocusedContainerColor = Color.White.copy(alpha = 0.06f),
+                    focusedContainerColor = LightText.copy(alpha = 0.08f),
+                    unfocusedContainerColor = LightText.copy(alpha = 0.06f),
                     focusedIndicatorColor = Color.Transparent,
                     unfocusedIndicatorColor = Color.Transparent,
-                    focusedTextColor = Color.White,
-                    unfocusedTextColor = Color.White,
+                    focusedTextColor = LightText,
+                    unfocusedTextColor = LightText,
                     cursorColor = YtmGreen
                 ),
                 singleLine = true,
@@ -173,11 +175,11 @@ fun YtMusicSearchScreen(
                     CircularProgressIndicator(color = YtmGreen)
                 }
                 results == null -> Box(Modifier.fillMaxSize(), Alignment.Center) {
-                    Text(stringResource(Res.string.ytm_search_empty), color = Color.Gray,
+                    Text(stringResource(Res.string.ytm_search_empty), color = MutedText,
                         modifier = Modifier.padding(24.dp))
                 }
                 results!!.isEmpty() -> Box(Modifier.fillMaxSize(), Alignment.Center) {
-                    Text(stringResource(Res.string.ytm_no_results), color = Color.Gray)
+                    Text(stringResource(Res.string.ytm_no_results), color = MutedText)
                 }
                 else -> {
                     val r = results!!

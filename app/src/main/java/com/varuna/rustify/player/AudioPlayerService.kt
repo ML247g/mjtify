@@ -2083,6 +2083,49 @@ class AudioPlayerService private constructor(private val context: Context) : Pla
     private fun shuffleRest(rest: List<FullTrack>, current: FullTrack?): List<FullTrack> =
         QueueShuffle.arrange(rest, current, com.varuna.rustify.ui.AndroidAppPlatform(context).prefs())
 
+    private fun setShuffleEnabled(enabled: Boolean) {
+        val st = _state.value
+        reconcileUserQueue(st)
+        if (enabled == st.isShuffle) return
+        if (enabled) {
+            val current = st.currentTrack
+            val curIdx = currentIndexIn(st)
+            val pending = synchronized(userQueue) { userQueue.toList() }
+            val manualEnd = if (curIdx >= 0) manualBlockEnd(st.queue, curIdx, pending) else -1
+            val manual = if (curIdx >= 0) st.queue.subList(curIdx + 1, manualEnd).toList() else emptyList()
+            val remaining = if (curIdx >= 0) {
+                shuffleRest(st.queue.filterIndexed { i, _ -> i != curIdx && (i < curIdx || i >= manualEnd) }, current)
+            } else {
+                shuffleRest(st.queue.filter { it.id != current?.id }, current)
+            }
+            val newQueue = if (current != null) listOf(current) + manual + remaining
+                           else manual + remaining
+            currentQueueIndex = if (current != null) 0 else -1
+            _state.value = st.copy(isShuffle = true, queue = newQueue)
+            preResolvedUrls.clear()
+            preBufferNextTrack()
+            notifyQueueChanged(newQueue)
+        } else {
+            currentQueueIndex = st.originalQueue.indexOfFirst { it.id == st.currentTrack?.id }
+            _state.value = st.copy(isShuffle = false, queue = st.originalQueue)
+            preResolvedUrls.clear()
+            preBufferNextTrack()
+            notifyQueueChanged(st.originalQueue)
+        }
+        requestSave()
+    }
+
+    override fun toggleShuffle() {
+        setShuffleEnabled(!_state.value.isShuffle)
+    }
+
+    override fun toggleRepeat() {
+        val st = _state.value
+        _state.value = st.copy(isRepeat = !st.isRepeat)
+        preBufferNextTrack()
+        requestSave()
+    }
+
     override fun cyclePlaybackMode() {
         val st = _state.value
         reconcileUserQueue(st)

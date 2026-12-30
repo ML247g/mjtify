@@ -1,5 +1,8 @@
 package com.varuna.rustify.ui.screens
 
+import com.varuna.rustify.ui.theme.LightText
+import com.varuna.rustify.ui.theme.MutedText
+import com.varuna.rustify.ui.theme.SecondaryText
 import com.varuna.rustify.ui.theme.AccentColor
 import com.varuna.rustify.ui.theme.liquidCard
 import com.varuna.rustify.ui.theme.liquidShape
@@ -86,7 +89,7 @@ fun GenresCard(artists: List<TopRow>) {
         Column(Modifier.padding(16.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
-                    stringResource(Res.string.metrics_genres), color = Color.White,
+                    stringResource(Res.string.metrics_genres), color = LightText,
                     fontSize = 15.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f).padding(end = 8.dp)
                 )
                 Switch(
@@ -99,7 +102,7 @@ fun GenresCard(artists: List<TopRow>) {
                 )
             }
             if (!on) {
-                Text(stringResource(Res.string.metrics_genres_desc), color = Color.Gray, fontSize = 12.sp)
+                Text(stringResource(Res.string.metrics_genres_desc), color = MutedText, fontSize = 12.sp)
                 return@Column
             }
             val now = found
@@ -108,11 +111,11 @@ fun GenresCard(artists: List<TopRow>) {
                 Row(Modifier.fillMaxWidth().padding(top = 8.dp)) {
                     Text(
                         genre.name.replaceFirstChar { it.uppercase() },
-                        color = Color.White, fontSize = 13.sp, modifier = Modifier.weight(1f)
+                        color = LightText, fontSize = 13.sp, modifier = Modifier.weight(1f)
                     )
-                    Text("${genre.percent.toInt().coerceAtLeast(1)}%", color = Color.LightGray, fontSize = 13.sp)
+                    Text("${genre.percent.toInt().coerceAtLeast(1)}%", color = SecondaryText, fontSize = 13.sp)
                 }
-                Box(Modifier.fillMaxWidth().padding(top = 3.dp).height(5.dp).clip(RoundedCornerShape(3.dp)).background(Color.White.copy(alpha = 0.12f))) {
+                Box(Modifier.fillMaxWidth().padding(top = 3.dp).height(5.dp).clip(RoundedCornerShape(3.dp)).background(LightText.copy(alpha = 0.12f))) {
                     Box(Modifier.fillMaxWidth((genre.percent / most).toFloat().coerceIn(0.02f, 1f)).height(5.dp).background(GREEN))
                 }
             }
@@ -122,7 +125,7 @@ fun GenresCard(artists: List<TopRow>) {
                 now.genres.isEmpty() -> stringResource(Res.string.metrics_genres_none)
                 else -> null
             }
-            if (note != null) Text(note, color = Color.Gray, fontSize = 12.sp, modifier = Modifier.padding(top = 8.dp))
+            if (note != null) Text(note, color = MutedText, fontSize = 12.sp, modifier = Modifier.padding(top = 8.dp))
         }
     }
 }

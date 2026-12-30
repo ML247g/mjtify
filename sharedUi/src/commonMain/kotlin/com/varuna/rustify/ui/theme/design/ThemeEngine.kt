@@ -1,0 +1,114 @@
+package com.varuna.rustify.ui.theme.design
+
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.graphics.Color
+import com.varuna.rustify.platform.KeyValueStore
+import com.varuna.rustify.ui.theme.BrandPalette
+
+/**
+ * Single source of truth for mjtify's reactive visual preferences and active resolved tokens.
+ * Changing any setting updates snapshot state immediately without recreating activities or
+ * interrupting Media3 playback, and persists automatically to [KeyValueStore].
+ */
+object ThemeEngine {
+    const val KEY_THEME_MODE = "look_theme_mode"
+    const val KEY_BRIGHTNESS_MODE = "look_brightness_mode"
+    const val KEY_ACCENT = "look_accent"
+    const val KEY_BLACK = "look_black"
+    /** Kept synchronized with [themeMode] so older backups/checks stay compatible. */
+    const val KEY_LEGACY_GLASS = "look_liquid_glass"
+
+    const val COVER = "cover"
+    const val SYSTEM = "system"
+
+    val LAVENDER = BrandPalette.LavenderCore
+    val GREEN = Color(0xFF1DB954)
+    val DEFAULT = LAVENDER
+    val COLOURS = listOf(
+        LAVENDER,
+        GREEN,
+        Color(0xFF4FC3F7),
+        Color(0xFF7C9CFF),
+        Color(0xFFB388FF),
+        Color(0xFFFF80AB),
+        Color(0xFFFF8A65),
+        Color(0xFFFFB74D),
+        Color(0xFFFFEB3B),
+        Color(0xFF64FFDA),
+        Color(0xFFE0E0E0),
+    )
+
+    var themeMode by mutableStateOf(ThemeMode.LIQUID_GLASS)
+        private set
+    var brightnessMode by mutableStateOf(BrightnessMode.DARK)
+        private set
+    var accent by mutableStateOf(DEFAULT)
+        private set
+    var isOledBlack by mutableStateOf(false)
+        private set
+    /** Empty string means the default mjtify lavender accent. */
+    var accentChoice by mutableStateOf("")
+        private set
+    /** Top window backdrop color reported on desktop while the player backdrop overrides [background]. */
+    var topBarOverride by mutableStateOf<Color?>(null)
+
+    /** Latest resolved tokens pushed by [com.varuna.rustify.ui.theme.RustifyTheme] for non-composable compatibility getters. */
+    var activeTokens by mutableStateOf(defaultDesignTokens())
+        private set
+
+    fun load(prefs: KeyValueStore, systemAccent: Color?) {
+        isOledBlack = prefs.getBoolean(KEY_BLACK, false)
+        val savedMode = ThemeMode.fromKey(prefs.getString(KEY_THEME_MODE))
+        themeMode = when {
+            savedMode != null -> savedMode
+            // Preserve pre-Phase-3 user preference when look_liquid_glass was explicitly turned off.
+            !prefs.getBoolean(KEY_LEGACY_GLASS, true) -> ThemeMode.MATERIAL_YOU
+            else -> ThemeMode.LIQUID_GLASS
+        }
+        brightnessMode = BrightnessMode.fromKey(prefs.getString(KEY_BRIGHTNESS_MODE)) ?: BrightnessMode.DARK
+        accentChoice = prefs.getString(KEY_ACCENT).orEmpty()
+        accent = resolveAccent(accentChoice, systemAccent) ?: DEFAULT
+    }
+
+    fun setThemeMode(prefs: KeyValueStore, mode: ThemeMode) {
+        prefs.putString(KEY_THEME_MODE, mode.key)
+        prefs.putBoolean(KEY_LEGACY_GLASS, mode == ThemeMode.LIQUID_GLASS)
+        themeMode = mode
+    }
+
+    fun setBrightnessMode(prefs: KeyValueStore, mode: BrightnessMode) {
+        prefs.putString(KEY_BRIGHTNESS_MODE, mode.key)
+        brightnessMode = mode
+    }
+
+    fun setAccentChoice(prefs: KeyValueStore, chosen: String, systemAccent: Color?) {
+        prefs.putString(KEY_ACCENT, chosen)
+        accentChoice = chosen
+        accent = resolveAccent(chosen, systemAccent) ?: DEFAULT
+    }
+
+    fun setOledBlack(prefs: KeyValueStore, on: Boolean) {
+        prefs.putBoolean(KEY_BLACK, on)
+        isOledBlack = on
+    }
+
+    /** Updates the live accent from the current cover art when [COVER] is selected. */
+    fun fromCover(colour: Color?) {
+        if (accentChoice == COVER) accent = colour ?: DEFAULT
+    }
+
+    internal fun updateActiveTokens(tokens: DesignTokens) {
+        activeTokens = tokens
+    }
+
+    fun colorHex(colour: Color): String = "#" + colour.value.shr(32).toString(16).padStart(8, '0')
+
+    internal fun resolveAccent(choice: String, systemAccent: Color?): Color? =
+        if (choice == SYSTEM) systemAccent
+        else choice.removePrefix("#")
+            .takeIf { it.length == 8 && choice != it }
+            ?.toLongOrNull(16)
+            ?.let { Color(it) }
+}

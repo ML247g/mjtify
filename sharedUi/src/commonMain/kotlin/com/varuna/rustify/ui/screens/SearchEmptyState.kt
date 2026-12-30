@@ -1,5 +1,8 @@
 package com.varuna.rustify.ui.screens
 
+import com.varuna.rustify.ui.theme.LightText
+import com.varuna.rustify.ui.theme.MutedText
+import com.varuna.rustify.ui.theme.SecondaryText
 import com.varuna.rustify.ui.theme.AccentColor
 import com.varuna.rustify.ui.theme.LiquidGlassStyle
 import com.varuna.rustify.ui.theme.liquidGlass
@@ -110,11 +113,11 @@ fun SearchEmptyState(
                     Text(
                         stringResource(Res.string.search_recent),
                         style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                        color = Color.White,
+                        color = LightText,
                         modifier = Modifier.weight(1f)
                     )
                     TextButton(onClick = onClearRecent) {
-                        Text(stringResource(Res.string.search_recent_clear), color = Color.LightGray)
+                        Text(stringResource(Res.string.search_recent_clear), color = SecondaryText)
                     }
                 }
             }
@@ -128,7 +131,7 @@ fun SearchEmptyState(
             Text(
                 stringResource(Res.string.search_browse),
                 style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                color = Color.White,
+                color = LightText,
                 modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)
             )
             Row(Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 4.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -165,7 +168,7 @@ private fun CategoryTile(cat: SearchCategory, onClick: (SearchCategory) -> Unit,
     ) {
         Text(
             stringResource(cat.label),
-            color = Color.White,
+            color = LightText,
             style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
             maxLines = 2,
             overflow = TextOverflow.Ellipsis,
@@ -182,13 +185,13 @@ private fun RecentRow(item: Recent, onClick: () -> Unit, onRemove: () -> Unit, m
         modifier.fillMaxWidth().clickable(onClick = onClick).padding(start = 16.dp, end = 4.dp, top = 5.dp, bottom = 5.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Box(Modifier.size(50.dp).clip(shape).background(Color.White.copy(alpha = 0.08f)), contentAlignment = Alignment.Center) {
-            Icon(if (query) Icons.Default.History else Icons.Default.MusicNote, contentDescription = null, tint = Color.Gray, modifier = Modifier.size(22.dp))
+        Box(Modifier.size(50.dp).clip(shape).background(LightText.copy(alpha = 0.08f)), contentAlignment = Alignment.Center) {
+            Icon(if (query) Icons.Default.History else Icons.Default.MusicNote, contentDescription = null, tint = MutedText, modifier = Modifier.size(22.dp))
             if (item.image.isNotEmpty()) AsyncImage(item.image, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
         }
         Spacer(Modifier.width(14.dp))
         Column(Modifier.weight(1f)) {
-            Text(item.name, color = Color.White, fontWeight = FontWeight.Medium, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(item.name, color = LightText, fontWeight = FontWeight.Medium, maxLines = 1, overflow = TextOverflow.Ellipsis)
             if (!query) Text(
                 when (item.kind) {
                     Recent.Kind.TRACK -> stringResource(Res.string.search_subtitle_track, item.by)
@@ -196,11 +199,11 @@ private fun RecentRow(item: Recent, onClick: () -> Unit, onRemove: () -> Unit, m
                     Recent.Kind.PLAYLIST -> stringResource(Res.string.search_subtitle_playlist, item.by)
                     else -> stringResource(Res.string.search_subtitle_artist)
                 },
-                color = Color.Gray, style = MaterialTheme.typography.bodyMedium, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                color = MutedText, style = MaterialTheme.typography.bodyMedium, maxLines = 1, overflow = TextOverflow.Ellipsis,
             )
         }
         IconButton(onClick = onRemove) {
-            Icon(Icons.Default.Close, contentDescription = stringResource(Res.string.search_recent_remove, item.name), tint = Color.Gray, modifier = Modifier.size(18.dp))
+            Icon(Icons.Default.Close, contentDescription = stringResource(Res.string.search_recent_remove, item.name), tint = MutedText, modifier = Modifier.size(18.dp))
         }
     }
 }
@@ -208,15 +211,15 @@ private fun RecentRow(item: Recent, onClick: () -> Unit, onRemove: () -> Unit, m
 @Composable
 private fun Place(name: String, icon: ImageVector, onClick: () -> Unit) = AssistChip(
     onClick = onClick,
-    label = { Text(name, color = Color.White) },
+    label = { Text(name, color = LightText) },
     leadingIcon = { Icon(icon, contentDescription = null, tint = AccentColor, modifier = Modifier.size(18.dp)) },
     shape = liquidShape(999.dp),
     colors = AssistChipDefaults.assistChipColors(
-        containerColor = Color.White.copy(alpha = 0.08f),
-        labelColor = Color.White,
+        containerColor = LightText.copy(alpha = 0.08f),
+        labelColor = LightText,
     ),
     border = AssistChipDefaults.assistChipBorder(
         enabled = true,
-        borderColor = Color.White.copy(alpha = 0.16f),
+        borderColor = LightText.copy(alpha = 0.16f),
     ),
 )

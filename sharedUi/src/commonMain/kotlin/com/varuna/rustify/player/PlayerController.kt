@@ -91,6 +91,8 @@ interface PlayerController {
     fun skipToNext()
     fun skipToPrevious()
     fun cyclePlaybackMode()
+    fun toggleShuffle() = cyclePlaybackMode()
+    fun toggleRepeat() = cyclePlaybackMode()
     fun applyPlaybackSpeed()
     fun currentQueuePosition(st: AudioPlayerState): Int
 

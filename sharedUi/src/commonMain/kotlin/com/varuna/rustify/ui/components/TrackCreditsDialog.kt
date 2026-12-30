@@ -1,5 +1,8 @@
 package com.varuna.rustify.ui.components
 
+import com.varuna.rustify.ui.theme.LightText
+import com.varuna.rustify.ui.theme.MutedText
+import com.varuna.rustify.ui.theme.SecondaryText
 import com.varuna.rustify.ui.theme.AccentColor
 import com.varuna.rustify.ui.theme.LiquidGlassColors
 import androidx.compose.foundation.clickable
@@ -61,7 +64,7 @@ fun TrackCreditsDialog(
     AlertDialog(
         onDismissRequest = onDismiss,
         containerColor = LiquidGlassColors.dialogContainer,
-        title = { Text(stringResource(Res.string.track_menu_credits), color = Color.White) },
+        title = { Text(stringResource(Res.string.track_menu_credits), color = LightText) },
         text = {
             val c = credits
             when {
@@ -81,8 +84,8 @@ fun TrackCreditsDialog(
                                     .padding(vertical = 6.dp)
                             ) {
                                 androidx.compose.foundation.layout.Column {
-                                    Text(p.name, color = if (id != null) Color.White else Color.LightGray, fontSize = 15.sp)
-                                    if (p.role.isNotEmpty()) Text(p.role, color = Color.Gray, fontSize = 12.sp)
+                                    Text(p.name, color = if (id != null) LightText else SecondaryText, fontSize = 15.sp)
+                                    if (p.role.isNotEmpty()) Text(p.role, color = MutedText, fontSize = 12.sp)
                                 }
                             }
                         }
@@ -93,19 +96,19 @@ fun TrackCreditsDialog(
                             androidx.compose.foundation.layout.Column(
                                 Modifier.fillMaxWidth().then(fact.url?.let { url -> Modifier.clickable { uris.openUri(url) } } ?: Modifier).padding(vertical = 6.dp),
                             ) {
-                                Text(fact.value, color = if (fact.url != null) Color.White else Color.LightGray, fontSize = 15.sp)
-                                Text(fact.name, color = Color.Gray, fontSize = 12.sp)
+                                Text(fact.value, color = if (fact.url != null) LightText else SecondaryText, fontSize = 15.sp)
+                                Text(fact.name, color = MutedText, fontSize = 12.sp)
                             }
                         }
                     }
                     if (c != null && c.sources.isNotEmpty()) item {
                         Text(
                             stringResource(Res.string.track_credits_source, c.sources.joinToString(", ")),
-                            color = Color.Gray, fontSize = 12.sp, modifier = Modifier.padding(top = 16.dp)
+                            color = MutedText, fontSize = 12.sp, modifier = Modifier.padding(top = 16.dp)
                         )
                     }
                 }
-                failed || c != null -> Text(stringResource(Res.string.track_credits_none), color = Color.Gray)
+                failed || c != null -> Text(stringResource(Res.string.track_credits_none), color = MutedText)
                 else -> Box(Modifier.fillMaxWidth().padding(24.dp), contentAlignment = Alignment.Center) {
                     CircularProgressIndicator(color = green)
                 }

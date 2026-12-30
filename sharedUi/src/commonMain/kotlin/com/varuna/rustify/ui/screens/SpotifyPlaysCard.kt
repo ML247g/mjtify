@@ -1,5 +1,8 @@
 package com.varuna.rustify.ui.screens
 
+import com.varuna.rustify.ui.theme.LightText
+import com.varuna.rustify.ui.theme.MutedText
+import com.varuna.rustify.ui.theme.SecondaryText
 import com.varuna.rustify.ui.theme.AccentColor
 import com.varuna.rustify.ui.theme.liquidCard
 import com.varuna.rustify.ui.theme.liquidShape
@@ -114,7 +117,7 @@ private fun <S> PlaysCard(
         Column(Modifier.padding(16.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
-                    stringResource(title), color = Color.White,
+                    stringResource(title), color = LightText,
                     fontSize = 15.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f).padding(end = 8.dp)
                 )
                 Switch(
@@ -128,11 +131,11 @@ private fun <S> PlaysCard(
                     colors = SwitchDefaults.colors(checkedTrackColor = AccentColor),
                 )
             }
-            Text(stringResource(description), color = Color.Gray, fontSize = 12.sp)
+            Text(stringResource(description), color = MutedText, fontSize = 12.sp)
             if (on) Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
                     if (last > 0) stringResource(Res.string.spotify_plays_last, relativeTimeSpan(last)) else "",
-                    color = Color.LightGray, fontSize = 12.sp, modifier = Modifier.weight(1f)
+                    color = SecondaryText, fontSize = 12.sp, modifier = Modifier.weight(1f)
                 )
                 TextButton(onClick = ::syncNow, enabled = !busy) {
                     Text(stringResource(Res.string.spotify_plays_now), color = AccentColor)

@@ -1,5 +1,8 @@
 package com.varuna.rustify.ui.components
 
+import com.varuna.rustify.ui.theme.LightText
+import com.varuna.rustify.ui.theme.MutedText
+import com.varuna.rustify.ui.theme.SecondaryText
 import com.varuna.rustify.ui.theme.AccentColor
 import com.varuna.rustify.ui.theme.liquidCard
 import androidx.compose.animation.animateContentSize
@@ -43,7 +46,7 @@ fun ArtistAboutSection(about: ArtistAbout) {
         Text(
             stringResource(Res.string.artist_about),
             style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
-            color = Color.White,
+            color = LightText,
             modifier = Modifier.padding(vertical = 8.dp)
         )
         Column(
@@ -52,7 +55,7 @@ fun ArtistAboutSection(about: ArtistAbout) {
             about.monthlyListeners?.let {
                 Text(
                     stringResource(Res.string.artist_monthly_listeners, formatCount(it)),
-                    color = Color.White, fontWeight = FontWeight.Bold, fontSize = 16.sp
+                    color = LightText, fontWeight = FontWeight.Bold, fontSize = 16.sp
                 )
             }
             about.worldRank?.let {
@@ -63,7 +66,7 @@ fun ArtistAboutSection(about: ArtistAbout) {
                 Spacer(Modifier.height(10.dp))
                 Text(
                     about.biography,
-                    color = Color.LightGray,
+                    color = SecondaryText,
                     fontSize = 14.sp,
                     maxLines = if (expanded) Int.MAX_VALUE else 4,
                     overflow = TextOverflow.Ellipsis,
@@ -74,10 +77,10 @@ fun ArtistAboutSection(about: ArtistAbout) {
                 Spacer(Modifier.height(14.dp))
                 about.topCities.take(5).forEach { c ->
                     Row(Modifier.fillMaxWidth().padding(vertical = 3.dp), verticalAlignment = Alignment.CenterVertically) {
-                        Text("${c.city}, ${c.country}", color = Color.White, fontSize = 14.sp, modifier = Modifier.weight(1f))
+                        Text("${c.city}, ${c.country}", color = LightText, fontSize = 14.sp, modifier = Modifier.weight(1f))
                         Text(
                             stringResource(Res.string.artist_city_listeners, formatCount(c.listeners)),
-                            color = Color.Gray, fontSize = 12.sp
+                            color = MutedText, fontSize = 12.sp
                         )
                     }
                 }
@@ -87,7 +90,7 @@ fun ArtistAboutSection(about: ArtistAbout) {
             Text(
                 stringResource(Res.string.artist_on_tour),
                 style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                color = Color.White,
+                color = LightText,
                 modifier = Modifier.padding(top = 20.dp, bottom = 8.dp)
             )
             about.concerts.take(10).forEach { c ->
@@ -95,10 +98,10 @@ fun ArtistAboutSection(about: ArtistAbout) {
                 Row(Modifier.fillMaxWidth().padding(vertical = 6.dp), horizontalArrangement = Arrangement.Start) {
                     Text(date, color = green, fontSize = 13.sp, modifier = Modifier.width(110.dp))
                     Column(Modifier.weight(1f)) {
-                        Text(c.title, color = Color.White, fontSize = 14.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        Text(c.title, color = LightText, fontSize = 14.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
                         Text(
                             listOf(c.city, c.venue).filter { it.isNotBlank() }.joinToString(" · "),
-                            color = Color.Gray, fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis
+                            color = MutedText, fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis
                         )
                     }
                 }

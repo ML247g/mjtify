@@ -35,15 +35,19 @@ fun AppMenu(open: Boolean, onClose: () -> Unit, content: @Composable ColumnScope
 /** One thing to do or, with [chosen], one of several to choose. [badge] counts what is waiting there. */
 @Composable
 fun AppMenuItem(label: String, icon: ImageVector? = null, chosen: Boolean = false, badge: Int = 0, onClick: () -> Unit) {
-    val tint = if (chosen) AccentColor else Color.White
+    val colors = com.varuna.rustify.ui.theme.design.LocalDesignTokens.current.colors
+    val tint = if (chosen) colors.primary else colors.textPrimary
     DropdownMenuItem(
         text = { Text(label, color = tint) },
         leadingIcon = icon?.let {
-            { BadgedBox({ if (badge > 0) Badge(containerColor = AccentColor, contentColor = Color.Black) { Text("$badge") } }) { Icon(it, contentDescription = null, tint = if (chosen) AccentColor else Color(0xFFBDBDBD)) } }
+            { BadgedBox({ if (badge > 0) Badge(containerColor = colors.primary, contentColor = colors.onPrimary) { Text("$badge") } }) { Icon(it, contentDescription = null, tint = if (chosen) colors.primary else colors.textSecondary) } }
         },
         onClick = onClick,
     )
 }
 
 @Composable
-fun AppMenuDivider() = HorizontalDivider(Modifier.padding(horizontal = 14.dp, vertical = 6.dp), color = Color.White.copy(alpha = 0.12f))
+fun AppMenuDivider() = HorizontalDivider(
+    Modifier.padding(horizontal = 14.dp, vertical = 6.dp),
+    color = com.varuna.rustify.ui.theme.design.LocalDesignTokens.current.colors.divider,
+)

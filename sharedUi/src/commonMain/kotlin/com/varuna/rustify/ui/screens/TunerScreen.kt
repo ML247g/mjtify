@@ -1,6 +1,9 @@
 // sharedUi/src/commonMain/kotlin/com/varuna/rustify/ui/screens/TunerScreen.kt
 package com.varuna.rustify.ui.screens
 
+import com.varuna.rustify.ui.theme.LightText
+import com.varuna.rustify.ui.theme.MutedText
+import com.varuna.rustify.ui.theme.SecondaryText
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
@@ -112,8 +115,8 @@ fun TunerScreen(player: PlayerController, onBack: () -> Unit) {
         horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(Res.string.settings_back), tint = Color.White) }
-            Text(stringResource(Res.string.tuner), color = Color.White, fontSize = 20.sp, fontWeight = FontWeight.Bold)
+            IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(Res.string.settings_back), tint = LightText) }
+            Text(stringResource(Res.string.tuner), color = LightText, fontSize = 20.sp, fontWeight = FontWeight.Bold)
         }
         Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             Tuning.entries.forEach { one ->
@@ -128,28 +131,28 @@ fun TunerScreen(player: PlayerController, onBack: () -> Unit) {
             else -> stringResource(Res.string.tuner_down)
         }
         Row(verticalAlignment = Alignment.Bottom) {
-            Text(tuned?.let { noteOf(it.first) } ?: "–", color = if (right) AccentColor else Color.White, fontSize = 88.sp, fontWeight = FontWeight.Bold)
-            Text(tuned?.let { "${it.first / 12 - 1}" }.orEmpty(), color = Color.Gray, fontSize = 28.sp, modifier = Modifier.padding(bottom = 14.dp))
+            Text(tuned?.let { noteOf(it.first) } ?: "–", color = if (right) AccentColor else LightText, fontSize = 88.sp, fontWeight = FontWeight.Bold)
+            Text(tuned?.let { "${it.first / 12 - 1}" }.orEmpty(), color = MutedText, fontSize = 28.sp, modifier = Modifier.padding(bottom = 14.dp))
         }
         Needle(tuned?.second, Modifier.fillMaxWidth().widthIn(max = 420.dp).height(64.dp))
-        Text(hz?.let { "${(it * 10).roundToInt() / 10f} Hz" }.orEmpty(), color = Color.Gray, fontSize = 13.sp)
-        Text(said, color = if (right) AccentColor else Color.LightGray, fontSize = 16.sp, textAlign = TextAlign.Center)
+        Text(hz?.let { "${(it * 10).roundToInt() / 10f} Hz" }.orEmpty(), color = MutedText, fontSize = 13.sp)
+        Text(said, color = if (right) AccentColor else SecondaryText, fontSize = 16.sp, textAlign = TextAlign.Center)
         if (tuning.strings.isNotEmpty()) Row(horizontalArrangement = Arrangement.spacedBy(14.dp)) {
             tuning.strings.forEach { string ->
                 val here = tuned?.first == string
-                Text(noteOf(string), color = if (here) (if (right) AccentColor else Color.White) else Color.Gray, fontSize = if (here) 24.sp else 20.sp, fontWeight = FontWeight.Bold)
+                Text(noteOf(string), color = if (here) (if (right) AccentColor else LightText) else MutedText, fontSize = if (here) 24.sp else 20.sp, fontWeight = FontWeight.Bold)
             }
         }
         if (microphone == null || refused) {
-            Text(stringResource(Res.string.what_song_no_mic), color = Color.Gray, textAlign = TextAlign.Center)
+            Text(stringResource(Res.string.what_song_no_mic), color = MutedText, textAlign = TextAlign.Center)
             if (microphone != null) TextButton({ started++ }) { Text(stringResource(Res.string.general_retry), color = AccentColor) }
         }
         Spacer(Modifier.weight(1f))
         val a4Name = stringResource(Res.string.tuner_a4)
         Row(verticalAlignment = Alignment.CenterVertically) {
-            IconButton({ a4 = (a4 - 1).coerceAtLeast(415); prefs.putInt(KEY_A4, a4) }, Modifier.semantics { contentDescription = "$a4Name −" }) { Text("−", color = Color.White, fontSize = 20.sp) }
-            Text("$a4Name $a4 Hz", color = Color.LightGray, fontSize = 13.sp)
-            IconButton({ a4 = (a4 + 1).coerceAtMost(466); prefs.putInt(KEY_A4, a4) }, Modifier.semantics { contentDescription = "$a4Name +" }) { Text("+", color = Color.White, fontSize = 20.sp) }
+            IconButton({ a4 = (a4 - 1).coerceAtLeast(415); prefs.putInt(KEY_A4, a4) }, Modifier.semantics { contentDescription = "$a4Name −" }) { Text("−", color = LightText, fontSize = 20.sp) }
+            Text("$a4Name $a4 Hz", color = SecondaryText, fontSize = 13.sp)
+            IconButton({ a4 = (a4 + 1).coerceAtMost(466); prefs.putInt(KEY_A4, a4) }, Modifier.semantics { contentDescription = "$a4Name +" }) { Text("+", color = LightText, fontSize = 20.sp) }
         }
     }
 }
@@ -179,7 +182,7 @@ private fun Needle(cents: Int?, modifier: Modifier) = Canvas(modifier) {
     val y = size.height * 0.7f
     for (mark in -50..50 step 10) {
         val x = size.width * (mark + 50) / 100f
-        drawLine(Color.White.copy(alpha = if (mark == 0) 0.9f else 0.3f), Offset(x, y - if (mark == 0) size.height * 0.4f else size.height * 0.15f), Offset(x, y), if (mark == 0) 4f else 2f)
+        drawLine(LightText.copy(alpha = if (mark == 0) 0.9f else 0.3f), Offset(x, y - if (mark == 0) size.height * 0.4f else size.height * 0.15f), Offset(x, y), if (mark == 0) 4f else 2f)
     }
     if (cents == null) return@Canvas
     val x = size.width * (cents.coerceIn(-50, 50) + 50) / 100f

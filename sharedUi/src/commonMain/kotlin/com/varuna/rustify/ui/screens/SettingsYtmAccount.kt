@@ -1,6 +1,8 @@
 // sharedUi/src/commonMain/kotlin/com/varuna/rustify/ui/screens/SettingsYtmAccount.kt
 package com.varuna.rustify.ui.screens
 
+import com.varuna.rustify.ui.theme.LightText
+import com.varuna.rustify.ui.theme.OnAccent
 import com.varuna.rustify.ui.theme.AppBackground
 import com.varuna.rustify.ui.theme.AccentColor
 import com.varuna.rustify.ui.theme.LiquidGlassColors
@@ -83,11 +85,11 @@ fun YtmAccountSection(shell: AppShell, repo: YtMusicRepository) {
             Spacer(Modifier.height(8.dp))
             Button(
                 onClick = { connecting = true }, enabled = !session.busy,
-                colors = ButtonDefaults.buttonColors(containerColor = Green, contentColor = Color.Black),
+                colors = ButtonDefaults.buttonColors(containerColor = Green, contentColor = OnAccent),
             ) { Text(stringResource(if (session.busy) Res.string.ytm_account_checking else Res.string.ytm_account_connect)) }
         } else {
             Spacer(Modifier.height(8.dp))
-            Text(listOf(account.name, account.handle).filter { it.isNotBlank() }.joinToString(" · "), color = Color.White, fontWeight = FontWeight.SemiBold)
+            Text(listOf(account.name, account.handle).filter { it.isNotBlank() }.joinToString(" · "), color = LightText, fontWeight = FontWeight.SemiBold)
             val lib = session.library
             Hint(if (session.busy) stringResource(Res.string.ytm_account_checking)
                 else stringResource(Res.string.ytm_account_counts, lib.tracks.size, lib.albums.size, lib.artists.size, lib.playlists.size))

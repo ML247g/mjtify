@@ -1,6 +1,8 @@
 // sharedUi/src/commonMain/kotlin/com/varuna/rustify/ui/screens/SettingsLocalMusicSections.kt
 package com.varuna.rustify.ui.screens
 
+import com.varuna.rustify.ui.theme.LightText
+import com.varuna.rustify.ui.theme.MutedText
 import com.varuna.rustify.bridge.LocalLibrary
 import com.varuna.rustify.ui.theme.AccentColor
 import androidx.compose.foundation.clickable
@@ -114,11 +116,11 @@ fun LocalMusicSection() {
             Hint(stringResource(Res.string.settings_added_folders))
             Spacer(Modifier.height(4.dp))
             if (localMusicDirs.isEmpty()) {
-                Text(stringResource(Res.string.settings_no_folder_configured), color = Color.Gray, fontSize = 14.sp)
+                Text(stringResource(Res.string.settings_no_folder_configured), color = MutedText, fontSize = 14.sp)
             } else {
                 localMusicDirs.forEach { dir ->
                     Row(Modifier.fillMaxWidth().padding(vertical = 4.dp), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                        Text(folderLabel(dir), color = Color.White, fontSize = 14.sp, modifier = Modifier.weight(1f))
+                        Text(folderLabel(dir), color = LightText, fontSize = 14.sp, modifier = Modifier.weight(1f))
                         Text(stringResource(Res.string.settings_remove), color = Color.Red, fontSize = 12.sp, modifier = Modifier.clickable {
                             val newSet = localMusicDirs.toMutableSet().apply { remove(dir) }
                             localMusicDirs = newSet
@@ -128,8 +130,8 @@ fun LocalMusicSection() {
                 }
             }
             Spacer(Modifier.height(8.dp))
-            Button(onClick = addDir, colors = ButtonDefaults.buttonColors(containerColor = Color.White.copy(alpha = 0.08f))) {
-                Text(stringResource(Res.string.settings_add_folder), color = Color.White)
+            Button(onClick = addDir, colors = ButtonDefaults.buttonColors(containerColor = LightText.copy(alpha = 0.08f))) {
+                Text(stringResource(Res.string.settings_add_folder), color = LightText)
             }
             DavFolder()
             if (excludedFolders.isNotEmpty()) {
@@ -137,7 +139,7 @@ fun LocalMusicSection() {
                 Hint(stringResource(Res.string.settings_excluded_folders))
                 excludedFolders.sorted().forEach { path ->
                     Row(Modifier.fillMaxWidth().padding(vertical = 4.dp), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                        Text(path.removePrefix("/storage/emulated/0"), color = Color.White, fontSize = 14.sp, modifier = Modifier.weight(1f))
+                        Text(path.removePrefix("/storage/emulated/0"), color = LightText, fontSize = 14.sp, modifier = Modifier.weight(1f))
                         Text(stringResource(Res.string.settings_restore_folder), color = green, fontSize = 12.sp, modifier = Modifier.clickable {
                             val newSet = excludedFolders - path
                             excludedFolders = newSet
@@ -148,7 +150,7 @@ fun LocalMusicSection() {
                 }
             }
             Spacer(Modifier.height(16.dp))
-            Text(stringResource(Res.string.settings_min_duration), color = Color.White, fontSize = 16.sp)
+            Text(stringResource(Res.string.settings_min_duration), color = LightText, fontSize = 16.sp)
             Hint(stringResource(Res.string.settings_min_duration_desc))
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(top = 4.dp)) {
                 listOf(0, 10, 30, 60).forEach { s ->
@@ -164,7 +166,7 @@ fun LocalMusicSection() {
                 }
             }
             Spacer(Modifier.height(16.dp))
-            Text(stringResource(Res.string.settings_artist_separators), color = Color.White, fontSize = 16.sp)
+            Text(stringResource(Res.string.settings_artist_separators), color = LightText, fontSize = 16.sp)
             Hint(stringResource(Res.string.settings_artist_separators_desc))
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(top = 4.dp)) {
                 ArtistSeparators.CHOICES.forEach { c ->
@@ -201,11 +203,11 @@ fun DownloadFolderSection(extra: @Composable () -> Unit = {}) {
         val dir = downloadDir
         Text(
             if (dir != null) folderLabel(dir) else stringResource(Res.string.settings_no_dir_configured),
-            color = Color.Gray, fontSize = 14.sp
+            color = MutedText, fontSize = 14.sp
         )
         Spacer(Modifier.height(8.dp))
-        Button(onClick = picker, colors = ButtonDefaults.buttonColors(containerColor = Color.White.copy(alpha = 0.08f))) {
-            Text(stringResource(Res.string.settings_select_folder), color = Color.White)
+        Button(onClick = picker, colors = ButtonDefaults.buttonColors(containerColor = LightText.copy(alpha = 0.08f))) {
+            Text(stringResource(Res.string.settings_select_folder), color = LightText)
         }
         extra()
     }

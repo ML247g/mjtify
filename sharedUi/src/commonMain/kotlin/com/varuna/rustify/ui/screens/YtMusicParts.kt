@@ -1,5 +1,9 @@
 package com.varuna.rustify.ui.screens
 
+import com.varuna.rustify.ui.theme.ContainerHighest
+import com.varuna.rustify.ui.theme.LightText
+import com.varuna.rustify.ui.theme.MutedText
+import com.varuna.rustify.ui.theme.SecondaryText
 import androidx.compose.material.icons.filled.TableChart
 import com.varuna.rustify.ui.theme.AppBackground
 import com.varuna.rustify.ui.theme.AccentColor
@@ -100,10 +104,10 @@ internal fun YtmDetailScaffold(
         topBar = {
             TopAppBar(
                 windowInsets = androidx.compose.foundation.layout.WindowInsets(0, 0, 0, 0),
-                title = { Text(title, color = Color.White, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                title = { Text(title, color = LightText, maxLines = 1, overflow = TextOverflow.Ellipsis) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(Res.string.settings_back), tint = Color.White)
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(Res.string.settings_back), tint = LightText)
                     }
                 },
                 actions = {
@@ -113,18 +117,18 @@ internal fun YtmDetailScaffold(
                         IconButton(onClick = { com.varuna.rustify.bridge.Pins.toggle(prefs, pin) }) {
                             Icon(
                                 Icons.Default.PushPin, stringResource(if (pinned) Res.string.unpin_home else Res.string.pin_home),
-                                tint = if (pinned) YtmGreen else Color.White,
+                                tint = if (pinned) YtmGreen else LightText,
                             )
                         }
                     }
                     if (onCsv != null) {
                         IconButton(onClick = onCsv) {
-                            Icon(androidx.compose.material.icons.Icons.Default.TableChart, stringResource(Res.string.export_csv), tint = Color.White)
+                            Icon(androidx.compose.material.icons.Icons.Default.TableChart, stringResource(Res.string.export_csv), tint = LightText)
                         }
                     }
                     if (onShare != null) {
                         IconButton(onClick = onShare) {
-                            Icon(Icons.Default.Share, stringResource(Res.string.ytm_share), tint = Color.White)
+                            Icon(Icons.Default.Share, stringResource(Res.string.ytm_share), tint = LightText)
                         }
                     }
                 },
@@ -145,7 +149,7 @@ internal fun YtmLoading(padding: PaddingValues) {
 @Composable
 internal fun YtmNotFound(padding: PaddingValues) {
     Box(Modifier.fillMaxSize().padding(padding), Alignment.Center) {
-        Text(stringResource(Res.string.ytm_not_found), color = Color.Gray)
+        Text(stringResource(Res.string.ytm_not_found), color = MutedText)
     }
 }
 
@@ -157,7 +161,7 @@ internal fun YtmError(padding: PaddingValues, onRetry: () -> Unit) {
             horizontalAlignment = Alignment.CenterHorizontally,
             modifier = Modifier.padding(24.dp)
         ) {
-            Text(stringResource(Res.string.ytm_load_error), color = Color.Gray)
+            Text(stringResource(Res.string.ytm_load_error), color = MutedText)
             Spacer(Modifier.height(12.dp))
             Button(
                 onClick = onRetry,
@@ -174,7 +178,7 @@ fun YtmSectionHeader(title: String) {
     Text(
         title,
         style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
-        color = Color.White,
+        color = LightText,
         modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp)
     )
 }
@@ -327,22 +331,22 @@ fun YtmResultRow(
         verticalAlignment = Alignment.CenterVertically
     ) {
         val shape = if (isCircle) CircleShape else RoundedCornerShape(4.dp)
-        Surface(Modifier.size(56.dp).clip(shape), color = Color.DarkGray) {
+        Surface(Modifier.size(56.dp).clip(shape), color = ContainerHighest) {
             if (!imageUrl.isNullOrBlank()) {
                 AsyncImage(imageUrl, title, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
             } else {
                 Box(Modifier.fillMaxSize(), Alignment.Center) {
-                    Text(title.take(1).uppercase(), color = Color.White, fontWeight = FontWeight.Bold)
+                    Text(title.take(1).uppercase(), color = LightText, fontWeight = FontWeight.Bold)
                 }
             }
         }
         Spacer(Modifier.width(16.dp))
         Column(Modifier.weight(1f)) {
             Text(title, style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.SemiBold),
-                color = Color.White, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                color = LightText, maxLines = 1, overflow = TextOverflow.Ellipsis)
             if (subtitle.isNotBlank()) {
                 Spacer(Modifier.height(2.dp))
-                Text(subtitle, style = MaterialTheme.typography.bodyMedium, color = Color.LightGray,
+                Text(subtitle, style = MaterialTheme.typography.bodyMedium, color = SecondaryText,
                     maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
         }
@@ -364,41 +368,41 @@ internal fun YtmDetailHeader(
     Column {
         Row(Modifier.fillMaxWidth().padding(16.dp), verticalAlignment = Alignment.Top) {
             val shape = if (isCircle) CircleShape else RoundedCornerShape(12.dp)
-            Surface(Modifier.size(120.dp).clip(shape), color = Color.DarkGray) {
+            Surface(Modifier.size(120.dp).clip(shape), color = ContainerHighest) {
                 if (thumbnail.isNotBlank()) {
                     AsyncImage(thumbnail, title, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
                 } else {
                     Box(Modifier.fillMaxSize(), Alignment.Center) {
-                        Text(title.take(1).uppercase(), color = Color.White, fontWeight = FontWeight.Bold)
+                        Text(title.take(1).uppercase(), color = LightText, fontWeight = FontWeight.Bold)
                     }
                 }
             }
             Spacer(Modifier.width(16.dp))
             Column(Modifier.weight(1f)) {
-                Text(title, color = Color.White, fontWeight = FontWeight.Bold,
+                Text(title, color = LightText, fontWeight = FontWeight.Bold,
                     style = MaterialTheme.typography.titleLarge)
                 if (!info1.isNullOrBlank()) {
                     Spacer(Modifier.height(4.dp))
-                    Text(info1, color = Color.LightGray, style = MaterialTheme.typography.bodyMedium)
+                    Text(info1, color = SecondaryText, style = MaterialTheme.typography.bodyMedium)
                 }
                 if (!info2.isNullOrBlank()) {
-                    Text(info2, color = Color.Gray, style = MaterialTheme.typography.bodyMedium)
+                    Text(info2, color = MutedText, style = MaterialTheme.typography.bodyMedium)
                 }
                 if (isSaved != null && onSave != null) {
                     Spacer(Modifier.height(12.dp))
                     Button(
                         onClick = onSave,
                         colors = ButtonDefaults.buttonColors(
-                            containerColor = if (isSaved) YtmGreen else Color.DarkGray)
+                            containerColor = if (isSaved) YtmGreen else ContainerHighest)
                     ) {
                         Icon(
                             if (isSaved) Icons.Default.Favorite else Icons.Default.FavoriteBorder,
-                            null, tint = if (isSaved) Color.Black else Color.White
+                            null, tint = if (isSaved) Color.Black else LightText
                         )
                         Spacer(Modifier.width(8.dp))
                         Text(
                             stringResource(if (isSaved) Res.string.ytm_unsave else Res.string.ytm_save),
-                            color = if (isSaved) Color.Black else Color.White
+                            color = if (isSaved) Color.Black else LightText
                         )
                     }
                 }

@@ -2,6 +2,9 @@
 
 package com.varuna.rustify.ui.screens
 
+import com.varuna.rustify.ui.theme.LightText
+import com.varuna.rustify.ui.theme.MutedText
+import com.varuna.rustify.ui.theme.SecondaryText
 import androidx.compose.material.icons.filled.Mic
 import androidx.compose.material.icons.filled.Podcasts
 import androidx.compose.material.icons.filled.Forum
@@ -223,7 +226,7 @@ fun LibraryScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(top = visibleHeaderHeightDp)
-                .then(if (Look.liquidGlass) Modifier.hazeSource(listHazeState) else Modifier)
+                .then(if (com.varuna.rustify.ui.theme.design.LocalDesignTokens.current.surfaces.useBlur) Modifier.hazeSource(listHazeState) else Modifier)
         ) {
             // What was liked or saved without an account is here all the same, and goes to it at the sign-in.
             val nothingWithoutAccount = when (selectedTab) {
@@ -243,7 +246,7 @@ fun LibraryScreen(
                 ) {
                     Text(
                         stringResource(Res.string.library_spotify_signed_out),
-                        color = Color.LightGray,
+                        color = SecondaryText,
                         textAlign = androidx.compose.ui.text.style.TextAlign.Center
                     )
                     Spacer(Modifier.height(16.dp))
@@ -338,9 +341,9 @@ fun LibraryScreen(
                         .padding(horizontal = 16.dp, vertical = 8.dp)
                         .liquidGlass(RoundedCornerShape(24.dp), LiquidGlassStyle.CARD),
                     shape = RoundedCornerShape(24.dp),
-                    placeholder = { Text(stringResource(Res.string.search_placeholder), color = Color.Gray) },
+                    placeholder = { Text(stringResource(Res.string.search_placeholder), color = MutedText) },
                     leadingIcon = {
-                        Icon(Icons.Default.Search, contentDescription = stringResource(Res.string.nav_search), tint = Color.White)
+                        Icon(Icons.Default.Search, contentDescription = stringResource(Res.string.nav_search), tint = LightText)
                     },
                     trailingIcon = {
                         Row {
@@ -348,7 +351,7 @@ fun LibraryScreen(
                                 var showFilterMenu by remember { mutableStateOf(false) }
                                 Box {
                                     IconButton(onClick = { showFilterMenu = true }) {
-                                        Icon(Icons.Default.FilterList, contentDescription = stringResource(Res.string.cd_filter), tint = Color.White)
+                                        Icon(Icons.Default.FilterList, contentDescription = stringResource(Res.string.cd_filter), tint = LightText)
                                     }
                                     AppMenu(showFilterMenu, { showFilterMenu = false }) {
                                         listOf("all" to Res.string.search_filter_all, "tracks" to Res.string.search_filter_tracks,
@@ -370,7 +373,7 @@ fun LibraryScreen(
                             }
                             if (globalSearchQuery.isNotEmpty()) {
                                 IconButton(onClick = { globalSearchQuery = "" }) {
-                                    Icon(Icons.Default.Clear, contentDescription = stringResource(Res.string.downloads_clear), tint = Color.White)
+                                    Icon(Icons.Default.Clear, contentDescription = stringResource(Res.string.downloads_clear), tint = LightText)
                                 }
                             }
                             LibraryMenu(
@@ -402,7 +405,7 @@ fun LibraryScreen(
             androidx.compose.material3.SecondaryScrollableTabRow(
                 selectedTabIndex = tabIndex(tabs, selectedTab),
                 containerColor = Color.Transparent,
-                contentColor = Color.White,
+                contentColor = LightText,
                 indicator = {
                     TabRowDefaults.SecondaryIndicator(
                         modifier = Modifier.tabIndicatorOffset(tabIndex(tabs, selectedTab)),
@@ -438,7 +441,7 @@ fun LibraryScreen(
                             )
                         },
                         selectedContentColor = spotifyGreen,
-                        unselectedContentColor = Color.LightGray
+                        unselectedContentColor = SecondaryText
                     )
                 }
             }
@@ -466,7 +469,7 @@ private fun LibraryMenu(
     var open by remember { mutableStateOf(false) }
     Box {
         IconButton(onClick = { open = true }) {
-            Icon(Icons.Default.MoreVert, contentDescription = stringResource(Res.string.cd_more_options), tint = Color.White)
+            Icon(Icons.Default.MoreVert, contentDescription = stringResource(Res.string.cd_more_options), tint = LightText)
         }
         AppMenu(open, { open = false }) {
             if (order != null) {

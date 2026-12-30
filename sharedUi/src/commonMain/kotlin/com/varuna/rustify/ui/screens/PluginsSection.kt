@@ -1,6 +1,9 @@
 // sharedUi/src/commonMain/kotlin/com/varuna/rustify/ui/screens/PluginsSection.kt
 package com.varuna.rustify.ui.screens
 
+import com.varuna.rustify.ui.theme.LightText
+import com.varuna.rustify.ui.theme.MutedText
+import com.varuna.rustify.ui.theme.SecondaryText
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
@@ -73,8 +76,8 @@ internal fun PluginsSection(onChanged: () -> Unit) {
         all.forEach { plugin ->
             Row(Modifier.fillMaxWidth().padding(vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
-                    Text(plugin.manifest.name, color = Color.White, fontSize = 15.sp, fontWeight = FontWeight.Medium)
-                    Text("${does(plugin)} · ${plugin.manifest.version}", color = Color.Gray, fontSize = 12.sp)
+                    Text(plugin.manifest.name, color = LightText, fontSize = 15.sp, fontWeight = FontWeight.Medium)
+                    Text("${does(plugin)} · ${plugin.manifest.version}", color = MutedText, fontSize = 12.sp)
                 }
                 Switch(plugin.enabled, { on -> doing(true) { CoreRequests.pluginEnable(plugin.manifest.id, on) } }, colors = RustifySwitch.colors())
                 IconButton(onClick = { doing(true) { CoreRequests.pluginUninstall(plugin.manifest.id) } }) {
@@ -87,7 +90,7 @@ internal fun PluginsSection(onChanged: () -> Unit) {
         error?.let { Text(it, Modifier.padding(top = 6.dp), color = Color(0xFFCC5555), fontSize = 12.sp) }
         Row(Modifier.fillMaxWidth().padding(top = 8.dp), Arrangement.spacedBy(8.dp)) {
             Button({ doing(false) { looked = CoreRequests.pluginLook(url = url) } }, Modifier.weight(1f), enabled = !busy && url.isNotBlank()) { Text(stringResource(Res.string.plugins_look)) }
-            OutlinedButton({ open() }, Modifier.weight(1f), enabled = !busy) { Text(stringResource(Res.string.plugins_file), color = Color.White) }
+            OutlinedButton({ open() }, Modifier.weight(1f), enabled = !busy) { Text(stringResource(Res.string.plugins_file), color = LightText) }
         }
     }
 
@@ -95,25 +98,25 @@ internal fun PluginsSection(onChanged: () -> Unit) {
         AlertDialog(
             onDismissRequest = { looked = null },
             containerColor = LiquidGlassColors.dialogContainer,
-            title = { Text(plugin.manifest.name, color = Color.White) },
+            title = { Text(plugin.manifest.name, color = LightText) },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    Text("${plugin.manifest.id} · ${plugin.manifest.version}\n${does(plugin)}", color = Color.LightGray, fontSize = 13.sp)
-                    plugin.manifest.description?.let { Text(it, color = Color.White, fontSize = 14.sp) }
+                    Text("${plugin.manifest.id} · ${plugin.manifest.version}\n${does(plugin)}", color = SecondaryText, fontSize = 13.sp)
+                    plugin.manifest.description?.let { Text(it, color = LightText, fontSize = 14.sp) }
                     val hosts = plugin.manifest.hosts
                     Text(
                         if (hosts.isEmpty()) stringResource(Res.string.plugins_alone) else stringResource(Res.string.plugins_hosts, hosts.joinToString("\n")),
-                        color = Color.White, fontSize = 14.sp,
+                        color = LightText, fontSize = 14.sp,
                     )
                     // One that only draws is told nothing of the songs.
-                    if (plugin.manifest.kinds.any { it != Plugins.VISUAL }) Text(stringResource(Res.string.plugins_told), color = Color.Gray, fontSize = 12.sp)
-                    Text("SHA-256 ${plugin.sha256}", color = Color.Gray, fontSize = 10.sp)
+                    if (plugin.manifest.kinds.any { it != Plugins.VISUAL }) Text(stringResource(Res.string.plugins_told), color = MutedText, fontSize = 12.sp)
+                    Text("SHA-256 ${plugin.sha256}", color = MutedText, fontSize = 10.sp)
                 }
             },
             confirmButton = {
                 TextButton({ looked = null; doing(true) { CoreRequests.pluginInstall(plugin.sha256); url = "" } }) { Text(stringResource(Res.string.plugins_install), color = AccentColor) }
             },
-            dismissButton = { TextButton({ looked = null }) { Text(stringResource(Res.string.cancel), color = Color.LightGray) } },
+            dismissButton = { TextButton({ looked = null }) { Text(stringResource(Res.string.cancel), color = SecondaryText) } },
         )
     }
 }

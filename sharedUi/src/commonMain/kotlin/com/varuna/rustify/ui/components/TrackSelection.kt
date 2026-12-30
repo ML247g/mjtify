@@ -1,5 +1,6 @@
 package com.varuna.rustify.ui.components
 
+import com.varuna.rustify.ui.theme.LightText
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -86,7 +87,7 @@ fun SelectionBar(spotifyRepo: SpotifyRepository, player: PlayerController) {
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Action(Icons.Default.Close, stringResource(Res.string.cancel), TrackSelection::clear)
-        Text(stringResource(Res.string.selected_count, tracks.size), Modifier.weight(1f), color = Color.White, fontWeight = FontWeight.SemiBold, maxLines = 1)
+        Text(stringResource(Res.string.selected_count, tracks.size), Modifier.weight(1f), color = LightText, fontWeight = FontWeight.SemiBold, maxLines = 1)
         Action(Icons.Default.PlayArrow, stringResource(Res.string.tile_play)) {
             player.loadPlaylist(tracks)
             TrackSelection.clear()
@@ -113,7 +114,7 @@ fun SelectionBar(spotifyRepo: SpotifyRepository, player: PlayerController) {
 
 @Composable
 private fun Action(icon: ImageVector, name: String, onClick: () -> Unit) =
-    IconButton(onClick) { Icon(icon, name, tint = if (icon == Icons.Default.PlayArrow) AccentColor else Color.White) }
+    IconButton(onClick) { Icon(icon, name, tint = if (icon == Icons.Default.PlayArrow) AccentColor else LightText) }
 
 /** Likes what is not liked yet, each song where its own heart button does. */
 private suspend fun likeAll(tracks: List<FullTrack>, spotifyRepo: SpotifyRepository, ytm: YtMusicRepository) {

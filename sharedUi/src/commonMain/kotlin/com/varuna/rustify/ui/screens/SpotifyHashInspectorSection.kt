@@ -1,6 +1,8 @@
 // sharedUi/src/commonMain/kotlin/com/varuna/rustify/ui/screens/SpotifyHashInspectorSection.kt
 package com.varuna.rustify.ui.screens
 
+import com.varuna.rustify.ui.theme.LightText
+import com.varuna.rustify.ui.theme.MutedText
 import com.varuna.rustify.ui.resources.*
 import org.jetbrains.compose.resources.stringResource
 import com.varuna.rustify.ui.theme.AccentColor
@@ -96,14 +98,14 @@ fun SpotifyHashInspectorSection() {
                 val cachedCount = hashes.count { it.value.isNotBlank() }
                 Text(
                     stringResource(Res.string.hashes_cached_fmt, cachedCount, hashes.size),
-                    color = Color.White,
+                    color = LightText,
                     fontSize = 14.sp,
                     fontWeight = FontWeight.Medium
                 )
                 if (lastRefreshed.isNotEmpty()) {
                     Text(
                         stringResource(Res.string.hashes_refreshed_fmt, lastRefreshed),
-                        color = Color.Gray,
+                        color = MutedText,
                         fontSize = 11.sp
                     )
                 }
@@ -166,7 +168,7 @@ fun SpotifyHashInspectorSection() {
                     Spacer(Modifier.height(12.dp))
                     Text(
                         stringResource(Res.string.hashes_none),
-                        color = Color.Gray,
+                        color = MutedText,
                         fontSize = 13.sp
                     )
                 } else {
@@ -204,7 +206,7 @@ private fun HashEntryRow(operationName: String, hash: String) {
     ) {
         Text(
             operationName,
-            color = Color.White,
+            color = LightText,
             fontSize = 12.sp,
             modifier = Modifier.weight(1f)
         )
@@ -213,7 +215,7 @@ private fun HashEntryRow(operationName: String, hash: String) {
             Box(
                 modifier = Modifier
                     .clip(RoundedCornerShape(4.dp))
-                    .background(Color.White.copy(alpha = 0.08f))
+                    .background(LightText.copy(alpha = 0.08f))
                     .border(1.dp, AccentColor.copy(alpha = 0.5f), RoundedCornerShape(4.dp))
                     .padding(horizontal = 6.dp, vertical = 2.dp)
             ) {
@@ -229,7 +231,7 @@ private fun HashEntryRow(operationName: String, hash: String) {
             Box(
                 modifier = Modifier
                     .clip(RoundedCornerShape(4.dp))
-                    .background(Color.White.copy(alpha = 0.08f))
+                    .background(LightText.copy(alpha = 0.08f))
                     .border(1.dp, Color(0xFFEF5350).copy(alpha = 0.5f), RoundedCornerShape(4.dp))
                     .padding(horizontal = 6.dp, vertical = 2.dp)
             ) {

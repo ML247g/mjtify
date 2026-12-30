@@ -7,6 +7,7 @@
 **Leyenda de verificación:**
 - **Base (F1):** presente y verificado en código en commit `23391b5a` (`[x]`).
 - **F2–F6:** marcar `[x]` únicamente tras compilar y validar la fase correspondiente.
+- **Estado F3/F4/F6:** `[x]` verificado en código, pruebas automatizadas (`cargo test`, `clippy`, `:shared:desktopTest`, `:sharedUi:desktopTest`, `:app:testDebugUnitTest`, `LightModeComplianceTest`, `DesignTokensTest`, `LanguagesTest`), compilación `:app:assembleDebug` y minificación `:app:minifyBenchmarkWithR8`. La comprobación táctil/visual en hardware Android real se recoge en el checklist final de `IMPLEMENTATION_PLAN.md`.
 
 ---
 
@@ -16,45 +17,45 @@ Definidas en `sharedUi/src/commonMain/kotlin/com/varuna/rustify/Navigation.kt` y
 
 | ID | Ruta `Screen` | Archivo principal | Base (F1) | F2 | F3 | F4 | F6 |
 | :--- | :--- | :--- | :---: | :---: | :---: | :---: | :---: |
-| N01 | `Home` | `HomeScreen.kt`, `HomeAgain.kt` | [x] | [x] | [ ] | [ ] | [ ] |
-| N02 | `Search` | `SearchScreen.kt`, `SearchEmptyState.kt` | [x] | [x] | [ ] | [ ] | [ ] |
-| N03 | `Library` | `LibraryScreen.kt`, `LibraryLists.kt`, `LibraryLocalMusic.kt` | [x] | [x] | [ ] | [ ] | [ ] |
-| N04 | `NewReleases` | `NewReleasesScreen.kt` | [x] | [x] | [ ] | [ ] | [ ] |
-| N05 | `PlaylistDetail` | `PlaylistScreen.kt` | [x] | [x] | [ ] | [ ] | [ ] |
-| N06 | `AlbumDetail` | `AlbumScreen.kt` | [x] | [x] | [ ] | [ ] | [ ] |
-| N07 | `ArtistDetail` | `ArtistScreen.kt`, `ArtistAboutSection.kt` | [x] | [x] | [ ] | [ ] | [ ] |
-| N08 | `ArtistAllSongs` | `ArtistAllSongsScreen.kt` | [x] | [x] | [ ] | [ ] | [ ] |
-| N09 | `TrackDetail` | `TrackScreen.kt`, `TrackControls.kt`, `TrackButtons.kt`, `TrackSeekBar.kt` | [x] | [x] | [ ] | [ ] | [ ] |
-| N10 | `RadioDetail` | `RadioScreen.kt` | [x] | [x] | [ ] | [ ] | [ ] |
-| N11 | `YtmSearch` | `YtMusicScreens.kt` | [x] | [x] | [ ] | [ ] | [ ] |
-| N12 | `YtmAlbumDetail` | `YtMusicScreens.kt` | [x] | [x] | [ ] | [ ] | [ ] |
-| N13 | `YtmArtistDetail` | `YtMusicScreens.kt` | [x] | [x] | [ ] | [ ] | [ ] |
-| N14 | `YtmPlaylistDetail` | `YtMusicScreens.kt` | [x] | [x] | [ ] | [ ] | [ ] |
-| N15 | `YtmLocalPlaylistDetail` | `YtMusicScreens.kt` | [x] | [x] | [ ] | [ ] | [ ] |
-| N16 | `Settings` | `SettingsRoot.kt` + secciones `Settings*.kt` + `app/.../SettingsScreen.kt` | [x] | [x] | [ ] | [ ] | [ ] |
-| N17 | `WebPlayer` | `app/.../webplayer/WebPlayerScreen.kt` | [x] | [x] | [ ] | [ ] | [ ] |
-| N18 | `Downloads` | `DownloadsScreen.kt` | [x] | [x] | [ ] | [ ] | [ ] |
-| N19 | `CustomDownload` | `CustomDownloadScreen.kt` | [x] | [x] | [ ] | [ ] | [ ] |
-| N20 | `LogViewer` | `LogViewerScreen.kt` | [x] | [x] | [ ] | [ ] | [ ] |
-| N21 | `NanoChat` | `NanoChatScreen.kt`, `app/.../dj/NanoChatModel.kt` | [x] | [x] | [ ] | [ ] | [ ] |
-| N22 | `AudioLab` | `AudioLabScreen.kt` | [x] | [x] | [ ] | [ ] | [ ] |
-| N23 | `Metrics` | `MetricsScreen.kt`, `MetricsCharts.kt`, `ListeningCalendar.kt`, `GenresCard.kt`, `SpotifyPlaysCard.kt` | [x] | [x] | [ ] | [ ] | [ ] |
-| N24 | `SmartPlaylists` | `SmartPlaylistsScreen.kt` | [x] | [x] | [ ] | [ ] | [ ] |
-| N25 | `Blend` | `BlendScreen.kt` | [x] | [x] | [ ] | [ ] | [ ] |
-| N26 | `Friends` | `FriendsScreen.kt` | [x] | [x] | [ ] | [ ] | [ ] |
-| N27 | `Sounds` | `SoundsScreen.kt`, `SoundsMap.kt`, `SoundsScene.kt` | [x] | [x] | [ ] | [ ] | [ ] |
-| N28 | `Stations` | `FeedScreens.kt` | [x] | [x] | [ ] | [ ] | [ ] |
-| N29 | `Podcasts` | `FeedScreens.kt` | [x] | [x] | [ ] | [ ] | [ ] |
-| N30 | `PodcastDetail` | `FeedScreens.kt` | [x] | [x] | [ ] | [ ] | [ ] |
-| N31 | `ImportPlaylist` | `ImportPlaylistScreen.kt` | [x] | [x] | [ ] | [ ] | [ ] |
-| N32 | `WhatSong` | `WhatSongScreen.kt` | [x] | [x] | [ ] | [ ] | [ ] |
-| N33 | `Guess` | `GuessScreen.kt` | [x] | [x] | [ ] | [ ] | [ ] |
-| N34 | `Minigames` | `TundleScreen.kt` / menú de minijuegos | [x] | [x] | [ ] | [ ] | [ ] |
-| N35 | `Tools` | `ToolsScreen.kt`, `ToolsMove.kt`, `ToolsShelf.kt`, `ToolsSound.kt`, `ToolsTogether.kt` | [x] | [x] | [ ] | [ ] | [ ] |
-| N36 | `Tundle` | `TundleScreen.kt` | [x] | [x] | [ ] | [ ] | [ ] |
-| N37 | `MatchEditor` | `MatchEditorScreen.kt` | [x] | [x] | [ ] | [ ] | [ ] |
-| N38 | `Dj` | `DjScreen.kt`, `DjSheets.kt` | [x] | [x] | [ ] | [ ] | [ ] |
-| N39 | `Travel` / `TravelWithDestination` | `TravelScreen.kt`, `app/.../travel/AndroidTravelPlatform.kt` | [x] | [x] | [ ] | [ ] | [ ] |
+| N01 | `Home` | `HomeScreen.kt`, `HomeAgain.kt` | [x] | [x] | [x] | [x] | [x] |
+| N02 | `Search` | `SearchScreen.kt`, `SearchEmptyState.kt` | [x] | [x] | [x] | [x] | [x] |
+| N03 | `Library` | `LibraryScreen.kt`, `LibraryLists.kt`, `LibraryLocalMusic.kt` | [x] | [x] | [x] | [x] | [x] |
+| N04 | `NewReleases` | `NewReleasesScreen.kt` | [x] | [x] | [x] | [x] | [x] |
+| N05 | `PlaylistDetail` | `PlaylistScreen.kt` | [x] | [x] | [x] | [x] | [x] |
+| N06 | `AlbumDetail` | `AlbumScreen.kt` | [x] | [x] | [x] | [x] | [x] |
+| N07 | `ArtistDetail` | `ArtistScreen.kt`, `ArtistAboutSection.kt` | [x] | [x] | [x] | [x] | [x] |
+| N08 | `ArtistAllSongs` | `ArtistAllSongsScreen.kt` | [x] | [x] | [x] | [x] | [x] |
+| N09 | `TrackDetail` | `TrackScreen.kt`, `TrackControls.kt`, `TrackButtons.kt`, `TrackSeekBar.kt` | [x] | [x] | [x] | [x] | [x] |
+| N10 | `RadioDetail` | `RadioScreen.kt` | [x] | [x] | [x] | [x] | [x] |
+| N11 | `YtmSearch` | `YtMusicScreens.kt` | [x] | [x] | [x] | [x] | [x] |
+| N12 | `YtmAlbumDetail` | `YtMusicScreens.kt` | [x] | [x] | [x] | [x] | [x] |
+| N13 | `YtmArtistDetail` | `YtMusicScreens.kt` | [x] | [x] | [x] | [x] | [x] |
+| N14 | `YtmPlaylistDetail` | `YtMusicScreens.kt` | [x] | [x] | [x] | [x] | [x] |
+| N15 | `YtmLocalPlaylistDetail` | `YtMusicScreens.kt` | [x] | [x] | [x] | [x] | [x] |
+| N16 | `Settings` | `SettingsRoot.kt` + secciones `Settings*.kt` + `app/.../SettingsScreen.kt` | [x] | [x] | [x] | [x] | [x] |
+| N17 | `WebPlayer` | `app/.../webplayer/WebPlayerScreen.kt` | [x] | [x] | [x] | [x] | [x] |
+| N18 | `Downloads` | `DownloadsScreen.kt` | [x] | [x] | [x] | [x] | [x] |
+| N19 | `CustomDownload` | `CustomDownloadScreen.kt` | [x] | [x] | [x] | [x] | [x] |
+| N20 | `LogViewer` | `LogViewerScreen.kt` | [x] | [x] | [x] | [x] | [x] |
+| N21 | `NanoChat` | `NanoChatScreen.kt`, `app/.../dj/NanoChatModel.kt` | [x] | [x] | [x] | [x] | [x] |
+| N22 | `AudioLab` | `AudioLabScreen.kt` | [x] | [x] | [x] | [x] | [x] |
+| N23 | `Metrics` | `MetricsScreen.kt`, `MetricsCharts.kt`, `ListeningCalendar.kt`, `GenresCard.kt`, `SpotifyPlaysCard.kt` | [x] | [x] | [x] | [x] | [x] |
+| N24 | `SmartPlaylists` | `SmartPlaylistsScreen.kt` | [x] | [x] | [x] | [x] | [x] |
+| N25 | `Blend` | `BlendScreen.kt` | [x] | [x] | [x] | [x] | [x] |
+| N26 | `Friends` | `FriendsScreen.kt` | [x] | [x] | [x] | [x] | [x] |
+| N27 | `Sounds` | `SoundsScreen.kt`, `SoundsMap.kt`, `SoundsScene.kt` | [x] | [x] | [x] | [x] | [x] |
+| N28 | `Stations` | `FeedScreens.kt` | [x] | [x] | [x] | [x] | [x] |
+| N29 | `Podcasts` | `FeedScreens.kt` | [x] | [x] | [x] | [x] | [x] |
+| N30 | `PodcastDetail` | `FeedScreens.kt` | [x] | [x] | [x] | [x] | [x] |
+| N31 | `ImportPlaylist` | `ImportPlaylistScreen.kt` | [x] | [x] | [x] | [x] | [x] |
+| N32 | `WhatSong` | `WhatSongScreen.kt` | [x] | [x] | [x] | [x] | [x] |
+| N33 | `Guess` | `GuessScreen.kt` | [x] | [x] | [x] | [x] | [x] |
+| N34 | `Minigames` | `TundleScreen.kt` / menú de minijuegos | [x] | [x] | [x] | [x] | [x] |
+| N35 | `Tools` | `ToolsScreen.kt`, `ToolsMove.kt`, `ToolsShelf.kt`, `ToolsSound.kt`, `ToolsTogether.kt` | [x] | [x] | [x] | [x] | [x] |
+| N36 | `Tundle` | `TundleScreen.kt` | [x] | [x] | [x] | [x] | [x] |
+| N37 | `MatchEditor` | `MatchEditorScreen.kt` | [x] | [x] | [x] | [x] | [x] |
+| N38 | `Dj` | `DjScreen.kt`, `DjSheets.kt` | [x] | [x] | [x] | [x] | [x] |
+| N39 | `Travel` / `TravelWithDestination` | `TravelScreen.kt`, `app/.../travel/AndroidTravelPlatform.kt` | [x] | [x] | [x] | [x] | [x] |
 
 *(39 casos `Screen` distintos si se cuentan `Travel` y `TravelWithDestination`, `38` destinos sin contar la variante con destino; 40 si se incluye `OnboardingScreen`.)*
 

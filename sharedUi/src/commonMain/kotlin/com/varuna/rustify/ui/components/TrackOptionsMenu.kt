@@ -1,6 +1,9 @@
 
 package com.varuna.rustify.ui.components
 
+import com.varuna.rustify.ui.theme.LightText
+import com.varuna.rustify.ui.theme.MutedText
+import com.varuna.rustify.ui.theme.SecondaryText
 import com.varuna.rustify.bridge.effectiveCoverUrl
 import com.varuna.rustify.util.Pictures
 import androidx.compose.material.icons.filled.Movie
@@ -138,25 +141,25 @@ fun TrackOptionsMenuBottomSheet(
         AlertDialog(
             onDismissRequest = { showLyricsOffsetDialog = false },
             containerColor = LiquidGlassColors.dialogContainer,
-            title = { Text(stringResource(Res.string.lyrics_offset_title), color = Color.White) },
+            title = { Text(stringResource(Res.string.lyrics_offset_title), color = LightText) },
             text = {
                 Column {
-                    Text(stringResource(Res.string.lyrics_offset_hint), color = Color.Gray, fontSize = 13.sp)
+                    Text(stringResource(Res.string.lyrics_offset_hint), color = MutedText, fontSize = 13.sp)
                     Spacer(Modifier.height(18.dp))
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.Center
                     ) {
-                        TextButton(onClick = { apply(offsetMs - 500) }) { Text("-0.5s", color = Color.White) }
-                        TextButton(onClick = { apply(offsetMs - 100) }) { Text("-0.1s", color = Color.White) }
+                        TextButton(onClick = { apply(offsetMs - 500) }) { Text("-0.5s", color = LightText) }
+                        TextButton(onClick = { apply(offsetMs - 100) }) { Text("-0.1s", color = LightText) }
                         Text(
                             "${formatFixedUs((offsetMs / 1000f).toDouble(), 1, signed = true)} s",
                             color = AccentColor, fontWeight = FontWeight.Bold, fontSize = 16.sp,
                             modifier = Modifier.padding(horizontal = 8.dp)
                         )
-                        TextButton(onClick = { apply(offsetMs + 100) }) { Text("+0.1s", color = Color.White) }
-                        TextButton(onClick = { apply(offsetMs + 500) }) { Text("+0.5s", color = Color.White) }
+                        TextButton(onClick = { apply(offsetMs + 100) }) { Text("+0.1s", color = LightText) }
+                        TextButton(onClick = { apply(offsetMs + 500) }) { Text("+0.5s", color = LightText) }
                     }
                 }
             },
@@ -167,7 +170,7 @@ fun TrackOptionsMenuBottomSheet(
             },
             dismissButton = {
                 TextButton(onClick = { apply(0L) }) {
-                    Text(stringResource(Res.string.lyrics_offset_reset), color = Color.Gray)
+                    Text(stringResource(Res.string.lyrics_offset_reset), color = MutedText)
                 }
             }
         )
@@ -183,7 +186,7 @@ fun TrackOptionsMenuBottomSheet(
             onDismissRequest = onDismiss,
             sheetState = androidx.compose.material3.rememberModalBottomSheetState(skipPartiallyExpanded = true),
             containerColor = LiquidGlassColors.sheetContainer,
-            contentColor = Color.White
+            contentColor = LightText
         ) {
             Column(
                 modifier = Modifier
@@ -203,7 +206,7 @@ fun TrackOptionsMenuBottomSheet(
                         modifier = Modifier
                             .size(56.dp)
                             .clip(RoundedCornerShape(6.dp)),
-                        color = Color.White.copy(alpha = 0.08f)
+                        color = LightText.copy(alpha = 0.08f)
                     ) {
                         if (!trackImageUrl.isNullOrEmpty()) {
                             AsyncImage(
@@ -218,21 +221,21 @@ fun TrackOptionsMenuBottomSheet(
                         Text(
                             text = track.name,
                             style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                            color = Color.White,
+                            color = LightText,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis
                         )
                         Text(
                             text = track.artists.joinToString(", ") { it.name },
                             style = MaterialTheme.typography.bodyMedium,
-                            color = Color.LightGray,
+                            color = SecondaryText,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis
                         )
                     }
                 }
 
-                HorizontalDivider(color = Color.White.copy(alpha = 0.10f))
+                HorizontalDivider(color = LightText.copy(alpha = 0.10f))
                 Spacer(modifier = Modifier.height(8.dp))
 
                 // Menu items
@@ -258,7 +261,7 @@ fun TrackOptionsMenuBottomSheet(
                     MenuOptionItem(
                         icon = if (isFav) Icons.Default.Favorite else Icons.Default.FavoriteBorder,
                         label = stringResource(if (isFav) Res.string.track_menu_unfavorite else Res.string.track_menu_favorite),
-                        iconColor = if (isFav) AccentColor else Color.White,
+                        iconColor = if (isFav) AccentColor else LightText,
                         onClick = {
                             spotifyRepo.toggleLocalFavorite(tid)
                         }
@@ -539,7 +542,7 @@ fun TrackOptionsMenuBottomSheet(
                     MenuOptionItem(
                         icon = Icons.Default.Block,
                         label = stringResource(if (songBlocked) Res.string.track_menu_unblock_song else Res.string.track_menu_block_song),
-                        iconColor = if (songBlocked) Color.White else Color(0xFFCC2200),
+                        iconColor = if (songBlocked) LightText else Color(0xFFCC2200),
                         onClick = { com.varuna.rustify.player.Blocklist.toggleTrack(platform.prefs(), track) }
                     )
                     track.artists.filter { it.id.isNotBlank() }.forEach { artist ->
@@ -550,7 +553,7 @@ fun TrackOptionsMenuBottomSheet(
                                 if (artistBlocked) Res.string.track_menu_unblock_artist else Res.string.track_menu_block_artist,
                                 artist.name
                             ),
-                            iconColor = if (artistBlocked) Color.White else Color(0xFFCC2200),
+                            iconColor = if (artistBlocked) LightText else Color(0xFFCC2200),
                             onClick = { com.varuna.rustify.player.Blocklist.toggleArtist(platform.prefs(), artist.id, artist.name) }
                         )
                     }
@@ -588,8 +591,8 @@ private fun SavePictures(track: FullTrack, canvasUrl: String?, onDone: () -> Uni
 private fun MenuOptionItem(
     icon: ImageVector,
     label: String,
-    iconColor: Color = Color.White,
-    labelColor: Color = Color.White,
+    iconColor: Color = LightText,
+    labelColor: Color = LightText,
     /** False where this platform cannot do it: shown dimmed, saying so, and not clickable. */
     enabled: Boolean = true,
     onClick: () -> Unit
@@ -604,7 +607,7 @@ private fun MenuOptionItem(
         Icon(
             imageVector = icon,
             contentDescription = null,
-            tint = if (enabled) iconColor else Color.Gray,
+            tint = if (enabled) iconColor else MutedText,
             modifier = Modifier.size(24.dp)
         )
         Spacer(modifier = Modifier.width(16.dp))
@@ -617,8 +620,8 @@ private fun MenuOptionItem(
             )
         } else {
             Column {
-                Text(text = label, color = Color.Gray, fontSize = 16.sp, fontWeight = FontWeight.Medium)
-                Text(stringResource(Res.string.feature_not_on_platform), color = Color.Gray, fontSize = 12.sp)
+                Text(text = label, color = MutedText, fontSize = 16.sp, fontWeight = FontWeight.Medium)
+                Text(stringResource(Res.string.feature_not_on_platform), color = MutedText, fontSize = 12.sp)
             }
         }
     }

@@ -1,14 +1,14 @@
 package com.varuna.rustify.ui.screens
 
-import com.varuna.rustify.ui.playPauseLabel
-import com.varuna.rustify.ui.theme.AccentColor
-import com.varuna.rustify.ui.theme.LiquidAmbientBackdrop
-import com.varuna.rustify.bridge.effectiveCoverUrl
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -31,15 +31,17 @@ import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Fullscreen
 import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.PlayArrow
-import androidx.compose.material.icons.filled.Translate
 import androidx.compose.material.icons.filled.Share
+import androidx.compose.material.icons.filled.Translate
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -50,52 +52,59 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.clipPath
-import androidx.compose.ui.keepScreenOn
-import androidx.compose.ui.text.TextLayoutResult
-import androidx.compose.ui.text.drawText
-import androidx.compose.ui.text.style.ResolvedTextDirection
-import androidx.compose.ui.window.Dialog
-import androidx.compose.ui.window.DialogProperties
-import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
-import androidx.compose.foundation.gestures.detectHorizontalDragGestures
-import org.jetbrains.compose.resources.stringResource
+import androidx.compose.ui.keepScreenOn
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.TextLayoutResult
+import androidx.compose.ui.text.drawText
+import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.ResolvedTextDirection
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.varuna.rustify.ui.resources.*
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
 import com.varuna.rustify.bridge.FullTrack
 import com.varuna.rustify.bridge.LyricLine
 import com.varuna.rustify.bridge.LyricsResult
+import com.varuna.rustify.bridge.effectiveCoverUrl
 import com.varuna.rustify.bridge.sungUntil
 import com.varuna.rustify.ui.LocalAppServices
 import com.varuna.rustify.ui.LyricsTranslation
 import com.varuna.rustify.ui.appString
 import com.varuna.rustify.ui.languageDisplayName
+import com.varuna.rustify.ui.playPauseLabel
+import com.varuna.rustify.ui.resources.*
+import com.varuna.rustify.ui.theme.design.LocalDesignTokens
+import com.varuna.rustify.ui.theme.design.MjtBackdrop
+import com.varuna.rustify.ui.theme.design.MjtSurface
+import com.varuna.rustify.ui.theme.design.SurfaceTier
+import com.varuna.rustify.ui.theme.design.mjtSurface
 import com.varuna.rustify.ui.toast
 import kotlinx.coroutines.launch
+import org.jetbrains.compose.resources.stringResource
+import kotlin.math.abs
 
 /**
- * Lyrics from another provider by swiping sideways (5.0.1). Reported: some songs showed another
- * song's lyrics, and nothing said where they came from or offered another source.
- *
- * One dot per enabled provider (the file's own first, for a local track), white for the one shown,
- * grey for the rest, with its name beside them. A swipe or a tap on a dot asks that provider alone;
- * when it has the song, it is remembered for this track ([com.varuna.rustify.bridge.LyricsChain.choose]) and opens with
- * it next time. When it has nothing, it says so and the lines shown stay.
+ * Lyrics from another provider by swiping sideways (5.0.1).
+ * One dot per enabled provider with its name beside them. A swipe or a tap asks that provider alone;
+ * when it has the song, it is remembered for this track.
  */
 @Composable
 internal fun LyricsProviderSwitcher(
     track: FullTrack,
     current: LyricsResult?,
     onChange: (LyricsResult?) -> Unit,
-    content: @Composable () -> Unit
+    content: @Composable () -> Unit,
 ) {
+    val colors = LocalDesignTokens.current.colors
     val lyrics = LocalAppServices.current.lyrics
     val trackId = track.id
     val providers = remember(trackId, current?.providerId) { trackId?.let { lyrics.providersFor(it) }.orEmpty() }
@@ -117,7 +126,7 @@ internal fun LyricsProviderSwitcher(
         nothingFrom = null
         scope.launch {
             val r = lyrics.fetchFrom(
-                trackId, id, track.artists.firstOrNull()?.name ?: "", track.name, track.durationMs / 1000
+                trackId, id, track.artists.firstOrNull()?.name ?: "", track.name, track.durationMs / 1000,
             )
             asking = null
             if (r != null) {
@@ -136,23 +145,23 @@ internal fun LyricsProviderSwitcher(
                 onHorizontalDrag = { _, dx -> dragged += dx },
                 onDragEnd = {
                     if (dragged < -120f) open(index + 1) else if (dragged > 120f) open(index - 1)
-                }
+                },
             )
         }
     ) {
         Row(
             modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp),
             horizontalArrangement = Arrangement.Center,
-            verticalAlignment = Alignment.CenterVertically
+            verticalAlignment = Alignment.CenterVertically,
         ) {
-            providers.forEachIndexed { i, id ->
+            providers.forEachIndexed { i, _ ->
                 Box(
                     modifier = Modifier
                         .padding(horizontal = 4.dp)
-                        .size(if (i == index) 8.dp else 7.dp)
-                        .clip(androidx.compose.foundation.shape.CircleShape)
-                        .background(if (i == index) Color.White else Color.Gray.copy(alpha = 0.6f))
-                        .clickable { open(i) }
+                        .size(if (i == index) 8.dp else 6.dp)
+                        .clip(CircleShape)
+                        .background(if (i == index) colors.textPrimary else colors.textMuted.copy(alpha = 0.55f))
+                        .clickable { open(i) },
                 )
             }
             Spacer(Modifier.width(8.dp))
@@ -162,8 +171,8 @@ internal fun LyricsProviderSwitcher(
                     nothingFrom != null -> stringResource(Res.string.lyrics_provider_nothing, nameOf(nothingFrom!!))
                     else -> nameOf(providers[index])
                 },
-                color = Color.Gray,
-                fontSize = 12.sp
+                color = colors.textMuted,
+                fontSize = 12.sp,
             )
         }
         content()
@@ -176,9 +185,10 @@ private const val KEY_TRANSLATE = "lyrics_translate"
 fun LyricsView(
     lyricsResult: LyricsResult?,
     isLoading: Boolean,
-    currentPositionMs: Long,
+    positionMs: () -> Long,
     offsetMs: Long = 0L,
     listState: LazyListState,
+    accentColor: Color = LocalDesignTokens.current.colors.primary,
     /** Identifies the track for the translation cache. */
     trackKey: String? = null,
     /** The song, for sharing some of its lines; without it they are not offered. */
@@ -194,49 +204,48 @@ fun LyricsView(
     /** Opens the whole screen's; without it the button is not there. */
     onExpand: (() -> Unit)? = null,
 ) {
-    val spotifyGreen = AccentColor
-    // Translation (4.7): off until asked for, then one line under each line. See AppServices.translateLyrics.
+    val tokens = LocalDesignTokens.current
+    val colors = tokens.colors
     val services = LocalAppServices.current
     val platform = com.varuna.rustify.ui.LocalAppPlatform.current
-    // Remembered, like the romanised lines: whoever wants to understand one song wants it with the next.
     val prefs = remember { platform.prefs() }
     var translateOn by remember { mutableStateOf(prefs.getBoolean(KEY_TRANSLATE, false)) }
-    // Only what was asked for by hand says why nothing came.
     var askedNow by remember(trackKey) { mutableStateOf(false) }
+
     val sourceLines = remember(lyricsResult) {
         lyricsResult?.synced?.takeIf { it.isNotEmpty() }?.map { it.text }
             ?: lyricsResult?.plain?.lines()
             ?: emptyList()
     }
+
     var translation by remember(sourceLines) { mutableStateOf<LyricsTranslation?>(null) }
     var partialTranslation by remember(sourceLines) { mutableStateOf<LyricsTranslation?>(null) }
     LaunchedEffect(translateOn, sourceLines) {
         if (translateOn && translation == null && sourceLines.isNotEmpty()) {
             val kept = com.varuna.rustify.ui.KeptTranslations(platform.cacheDir)
             val target = services.translationTarget()
-            val sung = lyricsResult?.synced?.indexOfLast { it.timeMs <= currentPositionMs - offsetMs }?.coerceAtLeast(0) ?: 0
+            val sung = lyricsResult?.synced?.indexOfLast { it.timeMs <= positionMs() - offsetMs }?.coerceAtLeast(0) ?: 0
             translation = kept.of(sourceLines, target) ?: services.translateLyrics(
                 "${trackKey.orEmpty()}#${sourceLines.hashCode()}", sourceLines, sung,
-                onProgress = { partial -> partialTranslation = partial }
+                onProgress = { partial -> partialTranslation = partial },
             ).also { if (it is LyricsTranslation.Translated) kept.keep(sourceLines, target, it) }
         }
     }
     val translated = ((translation ?: partialTranslation) as? LyricsTranslation.Translated)?.lines?.takeIf { translateOn }
-    // Romanised lines (5.8.1), by the core and offline. Remembered for every song: whoever wants to read
-    // along with one Japanese song wants it with the next.
+
     var romanizeOn by remember { mutableStateOf(prefs.getBoolean("lyrics_romanize", false)) }
     var romanized by remember(sourceLines) { mutableStateOf<List<String?>?>(null) }
     LaunchedEffect(sourceLines) {
-        // Greek is the first script the core reads: a song in Latin letters costs no call.
         if (sourceLines.any { line -> line.any { it.code >= 0x370 && it.isLetter() } }) {
             romanized = runCatching { com.varuna.rustify.bridge.CoreRequests.romanize(sourceLines) }.getOrNull()
                 ?.takeIf { lines -> lines.any { it != null } }
         }
     }
-    // What goes under each line: how it is said, then what it means.
+
     val under: List<List<String>>? = listOfNotNull(romanized?.takeIf { romanizeOn }, translated)
         .takeIf { it.isNotEmpty() }
-        ?.let { sets -> sourceLines.indices.map { i -> sets.mapNotNull { it.getOrNull(i)?.takeIf(String::isNotBlank) } } }    // Say why nothing appeared (4.7.1): the icon only turning grey read as "the button does nothing".
+        ?.let { sets -> sourceLines.indices.map { i -> sets.mapNotNull { it.getOrNull(i)?.takeIf(String::isNotBlank) } } }
+
     LaunchedEffect(translation, partialTranslation, translateOn) {
         if (!translateOn || !askedNow) return@LaunchedEffect
         fun name(code: String) = languageDisplayName(code.substringBefore('-'))
@@ -246,8 +255,7 @@ fun LyricsView(
             is LyricsTranslation.NotNeeded -> when {
                 o.language == "und" -> appString(Res.string.lyrics_translate_unknown)
                 o.language.endsWith("-Latn") -> appString(Res.string.lyrics_translate_romanised, name(o.language))
-                o.language == services.translationTarget() ->
-                    appString(Res.string.lyrics_translate_same)
+                o.language == services.translationTarget() -> appString(Res.string.lyrics_translate_same)
                 else -> appString(Res.string.lyrics_translate_unsupported, name(o.language))
             }
             is LyricsTranslation.Failed ->
@@ -257,186 +265,329 @@ fun LyricsView(
         }
         msg?.let { platform.toast(it, long = true) }
     }
-    Box(
-        modifier = if (large) Modifier.fillMaxSize() else Modifier
+
+    val hasSynced = !lyricsResult?.synced.isNullOrEmpty()
+    val hasPlain = lyricsResult?.plain != null && !hasSynced
+    val synced = lyricsResult?.synced.orEmpty()
+    val currentIdx by remember(synced, offsetMs) {
+        derivedStateOf {
+            if (synced.isEmpty()) -1
+            else synced.indexOfLast { it.timeMs <= positionMs() + offsetMs }.coerceAtLeast(0)
+        }
+    }
+    var sharing by remember(trackKey) { mutableStateOf<Int?>(null) }
+
+    val containerModifier = if (large) {
+        Modifier.fillMaxSize()
+    } else {
+        Modifier
             .fillMaxWidth()
-            .heightIn(min = 200.dp, max = 350.dp)
-            .clip(RoundedCornerShape(16.dp))
-            .background(Color.White.copy(alpha = 0.06f))
-            .padding(horizontal = 20.dp, vertical = 16.dp)
-    ) {
-        when {
-            isLoading -> {
-                Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                    CircularProgressIndicator(color = spotifyGreen, modifier = Modifier.size(32.dp))
+            .mjtSurface(tier = SurfaceTier.CARD, tint = accentColor, tokens = tokens)
+    }
+
+    Column(modifier = containerModifier) {
+        Box(
+            modifier = if (large) {
+                Modifier.weight(1f).fillMaxWidth()
+            } else {
+                Modifier
+                    .fillMaxWidth()
+                    .heightIn(min = 210.dp, max = 340.dp)
+                    .padding(horizontal = 16.dp, vertical = 14.dp)
+            },
+        ) {
+            when {
+                isLoading -> {
+                    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                        CircularProgressIndicator(color = accentColor, modifier = Modifier.size(32.dp))
+                    }
                 }
-            }
-            lyricsResult == null -> {
-                Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                    Text(
-                        text = stringResource(Res.string.lyrics_not_found),
-                        color = Color.Gray,
-                        fontSize = 14.sp,
-                        textAlign = TextAlign.Center
-                    )
-                }
-            }
-            lyricsResult.synced.isNotEmpty() -> {
-                val synced = lyricsResult.synced
-                val currentIdx = synced.indexOfLast { it.timeMs <= currentPositionMs + offsetMs }.coerceAtLeast(0)
-                LazyColumn(
-                    state = listState,
-                    modifier = Modifier.fillMaxSize(),
-                    // Clear of the translate button in the top corner, on both sides to stay centred:
-                    // a long active line ran under it.
-                    contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 28.dp, vertical = if (large) 120.dp else 0.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally
-                ) {
-                    itemsIndexed(synced) { index, line ->
-                        val isActive = index == currentIdx
-                        SyncedLine(
-                            line = line,
-                            isActive = isActive,
-                            positionMs = currentPositionMs + offsetMs,
-                            playing = playing,
-                            large = large,
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .then(if (onSeek == null) Modifier else Modifier.clip(RoundedCornerShape(8.dp)).clickable { onSeek((line.timeMs - offsetMs).coerceAtLeast(0)) })
-                                .padding(top = if (isActive) 8.dp else 4.dp, bottom = if (!under?.getOrNull(index).isNullOrEmpty()) 0.dp else if (isActive) 8.dp else 4.dp)
+                lyricsResult == null -> {
+                    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                        Text(
+                            text = stringResource(Res.string.lyrics_not_found),
+                            color = colors.textMuted,
+                            fontSize = 14.sp,
+                            textAlign = TextAlign.Center,
                         )
-                        under?.getOrNull(index)?.takeIf { it.isNotEmpty() }?.joinToString("\n")?.let { t ->
+                    }
+                }
+                hasSynced -> {
+                    LazyColumn(
+                        state = listState,
+                        modifier = Modifier.fillMaxSize(),
+                        contentPadding = PaddingValues(
+                            horizontal = if (large) 20.dp else 8.dp,
+                            vertical = if (large) 120.dp else 12.dp,
+                        ),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                    ) {
+                        itemsIndexed(synced) { index, line ->
+                            val isActive = index == currentIdx
+                            val distance = if (currentIdx >= 0) abs(index - currentIdx) else 2
+                            SyncedLine(
+                                line = line,
+                                isActive = isActive,
+                                distance = distance,
+                                positionMs = positionMs,
+                                offsetMs = offsetMs,
+                                playing = playing,
+                                large = large,
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .then(
+                                        if (onSeek == null) Modifier
+                                        else Modifier
+                                            .clip(RoundedCornerShape(10.dp))
+                                            .clickable { onSeek((line.timeMs - offsetMs).coerceAtLeast(0)) }
+                                    )
+                                    .padding(
+                                        horizontal = 6.dp,
+                                        vertical = if (isActive) (if (large) 12.dp else 8.dp) else 5.dp,
+                                    ),
+                            )
+                            under?.getOrNull(index)?.takeIf { it.isNotEmpty() }?.joinToString("\n")?.let { t ->
+                                Text(
+                                    text = t,
+                                    color = if (isActive) accentColor else colors.textMuted.copy(alpha = 0.65f),
+                                    fontSize = if (large) 17.sp else 13.sp,
+                                    fontStyle = FontStyle.Italic,
+                                    textAlign = TextAlign.Center,
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .padding(horizontal = 8.dp, vertical = 2.dp),
+                                )
+                            }
+                        }
+                    }
+                }
+                hasPlain -> {
+                    // Clean static presentation when no real timestamps exist — zero fake sync.
+                    val scrollState = rememberScrollState()
+                    Column(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .verticalScroll(scrollState)
+                            .padding(horizontal = if (large) 20.dp else 8.dp, vertical = 4.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                    ) {
+                        MjtSurface(
+                            shape = CircleShape,
+                            tier = SurfaceTier.CHIP,
+                            tint = accentColor,
+                            modifier = Modifier.padding(bottom = 14.dp),
+                        ) {
                             Text(
-                                text = t,
-                                color = if (isActive) spotifyGreen else Color.Gray.copy(alpha = 0.45f),
-                                fontSize = if (large) 17.sp else 13.sp,
-                                fontStyle = androidx.compose.ui.text.font.FontStyle.Italic,
-                                textAlign = TextAlign.Center,
-                                modifier = Modifier.fillMaxWidth().padding(bottom = if (isActive) 8.dp else 4.dp)
+                                text = stringResource(Res.string.lyrics_unsynced_label),
+                                color = colors.textSecondary,
+                                fontSize = 11.sp,
+                                fontWeight = FontWeight.Medium,
+                                modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp),
+                            )
+                        }
+                        Text(
+                            text = if (under != null) {
+                                lyricsResult.plain.orEmpty().lines().mapIndexed { i, l ->
+                                    val t = under.getOrNull(i).orEmpty().joinToString("\n")
+                                    if (t.isBlank()) l else "$l\n($t)"
+                                }.joinToString("\n")
+                            } else {
+                                lyricsResult.plain.orEmpty()
+                            },
+                            color = colors.textSecondary,
+                            fontSize = if (large) 20.sp else 15.sp,
+                            lineHeight = if (large) 34.sp else 24.sp,
+                            textAlign = TextAlign.Center,
+                            modifier = Modifier.fillMaxWidth().padding(bottom = 12.dp),
+                        )
+                    }
+                }
+                else -> {
+                    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                        Text(
+                            text = stringResource(Res.string.lyrics_not_found),
+                            color = colors.textMuted,
+                            fontSize = 14.sp,
+                            textAlign = TextAlign.Center,
+                        )
+                    }
+                }
+            }
+        }
+
+        // Dedicated bottom toolbar (>= 48.dp touch targets) so actions never overlap lyric lines.
+        val showToolbar = !isLoading && (sourceLines.isNotEmpty() || onEdit != null)
+        if (showToolbar) {
+            HorizontalDivider(color = colors.divider)
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 8.dp, vertical = 2.dp),
+                horizontalArrangement = Arrangement.SpaceEvenly,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                if (romanized != null) {
+                    val label = stringResource(Res.string.lyrics_romanize)
+                    TextButton(
+                        onClick = { romanizeOn = !romanizeOn; prefs.putBoolean("lyrics_romanize", romanizeOn) },
+                        modifier = Modifier.size(48.dp).semantics { contentDescription = label },
+                    ) {
+                        Text(
+                            "Aa",
+                            color = if (romanizeOn) accentColor else colors.textSecondary,
+                            fontSize = 14.sp,
+                            fontWeight = FontWeight.Bold,
+                        )
+                    }
+                }
+                if (sourceLines.isNotEmpty()) {
+                    val notNeeded = translation is LyricsTranslation.NotNeeded
+                    val failed = translation is LyricsTranslation.Failed
+                    IconButton(
+                        onClick = {
+                            translateOn = !translateOn
+                            askedNow = translateOn
+                            prefs.putBoolean(KEY_TRANSLATE, translateOn)
+                            if (failed) translation = null
+                        },
+                        modifier = Modifier.size(48.dp),
+                    ) {
+                        if (translateOn && translation == null) {
+                            CircularProgressIndicator(
+                                color = accentColor,
+                                strokeWidth = 2.dp,
+                                modifier = Modifier.size(18.dp),
+                            )
+                        } else {
+                            Icon(
+                                Icons.Default.Translate,
+                                contentDescription = stringResource(Res.string.lyrics_translate),
+                                tint = when {
+                                    translateOn && translated != null -> accentColor
+                                    translateOn && (notNeeded || failed) -> colors.textMuted
+                                    else -> colors.textSecondary
+                                },
                             )
                         }
                     }
                 }
-            }
-            lyricsResult.plain != null -> {
-                val scrollState = rememberScrollState()
-                Text(
-                    text = if (under != null) {
-                        lyricsResult.plain.orEmpty().lines().mapIndexed { i, l ->
-                            val t = under.getOrNull(i).orEmpty().joinToString("\n")
-                            if (t.isBlank()) l else "$l\n($t)"
-                        }.joinToString("\n")
-                    } else lyricsResult.plain.orEmpty(),
-                    color = Color.LightGray,
-                    fontSize = if (large) 20.sp else 14.sp,
-                    lineHeight = if (large) 32.sp else 22.sp,
-                    textAlign = TextAlign.Center,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .verticalScroll(scrollState)
-                        .padding(horizontal = 28.dp)
-                )
-            }
-            else -> {
-                Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                    Text(
-                        text = stringResource(Res.string.lyrics_not_found),
-                        color = Color.Gray,
-                        fontSize = 14.sp,
-                        textAlign = TextAlign.Center
-                    )
+                if (onEdit != null) {
+                    IconButton(onClick = onEdit, modifier = Modifier.size(48.dp)) {
+                        Icon(
+                            Icons.Default.Edit,
+                            contentDescription = stringResource(Res.string.lyrics_time),
+                            tint = colors.textSecondary,
+                            modifier = Modifier.size(20.dp),
+                        )
+                    }
+                }
+                if (onExpand != null && sourceLines.isNotEmpty()) {
+                    IconButton(onClick = onExpand, modifier = Modifier.size(48.dp)) {
+                        Icon(
+                            Icons.Default.Fullscreen,
+                            contentDescription = stringResource(Res.string.lyrics_full_screen),
+                            tint = colors.textSecondary,
+                            modifier = Modifier.size(22.dp),
+                        )
+                    }
+                }
+                if (track != null && sourceLines.any { it.isNotBlank() }) {
+                    IconButton(
+                        onClick = {
+                            sharing = if (currentIdx >= 0) currentIdx else 0
+                        },
+                        modifier = Modifier.size(48.dp),
+                    ) {
+                        Icon(
+                            Icons.Default.Share,
+                            contentDescription = stringResource(Res.string.lyrics_card_share),
+                            tint = colors.textSecondary,
+                            modifier = Modifier.size(20.dp),
+                        )
+                    }
                 }
             }
         }
-        var sharing by remember(trackKey) { mutableStateOf<Int?>(null) }
-        if (track != null && sourceLines.any { it.isNotBlank() } && !isLoading) {
-            IconButton(
-                onClick = { sharing = lyricsResult?.synced?.indexOfLast { it.timeMs <= currentPositionMs + offsetMs }?.coerceAtLeast(0) ?: 0 },
-                modifier = Modifier.align(Alignment.BottomEnd).size(32.dp)
-            ) {
-                Icon(
-                    Icons.Default.Share, contentDescription = stringResource(Res.string.lyrics_card_share),
-                    tint = Color.White.copy(alpha = 0.7f), modifier = Modifier.size(20.dp)
-                )
-            }
-            sharing?.let { LyricsCardDialog(track, sourceLines, it) { sharing = null } }
-        }
-        if (onExpand != null && sourceLines.isNotEmpty() && !isLoading) {
-            IconButton(onClick = onExpand, modifier = Modifier.align(Alignment.BottomStart).size(32.dp)) {
-                Icon(
-                    Icons.Default.Fullscreen, contentDescription = stringResource(Res.string.lyrics_full_screen),
-                    tint = Color.White.copy(alpha = 0.7f), modifier = Modifier.size(22.dp)
-                )
-            }
-        }
-        if (onEdit != null && !isLoading) {
-            IconButton(onClick = onEdit, modifier = Modifier.align(Alignment.BottomCenter).size(32.dp)) {
-                Icon(
-                    Icons.Default.Edit, contentDescription = stringResource(Res.string.lyrics_time),
-                    tint = Color.White.copy(alpha = 0.7f), modifier = Modifier.size(20.dp)
-                )
-            }
-        }
-        if (romanized != null && !isLoading) {
-            val label = stringResource(Res.string.lyrics_romanize)
-            androidx.compose.material3.TextButton(
-                onClick = { romanizeOn = !romanizeOn; prefs.putBoolean("lyrics_romanize", romanizeOn) },
-                contentPadding = androidx.compose.foundation.layout.PaddingValues(0.dp),
-                modifier = Modifier.align(Alignment.TopStart).size(32.dp)
-                    .semantics { contentDescription = label }
-            ) {
-                Text("Aa", color = if (romanizeOn) spotifyGreen else Color.White.copy(alpha = 0.7f), fontSize = 14.sp, fontWeight = FontWeight.Bold)
-            }
-        }
-        if (sourceLines.isNotEmpty() && !isLoading) {
-            val notNeeded = translation is LyricsTranslation.NotNeeded
-            val failed = translation is LyricsTranslation.Failed
-            IconButton(
-                onClick = {
-                    translateOn = !translateOn
-                    askedNow = translateOn
-                    prefs.putBoolean(KEY_TRANSLATE, translateOn)
-                    if (failed) translation = null
-                },
-                modifier = Modifier.align(Alignment.TopEnd).size(32.dp)
-            ) {
-                if (translateOn && translation == null) CircularProgressIndicator(color = spotifyGreen, strokeWidth = 2.dp, modifier = Modifier.size(16.dp))
-                else Icon(
-                    Icons.Default.Translate,
-                    contentDescription = stringResource(Res.string.lyrics_translate),
-                    tint = when {
-                        translateOn && translated != null -> spotifyGreen
-                        translateOn && (notNeeded || failed) -> Color.Gray
-                        else -> Color.White.copy(alpha = 0.7f)
-                    }
-                )
-            }
-        }
+    }
+
+    if (track != null) {
+        sharing?.let { LyricsCardDialog(track, sourceLines, it) { sharing = null } }
     }
 }
 
-/** One synced line: bright when it is being sung, and filling in word by word when the source times them. */
+/** Compatibility overload for direct callers and [TimedLyricsTest]. */
 @Composable
-internal fun SyncedLine(line: LyricLine, isActive: Boolean, positionMs: Long, playing: Boolean, large: Boolean, modifier: Modifier) {
+internal fun SyncedLine(
+    line: LyricLine,
+    isActive: Boolean,
+    positionMs: Long,
+    playing: Boolean,
+    large: Boolean,
+    modifier: Modifier,
+) = SyncedLine(
+    line = line,
+    isActive = isActive,
+    distance = if (isActive) 0 else 2,
+    positionMs = { positionMs },
+    offsetMs = 0L,
+    playing = playing,
+    large = large,
+    modifier = modifier,
+)
+
+/** One synced line: clear hierarchy between active, adjacent and distant lines; word-by-word when truly timed. */
+@Composable
+internal fun SyncedLine(
+    line: LyricLine,
+    isActive: Boolean,
+    distance: Int,
+    positionMs: () -> Long,
+    offsetMs: Long,
+    playing: Boolean,
+    large: Boolean,
+    modifier: Modifier,
+) {
+    val colors = LocalDesignTokens.current.colors
     val timed = isActive && line.words.isNotEmpty()
-    val position = if (timed) rememberSmoothPosition(positionMs, playing) else null
+    val smoothPos = if (timed) rememberSmoothPosition(positionMs() + offsetMs, playing) else null
     var layout by remember(line) { mutableStateOf<TextLayoutResult?>(null) }
-    val dim = Color.Gray.copy(alpha = 0.5f)
+
+    val targetAlpha = when {
+        isActive -> 1f
+        distance == 1 -> 0.68f
+        else -> 0.38f
+    }
+    val lineAlpha by animateFloatAsState(targetAlpha, tween(220), label = "lyric_alpha")
+    val lineScale by animateFloatAsState(if (isActive) 1.03f else 1f, tween(220), label = "lyric_scale")
+
+    val baseColor = if (timed) colors.textPrimary.copy(alpha = 0.40f) else colors.textPrimary
     Text(
         text = line.text.ifBlank { "♪" },
-        color = if (timed) Color.White.copy(alpha = 0.45f) else if (isActive) Color.White else dim,
-        fontSize = if (large) (if (isActive) 30.sp else 24.sp) else if (isActive) 18.sp else 15.sp,
-        lineHeight = if (large) 38.sp else androidx.compose.ui.unit.TextUnit.Unspecified,
-        fontWeight = if (isActive) FontWeight.Bold else FontWeight.Normal,
+        color = baseColor,
+        fontSize = when {
+            large && isActive -> 28.sp
+            large -> 22.sp
+            isActive -> 18.sp
+            else -> 15.sp
+        },
+        lineHeight = if (large) 36.sp else TextUnit.Unspecified,
+        fontWeight = if (isActive) FontWeight.Bold else FontWeight.Medium,
         textAlign = TextAlign.Center,
         onTextLayout = { if (timed) layout = it },
-        // The padding of [modifier] is outside the text, so the text's own coordinates are the drawing's.
-        modifier = if (position == null) modifier else modifier.drawWithContent {
-            drawContent()
-            val text = layout ?: return@drawWithContent
-            val sung = line.sungUntil(position.value)
-            if (sung > 0f) clipPath(sungPath(text, sung)) { drawText(text, color = Color.White) }
-        },
+        modifier = modifier
+            .graphicsLayer {
+                alpha = if (timed) 1f else lineAlpha
+                scaleX = lineScale
+                scaleY = lineScale
+            }
+            .then(
+                if (smoothPos == null) Modifier else Modifier.drawWithContent {
+                    drawContent()
+                    val text = layout ?: return@drawWithContent
+                    val sung = line.sungUntil(smoothPos.value)
+                    if (sung > 0f) clipPath(sungPath(text, sung)) { drawText(text, color = colors.textPrimary) }
+                }
+            ),
     )
 }
 
@@ -456,28 +607,40 @@ private fun sungPath(text: TextLayoutResult, sung: Float): Path {
     return path
 }
 
-/** The lyrics on the whole screen, which stays on while they are there. */
+/** Full-screen lyrics dialog adapted to the active theme; keeps the screen awake. */
 @Composable
-internal fun LyricsFullScreen(track: FullTrack, lines: List<LyricLine>, playing: Boolean, onPlayPause: () -> Unit, onDismiss: () -> Unit, lyrics: @Composable () -> Unit) {
+internal fun LyricsFullScreen(
+    track: FullTrack,
+    lines: List<LyricLine>,
+    playing: Boolean,
+    onPlayPause: () -> Unit,
+    onDismiss: () -> Unit,
+    lyrics: @Composable () -> Unit,
+) {
+    val colors = LocalDesignTokens.current.colors
     Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
         Box(Modifier.fillMaxSize().keepScreenOn()) {
-            LiquidAmbientBackdrop(coverUrl = track.effectiveCoverUrl())
+            MjtBackdrop(coverUrl = track.effectiveCoverUrl())
             Column(
-                Modifier.fillMaxSize().safeDrawingPadding().padding(horizontal = 16.dp, vertical = 12.dp)
+                Modifier.fillMaxSize().safeDrawingPadding().padding(horizontal = 16.dp, vertical = 12.dp),
             ) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
+                Row(
+                    modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
                     Column(Modifier.weight(1f)) {
-                        Text(track.name, color = Color.White, fontSize = 18.sp, fontWeight = FontWeight.Bold, maxLines = 1)
-                        Text(track.artists.joinToString(", ") { it.name }, color = Color.LightGray, fontSize = 14.sp, maxLines = 1)
+                        Text(track.name, color = colors.textPrimary, fontSize = 18.sp, fontWeight = FontWeight.Bold, maxLines = 1)
+                        Text(track.artists.joinToString(", ") { it.name }, color = colors.textSecondary, fontSize = 14.sp, maxLines = 1)
                     }
-                    IconButton(onClick = onPlayPause) {
+                    IconButton(onClick = onPlayPause, modifier = Modifier.size(48.dp)) {
                         Icon(
-                            if (playing) Icons.Default.Pause else Icons.Default.PlayArrow, tint = Color.White,
+                            if (playing) Icons.Default.Pause else Icons.Default.PlayArrow,
+                            tint = colors.textPrimary,
                             contentDescription = playPauseLabel(playing),
                         )
                     }
-                    IconButton(onClick = onDismiss) {
-                        Icon(Icons.Default.Close, contentDescription = stringResource(Res.string.lyrics_close), tint = Color.White)
+                    IconButton(onClick = onDismiss, modifier = Modifier.size(48.dp)) {
+                        Icon(Icons.Default.Close, contentDescription = stringResource(Res.string.lyrics_close), tint = colors.textPrimary)
                     }
                 }
                 KaraokeBar(Modifier.padding(top = 4.dp))

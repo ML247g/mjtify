@@ -15,6 +15,7 @@ import androidx.compose.material.icons.filled.PlayCircle
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Palette
 import androidx.compose.material.icons.filled.LibraryMusic
+import androidx.compose.material.icons.filled.Movie
 import androidx.compose.material.icons.filled.GraphicEq
 import androidx.compose.material.icons.filled.FileDownload
 import androidx.compose.material.icons.filled.Devices
@@ -52,6 +53,8 @@ import com.varuna.rustify.ui.resources.settings_playback_sum
 import com.varuna.rustify.ui.resources.settings_playback
 import com.varuna.rustify.ui.resources.settings_look_sum
 import com.varuna.rustify.ui.resources.settings_look
+import com.varuna.rustify.ui.resources.settings_artwork
+import com.varuna.rustify.ui.resources.settings_artwork_sum
 import com.varuna.rustify.ui.theme.AccentColor
 import com.varuna.rustify.ui.theme.BrandIdentity
 import com.varuna.rustify.ui.theme.BrandPalette
@@ -59,14 +62,18 @@ import com.varuna.rustify.ui.theme.LiquidGlassColors
 import com.varuna.rustify.ui.theme.LiquidGlassStyle
 import com.varuna.rustify.ui.theme.liquidGlass
 import com.varuna.rustify.ui.theme.liquidShape
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -113,6 +120,20 @@ import com.varuna.rustify.ui.ShellHost
 import com.varuna.rustify.ui.resources.Res
 import com.varuna.rustify.ui.resources.appearance
 import com.varuna.rustify.ui.resources.lights
+import com.varuna.rustify.ui.resources.look_liquid_glass_name
+import com.varuna.rustify.ui.resources.look_material_glass
+import com.varuna.rustify.ui.resources.look_material_you
+import com.varuna.rustify.ui.resources.look_profiles
+import com.varuna.rustify.ui.resources.settings_advanced_options
+import com.varuna.rustify.ui.resources.settings_group_accounts
+import com.varuna.rustify.ui.resources.settings_group_appearance
+import com.varuna.rustify.ui.resources.settings_group_library
+import com.varuna.rustify.ui.resources.settings_group_playback
+import com.varuna.rustify.ui.resources.settings_group_system
+import com.varuna.rustify.ui.resources.settings_summary_artwork
+import com.varuna.rustify.ui.resources.settings_summary_off
+import com.varuna.rustify.ui.resources.settings_summary_on
+import com.varuna.rustify.ui.resources.settings_summary_theme
 import com.varuna.rustify.ui.resources.alarm
 import com.varuna.rustify.ui.resources.discord_status
 import com.varuna.rustify.ui.resources.discord_status_desc
@@ -143,25 +164,47 @@ import org.jetbrains.compose.resources.stringResource
 /** A category of Settings: what its row says, and what draws it is [CategorySections]. */
 private class Category(val slot: SettingsSlot, val name: StringResource, val about: StringResource, val icon: ImageVector)
 
-/** The menu, in the groups it is shown in. */
-private val MENU = listOf(
-    listOf(
-        Category(SettingsSlot.LOOK, Res.string.settings_look, Res.string.settings_look_sum, Icons.Default.Palette),
-        Category(SettingsSlot.PLAYBACK, Res.string.settings_playback, Res.string.settings_playback_sum, Icons.Default.PlayCircle),
-        Category(SettingsSlot.SOUND, Res.string.settings_sound, Res.string.settings_sound_sum, Icons.Default.GraphicEq),
-        Category(SettingsSlot.DJ, Res.string.settings_dj, Res.string.settings_dj_sum, Icons.Default.Radio),
+/** The menu, in the logical groups it is shown in (with section headers). */
+private class CategoryGroup(val label: StringResource, val items: List<Category>)
+
+private val MENU_GROUPS = listOf(
+    CategoryGroup(
+        Res.string.settings_group_appearance,
+        listOf(
+            Category(SettingsSlot.LOOK, Res.string.settings_look, Res.string.settings_look_sum, Icons.Default.Palette),
+            Category(SettingsSlot.ARTWORK, Res.string.settings_artwork, Res.string.settings_artwork_sum, Icons.Default.Movie),
+        ),
     ),
-    listOf(
-        Category(SettingsSlot.SOURCES, Res.string.settings_sources, Res.string.settings_sources_sum, Icons.Default.LibraryMusic),
-        Category(SettingsSlot.DOWNLOADS, Res.string.settings_storage_cat, Res.string.settings_storage_sum, Icons.Default.FileDownload),
+    CategoryGroup(
+        Res.string.settings_group_playback,
+        listOf(
+            Category(SettingsSlot.PLAYBACK, Res.string.settings_playback, Res.string.settings_playback_sum, Icons.Default.PlayCircle),
+            Category(SettingsSlot.SOUND, Res.string.settings_sound, Res.string.settings_sound_sum, Icons.Default.GraphicEq),
+            Category(SettingsSlot.DJ, Res.string.settings_dj, Res.string.settings_dj_sum, Icons.Default.Radio),
+        ),
     ),
-    listOf(
-        Category(SettingsSlot.ACCOUNTS, Res.string.settings_accounts, Res.string.settings_accounts_sum, Icons.Default.Person),
-        Category(SettingsSlot.DEVICES, Res.string.settings_devices, Res.string.settings_devices_sum, Icons.Default.Devices),
-        Category(SettingsSlot.BACKUP, Res.string.settings_backup, Res.string.settings_backup_sum, Icons.Default.Cloud),
+    CategoryGroup(
+        Res.string.settings_group_library,
+        listOf(
+            Category(SettingsSlot.SOURCES, Res.string.settings_sources, Res.string.settings_sources_sum, Icons.Default.LibraryMusic),
+            Category(SettingsSlot.DOWNLOADS, Res.string.settings_storage_cat, Res.string.settings_storage_sum, Icons.Default.FileDownload),
+        ),
     ),
-    listOf(Category(SettingsSlot.ADVANCED, Res.string.settings_cat_advanced, Res.string.settings_advanced_sum, Icons.Default.Build)),
+    CategoryGroup(
+        Res.string.settings_group_accounts,
+        listOf(
+            Category(SettingsSlot.ACCOUNTS, Res.string.settings_accounts, Res.string.settings_accounts_sum, Icons.Default.Person),
+            Category(SettingsSlot.DEVICES, Res.string.settings_devices, Res.string.settings_devices_sum, Icons.Default.Devices),
+            Category(SettingsSlot.BACKUP, Res.string.settings_backup, Res.string.settings_backup_sum, Icons.Default.Cloud),
+        ),
+    ),
+    CategoryGroup(
+        Res.string.settings_group_system,
+        listOf(Category(SettingsSlot.ADVANCED, Res.string.settings_cat_advanced, Res.string.settings_advanced_sum, Icons.Default.Build)),
+    ),
 )
+
+private val MENU = MENU_GROUPS.map { it.items }
 
 /**
  * Settings: the menu of categories, a search over all of them, and each category's sections (docs
@@ -175,6 +218,7 @@ fun SettingsScreen(shell: AppShell, host: ShellHost) {
     val open = MENU.flatten().firstOrNull { it.slot.name == host.settingsCategory }
     var query by rememberSaveable { mutableStateOf("") }
     val menuScroll = rememberScrollState()
+    val colors = com.varuna.rustify.ui.theme.design.LocalDesignTokens.current.colors
     fun show(category: Category?, setting: String? = null) { Overlays.setting = setting; host.onSettingsCategory(category?.slot?.name) }
     PlatformBackHandler(enabled = open != null) { show(null) }
 
@@ -183,10 +227,10 @@ fun SettingsScreen(shell: AppShell, host: ShellHost) {
         topBar = {
             TopAppBar(
                 windowInsets = WindowInsets(0, 0, 0, 0),
-                title = { Text(stringResource(open?.name ?: Res.string.settings_title), color = Color.White, fontWeight = FontWeight.Bold) },
+                title = { Text(stringResource(open?.name ?: Res.string.settings_title), color = colors.textPrimary, fontWeight = FontWeight.Bold) },
                 navigationIcon = {
                     IconButton(onClick = { if (open != null) show(null) else host.back() }) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(Res.string.settings_back), tint = Color.White)
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(Res.string.settings_back), tint = colors.textPrimary)
                     }
                 },
                 actions = { if (open == null) shell.SettingsActions(host) },
@@ -230,24 +274,27 @@ internal fun settingNames(shell: AppShell): List<Pair<String, SettingsSlot>> {
 
 @Composable
 private fun ColumnScope.SettingsMenu(shell: AppShell, query: String, onQuery: (String) -> Unit, onOpen: (Category, String?) -> Unit) {
+    val colors = com.varuna.rustify.ui.theme.design.LocalDesignTokens.current.colors
     OutlinedTextField(
         query, onQuery,
         Modifier.fillMaxWidth().padding(top = 4.dp).liquidGlass(RoundedCornerShape(50), LiquidGlassStyle.CARD),
         singleLine = true, shape = RoundedCornerShape(50),
-        placeholder = { Text(stringResource(Res.string.settings_search), color = Color.Gray) },
-        leadingIcon = { Icon(Icons.Default.Search, contentDescription = null, tint = Color.Gray) },
+        placeholder = { Text(stringResource(Res.string.settings_search), color = colors.textMuted) },
+        leadingIcon = { Icon(Icons.Default.Search, contentDescription = null, tint = colors.textMuted) },
         trailingIcon = {
-            if (query.isNotEmpty()) IconButton(onClick = { onQuery("") }) { Icon(Icons.Default.Clear, contentDescription = null, tint = Color.Gray) }
+            if (query.isNotEmpty()) IconButton(onClick = { onQuery("") }) { Icon(Icons.Default.Clear, contentDescription = null, tint = colors.textMuted) }
         },
         colors = TextFieldDefaults.colors(
-            focusedTextColor = Color.White, unfocusedTextColor = Color.White,
+            focusedTextColor = colors.textPrimary, unfocusedTextColor = colors.textPrimary,
             focusedContainerColor = Color.Transparent, unfocusedContainerColor = Color.Transparent,
-            focusedIndicatorColor = Color.Transparent, unfocusedIndicatorColor = Color.Transparent, cursorColor = AccentColor,
+            focusedIndicatorColor = Color.Transparent, unfocusedIndicatorColor = Color.Transparent, cursorColor = colors.primary,
         ),
     )
     if (query.isBlank()) {
-        MENU.forEach { group ->
-            SettingLinks { group.forEach { SettingLink(stringResource(it.name), it.icon, stringResource(it.about)) { onOpen(it, null) } } }
+        SettingsSummaryStrip(onOpen = onOpen)
+        MENU_GROUPS.forEach { group ->
+            SettingsTitle(stringResource(group.label))
+            SettingLinks { group.items.forEach { SettingLink(stringResource(it.name), it.icon, stringResource(it.about)) { onOpen(it, null) } } }
         }
         VersionLine(shell)
         return
@@ -259,12 +306,76 @@ private fun ColumnScope.SettingsMenu(shell: AppShell, query: String, onQuery: (S
         LocalSearch.filter("settings", all.withIndex().toList(), query) { "${it.index}" }.map { it.value }.distinct()
     }
     if (found.isEmpty()) {
-        Text(stringResource(Res.string.settings_search_none), color = Color.Gray, modifier = Modifier.align(Alignment.CenterHorizontally).padding(32.dp))
+        Text(stringResource(Res.string.settings_search_none), color = colors.textMuted, modifier = Modifier.align(Alignment.CenterHorizontally).padding(32.dp))
     } else {
         SettingLinks {
             found.forEach { (name, slot) ->
                 val category = categories.getValue(slot)
                 SettingLink(name, category.icon, stringResource(category.name)) { onOpen(category, name) }
+            }
+        }
+    }
+}
+
+@Composable
+private fun SettingsSummaryStrip(onOpen: (Category, String?) -> Unit) {
+    val platform = LocalAppPlatform.current
+    val tokens = com.varuna.rustify.ui.theme.design.LocalDesignTokens.current
+    val colors = tokens.colors
+    val artworkConfig by com.varuna.rustify.animatedartwork.AnimatedArtworkSettings.state.collectAsState()
+    LaunchedEffect(platform) {
+        com.varuna.rustify.animatedartwork.AnimatedArtworkSettings.load(platform.prefs(AnimatedArtworkRuntime.PREFS_NAME))
+    }
+    val lookCategory = MENU.flatten().first { it.slot == SettingsSlot.LOOK }
+    val artworkCategory = MENU.flatten().first { it.slot == SettingsSlot.ARTWORK }
+    val themeName = when (tokens.mode) {
+        com.varuna.rustify.ui.theme.design.ThemeMode.MATERIAL_YOU -> stringResource(Res.string.look_material_you)
+        com.varuna.rustify.ui.theme.design.ThemeMode.LIQUID_GLASS -> stringResource(Res.string.look_liquid_glass_name)
+        com.varuna.rustify.ui.theme.design.ThemeMode.MATERIAL_GLASS -> stringResource(Res.string.look_material_glass)
+    }
+    val artworkOn = artworkConfig.autoMode && (artworkConfig.appleMusicEnabled || artworkConfig.spotifyCanvasEnabled)
+    Row(
+        modifier = Modifier.fillMaxWidth().padding(top = 12.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        com.varuna.rustify.ui.theme.design.MjtSurface(
+            shape = tokens.shapes.card,
+            tier = com.varuna.rustify.ui.theme.design.SurfaceTier.CARD,
+            tint = colors.primary,
+            modifier = Modifier.weight(1f).heightIn(min = 56.dp),
+        ) {
+            androidx.compose.material3.Surface(
+                onClick = { onOpen(lookCategory, null) },
+                color = Color.Transparent,
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                Column(Modifier.padding(horizontal = 12.dp, vertical = 10.dp)) {
+                    Text(stringResource(Res.string.settings_summary_theme), color = colors.textMuted, fontSize = 11.sp)
+                    Text(themeName, color = colors.textPrimary, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
+                }
+            }
+        }
+        com.varuna.rustify.ui.theme.design.MjtSurface(
+            shape = tokens.shapes.card,
+            tier = com.varuna.rustify.ui.theme.design.SurfaceTier.CARD,
+            tint = if (artworkOn) colors.primary else colors.textMuted,
+            modifier = Modifier.weight(1f).heightIn(min = 56.dp),
+        ) {
+            androidx.compose.material3.Surface(
+                onClick = { onOpen(artworkCategory, null) },
+                color = Color.Transparent,
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                Column(Modifier.padding(horizontal = 12.dp, vertical = 10.dp)) {
+                    Text(stringResource(Res.string.settings_summary_artwork), color = colors.textMuted, fontSize = 11.sp)
+                    Text(
+                        stringResource(if (artworkOn) Res.string.settings_summary_on else Res.string.settings_summary_off),
+                        color = if (artworkOn) colors.primary else colors.textSecondary,
+                        fontSize = 13.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        maxLines = 1,
+                    )
+                }
             }
         }
     }
@@ -280,10 +391,15 @@ private fun CategorySections(slot: SettingsSlot, shell: AppShell, host: ShellHos
             SettingsCard { LanguageChoice(shell, host) }
             SettingsTitle(stringResource(Res.string.appearance))
             SettingsCard { AppearanceSettings() }
+            SettingsTitle(stringResource(Res.string.look_profiles))
+            AppearanceProfilesCard()
             if (here) {
-                SettingsTitle(stringResource(Res.string.lights))
-                SettingsCard { LightsSettings() }
+                SettingsFold(stringResource(Res.string.lights)) { LightsSettings() }
             }
+            shell.SettingsSections(slot, host)
+        }
+        SettingsSlot.ARTWORK -> {
+            AnimatedArtworkSettingsSection()
             shell.SettingsSections(slot, host)
         }
         SettingsSlot.PLAYBACK -> {
@@ -466,8 +582,7 @@ private fun RustifyLinkSection() {
     }
     var shareAsRustify by remember { mutableStateOf(prefs.getBoolean("share_as_rustify_link", false)) }
 
-    SettingsTitle(stringResource(Res.string.settings_rustify_link))
-    SettingsCard {
+    SettingsFold(stringResource(Res.string.settings_rustify_link)) {
         // Persist helper: blank → empty pref (fallback rustify://); else store trimmed host.
         val persistWrapperHost: (String) -> Unit = { value ->
             wrapperHost = value
@@ -475,12 +590,7 @@ private fun RustifyLinkSection() {
         }
         val customOption = stringResource(Res.string.settings_wrapper_custom)
         val blankOption = stringResource(Res.string.settings_wrapper_blank)
-        val fieldColors = TextFieldDefaults.colors(
-            focusedTextColor = Color.White,
-            unfocusedTextColor = Color.White,
-            focusedContainerColor = Color.White.copy(alpha = 0.06f),
-            unfocusedContainerColor = Color.White.copy(alpha = 0.04f)
-        )
+        val fieldColors = com.varuna.rustify.ui.screens.backendFieldColors()
         val selectionLabel = when {
             wrapperHostCustom -> customOption
             wrapperHost.isBlank() -> blankOption
@@ -575,12 +685,13 @@ private fun SessionSection(host: ShellHost) {
                     host.signedOut()
                     host.back()
                 }
-            }) { Text(stringResource(Res.string.settings_logout), color = Color(0xFFFF6B6B), fontWeight = FontWeight.SemiBold) }
+            }) { Text(stringResource(Res.string.settings_logout), color = com.varuna.rustify.ui.theme.design.LocalDesignTokens.current.colors.error, fontWeight = FontWeight.SemiBold) }
         }
     } else {
         SettingsCard {
-            Button(onClick = host.signIn, colors = ButtonDefaults.buttonColors(containerColor = AccentColor), modifier = Modifier.fillMaxWidth()) {
-                Text(stringResource(Res.string.spotify_sign_in), color = Color.Black, fontWeight = FontWeight.Bold)
+            val colors = com.varuna.rustify.ui.theme.design.LocalDesignTokens.current.colors
+            Button(onClick = host.signIn, colors = ButtonDefaults.buttonColors(containerColor = colors.primary, contentColor = colors.onPrimary), modifier = Modifier.fillMaxWidth()) {
+                Text(stringResource(Res.string.spotify_sign_in), fontWeight = FontWeight.Bold)
             }
         }
     }
@@ -606,9 +717,10 @@ private fun ColumnScope.VersionLine(shell: AppShell) {
     }
 
     Spacer(modifier = Modifier.height(24.dp))
+    val colors = com.varuna.rustify.ui.theme.design.LocalDesignTokens.current.colors
     Text(
         "${BrandIdentity.APP_NAME} ${platform.appVersion}",
-        color = BrandPalette.TextMuted, fontSize = 12.sp,
+        color = colors.textMuted, fontSize = 12.sp,
         modifier = Modifier
             .align(Alignment.CenterHorizontally)
             // No ripple: the default highlight looked poor over the text.

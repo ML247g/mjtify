@@ -1,6 +1,10 @@
 // sharedUi/src/commonMain/kotlin/com/varuna/rustify/ui/screens/ToolsMove.kt
 package com.varuna.rustify.ui.screens
 
+import com.varuna.rustify.ui.theme.LightText
+import com.varuna.rustify.ui.theme.MutedText
+import com.varuna.rustify.ui.theme.OnAccent
+import com.varuna.rustify.ui.theme.SecondaryText
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -57,7 +61,7 @@ internal fun ColumnScope.CadenceTool(player: PlayerController) {
     } else Hint(stringResource(Res.string.cadence_no_sensor))
     if (following) return
     SettingsCard {
-        Text(stringResource(Res.string.cadence_steps, pace.roundToInt()), color = Color.White, fontSize = 22.sp, fontWeight = FontWeight.Bold)
+        Text(stringResource(Res.string.cadence_steps, pace.roundToInt()), color = LightText, fontSize = 22.sp, fontWeight = FontWeight.Bold)
         Slider(
             pace, { pace = it.roundToInt().toFloat() }, valueRange = StepCounter.LEAST.toFloat()..StepCounter.MOST.toFloat(),
             colors = SliderDefaults.colors(thumbColor = AccentColor, activeTrackColor = AccentColor),
@@ -65,8 +69,8 @@ internal fun ColumnScope.CadenceTool(player: PlayerController) {
         val songs = found
         when {
             songs == null -> Unit
-            songs.isEmpty() -> Text(stringResource(Res.string.cadence_none), color = Color.Gray, fontSize = 13.sp)
-            else -> Button({ scope.launch { Pacer.play(player, pace) } }, colors = ButtonDefaults.buttonColors(containerColor = AccentColor, contentColor = Color.Black)) {
+            songs.isEmpty() -> Text(stringResource(Res.string.cadence_none), color = MutedText, fontSize = 13.sp)
+            else -> Button({ scope.launch { Pacer.play(player, pace) } }, colors = ButtonDefaults.buttonColors(containerColor = AccentColor, contentColor = OnAccent)) {
                 Text(stringResource(Res.string.cadence_play, songs.size))
             }
         }
@@ -87,14 +91,14 @@ internal fun ColumnScope.TwinsTool(player: PlayerController) {
     val groups = found
     when {
         groups == null -> CircularProgressIndicator(Modifier.padding(24.dp), color = AccentColor)
-        groups.isEmpty() -> Text(stringResource(Res.string.twins_none), Modifier.padding(vertical = 16.dp), color = Color.LightGray)
+        groups.isEmpty() -> Text(stringResource(Res.string.twins_none), Modifier.padding(vertical = 16.dp), color = SecondaryText)
         // Beyond these a page of a hundred groups would be drawn whole.
         else -> groups.take(100).forEach { group ->
             Spacer(Modifier.height(12.dp))
             group.forEachIndexed { i, one ->
                 val song = remember(one) { one.toFullTrack() }
                 TrackRowItem(i + 1, song, fallbackCoverUrl = null, onClick = { player.loadAndPlay(song) })
-                Text(listOf(one.albumName, placeOf(one.trackId)).filter { it.isNotEmpty() }.joinToString(" · "), Modifier.padding(start = 108.dp), color = Color.Gray, fontSize = 11.sp)
+                Text(listOf(one.albumName, placeOf(one.trackId)).filter { it.isNotEmpty() }.joinToString(" · "), Modifier.padding(start = 108.dp), color = MutedText, fontSize = 11.sp)
             }
         }
     }

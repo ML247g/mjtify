@@ -1,5 +1,6 @@
 package com.varuna.rustify.ui.screens
 
+import com.varuna.rustify.ui.theme.MutedText
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -54,6 +55,6 @@ internal fun LightsSettings() {
             names.isEmpty() -> ""
             else -> names.distinct().joinToString(" · ")
         },
-        color = Color.Gray, fontSize = 12.sp,
+        color = MutedText, fontSize = 12.sp,
     )
 }

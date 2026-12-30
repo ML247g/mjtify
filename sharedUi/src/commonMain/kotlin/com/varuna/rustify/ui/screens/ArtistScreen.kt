@@ -1,5 +1,7 @@
 package com.varuna.rustify.ui.screens
 
+import com.varuna.rustify.ui.theme.LightText
+import com.varuna.rustify.ui.theme.MutedText
 import com.varuna.rustify.ui.theme.AppBackground
 import com.varuna.rustify.ui.theme.AccentColor
 import com.varuna.rustify.ui.theme.LocalFloatingBottomInset
@@ -200,7 +202,7 @@ fun ArtistScreen(
                                 modifier = Modifier
                                     .size(160.dp)
                                     .clip(CircleShape),
-                                color = Color.White.copy(alpha = 0.08f)
+                                color = LightText.copy(alpha = 0.08f)
                             ) {
                                 if (!imgUrl.isNullOrEmpty()) {
                                     AsyncImage(
@@ -217,7 +219,7 @@ fun ArtistScreen(
                                         Text(
                                             text = artist.name.take(1).uppercase(),
                                             style = MaterialTheme.typography.displayMedium,
-                                            color = Color.White
+                                            color = LightText
                                         )
                                     }
                                 }
@@ -226,7 +228,7 @@ fun ArtistScreen(
                             Text(
                                 text = artist.name,
                                 style = MaterialTheme.typography.headlineMedium.copy(fontWeight = FontWeight.Bold),
-                                color = Color.White,
+                                color = LightText,
                                 maxLines = 1,
                                 modifier = Modifier.bouncingMarquee()
                             )
@@ -234,7 +236,7 @@ fun ArtistScreen(
                             Text(
                                 text = stringResource(Res.string.artist_followers, formatCount((artist.followersTotal ?: 0).toLong())),
                                 style = MaterialTheme.typography.bodyMedium,
-                                color = Color.Gray
+                                color = MutedText
                             )
                             Spacer(modifier = Modifier.height(16.dp))
                             Spacer(modifier = Modifier.height(32.dp))
@@ -250,7 +252,7 @@ fun ArtistScreen(
                                 colors = ButtonDefaults.buttonColors(containerColor = Color.Transparent),
                                 modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp).liquidChip()
                             ) {
-                                Text(stringResource(Res.string.artist_all_songs), color = Color.White)
+                                Text(stringResource(Res.string.artist_all_songs), color = LightText)
                             }
                         }
                     }
@@ -267,7 +269,7 @@ fun ArtistScreen(
                                 Text(
                                     text = stringResource(Res.string.artist_top_tracks),
                                     style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
-                                    color = Color.White
+                                    color = LightText
                                 )
                                 Row(
                                     verticalAlignment = Alignment.CenterVertically,
@@ -357,7 +359,7 @@ fun ArtistScreen(
                                             Icon(
                                                 imageVector = Icons.AutoMirrored.Filled.PlaylistAdd,
                                                 contentDescription = stringResource(Res.string.track_menu_add_queue),
-                                                tint = Color.White
+                                                tint = LightText
                                             )
                                         }
                                     }
@@ -385,7 +387,7 @@ fun ArtistScreen(
                             Text(
                                 text = stringResource(Res.string.artist_albums),
                                 style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
-                                color = Color.White,
+                                color = LightText,
                                 modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)
                             )
                             LazyRow(
@@ -411,7 +413,7 @@ fun ArtistScreen(
                             Text(
                                 text = stringResource(Res.string.artist_fans_also_like),
                                 style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
-                                color = Color.White,
+                                color = LightText,
                                 modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)
                             )
                             LazyRow(
@@ -458,7 +460,7 @@ fun ArtistScreen(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 IconButton(onClick = onBackClick) {
-                    Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(Res.string.settings_back), tint = Color.White)
+                    Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(Res.string.settings_back), tint = LightText)
                 }
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     artistDetails?.takeUnless { artistId.startsWith("local_artist:") }?.let { artist ->
@@ -467,12 +469,12 @@ fun ArtistScreen(
                             Icon(
                                 imageVector = if (followed) Icons.Default.Favorite else Icons.Default.FavoriteBorder,
                                 contentDescription = stringResource(Res.string.cd_follow_artist),
-                                tint = if (followed) AccentColor else Color.White
+                                tint = if (followed) AccentColor else LightText
                             )
                         }
                     }
                     IconButton(onClick = { showEntityMenu = true }) {
-                        Icon(Icons.Default.MoreVert, contentDescription = stringResource(Res.string.cd_more_options), tint = Color.White)
+                        Icon(Icons.Default.MoreVert, contentDescription = stringResource(Res.string.cd_more_options), tint = LightText)
                     }
                 }
             }

@@ -1,6 +1,8 @@
 // sharedUi/src/commonMain/kotlin/com/varuna/rustify/ui/screens/SongWaySheet.kt
 package com.varuna.rustify.ui.screens
 
+import com.varuna.rustify.ui.theme.LightText
+import com.varuna.rustify.ui.theme.MutedText
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -57,7 +59,7 @@ internal fun SongWaySheet(track: FullTrack, player: PlayerController, onDismiss:
     val at = if (here) state.positionMs else 0L
     fun set(new: SongWay) = notes.change(id) { it.copy(way = new.takeIf { w -> w != SongWay() }) }
 
-    ModalBottomSheet(onDismissRequest = onDismiss, containerColor = LiquidGlassColors.sheetContainer, contentColor = Color.White) {
+    ModalBottomSheet(onDismissRequest = onDismiss, containerColor = LiquidGlassColors.sheetContainer, contentColor = LightText) {
         Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp).padding(bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Text(track.name, fontSize = 20.sp, fontWeight = FontWeight.Bold, maxLines = 2)
             Hint(stringResource(Res.string.way_desc))
@@ -96,7 +98,7 @@ internal fun SongWaySheet(track: FullTrack, player: PlayerController, onDismiss:
                 Row(Modifier.fillMaxWidth().clickable(enabled = here) { player.seekTo(mark.atMs) }, verticalAlignment = Alignment.CenterVertically) {
                     Text(clock(mark.atMs), color = AccentColor, fontSize = 13.sp, modifier = Modifier.width(52.dp))
                     Text(mark.text, Modifier.weight(1f), fontSize = 14.sp)
-                    IconButton({ notes.change(id) { n -> n.copy(marks = n.marks - mark) } }) { Icon(Icons.Default.Close, stringResource(Res.string.marks_remove), tint = Color.Gray, modifier = Modifier.size(18.dp)) }
+                    IconButton({ notes.change(id) { n -> n.copy(marks = n.marks - mark) } }) { Icon(Icons.Default.Close, stringResource(Res.string.marks_remove), tint = MutedText, modifier = Modifier.size(18.dp)) }
                 }
             }
         }
@@ -118,12 +120,12 @@ internal fun VersionsSheet(track: FullTrack, repo: SpotifyRepository, player: Pl
             emptyList()
         }
     }
-    ModalBottomSheet(onDismissRequest = onDismiss, containerColor = LiquidGlassColors.sheetContainer, contentColor = Color.White) {
+    ModalBottomSheet(onDismissRequest = onDismiss, containerColor = LiquidGlassColors.sheetContainer, contentColor = LightText) {
         Column(Modifier.fillMaxWidth().padding(vertical = 8.dp)) {
             Text(stringResource(Res.string.versions_of, SongVersions.plain(track.name)), Modifier.padding(horizontal = 16.dp), fontSize = 20.sp, fontWeight = FontWeight.Bold, maxLines = 2)
             val all = found
             if (all == null) LinearProgressIndicator(Modifier.fillMaxWidth().padding(16.dp), color = AccentColor)
-            else if (all.isEmpty()) Text(stringResource(Res.string.versions_none), Modifier.padding(16.dp), color = Color.Gray)
+            else if (all.isEmpty()) Text(stringResource(Res.string.versions_none), Modifier.padding(16.dp), color = MutedText)
             else {
                 val songs = all.map { it.second }
                 LazyColumn(Modifier.fillMaxHeight(0.7f)) {

@@ -1,6 +1,8 @@
 // sharedUi/src/commonMain/kotlin/com/varuna/rustify/ui/screens/JamSection.kt
 package com.varuna.rustify.ui.screens
 
+import com.varuna.rustify.ui.theme.LightText
+import com.varuna.rustify.ui.theme.MutedText
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -62,11 +64,11 @@ internal fun JamDialog(onDismiss: () -> Unit) {
     AlertDialog(
         onDismissRequest = onDismiss,
         containerColor = LiquidGlassColors.dialogContainer,
-        title = { Text(stringResource(Res.string.jam_title), color = Color.White) },
+        title = { Text(stringResource(Res.string.jam_title), color = LightText) },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState())) {
                 if (ui.role == JamSession.Role.NONE) {
-                    Text(stringResource(Res.string.jam_desc), color = Color.Gray, fontSize = 13.sp)
+                    Text(stringResource(Res.string.jam_desc), color = MutedText, fontSize = 13.sp)
                     if (ui.kicked) Text(stringResource(Res.string.jam_kicked), color = AMBER, fontSize = 13.sp)
                     ui.error?.let { Text(stringResource(Res.string.jam_failed, it), color = RED, fontSize = 12.sp) }
                     Spacer(Modifier.height(12.dp))
@@ -84,7 +86,7 @@ internal fun JamDialog(onDismiss: () -> Unit) {
                     if (busy) CircularProgressIndicator(color = AccentColor, modifier = Modifier.padding(8.dp))
                 } else {
                     val host = ui.role == JamSession.Role.HOST
-                    Text(stringResource(if (host) Res.string.jam_hosting else Res.string.jam_joined), color = Color.Gray, fontSize = 13.sp)
+                    Text(stringResource(if (host) Res.string.jam_hosting else Res.string.jam_joined), color = MutedText, fontSize = 13.sp)
                     Text(ui.code, color = AccentColor, fontSize = 24.sp, fontWeight = FontWeight.Bold, fontFamily = FontFamily.Monospace)
                     if (!ui.connected) Text(stringResource(Res.string.jam_reconnecting), color = AMBER, fontSize = 12.sp)
                     if (host) {
@@ -99,12 +101,12 @@ internal fun JamDialog(onDismiss: () -> Unit) {
                         }) { Text(stringResource(Res.string.friends_send), color = AccentColor) }
                     }
                     Spacer(Modifier.height(8.dp))
-                    Text(stringResource(Res.string.jam_people, ui.participants.size), color = Color.White, fontSize = 14.sp)
+                    Text(stringResource(Res.string.jam_people, ui.participants.size), color = LightText, fontSize = 14.sp)
                     ui.participants.forEach { p ->
                         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
                             Text(
                                 p.name + if (p.host) " · " + stringResource(Res.string.jam_host) else "",
-                                color = Color.White, fontSize = 14.sp, modifier = Modifier.weight(1f),
+                                color = LightText, fontSize = 14.sp, modifier = Modifier.weight(1f),
                             )
                             if (host && !p.host) {
                                 TextButton(onClick = { jam.kick(p.id) }) { Text(stringResource(Res.string.jam_remove), color = RED) }
@@ -117,7 +119,7 @@ internal fun JamDialog(onDismiss: () -> Unit) {
         confirmButton = {
             if (ui.role != JamSession.Role.NONE) TextButton(onClick = { jam.leave() }) { Text(stringResource(Res.string.jam_leave), color = RED) }
         },
-        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(Res.string.jam_close), color = Color.White) } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(Res.string.jam_close), color = LightText) } },
     )
 }
 
@@ -150,7 +152,7 @@ internal fun JamSettings() {
                 broker = JamSession.DEFAULT_BROKER
                 port = JamSession.DEFAULT_PORT.toString()
                 jam.setBroker(broker, JamSession.DEFAULT_PORT)
-            }) { Text(stringResource(Res.string.settings_jam_default), color = Color.Gray) }
+            }) { Text(stringResource(Res.string.settings_jam_default), color = MutedText) }
         }
     }
 }

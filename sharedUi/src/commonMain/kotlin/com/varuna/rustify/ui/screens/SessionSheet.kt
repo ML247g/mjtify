@@ -1,6 +1,9 @@
 // sharedUi/src/commonMain/kotlin/com/varuna/rustify/ui/screens/SessionSheet.kt
 package com.varuna.rustify.ui.screens
 
+import com.varuna.rustify.ui.theme.LightText
+import com.varuna.rustify.ui.theme.MutedText
+import com.varuna.rustify.ui.theme.SecondaryText
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -123,10 +126,10 @@ internal fun SessionSheet(track: FullTrack, player: PlayerController, onDismiss:
         player.seekTo(to.startMs)
     }
 
-    ModalBottomSheet(onDismissRequest = onDismiss, containerColor = LiquidGlassColors.sheetContainer, contentColor = Color.White) {
+    ModalBottomSheet(onDismissRequest = onDismiss, containerColor = LiquidGlassColors.sheetContainer, contentColor = LightText) {
         Column(Modifier.fillMaxWidth().padding(vertical = 8.dp)) {
             Text(stringResource(if (episode) Res.string.chapters else Res.string.session_title), Modifier.padding(horizontal = 16.dp), fontSize = 20.sp, fontWeight = FontWeight.Bold)
-            Text(track.name, Modifier.padding(horizontal = 16.dp), color = Color.Gray, fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(track.name, Modifier.padding(horizontal = 16.dp), color = MutedText, fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
             val shown = if (now.running && now.chapters.isNotEmpty()) now.chapters else chapters
             if (now.running) {
                 val part = if (track.durationMs > 0) (now.doneMs.toFloat() / track.durationMs).coerceIn(0f, 1f) else 0f
@@ -158,15 +161,15 @@ internal fun SessionSheet(track: FullTrack, player: PlayerController, onDismiss:
                 shown.isEmpty() && !now.running -> stringResource(Res.string.session_hint)
                 else -> null
             }
-            word?.let { Text(it, Modifier.padding(horizontal = 16.dp, vertical = 4.dp), color = Color.LightGray, fontSize = 13.sp) }
+            word?.let { Text(it, Modifier.padding(horizontal = 16.dp, vertical = 4.dp), color = SecondaryText, fontSize = 13.sp) }
             val at = if (here) shown.indexOfLast { it.startMs <= state.positionMs } else -1
             LazyColumn(Modifier.fillMaxHeight(0.6f)) {
                 itemsIndexed(shown) { i, one ->
                     Row(Modifier.fillMaxWidth().clickable { go(one) }.padding(horizontal = 16.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
-                        Text(formatDuration(one.startMs.toInt()), Modifier.width(72.dp), color = if (i == at) AccentColor else Color.Gray, fontSize = 13.sp)
+                        Text(formatDuration(one.startMs.toInt()), Modifier.width(72.dp), color = if (i == at) AccentColor else MutedText, fontSize = 13.sp)
                         Column(Modifier.weight(1f)) {
-                            Text(one.title.ifEmpty { stringResource(Res.string.session_unknown, i + 1) }, color = if (i == at) AccentColor else Color.White, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                            if (one.artist.isNotEmpty()) Text(one.artist, color = Color.Gray, fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                            Text(one.title.ifEmpty { stringResource(Res.string.session_unknown, i + 1) }, color = if (i == at) AccentColor else LightText, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                            if (one.artist.isNotEmpty()) Text(one.artist, color = MutedText, fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
                         }
                     }
                 }

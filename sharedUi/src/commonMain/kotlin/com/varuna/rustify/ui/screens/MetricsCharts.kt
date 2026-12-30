@@ -1,5 +1,7 @@
 package com.varuna.rustify.ui.screens
 
+import com.varuna.rustify.ui.theme.LightText
+import com.varuna.rustify.ui.theme.MutedText
 import com.varuna.rustify.ui.theme.AppBackground
 import com.varuna.rustify.ui.theme.AccentColor
 import com.varuna.rustify.ui.theme.liquidCard
@@ -44,7 +46,7 @@ internal fun StatGrid(cells: List<Triple<String, String, Color>>) {
                         Column(Modifier.fillMaxWidth().padding(vertical = 14.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                             Text(value, color = color, fontSize = 20.sp, fontWeight = FontWeight.Bold, maxLines = 1)
                             Spacer(Modifier.height(3.dp))
-                            Text(label, color = Color.Gray, fontSize = 10.sp, textAlign = TextAlign.Center, maxLines = 2)
+                            Text(label, color = MutedText, fontSize = 10.sp, textAlign = TextAlign.Center, maxLines = 2)
                         }
                     }
                 }
@@ -70,7 +72,7 @@ internal fun RadialHourClock(values: List<Float>, label: String, color: Color, m
                     val inner = size.minDimension * 0.20f
                     val outer = size.minDimension * 0.46f
                     // guide ring
-                    drawCircle(color = Color.White.copy(alpha = 0.14f), radius = outer, center = Offset(cx, cy), style = Stroke(width = 1f))
+                    drawCircle(color = LightText.copy(alpha = 0.14f), radius = outer, center = Offset(cx, cy), style = Stroke(width = 1f))
                     for (h in 0 until 24) {
                         val frac = (values.getOrElse(h) { 0f } / maxV).coerceIn(0f, 1f)
                         val len = inner + (outer - inner) * frac
@@ -85,13 +87,13 @@ internal fun RadialHourClock(values: List<Float>, label: String, color: Color, m
                     }
                 }
                 Text("🕛", fontSize = 20.sp)
-                Text("0", color = Color.Gray, fontSize = 8.sp, modifier = Modifier.align(Alignment.TopCenter))
-                Text("6", color = Color.Gray, fontSize = 8.sp, modifier = Modifier.align(Alignment.CenterEnd))
-                Text("12", color = Color.Gray, fontSize = 8.sp, modifier = Modifier.align(Alignment.BottomCenter))
-                Text("18", color = Color.Gray, fontSize = 8.sp, modifier = Modifier.align(Alignment.CenterStart))
+                Text("0", color = MutedText, fontSize = 8.sp, modifier = Modifier.align(Alignment.TopCenter))
+                Text("6", color = MutedText, fontSize = 8.sp, modifier = Modifier.align(Alignment.CenterEnd))
+                Text("12", color = MutedText, fontSize = 8.sp, modifier = Modifier.align(Alignment.BottomCenter))
+                Text("18", color = MutedText, fontSize = 8.sp, modifier = Modifier.align(Alignment.CenterStart))
             }
             Spacer(Modifier.height(6.dp))
-            Text(label, color = Color.Gray, fontSize = 11.sp)
+            Text(label, color = MutedText, fontSize = 11.sp)
         }
     }
 }
@@ -114,7 +116,7 @@ internal fun MiniBarChart(values: List<Pair<String, Float>>, color: Color) {
                 val frac = (v / maxV).coerceIn(0f, 1f)
                 Column(Modifier.weight(1f).fillMaxHeight(), horizontalAlignment = Alignment.CenterHorizontally) {
                     // Number on top (fixed). Empty string when 0 to keep the baseline aligned.
-                    Text(if (v > 0f) v.toInt().toString() else "", color = Color.Gray, fontSize = 8.sp, maxLines = 1)
+                    Text(if (v > 0f) v.toInt().toString() else "", color = MutedText, fontSize = 8.sp, maxLines = 1)
                     // Flexible area: the bar scales to the available height, so it never overflows.
                     Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.BottomCenter) {
                         Box(
@@ -127,7 +129,7 @@ internal fun MiniBarChart(values: List<Pair<String, Float>>, color: Color) {
                     }
                     Spacer(Modifier.height(3.dp))
                     // Label at the bottom (fixed) — always visible.
-                    Text(lbl, color = Color.Gray, fontSize = 8.sp, maxLines = 1)
+                    Text(lbl, color = MutedText, fontSize = 8.sp, maxLines = 1)
                 }
             }
         }
@@ -144,7 +146,7 @@ internal fun LineChartView(points: List<Float>, color: Color, label: String) {
         modifier = Modifier.fillMaxWidth().liquidCard(radius = 16.dp)
     ) {
         Column(Modifier.padding(12.dp)) {
-            Text(label, color = Color.Gray, fontSize = 11.sp)
+            Text(label, color = MutedText, fontSize = 11.sp)
             Spacer(Modifier.height(6.dp))
             Canvas(Modifier.fillMaxWidth().height(90.dp)) {
                 if (points.size < 2) return@Canvas

@@ -11,7 +11,7 @@
 | Stack de UI y audio | Kotlin `2.5.0`, Compose Multiplatform `1.13.0` (`:sharedUi`) + Jetpack Compose (`:app`), Media3 ExoPlayer `1.11.1`, Haze `2.3.0`, Rust edition 2021 (`core_engine/` vía **JNI** en Android/Desktop y **C ABI** en iOS/Server) |
 | Comando de compilación | `PATH="/home/mj/.cargo/bin:$PATH" ANDROID_HOME="/home/mj/Android/Sdk" mise exec java@temurin-21.0.13.1+2.0.LTS -- ./gradlew :app:assembleDebug --no-daemon -Dorg.gradle.jvmargs=-Xmx3g` (release firmado: `:app:assembleRelease`) |
 | Comando de pruebas | Kotlin/Android: `./gradlew :app:testDebugUnitTest --no-daemon -Dorg.gradle.jvmargs=-Xmx3g` (+ `:app:minifyBenchmarkWithR8`) · Rust: `cd core_engine && cargo test --all-targets --features mock-env && cargo clippy --all-targets --features mock-env -- -D warnings` |
-| Ruta del logotipo definitivo | `logo/Gemini_Generated_Image_f5bd75da33dbbfd9.jpeg` (morado pastel sobre `#1D1A25`; iconos integrados en `app/` y `wear/`) |
+| Ruta del logotipo definitivo | `logo/mjtify_logo.jpg` (cristal facetado amatista/lavanda `#11062E`–`#7958EB`–`#E7E1FD` sobre `#000000`; iconos adaptativos, monocromos, legacy, TV, Wear y escritorio regenerados) |
 | Acceso a internet del agente | Sí, bajo confirmación de sandbox cuando sea necesario (descarga de dependencias Maven/Cargo, investigación técnica y GitHub Releases) |
 
 ### Reglas de ejecución para el agente

@@ -1,5 +1,8 @@
 package com.varuna.rustify.ui.screens
 
+import com.varuna.rustify.ui.theme.LightText
+import com.varuna.rustify.ui.theme.MutedText
+import com.varuna.rustify.ui.theme.SecondaryText
 import com.varuna.rustify.ui.components.AppMenuDivider
 import com.varuna.rustify.ui.components.AppMenuItem
 import com.varuna.rustify.ui.components.AppMenu
@@ -195,7 +198,7 @@ fun HomeScreen(
                             text = greeting,
                             style = MaterialTheme.typography.headlineMedium.copy(
                                 fontWeight = FontWeight.Bold,
-                                color = Color.White
+                                color = LightText
                             )
                         )
 
@@ -222,14 +225,14 @@ fun HomeScreen(
                                     androidx.compose.material3.BadgedBox(
                                         badge = {
                                             androidx.compose.material3.Badge(containerColor = Color.Red) {
-                                                Text((activeDownloads + friends.unread).toString(), color = Color.White)
+                                                Text((activeDownloads + friends.unread).toString(), color = LightText)
                                             }
                                         }
                                     ) {
-                                        Icon(Icons.Default.Menu, contentDescription = stringResource(Res.string.a11y_open_menu), tint = Color.White)
+                                        Icon(Icons.Default.Menu, contentDescription = stringResource(Res.string.a11y_open_menu), tint = LightText)
                                     }
                                 } else {
-                                    Icon(Icons.Default.Menu, contentDescription = stringResource(Res.string.a11y_open_menu), tint = Color.White)
+                                    Icon(Icons.Default.Menu, contentDescription = stringResource(Res.string.a11y_open_menu), tint = LightText)
                                 }
                             }
 
@@ -432,7 +435,7 @@ private fun MixedFeed(
 private fun CardRow(title: String, cards: LazyListScope.() -> Unit) = Column(Modifier.fillMaxWidth().padding(vertical = 12.dp)) {
     Text(
         text = title,
-        style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold, color = Color.White),
+        style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold, color = LightText),
         modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)
     )
     LazyRow(contentPadding = PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(16.dp), content = cards)
@@ -441,7 +444,7 @@ private fun CardRow(title: String, cards: LazyListScope.() -> Unit) = Column(Mod
 /** Over a service's sections when both are on the screen: a size above the sections' own titles. */
 @Composable
 private fun ServiceHeading(text: String) = Text(
-    text, color = Color.White,
+    text, color = LightText,
     style = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.Bold),
     modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 20.dp),
 )
@@ -479,9 +482,9 @@ private fun ConnectCard(title: String, body: String, action: String, onClick: ()
             .liquidGlass(androidx.compose.foundation.shape.RoundedCornerShape(22.dp), LiquidGlassStyle.CARD)
             .padding(20.dp)
     ) {
-        Text(title, color = Color.White, style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold))
+        Text(title, color = LightText, style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold))
         Spacer(Modifier.height(6.dp))
-        Text(body, color = Color.LightGray, fontSize = 13.sp)
+        Text(body, color = SecondaryText, fontSize = 13.sp)
         Spacer(Modifier.height(14.dp))
         Button(onClick = onClick, colors = ButtonDefaults.buttonColors(containerColor = AccentColor)) {
             Text(action, color = Color.Black, fontWeight = FontWeight.Bold)
@@ -502,11 +505,11 @@ private fun OfflineNotice(showingCached: Boolean, detail: String, onRetry: () ->
         Column(Modifier.weight(1f)) {
             Text(
                 stringResource(if (showingCached) Res.string.home_offline_cached else Res.string.home_error_loading),
-                color = Color.White,
+                color = LightText,
                 fontSize = 13.sp,
                 fontWeight = FontWeight.Medium
             )
-            Text(detail, color = Color.Gray, fontSize = 11.sp, maxLines = 2)
+            Text(detail, color = MutedText, fontSize = 11.sp, maxLines = 2)
         }
         androidx.compose.material3.TextButton(onClick = onRetry) {
             Text(stringResource(Res.string.general_retry), color = AccentColor)
@@ -526,7 +529,7 @@ fun BrowseSectionView(
             text = section.title,
             style = MaterialTheme.typography.titleLarge.copy(
                 fontWeight = FontWeight.Bold,
-                color = Color.White
+                color = LightText
             ),
             modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)
         )
@@ -578,7 +581,7 @@ fun ContinueListeningRow(
             text = stringResource(Res.string.home_continue_listening),
             style = MaterialTheme.typography.titleLarge.copy(
                 fontWeight = FontWeight.Bold,
-                color = Color.White
+                color = LightText
             ),
             modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)
         )
@@ -614,7 +617,7 @@ fun ContinueListeningRow(
                             modifier = Modifier
                                 .size(140.dp)
                                 .clip(RoundedCornerShape(14.dp))
-                                .background(Color.White.copy(alpha = 0.08f))
+                                .background(LightText.copy(alpha = 0.08f))
                         )
                         if (resumingId == session.id) {
                             Box(
@@ -642,7 +645,7 @@ fun ContinueListeningRow(
                     )
                     Text(
                         text = session.label,
-                        color = Color.White,
+                        color = LightText,
                         fontSize = 13.sp,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,

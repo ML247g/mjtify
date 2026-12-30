@@ -1,5 +1,8 @@
 package com.varuna.rustify.ui.screens
 
+import com.varuna.rustify.ui.theme.LightText
+import com.varuna.rustify.ui.theme.MutedText
+import com.varuna.rustify.ui.theme.SecondaryText
 import com.varuna.rustify.ui.theme.AccentColor
 import com.varuna.rustify.ui.theme.liquidGlass
 import com.varuna.rustify.ui.theme.liquidShape
@@ -227,19 +230,19 @@ fun NanoChatScreen(
                 windowInsets = WindowInsets(0),
                 title = {
                     Column {
-                        Text(stringResource(chat.title), color = Color.White)
-                        Text(chat.subtitle(), color = Color.Gray, fontSize = 12.sp)
+                        Text(stringResource(chat.title), color = LightText)
+                        Text(chat.subtitle(), color = MutedText, fontSize = 12.sp)
                     }
                 },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(Res.string.settings_back), tint = Color.White)
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(Res.string.settings_back), tint = LightText)
                     }
                 },
                 actions = {
                     if (messages.isNotEmpty() && !busy) {
                         IconButton(onClick = { messages.clear() }) {
-                            Icon(Icons.Default.DeleteSweep, contentDescription = stringResource(Res.string.nano_chat_clear), tint = Color.White)
+                            Icon(Icons.Default.DeleteSweep, contentDescription = stringResource(Res.string.nano_chat_clear), tint = LightText)
                         }
                     }
                 },
@@ -260,13 +263,13 @@ fun NanoChatScreen(
                 contentPadding = androidx.compose.foundation.layout.PaddingValues(16.dp)
             ) {
                 if (messages.isEmpty()) {
-                    item { Text(stringResource(chat.intro), color = Color.Gray, fontSize = 14.sp) }
+                    item { Text(stringResource(chat.intro), color = MutedText, fontSize = 14.sp) }
                     // What this model cannot do, said where the photo button and the speed would be missed.
                     if (!chat.supportsImages) {
-                        item { Text(stringResource(Res.string.chat_no_images), color = Color.Gray, fontSize = 12.sp) }
+                        item { Text(stringResource(Res.string.chat_no_images), color = MutedText, fontSize = 12.sp) }
                     }
                     if (!chat.countsTokens) {
-                        item { Text(stringResource(Res.string.chat_no_token_count), color = Color.Gray, fontSize = 12.sp) }
+                        item { Text(stringResource(Res.string.chat_no_token_count), color = MutedText, fontSize = 12.sp) }
                     }
                 }
                 items(messages) { m ->
@@ -278,31 +281,31 @@ fun NanoChatScreen(
                     Image(bmp, null, contentScale = ContentScale.Crop,
                         modifier = Modifier.size(56.dp).clip(RoundedCornerShape(8.dp)))
                     IconButton(onClick = { image = null }) {
-                        Icon(Icons.Default.Close, contentDescription = stringResource(Res.string.nano_chat_remove_image), tint = Color.Gray)
+                        Icon(Icons.Default.Close, contentDescription = stringResource(Res.string.nano_chat_remove_image), tint = MutedText)
                     }
                 }
             }
             Row(Modifier.fillMaxWidth().padding(8.dp), verticalAlignment = Alignment.CenterVertically) {
                 if (pickImage != null) {
                     IconButton(onClick = { pickImage() }, enabled = !busy) {
-                        Icon(Icons.Default.AddPhotoAlternate, contentDescription = stringResource(Res.string.nano_chat_attach), tint = Color.LightGray)
+                        Icon(Icons.Default.AddPhotoAlternate, contentDescription = stringResource(Res.string.nano_chat_attach), tint = SecondaryText)
                     }
                 }
                 OutlinedTextField(
                     value = input,
                     onValueChange = { input = it },
-                    placeholder = { Text(stringResource(Res.string.nano_chat_hint), color = Color.Gray) },
+                    placeholder = { Text(stringResource(Res.string.nano_chat_hint), color = MutedText) },
                     modifier = Modifier.weight(1f),
                     maxLines = 4,
                     colors = TextFieldDefaults.colors(
-                        focusedTextColor = Color.White, unfocusedTextColor = Color.White,
-                        focusedContainerColor = Color.White.copy(alpha = 0.08f), unfocusedContainerColor = Color.White.copy(alpha = 0.06f),
+                        focusedTextColor = LightText, unfocusedTextColor = LightText,
+                        focusedContainerColor = LightText.copy(alpha = 0.08f), unfocusedContainerColor = LightText.copy(alpha = 0.06f),
                         cursorColor = green
                     )
                 )
                 IconButton(onClick = { send() }, enabled = !busy && input.isNotBlank() && ready) {
                     Icon(Icons.AutoMirrored.Filled.Send, contentDescription = stringResource(Res.string.nano_chat_send),
-                        tint = if (!busy && input.isNotBlank()) green else Color.Gray)
+                        tint = if (!busy && input.isNotBlank()) green else MutedText)
                 }
             }
         }
@@ -323,7 +326,7 @@ private fun Bubble(m: ChatMessage, green: Color, onPlay: (FullTrack) -> Unit, on
                     modifier = Modifier.size(160.dp).clip(RoundedCornerShape(8.dp)))
                 Spacer(Modifier.height(6.dp))
             }
-            Text(if (m.fromUser) androidx.compose.ui.text.AnnotatedString(m.text) else simpleMarkdown(m.text.ifEmpty { "…" }), color = Color.White, fontSize = 15.sp)
+            Text(if (m.fromUser) androidx.compose.ui.text.AnnotatedString(m.text) else simpleMarkdown(m.text.ifEmpty { "…" }), color = LightText, fontSize = 15.sp)
             m.done?.let { Text(it, color = green, fontSize = 14.sp, modifier = Modifier.padding(top = 6.dp)) }
             m.tracks.forEach { t ->
                 Row(
@@ -334,11 +337,11 @@ private fun Bubble(m: ChatMessage, green: Color, onPlay: (FullTrack) -> Unit, on
                 ) {
                     Icon(Icons.Default.PlayArrow, contentDescription = null, tint = green, modifier = Modifier.size(20.dp))
                     Column(Modifier.weight(1f).padding(horizontal = 8.dp)) {
-                        Text(t.name, color = Color.White, fontSize = 14.sp, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
-                        Text(t.artists.joinToString(", ") { it.name }, color = Color.Gray, fontSize = 12.sp, maxLines = 1)
+                        Text(t.name, color = LightText, fontSize = 14.sp, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
+                        Text(t.artists.joinToString(", ") { it.name }, color = MutedText, fontSize = 12.sp, maxLines = 1)
                     }
                     IconButton(onClick = { onQueue(t) }, modifier = Modifier.size(32.dp)) {
-                        Icon(Icons.Default.Add, contentDescription = stringResource(Res.string.nano_chat_add_to_queue), tint = Color.LightGray)
+                        Icon(Icons.Default.Add, contentDescription = stringResource(Res.string.nano_chat_add_to_queue), tint = SecondaryText)
                     }
                 }
             }

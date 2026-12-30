@@ -459,7 +459,7 @@ class MainActivity : ComponentActivity() {
                 RustifyTheme {
                     Surface(
                         modifier = Modifier.fillMaxSize(),
-                        color = AppBackground
+                        color = androidx.compose.material3.MaterialTheme.colorScheme.background
                     ) {
                         val context = androidx.compose.ui.platform.LocalContext.current
                         val spotifyRepo = androidx.compose.runtime.remember {

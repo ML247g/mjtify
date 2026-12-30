@@ -1,6 +1,9 @@
 // sharedUi/src/commonMain/kotlin/com/varuna/rustify/ui/screens/ToolsShelf.kt
 package com.varuna.rustify.ui.screens
 
+import com.varuna.rustify.ui.theme.LightText
+import com.varuna.rustify.ui.theme.MutedText
+import com.varuna.rustify.ui.theme.SecondaryText
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
@@ -86,7 +89,7 @@ internal fun ColumnScope.PastTool() {
         Spacer(Modifier.height(8.dp))
         if (progress.running) {
             LinearProgressIndicator({ if (progress.total > 0) progress.read.toFloat() / progress.total else 0f }, Modifier.fillMaxWidth(), color = AccentColor)
-            Text(stringResource(Res.string.past_reading, progress.read, progress.total), color = Color.LightGray, fontSize = 13.sp)
+            Text(stringResource(Res.string.past_reading, progress.read, progress.total), color = SecondaryText, fontSize = 13.sp)
             TextButton({ scope.launch { tried("scrobblesStop") { CoreRequests.scrobblesStop() } } }) { Text(stringResource(Res.string.session_stop), color = AccentColor) }
         } else {
             Button({
@@ -95,7 +98,7 @@ internal fun ColumnScope.PastTool() {
                     asked++
                 }
             }, enabled = user.isNotBlank() && (from == PastFrom.LISTEN_BRAINZ || key.isNotBlank())) { Text(stringResource(Res.string.past_bring)) }
-            if (progress.done || progress.added > 0) Text(stringResource(Res.string.past_done, progress.added, progress.duplicates), color = Color.LightGray, fontSize = 13.sp)
+            if (progress.done || progress.added > 0) Text(stringResource(Res.string.past_done, progress.added, progress.duplicates), color = SecondaryText, fontSize = 13.sp)
         }
         progress.error?.let { Text(it, color = Color(0xFFE57373), fontSize = 12.sp) }
     }
@@ -140,7 +143,7 @@ internal fun ColumnScope.ConcertsTool(host: ShellHost) {
         else {
             OutlinedTextField(city, { city = it; prefs.putString("concerts_city", it) }, Modifier.fillMaxWidth(), singleLine = true, label = { Text(stringResource(Res.string.concerts_city)) })
             if (asked < artists.size) LinearProgressIndicator({ asked / artists.size.toFloat() }, Modifier.fillMaxWidth().padding(top = 8.dp), color = AccentColor)
-            else if (shown.isEmpty()) Text(stringResource(Res.string.concerts_none), Modifier.padding(top = 8.dp), color = Color.Gray)
+            else if (shown.isEmpty()) Text(stringResource(Res.string.concerts_none), Modifier.padding(top = 8.dp), color = MutedText)
             if (shown.isNotEmpty()) TextButton({
                 val stamp = Instant.fromEpochMilliseconds(currentTimeMillis()).toString().take(19).replace("-", "").replace(":", "") + "Z"
                 save("concerts.ics") { Ics.of(shown.map { Ics.Show("${it.artist.name}: ${it.concert.title}", "${it.concert.venue}, ${it.concert.city}", it.concert.startsAt) }, stamp) }
@@ -168,12 +171,12 @@ internal fun ColumnScope.ConcertsTool(host: ShellHost) {
             title = { Text(stringResource(Res.string.setlist_usual, artist.name)) },
             text = {
                 Column {
-                    if (key.isBlank()) Text(stringResource(Res.string.setlist_need_key), color = Color.LightGray)
+                    if (key.isBlank()) Text(stringResource(Res.string.setlist_need_key), color = SecondaryText)
                     else if (set == null) LinearProgressIndicator(Modifier.fillMaxWidth(), color = AccentColor)
-                    else if (set.songs.isEmpty()) Text(stringResource(Res.string.setlist_none), color = Color.LightGray)
+                    else if (set.songs.isEmpty()) Text(stringResource(Res.string.setlist_none), color = SecondaryText)
                     else {
-                        Text(stringResource(Res.string.setlist_from, set.concerts), color = Color.Gray, fontSize = 12.sp)
-                        set.songs.take(30).forEach { Text("${it.title}  ·  ${it.times}/${set.concerts}", color = Color.White, fontSize = 14.sp, maxLines = 1, overflow = TextOverflow.Ellipsis) }
+                        Text(stringResource(Res.string.setlist_from, set.concerts), color = MutedText, fontSize = 12.sp)
+                        set.songs.take(30).forEach { Text("${it.title}  ·  ${it.times}/${set.concerts}", color = LightText, fontSize = 14.sp, maxLines = 1, overflow = TextOverflow.Ellipsis) }
                     }
                 }
             },
@@ -189,7 +192,7 @@ internal fun ColumnScope.ConcertsTool(host: ShellHost) {
                     }
                 }) { Text(stringResource(Res.string.setlist_play), color = AccentColor) }
             },
-            dismissButton = { TextButton({ usual = null }) { Text(stringResource(Res.string.cancel), color = Color.Gray) } },
+            dismissButton = { TextButton({ usual = null }) { Text(stringResource(Res.string.cancel), color = MutedText) } },
         )
     }
     SettingsFold("setlist.fm", open = false) {
@@ -247,7 +250,7 @@ internal fun ColumnScope.RecordsTool(host: ShellHost) {
     SettingsCard {
         Hint(stringResource(Res.string.records_desc))
         TextButton(open) { Text(stringResource(Res.string.records_open), color = AccentColor) }
-        said?.let { Text(it, color = Color.LightGray, fontSize = 13.sp) }
+        said?.let { Text(it, color = SecondaryText, fontSize = 13.sp) }
         if (records.isNotEmpty()) {
             OutlinedTextField(query, { query = it }, Modifier.fillMaxWidth(), singleLine = true, label = { Text(stringResource(Res.string.nav_search)) })
             TextButton({ val one = records.random(); busy = one; scope.launch { play(one); busy = null } }, enabled = busy == null) {
@@ -325,10 +328,10 @@ internal fun ColumnScope.StudyTool(player: PlayerController) {
     SettingsCard {
         Hint(stringResource(Res.string.study_desc))
         when {
-            track == null -> Text(stringResource(Res.string.practise_nothing), color = Color.Gray)
+            track == null -> Text(stringResource(Res.string.practise_nothing), color = MutedText)
             said == null -> LinearProgressIndicator(Modifier.fillMaxWidth(), color = AccentColor)
-            said.isEmpty() -> Text(stringResource(Res.string.study_no_lyrics), color = Color.Gray)
-            else -> Text(track.name, color = Color.White, fontWeight = FontWeight.Bold)
+            said.isEmpty() -> Text(stringResource(Res.string.study_no_lyrics), color = MutedText)
+            else -> Text(track.name, color = LightText, fontWeight = FontWeight.Bold)
         }
     }
     if (said.isNullOrEmpty() || track == null) return
@@ -336,7 +339,7 @@ internal fun ColumnScope.StudyTool(player: PlayerController) {
     val timed = said.first().timeMs >= 0
     val here = if (timed) said.indexOfLast { it.timeMs <= state.positionMs }.coerceAtLeast(0) else turn.mod(said.size)
     if (timed) SettingsCard {
-        Text(said[here].text, color = Color.White, fontSize = 18.sp, fontWeight = FontWeight.Bold)
+        Text(said[here].text, color = LightText, fontSize = 18.sp, fontWeight = FontWeight.Bold)
         val ab by player.abRepeat.collectAsState()
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             FilterChip(ab.isLooping, {
@@ -350,7 +353,7 @@ internal fun ColumnScope.StudyTool(player: PlayerController) {
         SettingsTitle(stringResource(Res.string.study_gaps))
         SettingsCard {
             val (line, gap) = gaps[turn.mod(gaps.size)]
-            Text(if (checked) line.text else gap.first, color = Color.White, fontSize = 16.sp)
+            Text(if (checked) line.text else gap.first, color = LightText, fontSize = 16.sp)
             OutlinedTextField(typed, { typed = it; checked = false }, Modifier.fillMaxWidth(), singleLine = true, label = { Text(stringResource(Res.string.study_missing)) })
             if (checked) {
                 val right = Study.right(typed, gap.second)
@@ -387,8 +390,8 @@ internal fun ColumnScope.StudyTool(player: PlayerController) {
             words.forEach { word ->
                 val at = said.firstOrNull { it.text.trim() == word.line }?.timeMs ?: -1
                 Row(Modifier.fillMaxWidth().clickable(enabled = at >= 0) { player.seekTo(at); player.play() }.padding(vertical = 5.dp)) {
-                    Text(word.word, Modifier.weight(1f), color = Color.White, fontSize = 15.sp)
-                    Text(meant[word.word] ?: word.line, Modifier.weight(1.4f), color = Color.Gray, fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(word.word, Modifier.weight(1f), color = LightText, fontSize = 15.sp)
+                    Text(meant[word.word] ?: word.line, Modifier.weight(1.4f), color = MutedText, fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
             }
         }

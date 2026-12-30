@@ -1,6 +1,8 @@
 // commonMain/kotlin/com/varuna/rustify/ui/screens/VerticalScrollbarWithTooltip.kt
 package com.varuna.rustify.ui.screens
 
+import com.varuna.rustify.ui.theme.LightText
+import com.varuna.rustify.ui.theme.MutedText
 import com.varuna.rustify.ui.theme.AccentColor
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectDragGestures
@@ -112,7 +114,7 @@ fun VerticalScrollbarWithTooltip(
                 .padding(end = 4.dp)
                 .fillMaxHeight()
                 .width(2.dp)
-                .background(Color.Gray.copy(alpha = 0.2f))
+                .background(MutedText.copy(alpha = 0.2f))
         )
 
         val handleSize = 40.dp
@@ -135,7 +137,7 @@ fun VerticalScrollbarWithTooltip(
                 .offset(y = handleOffsetDp)
                 .size(width = 6.dp, height = handleSize)
                 .background(
-                    color = if (isDragging) AccentColor else Color.Gray.copy(alpha = 0.7f),
+                    color = if (isDragging) AccentColor else MutedText.copy(alpha = 0.7f),
                     shape = RoundedCornerShape(3.dp)
                 )
         )
@@ -153,7 +155,7 @@ fun VerticalScrollbarWithTooltip(
             ) {
                 Text(
                     text = tooltipText,
-                    color = Color.White,
+                    color = LightText,
                     fontSize = 12.sp,
                     fontWeight = FontWeight.Bold
                 )

@@ -1,6 +1,7 @@
 // sharedUi/src/commonMain/kotlin/com/varuna/rustify/ui/screens/HomeAssistantSection.kt
 package com.varuna.rustify.ui.screens
 
+import com.varuna.rustify.ui.theme.SecondaryText
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -59,7 +60,7 @@ internal fun HomeAssistantSection() {
             news.problem != null -> stringResource(Res.string.server_link_failed, news.problem)
             else -> stringResource(Res.string.home_connecting)
         }
-        if (state.isNotEmpty()) Text(state, color = Color.LightGray, fontSize = 12.sp)
+        if (state.isNotEmpty()) Text(state, color = SecondaryText, fontSize = 12.sp)
     }
     when (platform.kind) {
         AppPlatform.Kind.ANDROID -> {

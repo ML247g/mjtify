@@ -1,6 +1,8 @@
 // sharedUi/src/commonMain/kotlin/com/varuna/rustify/ui/screens/HomeAgain.kt
 package com.varuna.rustify.ui.screens
 
+import com.varuna.rustify.ui.theme.LightText
+import com.varuna.rustify.ui.theme.SecondaryText
 import com.varuna.rustify.ui.theme.AccentColor
 import com.varuna.rustify.ui.theme.LiquidGlassStyle
 import com.varuna.rustify.ui.theme.liquidGlass
@@ -115,7 +117,7 @@ fun AskForSound(onClick: () -> Unit) {
     ) {
         Icon(Icons.Default.GraphicEq, contentDescription = null, tint = AccentColor, modifier = Modifier.size(20.dp))
         Spacer(Modifier.width(12.dp))
-        Text(stringResource(Res.string.sounds_home), color = Color.LightGray, fontSize = 15.sp)
+        Text(stringResource(Res.string.sounds_home), color = SecondaryText, fontSize = 15.sp)
     }
 }
 
@@ -127,7 +129,7 @@ private fun QuickTile(tile: Tile, modifier: Modifier) {
     ) {
         if (tile.icon != null) {
             Box(Modifier.size(56.dp).background(AccentColor), contentAlignment = Alignment.Center) {
-                Icon(tile.icon, contentDescription = null, tint = Color.White)
+                Icon(tile.icon, contentDescription = null, tint = LightText)
             }
         } else {
             val shape = if (tile.round) CircleShape else RoundedCornerShape(0.dp)
@@ -136,11 +138,11 @@ private fun QuickTile(tile: Tile, modifier: Modifier) {
                 contentDescription = null,
                 contentScale = ContentScale.Crop,
                 modifier = Modifier.padding(if (tile.round) 6.dp else 0.dp).size(if (tile.round) 44.dp else 56.dp).clip(shape)
-                    .background(Color.White.copy(alpha = 0.08f)),
+                    .background(LightText.copy(alpha = 0.08f)),
             )
         }
         Text(
-            tile.name, color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, maxLines = 2,
+            tile.name, color = LightText, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, maxLines = 2,
             overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(horizontal = 10.dp),
         )
     }
@@ -153,7 +155,7 @@ fun ListenAgainRow(songs: List<PlayEvent>, actions: HomeAgainActions) {
     Column(Modifier.fillMaxWidth().padding(vertical = 12.dp)) {
         Text(
             stringResource(Res.string.home_listen_again),
-            style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold, color = Color.White),
+            style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold, color = LightText),
             modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
         )
         LazyRow(contentPadding = PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -163,10 +165,10 @@ fun ListenAgainRow(songs: List<PlayEvent>, actions: HomeAgainActions) {
                         model = song.imageUrl.ifBlank { null },
                         contentDescription = null,
                         contentScale = ContentScale.Crop,
-                        modifier = Modifier.size(120.dp).clip(liquidShape(12.dp)).background(Color.White.copy(alpha = 0.08f)),
+                        modifier = Modifier.size(120.dp).clip(liquidShape(12.dp)).background(LightText.copy(alpha = 0.08f)),
                     )
                     Text(
-                        song.trackName, color = Color.White, fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                        song.trackName, color = LightText, fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.padding(top = 6.dp),
                     )
                     Text(
@@ -197,20 +199,20 @@ fun MixesRow(mixes: HomeMixes.Mixes, actions: HomeAgainActions) {
     Column(Modifier.fillMaxWidth().padding(vertical = 12.dp)) {
         Text(
             stringResource(Res.string.home_mixes),
-            style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold, color = Color.White),
+            style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold, color = LightText),
             modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
         )
         LazyRow(contentPadding = PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             itemsIndexed(shown) { _, (title, tracks) ->
                 Column(Modifier.width(150.dp).clickable { actions.onPlayTracks(tracks) }) {
                     val covers = tracks.distinctBy { it.artists.firstOrNull()?.name }.mapNotNull { it.album?.images?.firstOrNull()?.url?.ifBlank { null } }.distinct().take(4)
-                    Column(Modifier.size(150.dp).clip(liquidShape(12.dp)).background(Color.White.copy(alpha = 0.08f))) {
+                    Column(Modifier.size(150.dp).clip(liquidShape(12.dp)).background(LightText.copy(alpha = 0.08f))) {
                         covers.chunked(2).take(2).forEach { pair ->
                             Row { pair.forEach { AsyncImage(it, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.size(75.dp)) } }
                         }
                     }
                     Text(
-                        title, color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, maxLines = 1,
+                        title, color = LightText, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, maxLines = 1,
                         overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(top = 6.dp),
                     )
                     Text(

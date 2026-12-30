@@ -1,6 +1,7 @@
 // sharedUi/src/commonMain/kotlin/com/varuna/rustify/ui/screens/SettingsSmartDownloads.kt
 package com.varuna.rustify.ui.screens
 
+import com.varuna.rustify.ui.theme.LightText
 import com.varuna.rustify.ui.theme.AccentColor
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -37,7 +38,7 @@ import org.jetbrains.compose.resources.stringResource
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun SpaceLimit(chosen: Int, options: List<Int>, onChoose: (Int) -> Unit) {
-    Text(stringResource(Res.string.smart_downloads_cap), color = Color.White, fontSize = 13.sp)
+    Text(stringResource(Res.string.smart_downloads_cap), color = LightText, fontSize = 13.sp)
     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         options.forEach { mb ->
             FilterChip(selected = chosen == mb, onClick = { onChoose(mb) }, label = { Text(if (mb < 1024) "$mb MB" else "${mb / 1024} GB") })

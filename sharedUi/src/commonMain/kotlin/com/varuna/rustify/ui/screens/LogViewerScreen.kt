@@ -2,6 +2,9 @@
 
 package com.varuna.rustify.ui.screens
 
+import com.varuna.rustify.ui.theme.LightText
+import com.varuna.rustify.ui.theme.MutedText
+import com.varuna.rustify.ui.theme.SecondaryText
 import com.varuna.rustify.ui.theme.AccentColor
 import com.varuna.rustify.ui.toast
 import androidx.compose.foundation.horizontalScroll
@@ -54,7 +57,7 @@ private fun levelColor(level: Char): Color = when (level) {
     'W' -> Color(0xFFFFB74D)
     'I' -> Color(0xFF81C784)
     'D' -> Color(0xFF64B5F6)
-    else -> Color.LightGray // Verbose and unknown levels
+    else -> SecondaryText // Verbose and unknown levels
 }
 
 /**
@@ -105,10 +108,10 @@ fun LogViewerScreen(
         topBar = {
             TopAppBar(
                 windowInsets = androidx.compose.foundation.layout.WindowInsets(0, 0, 0, 0),
-                title = { Text(stringResource(Res.string.log_viewer_title), color = Color.White) },
+                title = { Text(stringResource(Res.string.log_viewer_title), color = LightText) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(Res.string.settings_back), tint = Color.White)
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(Res.string.settings_back), tint = LightText)
                     }
                 },
                 actions = {
@@ -117,35 +120,35 @@ fun LogViewerScreen(
                         Icon(
                             Icons.Default.VerticalAlignBottom,
                             contentDescription = stringResource(Res.string.log_autoscroll),
-                            tint = if (autoScroll) AccentColor else Color.Gray
+                            tint = if (autoScroll) AccentColor else MutedText
                         )
                     }
                     // Dump now: shares a one-off logcat snapshot.
                     IconButton(onClick = {
                         platform.share(book.dumpNow())
                     }) {
-                        Icon(Icons.Default.Refresh, contentDescription = stringResource(Res.string.log_dump_now), tint = Color.White)
+                        Icon(Icons.Default.Refresh, contentDescription = stringResource(Res.string.log_dump_now), tint = LightText)
                     }
                     // Share the current buffer.
                     IconButton(onClick = {
                         platform.share(book.exportText())
                     }) {
-                        Icon(Icons.Default.Share, contentDescription = stringResource(Res.string.log_share), tint = Color.White)
+                        Icon(Icons.Default.Share, contentDescription = stringResource(Res.string.log_share), tint = LightText)
                     }
                     // Export to a .txt file.
                     IconButton(onClick = { export("rustify_log.txt") { book.exportText() } }) {
-                        Icon(Icons.Default.Download, contentDescription = stringResource(Res.string.log_export), tint = Color.White)
+                        Icon(Icons.Default.Download, contentDescription = stringResource(Res.string.log_export), tint = LightText)
                     }
                     // Clear the buffer.
                     IconButton(onClick = { book.clear() }) {
-                        Icon(Icons.Default.Delete, contentDescription = stringResource(Res.string.log_clear), tint = Color.White)
+                        Icon(Icons.Default.Delete, contentDescription = stringResource(Res.string.log_clear), tint = LightText)
                     }
                     // Info: explain log levels
                     IconButton(onClick = { showLevelHelp = !showLevelHelp }) {
                         Icon(
                             Icons.Default.Info,
                             contentDescription = stringResource(Res.string.log_level_help),
-                            tint = if (showLevelHelp) AccentColor else Color.White
+                            tint = if (showLevelHelp) AccentColor else LightText
                         )
                     }
                 },
@@ -174,10 +177,10 @@ fun LogViewerScreen(
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp),
                 colors = TextFieldDefaults.colors(
-                    focusedTextColor = Color.White,
-                    unfocusedTextColor = Color.White,
-                    focusedContainerColor = Color.White.copy(alpha = 0.08f),
-                    unfocusedContainerColor = Color.White.copy(alpha = 0.06f)
+                    focusedTextColor = LightText,
+                    unfocusedTextColor = LightText,
+                    focusedContainerColor = LightText.copy(alpha = 0.08f),
+                    unfocusedContainerColor = LightText.copy(alpha = 0.06f)
                 )
             )
 
@@ -199,7 +202,7 @@ fun LogViewerScreen(
 
             // Level help legend (toggled by the info button in the top bar).
             if (showLevelHelp) {
-                val legendColor = Color.LightGray
+                val legendColor = SecondaryText
                 Column(
                     modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp)
                 ) {

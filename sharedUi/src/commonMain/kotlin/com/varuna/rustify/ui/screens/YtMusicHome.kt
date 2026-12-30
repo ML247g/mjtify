@@ -1,5 +1,8 @@
 package com.varuna.rustify.ui.screens
 
+import com.varuna.rustify.ui.theme.LightText
+import com.varuna.rustify.ui.theme.MutedText
+import com.varuna.rustify.ui.theme.SecondaryText
 import com.varuna.rustify.ui.theme.AccentColor
 import com.varuna.rustify.ui.theme.LiquidGlassStyle
 import com.varuna.rustify.ui.theme.liquidGlass
@@ -81,7 +84,7 @@ import org.jetbrains.compose.resources.stringResource
 // While nothing has arrived, grey placeholders of the same shapes stand in for a spinner.
 
 private val Green get() = AccentColor
-private val Placeholder = Color.White.copy(alpha = 0.08f)
+private val Placeholder = LightText.copy(alpha = 0.08f)
 private const val ROWS_PER_PAGE = 4
 private val ListRowHeight = 60.dp
 
@@ -151,7 +154,7 @@ internal fun YtmHomeFeed(
                     Icon(
                         Icons.Default.Refresh,
                         contentDescription = stringResource(Res.string.ytm_home_refresh),
-                        tint = if (refreshing) Color.Gray else Green
+                        tint = if (refreshing) MutedText else Green
                     )
                 }
             }
@@ -162,7 +165,7 @@ internal fun YtmHomeFeed(
             }
             loaded && !refreshing -> item(key = "failed") {
                 Column(Modifier.fillMaxWidth().padding(32.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                    Text(stringResource(Res.string.ytm_home_load_failed), color = Color.Gray, fontSize = 14.sp)
+                    Text(stringResource(Res.string.ytm_home_load_failed), color = MutedText, fontSize = 14.sp)
                     TextButton(onClick = { scope.launch { refreshing = true; repo.ensureHome(seeds, force = true); refreshing = false } }) {
                         Text(stringResource(Res.string.general_retry), color = Green)
                     }
@@ -187,7 +190,7 @@ private fun MoodChip(mood: YtmMood, onClick: () -> Unit) {
         Box(Modifier.width(4.dp).height(34.dp).background(accent))
         Text(
             mood.name,
-            color = Color.White,
+            color = LightText,
             fontSize = 13.sp,
             fontWeight = FontWeight.Medium,
             maxLines = 1,
@@ -200,7 +203,7 @@ private fun MoodChip(mood: YtmMood, onClick: () -> Unit) {
 private fun ShelfHeader(text: String) {
     Text(
         text,
-        color = Color.White,
+        color = LightText,
         fontWeight = FontWeight.Bold,
         fontSize = 20.sp,
         maxLines = 1,
@@ -253,7 +256,7 @@ internal fun YtmShelf(
                     ) {
                         Cover(a.thumbnailUrl, Modifier.size(112.dp).clip(CircleShape), px = 336)
                         Spacer(Modifier.height(6.dp))
-                        Text(a.name, color = Color.White, fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        Text(a.name, color = LightText, fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     }
                 }
             }
@@ -294,15 +297,15 @@ private fun TrackRow(track: YtmTrack, rank: Int?, playing: Boolean, width: Dp, o
         if (rank != null) {
             Text(
                 "$rank",
-                color = if (rank <= 3) Green else Color.LightGray,
+                color = if (rank <= 3) Green else SecondaryText,
                 fontWeight = FontWeight.Bold,
                 fontSize = 16.sp,
                 modifier = Modifier.width(36.dp).padding(start = 12.dp)
             )
         }
         Column(Modifier.weight(1f).padding(start = 12.dp)) {
-            Text(track.title, color = if (playing) Green else Color.White, fontSize = 15.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            Text(track.artists.joinToString(", ") { it.name }, color = Color.Gray, fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(track.title, color = if (playing) Green else LightText, fontSize = 15.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(track.artists.joinToString(", ") { it.name }, color = MutedText, fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
     }
 }
@@ -320,9 +323,9 @@ private fun Card(
     Column(Modifier.width(width).clickable(onClick = onClick)) {
         Cover(image, Modifier.fillMaxWidth().aspectRatio(aspect).clip(RoundedCornerShape(8.dp)), px = 456)
         Spacer(Modifier.height(6.dp))
-        Text(title, color = if (highlight) Green else Color.White, fontSize = 14.sp, fontWeight = FontWeight.Medium, maxLines = 2, overflow = TextOverflow.Ellipsis)
+        Text(title, color = if (highlight) Green else LightText, fontSize = 14.sp, fontWeight = FontWeight.Medium, maxLines = 2, overflow = TextOverflow.Ellipsis)
         if (subtitle.isNotBlank()) {
-            Text(subtitle, color = Color.Gray, fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(subtitle, color = MutedText, fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
     }
 }
@@ -390,9 +393,9 @@ private fun YtmGenreView(
         item(key = "header") {
             Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 4.dp)) {
                 IconButton(onClick = onBack) {
-                    Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(Res.string.ytm_home_back), tint = Color.White)
+                    Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(Res.string.ytm_home_back), tint = LightText)
                 }
-                Text(mood.name, color = Color.White, fontWeight = FontWeight.Bold, fontSize = 22.sp)
+                Text(mood.name, color = LightText, fontWeight = FontWeight.Bold, fontSize = 22.sp)
             }
         }
         val g = genre
@@ -401,7 +404,7 @@ private fun YtmGenreView(
                 YtmShelf(shelf, null, { _, _ -> }, { _, _ -> }, { _, _ -> }, onOpenPlaylist)
             }
             loaded -> item(key = "failed") {
-                Text(stringResource(Res.string.ytm_home_load_failed), color = Color.Gray, modifier = Modifier.padding(24.dp))
+                Text(stringResource(Res.string.ytm_home_load_failed), color = MutedText, modifier = Modifier.padding(24.dp))
             }
             else -> items(3, key = { "ghost$it" }) { ShelfPlaceholder(listRows = false) }
         }

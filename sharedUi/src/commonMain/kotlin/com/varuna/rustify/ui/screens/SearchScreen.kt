@@ -1,5 +1,9 @@
 package com.varuna.rustify.ui.screens
 
+import com.varuna.rustify.ui.theme.ContainerHighest
+import com.varuna.rustify.ui.theme.LightText
+import com.varuna.rustify.ui.theme.MutedText
+import com.varuna.rustify.ui.theme.SecondaryText
 import androidx.compose.ui.focus.onFocusChanged
 import com.varuna.rustify.ui.components.rowClickable
 import com.varuna.rustify.util.Recent
@@ -209,20 +213,20 @@ fun SearchScreen(
                     .liquidGlass(RoundedCornerShape(26.dp), LiquidGlassStyle.CARD),
                 shape = RoundedCornerShape(26.dp),
                 placeholder = {
-                    Text(stringResource(Res.string.search_placeholder), color = Color.Gray, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(stringResource(Res.string.search_placeholder), color = MutedText, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 },
                 leadingIcon = {
-                    Icon(Icons.Default.Search, contentDescription = stringResource(Res.string.nav_search), tint = Color.White)
+                    Icon(Icons.Default.Search, contentDescription = stringResource(Res.string.nav_search), tint = LightText)
                 },
                 trailingIcon = {
                     if (searchQuery.isNotEmpty()) {
                         IconButton(onClick = ::emptySearch) {
-                            Icon(Icons.Default.Clear, contentDescription = stringResource(Res.string.downloads_clear), tint = Color.White)
+                            Icon(Icons.Default.Clear, contentDescription = stringResource(Res.string.downloads_clear), tint = LightText)
                         }
                     } else {
                         Row {
                         IconButton(onClick = onWhatSong) {
-                            Icon(Icons.Default.Mic, contentDescription = stringResource(Res.string.what_song), tint = Color.White)
+                            Icon(Icons.Default.Mic, contentDescription = stringResource(Res.string.what_song), tint = LightText)
                         }
                         // Paste a Spotify link from the clipboard and navigate to it rather than playing a stub.
                         IconButton(onClick = {
@@ -243,7 +247,7 @@ fun SearchScreen(
                                 else -> platform.toast(Res.string.paste_no_spotify_link)
                             }
                         }) {
-                            Icon(Icons.Default.Add, contentDescription = stringResource(Res.string.cd_paste_link), tint = Color.White)
+                            Icon(Icons.Default.Add, contentDescription = stringResource(Res.string.cd_paste_link), tint = LightText)
                         }
                         }
                     }
@@ -291,7 +295,7 @@ fun SearchScreen(
                     ) {
                         Text(
                             text = filterName,
-                            color = if (isSelected) Color.Black else Color.White,
+                            color = if (isSelected) Color.Black else LightText,
                             fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal,
                             modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)
                         )
@@ -409,7 +413,7 @@ fun SearchScreen(
                                                 Icon(
                                                     imageVector = Icons.AutoMirrored.Filled.PlaylistAdd,
                                                     contentDescription = stringResource(Res.string.track_menu_add_queue),
-                                                    tint = Color.White
+                                                    tint = LightText
                                                 )
                                             }
                                         }
@@ -512,7 +516,7 @@ private fun SectionHeader(title: String) {
         text = title,
         style = MaterialTheme.typography.titleLarge.copy(
             fontWeight = FontWeight.Bold,
-            color = Color.White
+            color = LightText
         ),
         modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp)
     )
@@ -542,7 +546,7 @@ fun SearchResultRow(
             modifier = Modifier
                 .size(56.dp)
                 .clip(if (isCircle) RoundedCornerShape(28.dp) else RoundedCornerShape(4.dp)),
-            color = Color.DarkGray
+            color = ContainerHighest
         ) {
             if (!imageUrl.isNullOrEmpty()) {
                 AsyncImage(
@@ -558,7 +562,7 @@ fun SearchResultRow(
                 ) {
                     Text(
                         text = title.take(1).uppercase(),
-                        color = Color.White
+                        color = LightText
                     )
                 }
             }
@@ -570,7 +574,7 @@ fun SearchResultRow(
             Text(
                 text = title,
                 style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.SemiBold),
-                color = if (isCurrentTrack) AccentColor else Color.White,
+                color = if (isCurrentTrack) AccentColor else LightText,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
@@ -578,7 +582,7 @@ fun SearchResultRow(
             Text(
                 text = subtitle,
                 style = MaterialTheme.typography.bodyMedium,
-                color = Color.LightGray,
+                color = SecondaryText,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
@@ -600,7 +604,7 @@ fun SearchResultRow(
                 Icon(
                     imageVector = Icons.Default.MoreVert,
                     contentDescription = stringResource(Res.string.cd_more_options),
-                    tint = Color.LightGray
+                    tint = SecondaryText
                 )
             }
         }

@@ -1,6 +1,7 @@
 // sharedUi/src/commonMain/kotlin/com/varuna/rustify/ui/screens/SettingsDataSection.kt
 package com.varuna.rustify.ui.screens
 
+import com.varuna.rustify.ui.theme.LightText
 import com.varuna.rustify.ui.theme.AccentColor
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
@@ -91,7 +92,7 @@ fun DataExportSection() {
                 onClick = restore,
                 modifier = Modifier.weight(1f)
             ) {
-                Text(stringResource(Res.string.settings_data_restore_button), color = Color.White)
+                Text(stringResource(Res.string.settings_data_restore_button), color = LightText)
             }
         }
     }

@@ -3,6 +3,9 @@
 
 package com.varuna.rustify.ui.screens
 
+import com.varuna.rustify.ui.theme.LightText
+import com.varuna.rustify.ui.theme.MutedText
+import com.varuna.rustify.ui.theme.SecondaryText
 import com.varuna.rustify.ui.theme.AccentColor
 import android.annotation.SuppressLint
 import android.content.Context
@@ -173,7 +176,7 @@ fun AndroidSettingsActions() {
                 }
             }
         }) {
-            Icon(Icons.Default.Refresh, contentDescription = stringResource(R.string.update_check), tint = Color.White)
+            Icon(Icons.Default.Refresh, contentDescription = stringResource(R.string.update_check), tint = LightText)
         }
     }
 }
@@ -196,8 +199,8 @@ internal fun ExtractionEngineSection(context: Context) {
             verticalAlignment = Alignment.CenterVertically
         ) {
             Column {
-                Text("yt-dlp", color = Color.White, fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
-                Text(stringResource(R.string.settings_ytdlp_current_version, ytDlpVersion), color = Color.Gray, fontSize = 14.sp)
+                Text("yt-dlp", color = LightText, fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
+                Text(stringResource(R.string.settings_ytdlp_current_version, ytDlpVersion), color = MutedText, fontSize = 14.sp)
             }
             IconButton(
                 onClick = {
@@ -225,7 +228,7 @@ internal fun ExtractionEngineSection(context: Context) {
                         strokeWidth = 2.dp
                     )
                 } else {
-                    Icon(Icons.Default.Refresh, contentDescription = stringResource(R.string.update_check), tint = Color.White)
+                    Icon(Icons.Default.Refresh, contentDescription = stringResource(R.string.update_check), tint = LightText)
                 }
             }
         }
@@ -273,8 +276,8 @@ internal fun StorageSection(context: Context) {
         parts.forEach { part ->
             Row(Modifier.fillMaxWidth().padding(vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
                 Box(Modifier.size(10.dp).clip(RoundedCornerShape(2.dp)).background(part.color))
-                Text(part.name ?: stringResource(part.title), color = Color.LightGray, fontSize = 13.sp, modifier = Modifier.weight(1f).padding(horizontal = 12.dp))
-                Text(android.text.format.Formatter.formatShortFileSize(context, part.bytes), color = Color.White, fontSize = 13.sp)
+                Text(part.name ?: stringResource(part.title), color = SecondaryText, fontSize = 13.sp, modifier = Modifier.weight(1f).padding(horizontal = 12.dp))
+                Text(android.text.format.Formatter.formatShortFileSize(context, part.bytes), color = LightText, fontSize = 13.sp)
             }
         }
         if (total == 0L) return@SettingsCard
@@ -290,7 +293,7 @@ internal fun StorageSection(context: Context) {
                 }
             }
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                Text(android.text.format.Formatter.formatShortFileSize(context, total), color = Color.White, fontSize = 16.sp, fontWeight = FontWeight.Bold)
+                Text(android.text.format.Formatter.formatShortFileSize(context, total), color = LightText, fontSize = 16.sp, fontWeight = FontWeight.Bold)
                 Hint(stringResource(R.string.common_total))
             }
         }
@@ -312,7 +315,7 @@ private fun measureStorage(context: Context, smart: String): List<StoragePart> {
         StoragePart(R.string.settings_stream_cache, sizeOf(File(com.varuna.rustify.audio.StreamRouting.cacheRoot(context))), Color(0xFFFF9800)),
         StoragePart(0, sizeOf(File(files, "offline")), Color(0xFF9C27B0), name = smart),
         StoragePart(R.string.storage_streamed, sizeOf(File(cache, "audio_cache")), Color(0xFFFF5722)),
-        StoragePart(R.string.storage_images, sizeOf(File(cache, "image_cache"), File(files, "covers")), Color(0xFF2196F3)),
+        StoragePart(R.string.storage_images, sizeOf(File(cache, "image_cache"), File(cache, "animated_artwork_cache"), File(files, "covers")), Color(0xFF2196F3)),
         StoragePart(R.string.storage_languages, sizeOf(File(context.noBackupFilesDir, "com.google.mlkit.translate.models")), Color(0xFF00BCD4)),
         StoragePart(R.string.storage_lists, files.listFiles { f -> f.name.endsWith("_cache.json") }.orEmpty().sumOf { it.length() }, Color(0xFF8BC34A)),
         StoragePart(0, sizeOf(File(context.noBackupFilesDir, "youtubedl-android")), Color(0xFFE91E63), name = "yt-dlp"),

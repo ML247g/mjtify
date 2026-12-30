@@ -25,7 +25,7 @@ import com.varuna.rustify.R
 object HomeIcon {
     /** Two colours from corner to corner, and the drawing's. */
     enum class Look(val from: Int, val to: Int, val ink: Int) {
-        OBSIDIAN(0xFF1D1A25.toInt(), 0xFF0E0C16.toInt(), 0xFFC3ACFA.toInt()),
+        OBSIDIAN(0xFF120937.toInt(), 0xFF000000.toInt(), 0xFFCFC4FA.toInt()),
         GREEN(0xFF1DB954.toInt(), 0xFF0B5C2B.toInt(), 0xFFFFFFFF.toInt()),
         CORAL(0xFFE0561B.toInt(), 0xFF6E1F05.toInt(), 0xFFFFFFFF.toInt()),
         NIGHT(0xFF2B3A8C.toInt(), 0xFF0A0F2C.toInt(), 0xFFBFD0FF.toInt()),

@@ -1,5 +1,7 @@
 package com.varuna.rustify.ui.components
 
+import com.varuna.rustify.ui.theme.LightText
+import com.varuna.rustify.ui.theme.MutedText
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -171,38 +173,38 @@ fun PlaylistPicker(
         }
     }
 
-    ModalBottomSheet(onDismissRequest = onDismiss, containerColor = LiquidGlassColors.sheetContainer, contentColor = Color.White) {
+    ModalBottomSheet(onDismissRequest = onDismiss, containerColor = LiquidGlassColors.sheetContainer, contentColor = LightText) {
         Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp)) {
             Text(
                 stringResource(Res.string.track_menu_add_playlist), Modifier.padding(bottom = 12.dp),
                 style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
             )
             if (home == null) {
-                Text(stringResource(Res.string.playlist_mixed_songs), Modifier.padding(vertical = 24.dp), color = Color.Gray)
+                Text(stringResource(Res.string.playlist_mixed_songs), Modifier.padding(vertical = 24.dp), color = MutedText)
                 return@Column
             }
             PickerRow(!adding, onClick = { naming = true }) {
                 Icon(Icons.Default.Add, contentDescription = null, tint = AccentColor, modifier = Modifier.padding(8.dp).size(24.dp))
-                Text(stringResource(Res.string.entity_menu_new_playlist), Modifier.padding(start = 16.dp).weight(1f), color = Color.White)
+                Text(stringResource(Res.string.entity_menu_new_playlist), Modifier.padding(start = 16.dp).weight(1f), color = LightText)
                 if (adding || playlists == null) CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp, color = AccentColor)
             }
-            HorizontalDivider(color = Color.White.copy(alpha = 0.10f))
+            HorizontalDivider(color = LightText.copy(alpha = 0.10f))
             if (playlists?.isEmpty() == true) Text(
                 stringResource(if (home == PlaylistHome.SPOTIFY) Res.string.playlist_none_owned else Res.string.playlist_not_found),
-                Modifier.padding(vertical = 24.dp), color = Color.Gray,
+                Modifier.padding(vertical = 24.dp), color = MutedText,
             )
             LazyColumn(Modifier.fillMaxHeight(0.6f)) {
                 items(playlists.orEmpty()) { playlist ->
                     PickerRow(!adding, onClick = { addTo { playlist } }) {
-                        Surface(Modifier.size(40.dp).clip(RoundedCornerShape(4.dp)), color = Color.White.copy(alpha = 0.08f)) {
-                            if (playlist.cover.isNullOrEmpty()) Icon(Icons.AutoMirrored.Filled.QueueMusic, null, Modifier.padding(10.dp), tint = Color.Gray)
+                        Surface(Modifier.size(40.dp).clip(RoundedCornerShape(4.dp)), color = LightText.copy(alpha = 0.08f)) {
+                            if (playlist.cover.isNullOrEmpty()) Icon(Icons.AutoMirrored.Filled.QueueMusic, null, Modifier.padding(10.dp), tint = MutedText)
                             else AsyncImage(playlist.cover, contentDescription = null, contentScale = ContentScale.Crop)
                         }
                         Text(
                             playlist.name, Modifier.padding(horizontal = 16.dp).weight(1f), fontWeight = FontWeight.SemiBold,
-                            color = if (adding) Color.Gray else Color.White, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                            color = if (adding) MutedText else LightText, maxLines = 1, overflow = TextOverflow.Ellipsis,
                         )
-                        Text(playlist.detail, color = Color.Gray, fontSize = 12.sp)
+                        Text(playlist.detail, color = MutedText, fontSize = 12.sp)
                     }
                 }
             }

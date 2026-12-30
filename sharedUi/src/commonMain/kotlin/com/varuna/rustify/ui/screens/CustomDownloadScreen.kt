@@ -1,5 +1,7 @@
 package com.varuna.rustify.ui.screens
 
+import com.varuna.rustify.ui.theme.LightText
+import com.varuna.rustify.ui.theme.MutedText
 import com.varuna.rustify.ui.theme.AccentColor
 import com.varuna.rustify.ui.theme.LocalFloatingBottomInset
 import com.varuna.rustify.ui.theme.liquidCard
@@ -129,8 +131,8 @@ fun CustomDownloadScreen(downloads: CustomDownloads, onBack: () -> Unit) {
         topBar = {
             TopAppBar(
                 windowInsets = androidx.compose.foundation.layout.WindowInsets(0, 0, 0, 0),
-                title = { Text(stringResource(Res.string.cd_title), color = Color.White, fontWeight = FontWeight.Bold) },
-                navigationIcon = { IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, null, tint = Color.White) } },
+                title = { Text(stringResource(Res.string.cd_title), color = LightText, fontWeight = FontWeight.Bold) },
+                navigationIcon = { IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, null, tint = LightText) } },
                 colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent)
             )
         },
@@ -149,9 +151,9 @@ fun CustomDownloadScreen(downloads: CustomDownloads, onBack: () -> Unit) {
                     singleLine = true, modifier = Modifier.fillMaxWidth(),
                     shape = liquidShape(14.dp),
                     colors = OutlinedTextFieldDefaults.colors(
-                        focusedTextColor = Color.White, unfocusedTextColor = Color.White,
-                        focusedBorderColor = GREENC, unfocusedBorderColor = Color.White.copy(alpha = 0.22f),
-                        focusedContainerColor = Color.White.copy(alpha = 0.06f), unfocusedContainerColor = Color.White.copy(alpha = 0.04f),
+                        focusedTextColor = LightText, unfocusedTextColor = LightText,
+                        focusedBorderColor = GREENC, unfocusedBorderColor = LightText.copy(alpha = 0.22f),
+                        focusedContainerColor = LightText.copy(alpha = 0.06f), unfocusedContainerColor = LightText.copy(alpha = 0.04f),
                         focusedLabelColor = GREENC
                     )
                 )
@@ -166,21 +168,21 @@ fun CustomDownloadScreen(downloads: CustomDownloads, onBack: () -> Unit) {
                     OutlinedButton(onClick = { folderPicker() }, modifier = Modifier.weight(1f)) {
                         Icon(Icons.Default.Folder, null, tint = GREENC, modifier = Modifier.size(18.dp))
                         Spacer(Modifier.width(6.dp))
-                        Text(stringResource(Res.string.cd_pick_folder), color = Color.White, fontSize = 12.sp, maxLines = 1)
+                        Text(stringResource(Res.string.cd_pick_folder), color = LightText, fontSize = 12.sp, maxLines = 1)
                     }
                 }
             }
             item {
                 val folderLabel = if (folder.isBlank()) stringResource(Res.string.cd_no_folder)
                     else downloads.folderLabel(folder)
-                Text("📁 $folderLabel", color = Color.Gray, fontSize = 11.sp, maxLines = 1)
+                Text("📁 $folderLabel", color = MutedText, fontSize = 11.sp, maxLines = 1)
             }
 
             if (probing) {
                 item { Box(Modifier.fillMaxWidth().height(120.dp), contentAlignment = Alignment.Center) { CircularProgressIndicator(color = GREENC) } }
             }
             if (status.isNotBlank()) {
-                item { Text(status, color = Color.White, fontSize = 13.sp) }
+                item { Text(status, color = LightText, fontSize = 13.sp) }
             }
 
             probe?.let { p ->
@@ -189,15 +191,15 @@ fun CustomDownloadScreen(downloads: CustomDownloads, onBack: () -> Unit) {
                         if (!p.thumbnail.isNullOrBlank()) {
                             AsyncImage(
                                 model = p.thumbnail, contentDescription = null, contentScale = ContentScale.Crop,
-                                modifier = Modifier.size(64.dp).clip(liquidShape(10.dp)).background(Color.White.copy(alpha = 0.08f))
+                                modifier = Modifier.size(64.dp).clip(liquidShape(10.dp)).background(LightText.copy(alpha = 0.08f))
                             )
                             Spacer(Modifier.width(12.dp))
                         }
                         Column(Modifier.weight(1f)) {
-                            Text(p.title, color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, maxLines = 2)
+                            Text(p.title, color = LightText, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, maxLines = 2)
                             if (p.durationSec > 0) {
                                 val m = p.durationSec / 60L; val s = p.durationSec % 60L
-                                Text(formatMinSec(m, s), color = Color.Gray, fontSize = 11.sp)
+                                Text(formatMinSec(m, s), color = MutedText, fontSize = 11.sp)
                             }
                         }
                     }
@@ -232,7 +234,7 @@ private fun FormatRow(f: CustomFormat, downloadingId: String?, progress: Int, on
     ) {
         Column(Modifier.padding(horizontal = 14.dp, vertical = 12.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(f.label(), color = Color.White, fontSize = 13.sp, modifier = Modifier.weight(1f), maxLines = 1)
+                Text(f.label(), color = LightText, fontSize = 13.sp, modifier = Modifier.weight(1f), maxLines = 1)
                 if (thisBusy) Text("$progress%", color = GREENC, fontSize = 12.sp, fontWeight = FontWeight.Bold)
             }
             if (thisBusy) {
@@ -240,7 +242,7 @@ private fun FormatRow(f: CustomFormat, downloadingId: String?, progress: Int, on
                 LinearProgressIndicator(
                     progress = { progress / 100f },
                     modifier = Modifier.fillMaxWidth().height(3.dp),
-                    color = GREENC, trackColor = Color.White.copy(alpha = 0.12f)
+                    color = GREENC, trackColor = LightText.copy(alpha = 0.12f)
                 )
             }
         }
@@ -260,7 +262,7 @@ fun CustomDownloadSection(downloads: CustomDownloads, onOpen: () -> Unit) {
     SettingsTitle(stringResource(Res.string.settings_custom_download))
     SettingsCard {
         val folderLabel = if (folder.isBlank()) stringResource(Res.string.cd_no_folder) else downloads.folderLabel(folder)
-        Text("📁 $folderLabel", color = Color.Gray, fontSize = 12.sp, maxLines = 1)
+        Text("📁 $folderLabel", color = MutedText, fontSize = 12.sp, maxLines = 1)
         Spacer(Modifier.height(8.dp))
         androidx.compose.material3.TextButton(onClick = picker) { Text(stringResource(Res.string.cd_pick_folder), color = GREENC) }
         Spacer(Modifier.height(4.dp))

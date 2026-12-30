@@ -1,5 +1,7 @@
 package com.varuna.rustify.ui.screens
 
+import com.varuna.rustify.ui.theme.LightText
+import com.varuna.rustify.ui.theme.MutedText
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -56,17 +58,17 @@ internal fun GoesWithSheet(track: FullTrack, player: PlayerController, onDismiss
         player.enqueueAll(songs)
         platform.toast(Res.string.selection_queued, songs.size)
     }
-    ModalBottomSheet(onDismissRequest = onDismiss, containerColor = LiquidGlassColors.sheetContainer, contentColor = Color.White) {
+    ModalBottomSheet(onDismissRequest = onDismiss, containerColor = LiquidGlassColors.sheetContainer, contentColor = LightText) {
         Column(Modifier.fillMaxWidth().padding(vertical = 8.dp)) {
             Text(stringResource(Res.string.goes_with, track.name), Modifier.padding(horizontal = 16.dp), fontSize = 20.sp, fontWeight = FontWeight.Bold, maxLines = 2)
-            known?.let { Text(factsOf(it), Modifier.padding(horizontal = 16.dp, vertical = 4.dp), color = Color.Gray, fontSize = 13.sp) }
+            known?.let { Text(factsOf(it), Modifier.padding(horizontal = 16.dp, vertical = 4.dp), color = MutedText, fontSize = 13.sp) }
             if (Karaoke.worthIt(track)) TextButton(onClick = { onDismiss(); Overlays.mashup = track }, Modifier.padding(horizontal = 4.dp)) {
                 Text(stringResource(Res.string.mashup), color = AccentColor)
             }
             val songs = found
             when {
                 songs == null -> CircularProgressIndicator(Modifier.padding(32.dp).align(Alignment.CenterHorizontally), color = AccentColor)
-                songs.isEmpty() -> Text(stringResource(if (known == null) Res.string.visualizer_unheard else Res.string.goes_with_none), Modifier.padding(16.dp), color = Color.Gray)
+                songs.isEmpty() -> Text(stringResource(if (known == null) Res.string.visualizer_unheard else Res.string.goes_with_none), Modifier.padding(16.dp), color = MutedText)
                 else -> {
                     TextButton(onClick = { add(songs.map { it.song.toFullTrack() }); onDismiss() }, Modifier.padding(horizontal = 4.dp)) {
                         Text(stringResource(Res.string.goes_with_all), color = AccentColor)

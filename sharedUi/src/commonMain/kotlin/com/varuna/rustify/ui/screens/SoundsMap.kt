@@ -6,6 +6,9 @@ import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
+import com.varuna.rustify.ui.theme.LightText
+import com.varuna.rustify.ui.theme.MutedText
+import com.varuna.rustify.ui.theme.SecondaryText
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -141,7 +144,7 @@ internal fun SoundsMapView(player: PlayerController, modifier: Modifier = Modifi
     val drawn = map
     when {
         drawn == null -> Box(modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator(color = AccentColor) }
-        drawn.songs.size < FEWEST -> Text(stringResource(Res.string.sounds_map_few, FEWEST), color = Color.LightGray, modifier = modifier.padding(16.dp))
+        drawn.songs.size < FEWEST -> Text(stringResource(Res.string.sounds_map_few, FEWEST), color = SecondaryText, modifier = modifier.padding(16.dp))
         else -> key(drawn) { DrawnMap(drawn, player, modifier) }
     }
 }
@@ -488,16 +491,16 @@ private fun Regions(map: SoundsMap, names: List<String>, open: Int?, onOpen: (In
 private fun SongCard(one: MapSong, onClose: () -> Unit, onPlay: () -> Unit) {
     Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp).liquidCard(radius = 16.dp).padding(horizontal = 12.dp, vertical = 10.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            coil3.compose.AsyncImage(one.song.imageUrl, contentDescription = null, modifier = Modifier.size(48.dp).clip(RoundedCornerShape(6.dp)).background(Color.White.copy(alpha = 0.08f)))
+            coil3.compose.AsyncImage(one.song.imageUrl, contentDescription = null, modifier = Modifier.size(48.dp).clip(RoundedCornerShape(6.dp)).background(LightText.copy(alpha = 0.08f)))
             Column(Modifier.weight(1f)) {
-                Text(one.song.trackName, color = Color.White, fontSize = 15.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(one.song.trackName, color = LightText, fontSize = 15.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 val more = listOfNotNull(
                     one.song.artistNames.joinToString(", ").ifEmpty { null }, one.bpm?.let { "${it.roundToInt()} BPM" }, one.key?.let(SongInsight::camelot),
                 )
-                Text(more.joinToString(" · "), color = Color.Gray, fontSize = 13.sp, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                Text(more.joinToString(" · "), color = MutedText, fontSize = 13.sp, maxLines = 2, overflow = TextOverflow.Ellipsis)
             }
             Button(onPlay) { Text(stringResource(Res.string.sounds_play)) }
-            IconButton(onClose) { Icon(Icons.Default.Close, contentDescription = stringResource(Res.string.settings_back), tint = Color.White) }
+            IconButton(onClose) { Icon(Icons.Default.Close, contentDescription = stringResource(Res.string.settings_back), tint = LightText) }
         }
         if (one.mixes.isNotEmpty()) Text(stringResource(Res.string.sounds_map_mixes), color = AccentColor, fontSize = 12.sp)
     }

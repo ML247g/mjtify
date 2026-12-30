@@ -1,5 +1,9 @@
 package com.varuna.rustify.ui.screens
 
+import com.varuna.rustify.ui.theme.LightText
+import com.varuna.rustify.ui.theme.MutedText
+import com.varuna.rustify.ui.theme.OnAccent
+import com.varuna.rustify.ui.theme.SecondaryText
 import com.varuna.rustify.ui.theme.AccentColor
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -101,20 +105,20 @@ fun WhatSongScreen(listenNow: Boolean, onFind: (String) -> Unit, onBack: () -> U
                         if (listening) CircularProgressIndicator(Modifier.size(136.dp), color = AccentColor)
                         FilledIconButton(
                             onClick = { listening = !listening }, modifier = Modifier.size(120.dp),
-                            colors = IconButtonDefaults.filledIconButtonColors(containerColor = AccentColor, contentColor = Color.Black),
+                            colors = IconButtonDefaults.filledIconButtonColors(containerColor = AccentColor, contentColor = OnAccent),
                         ) {
                             Icon(if (listening) Icons.Default.Stop else Icons.Default.Mic, contentDescription = stringResource(Res.string.what_song), modifier = Modifier.size(56.dp))
                         }
                     }
-                    Text(stringResource(says ?: Res.string.what_song_listening), color = Color.LightGray, fontSize = 13.sp, textAlign = TextAlign.Center)
+                    Text(stringResource(says ?: Res.string.what_song_listening), color = SecondaryText, fontSize = 13.sp, textAlign = TextAlign.Center)
                     Row(Modifier.clickable { nonStop = !nonStop }, verticalAlignment = Alignment.CenterVertically) {
-                        Text(stringResource(Res.string.what_song_non_stop), color = Color.White, modifier = Modifier.padding(end = 12.dp))
+                        Text(stringResource(Res.string.what_song_non_stop), color = LightText, modifier = Modifier.padding(end = 12.dp))
                         Switch(checked = nonStop, onCheckedChange = { nonStop = it })
                     }
                 }
             }
             if (known.waiting > 0) item {
-                Text(stringResource(Res.string.what_song_pending, known.waiting), color = Color.Gray, modifier = Modifier.fillMaxWidth().padding(16.dp))
+                Text(stringResource(Res.string.what_song_pending, known.waiting), color = MutedText, modifier = Modifier.fillMaxWidth().padding(16.dp))
             }
             if (known.songs.isNotEmpty()) item { FeedHeading(stringResource(Res.string.what_song_history)) }
             items(known.songs, key = { it.id }) { song ->
@@ -123,7 +127,7 @@ fun WhatSongScreen(listenNow: Boolean, onFind: (String) -> Unit, onBack: () -> U
                         ItemRow(FeedItem(song.id, song.title, "${song.artist} · ${com.varuna.rustify.ui.relativeTimeSpan(song.at)}", song.image)) { onFind("${song.artist} ${song.title}") }
                     }
                     IconButton(onClick = { scope.launch { runCatching { CoreRequests.forgetSong(song.id) }; reload(retry = false) } }) {
-                        Icon(Icons.Default.Delete, contentDescription = stringResource(Res.string.what_song_forget), tint = Color.Gray)
+                        Icon(Icons.Default.Delete, contentDescription = stringResource(Res.string.what_song_forget), tint = MutedText)
                     }
                 }
             }

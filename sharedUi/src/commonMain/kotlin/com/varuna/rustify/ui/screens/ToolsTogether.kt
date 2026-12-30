@@ -1,6 +1,8 @@
 // sharedUi/src/commonMain/kotlin/com/varuna/rustify/ui/screens/ToolsTogether.kt
 package com.varuna.rustify.ui.screens
 
+import com.varuna.rustify.ui.theme.LightText
+import com.varuna.rustify.ui.theme.MutedText
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -87,12 +89,12 @@ internal fun ColumnScope.PartyTool() {
     if (party.open) {
         SettingsTitle(stringResource(Res.string.party_wanted))
         SettingsCard {
-            if (party.songs.isEmpty()) Text(stringResource(Res.string.party_nothing), color = Color.Gray)
+            if (party.songs.isEmpty()) Text(stringResource(Res.string.party_nothing), color = MutedText)
             party.songs.forEach { wish ->
                 Row(Modifier.fillMaxWidth().padding(vertical = 5.dp), verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) {
-                        Text(wish.song.title, color = Color.White, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                        Text(wish.song.artist, color = Color.Gray, fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        Text(wish.song.title, color = LightText, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        Text(wish.song.artist, color = MutedText, fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     }
                     Text("${wish.votes}", color = AccentColor, fontWeight = FontWeight.Bold)
                 }
@@ -176,7 +178,7 @@ internal fun ColumnScope.KidsTool(host: ShellHost) {
     val own = repo.localPlaylists.mapTo(HashSet()) { it.id }
     SettingsCard {
         Hint(stringResource(Res.string.kids_desc))
-        if (lists.isEmpty()) Text(stringResource(Res.string.kids_no_lists), color = Color.Gray)
+        if (lists.isEmpty()) Text(stringResource(Res.string.kids_no_lists), color = MutedText)
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             lists.take(60).forEach { (id, name) -> FilterChip(id in chosen, { chosen = if (id in chosen) chosen - id else chosen + id }, { Text(name, maxLines = 1) }) }
         }
@@ -229,15 +231,15 @@ internal fun KidsScreen(player: PlayerController) {
     }
     Column(Modifier.fillMaxSize().padding(12.dp)) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            Text(if (over) stringResource(Res.string.kids_over) else state.currentTrack?.takeIf { now -> songs.any { it.id == now.id } }?.name.orEmpty(), Modifier.weight(1f), color = Color.White, fontSize = 22.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            IconButton({ leaving = true }) { Icon(Icons.Default.Lock, stringResource(Res.string.kids_leave), tint = Color.Gray) }
+            Text(if (over) stringResource(Res.string.kids_over) else state.currentTrack?.takeIf { now -> songs.any { it.id == now.id } }?.name.orEmpty(), Modifier.weight(1f), color = LightText, fontSize = 22.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            IconButton({ leaving = true }) { Icon(Icons.Default.Lock, stringResource(Res.string.kids_leave), tint = MutedText) }
         }
         if (!over) {
             LazyVerticalGrid(GridCells.Adaptive(140.dp), Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(12.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 itemsIndexed(songs) { i, song ->
                     Column(Modifier.liquidGlass(shape = liquidShape(18.dp), active = song.id == state.currentTrack?.id).clickable { player.loadPlaylist(songs, i) }) {
                         AsyncImage(song.effectiveCoverUrl(), null, Modifier.fillMaxWidth().aspectRatio(1f), contentScale = ContentScale.Crop)
-                        Text(song.name, Modifier.padding(8.dp), color = Color.White, fontSize = 15.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        Text(song.name, Modifier.padding(8.dp), color = LightText, fontSize = 15.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     }
                 }
             }
@@ -260,7 +262,7 @@ internal fun KidsScreen(player: PlayerController) {
             title = { Text(stringResource(Res.string.kids_leave)) },
             text = { Column { PinField(pin, stringResource(Res.string.kids_pin)) { pin = it }; if (wrong > 0) Text(stringResource(Res.string.kids_wrong), color = Color(0xFFE57373), fontSize = 12.sp) } },
             confirmButton = { TextButton({ if (KidsMode.leave(platform.prefs(), pin)) leaving = false else { wrong++; pin = "" } }, enabled = pin.length == 4 && !waiting) { Text(stringResource(Res.string.ok), color = AccentColor) } },
-            dismissButton = { TextButton({ leaving = false }) { Text(stringResource(Res.string.cancel), color = Color.Gray) } },
+            dismissButton = { TextButton({ leaving = false }) { Text(stringResource(Res.string.cancel), color = MutedText) } },
         )
     }
 }

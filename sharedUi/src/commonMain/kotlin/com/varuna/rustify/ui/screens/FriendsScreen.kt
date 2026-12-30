@@ -1,6 +1,8 @@
 // sharedUi/src/commonMain/kotlin/com/varuna/rustify/ui/screens/FriendsScreen.kt
 package com.varuna.rustify.ui.screens
 
+import com.varuna.rustify.ui.theme.LightText
+import com.varuna.rustify.ui.theme.OnAccent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -162,9 +164,9 @@ internal fun SendToFriend(thing: Friends.ToSend, onDismiss: () -> Unit) {
     val friends = ui.friends.filter { it.standing == Standing.FRIEND }
     ModalBottomSheet(onDismiss, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true), containerColor = LiquidGlassColors.sheetContainer) {
         Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp).verticalScroll(rememberScrollState())) {
-            Text(stringResource(Res.string.friends_send), color = Color.White, fontWeight = FontWeight.Bold, fontSize = 18.sp)
+            Text(stringResource(Res.string.friends_send), color = LightText, fontWeight = FontWeight.Bold, fontSize = 18.sp)
             Text(thing.name, color = Quiet, fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            if (friends.isEmpty()) Text(stringResource(Res.string.friends_none), color = Color.White, modifier = Modifier.padding(vertical = 16.dp))
+            if (friends.isEmpty()) Text(stringResource(Res.string.friends_none), color = LightText, modifier = Modifier.padding(vertical = 16.dp))
             else OutlinedTextField(words, { words = it.take(500) }, Modifier.fillMaxWidth(), placeholder = { Text(stringResource(Res.string.friends_write)) })
             friends.forEach { friend ->
                 Row(
@@ -178,7 +180,7 @@ internal fun SendToFriend(thing: Friends.ToSend, onDismiss: () -> Unit) {
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Face(friend)
-                    Text(friend.shown, color = Color.White, modifier = Modifier.weight(1f).padding(horizontal = 12.dp), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(friend.shown, color = LightText, modifier = Modifier.weight(1f).padding(horizontal = 12.dp), maxLines = 1, overflow = TextOverflow.Ellipsis)
                     Icon(Icons.AutoMirrored.Filled.Send, null, tint = AccentColor)
                 }
             }
@@ -192,7 +194,7 @@ internal fun SendToFriend(thing: Friends.ToSend, onDismiss: () -> Unit) {
 private fun Face(friend: Friend) {
     val hue = friend.id.take(4).toIntOrNull(16)?.rem(360)?.toFloat() ?: 0f
     Box(Modifier.size(40.dp).clip(CircleShape).background(Color.hsl(hue, 0.45f, 0.38f)), contentAlignment = Alignment.Center) {
-        Text(friend.shown.take(1).uppercase(), color = Color.White, fontWeight = FontWeight.Bold, fontSize = 18.sp)
+        Text(friend.shown.take(1).uppercase(), color = LightText, fontWeight = FontWeight.Bold, fontSize = 18.sp)
     }
 }
 
@@ -210,15 +212,15 @@ fun FriendsScreen(chat: String?, player: PlayerController, onChat: (String) -> U
                 windowInsets = WindowInsets(0, 0, 0, 0),
                 title = {
                     Text(
-                        friend?.shown ?: stringResource(Res.string.friends), color = Color.White, fontWeight = FontWeight.Bold,
+                        friend?.shown ?: stringResource(Res.string.friends), color = LightText, fontWeight = FontWeight.Bold,
                         maxLines = 1, overflow = TextOverflow.Ellipsis,
                     )
                 },
                 navigationIcon = {
-                    IconButton(onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(Res.string.settings_back), tint = Color.White) }
+                    IconButton(onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(Res.string.settings_back), tint = LightText) }
                 },
                 actions = {
-                    if (friend != null) IconButton({ about = true }) { Icon(Icons.Default.Info, stringResource(Res.string.friends_about), tint = Color.White) }
+                    if (friend != null) IconButton({ about = true }) { Icon(Icons.Default.Info, stringResource(Res.string.friends_about), tint = LightText) }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent),
             )
@@ -252,23 +254,23 @@ private fun FriendsList(ui: Friends.Ui, onChat: (String) -> Unit, modifier: Modi
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Face(friend)
                     Column(Modifier.weight(1f).padding(start = 12.dp)) {
-                        Text(friend.shown, color = Color.White, fontWeight = FontWeight.Bold)
+                        Text(friend.shown, color = LightText, fontWeight = FontWeight.Bold)
                         Text(stringResource(Res.string.friends_asks_you), color = Quiet, fontSize = 13.sp)
                     }
                 }
                 Row {
                     TextButton({ Friends.ask { Friends.answer(friend.id, true) } }) { Text(stringResource(Res.string.friends_accept), color = AccentColor) }
-                    TextButton({ Friends.ask { Friends.answer(friend.id, false) } }) { Text(stringResource(Res.string.friends_refuse), color = Color.White) }
+                    TextButton({ Friends.ask { Friends.answer(friend.id, false) } }) { Text(stringResource(Res.string.friends_refuse), color = LightText) }
                     TextButton({ Friends.ask { Friends.remove(friend.id, block = true) } }) { Text(stringResource(Res.string.friends_block), color = Color(0xFFE57373)) }
                 }
             }
         }
         items(people.filter { it.standing != Standing.ASKING }, { it.id }) { FriendRow(it) { onChat(it.id) } }
-        if (people.isEmpty()) item { Text(stringResource(Res.string.friends_none), color = Color.White, modifier = Modifier.padding(vertical = 8.dp)) }
+        if (people.isEmpty()) item { Text(stringResource(Res.string.friends_none), color = LightText, modifier = Modifier.padding(vertical = 8.dp)) }
         item(key = "me") { MyCard(ui) }
         item(key = "add") {
             SettingsCard {
-                Text(stringResource(Res.string.friends_paste), color = Color.White, fontWeight = FontWeight.Bold)
+                Text(stringResource(Res.string.friends_paste), color = LightText, fontWeight = FontWeight.Bold)
                 OutlinedTextField(link, { link = it.take(2_000) }, Modifier.fillMaxWidth(), singleLine = true, placeholder = { Text("rustify://friend?…") })
                 TextButton({
                     Friends.ask {
@@ -303,10 +305,10 @@ private fun FriendRow(friend: Friend, onClick: () -> Unit) {
     ) {
         Face(friend)
         Column(Modifier.weight(1f).padding(horizontal = 12.dp)) {
-            Text(friend.shown, color = Color.White, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(friend.shown, color = LightText, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
             if (under.isNotEmpty()) Text(under, color = if (playing != null) AccentColor else Quiet, fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
-        if (friend.unread > 0) Badge(containerColor = AccentColor, contentColor = Color.Black) { Text("${friend.unread}") }
+        if (friend.unread > 0) Badge(containerColor = AccentColor, contentColor = OnAccent) { Text("${friend.unread}") }
     }
 }
 
@@ -322,7 +324,7 @@ private fun MyCard(ui: Friends.Ui) {
     val link = ui.link ?: return
     var shown by rememberSaveable { mutableStateOf(false) }
     SettingsCard {
-        Text(stringResource(Res.string.friends_mine), color = Color.White, fontWeight = FontWeight.Bold)
+        Text(stringResource(Res.string.friends_mine), color = LightText, fontWeight = FontWeight.Bold)
         Hint(stringResource(Res.string.friends_mine_desc))
         if (shown && link.drawn.isNotEmpty()) Box(Modifier.fillMaxWidth().padding(vertical = 8.dp), contentAlignment = Alignment.Center) {
             DrawnCode(link.drawn, stringResource(Res.string.friends_mine))
@@ -351,13 +353,13 @@ private fun Identity(ui: Friends.Ui) {
     if (!open) return
     SettingsCard { FriendsSwitch() }
     SettingsCard {
-        Text(stringResource(Res.string.friends_relays, ui.open, ui.relays.size), color = Color.White, fontWeight = FontWeight.Bold)
+        Text(stringResource(Res.string.friends_relays, ui.open, ui.relays.size), color = LightText, fontWeight = FontWeight.Bold)
         Hint(stringResource(Res.string.friends_relays_desc))
         OutlinedTextField(relays, { relays = it.take(1_000) }, Modifier.fillMaxWidth())
         TextButton({ Friends.setRelays(relays) }) { Text(stringResource(Res.string.friends_save), color = AccentColor) }
     }
     SettingsCard {
-        Text(stringResource(Res.string.friends_other_device), color = Color.White, fontWeight = FontWeight.Bold)
+        Text(stringResource(Res.string.friends_other_device), color = LightText, fontWeight = FontWeight.Bold)
         Hint(stringResource(Res.string.friends_other_device_desc))
         TextButton({ platform.copyToClipboard("mjtify", Friends.key()); platform.toast(Res.string.party_copied) }) { Text(stringResource(Res.string.friends_copy_key), color = AccentColor) }
         OutlinedTextField(
@@ -486,7 +488,7 @@ private fun Bubble(m: ChatMessage, answered: ChatMessage?, player: PlayerControl
                     Text("  " + stringResource(Res.string.friends_jam_join), color = AccentColor)
                 }
             }
-            if (m.text.isNotEmpty()) Text(m.text, color = Color.White, fontSize = 15.sp)
+            if (m.text.isNotEmpty()) Text(m.text, color = LightText, fontSize = 15.sp)
             link?.let { TextButton({ onLink(it.deepLinkToken) }) { Text(stringResource(Res.string.friends_open_link), color = AccentColor) } }
             if (m.waiting) Text(stringResource(Res.string.friends_not_sent), color = Color(0xFFFFB74D), fontSize = 11.sp)
         }
@@ -495,13 +497,13 @@ private fun Bubble(m: ChatMessage, answered: ChatMessage?, player: PlayerControl
         if (open) Row(verticalAlignment = Alignment.CenterVertically) {
             if (onReply != null) {
                 REACTIONS.forEach { r ->
-                    Text(r, fontSize = 20.sp, modifier = Modifier.clip(CircleShape).background(if (m.myReaction == r) Color.White.copy(alpha = 0.14f) else Color.Transparent)
+                    Text(r, fontSize = 20.sp, modifier = Modifier.clip(CircleShape).background(if (m.myReaction == r) LightText.copy(alpha = 0.14f) else Color.Transparent)
                         .clickable { open = false; onReact(if (m.myReaction == r) "" else r) }.padding(6.dp))
                 }
-                IconButton({ open = false; onReply() }) { Icon(Icons.AutoMirrored.Filled.Reply, stringResource(Res.string.friends_reply), tint = Color.White, modifier = Modifier.size(20.dp)) }
+                IconButton({ open = false; onReply() }) { Icon(Icons.AutoMirrored.Filled.Reply, stringResource(Res.string.friends_reply), tint = LightText, modifier = Modifier.size(20.dp)) }
             }
             if (m.text.isNotEmpty()) IconButton({ open = false; platform.copyToClipboard("mjtify", m.text) }) {
-                Icon(Icons.Default.ContentCopy, stringResource(Res.string.friends_copy), tint = Color.White, modifier = Modifier.size(18.dp))
+                Icon(Icons.Default.ContentCopy, stringResource(Res.string.friends_copy), tint = LightText, modifier = Modifier.size(18.dp))
             }
         }
     }
@@ -519,17 +521,17 @@ private fun SongCard(song: FullTrack, player: PlayerController, onSearch: (Strin
         }.padding(4.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Box(Modifier.size(44.dp).clip(RoundedCornerShape(6.dp)).background(Color.White.copy(alpha = 0.08f)), contentAlignment = Alignment.Center) {
+        Box(Modifier.size(44.dp).clip(RoundedCornerShape(6.dp)).background(LightText.copy(alpha = 0.08f)), contentAlignment = Alignment.Center) {
             val cover = song.effectiveCoverUrl()
             if (cover != null) AsyncImage(cover, null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
             else Icon(if (known) Icons.Default.MusicNote else Icons.Default.Search, null, tint = Quiet)
         }
         Column(Modifier.weight(1f, fill = false).padding(horizontal = 10.dp)) {
-            Text(song.name, color = Color.White, fontWeight = FontWeight.Bold, fontSize = 14.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(song.name, color = LightText, fontWeight = FontWeight.Bold, fontSize = 14.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
             Text(artist, color = Quiet, fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
         if (known) IconButton({ player.enqueue(song); platform.toast(Res.string.added_to_queue) }) {
-            Icon(Icons.AutoMirrored.Filled.PlaylistAdd, stringResource(Res.string.track_menu_add_queue), tint = Color.White)
+            Icon(Icons.AutoMirrored.Filled.PlaylistAdd, stringResource(Res.string.track_menu_add_queue), tint = LightText)
         }
     }
 }
@@ -549,7 +551,7 @@ private fun AboutFriend(friend: Friend, player: PlayerController, onSearch: (Str
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Face(friend)
                 Column(Modifier.padding(start = 12.dp)) {
-                    Text(friend.name.ifBlank { friend.shown }, color = Color.White, fontWeight = FontWeight.Bold, fontSize = 18.sp)
+                    Text(friend.name.ifBlank { friend.shown }, color = LightText, fontWeight = FontWeight.Bold, fontSize = 18.sp)
                     // To tell apart two who call themselves the same.
                     Text(friend.id.take(16).chunked(4).joinToString(" "), color = Quiet, fontSize = 12.sp)
                 }
@@ -572,7 +574,7 @@ private fun AboutFriend(friend: Friend, player: PlayerController, onSearch: (Str
             blend?.let { both ->
                 val theirs = both.songs.filter { it.theirs }.take(20)
                 Text(stringResource(Res.string.friends_their_top), color = AccentColor, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(top = 12.dp))
-                Text(stringResource(Res.string.friends_alike, both.alike), color = Color.White, fontSize = 13.sp)
+                Text(stringResource(Res.string.friends_alike, both.alike), color = LightText, fontSize = 13.sp)
                 if (both.artists.isNotEmpty()) Text(both.artists.take(6).joinToString(" · "), color = Quiet, fontSize = 13.sp)
                 theirs.forEach { SongCard(TrackStubs.of(it.trackId, it.title, it.artist, it.durationMs), player, onSearch) }
             }

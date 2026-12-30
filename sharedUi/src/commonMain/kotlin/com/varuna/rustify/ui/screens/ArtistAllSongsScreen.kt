@@ -1,5 +1,7 @@
 package com.varuna.rustify.ui.screens
 
+import com.varuna.rustify.ui.theme.LightText
+import com.varuna.rustify.ui.theme.MutedText
 import com.varuna.rustify.ui.theme.AccentColor
 import com.varuna.rustify.ui.theme.LocalFloatingBottomInset
 import androidx.compose.foundation.layout.Box
@@ -67,10 +69,10 @@ fun ArtistAllSongsScreen(
         topBar = {
             TopAppBar(
                 windowInsets = androidx.compose.foundation.layout.WindowInsets(0, 0, 0, 0),
-                title = { Text(artistName, color = Color.White, maxLines = 1, fontWeight = FontWeight.Bold) },
+                title = { Text(artistName, color = LightText, maxLines = 1, fontWeight = FontWeight.Bold) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = null, tint = Color.White)
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = null, tint = LightText)
                     }
                 },
                 actions = {
@@ -89,7 +91,7 @@ fun ArtistAllSongsScreen(
             if (tracks.isEmpty() && loading) {
                 Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator(color = green) }
             } else if (tracks.isEmpty()) {
-                Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { Text(stringResource(Res.string.common_no_tracks), color = Color.Gray) }
+                Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { Text(stringResource(Res.string.common_no_tracks), color = MutedText) }
             } else {
                 LazyColumn(
                     state = listState,
@@ -99,7 +101,7 @@ fun ArtistAllSongsScreen(
                     item {
                         Text(
                             if (tracks.size == 1) stringResource(Res.string.songs_count_one) else stringResource(Res.string.songs_count, tracks.size),
-                            color = Color.Gray, fontSize = 12.sp,
+                            color = MutedText, fontSize = 12.sp,
                             modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)
                         )
                     }

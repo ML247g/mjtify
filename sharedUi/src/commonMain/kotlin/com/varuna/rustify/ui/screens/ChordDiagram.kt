@@ -1,6 +1,8 @@
 // sharedUi/src/commonMain/kotlin/com/varuna/rustify/ui/screens/ChordDiagram.kt
 package com.varuna.rustify.ui.screens
 
+import com.varuna.rustify.ui.theme.LightText
+import com.varuna.rustify.ui.theme.MutedText
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.aspectRatio
@@ -42,7 +44,7 @@ enum class Instrument(val title: StringResource, val fretted: Fretted?) {
 /** Where the fingers of [chord] go; its name alone when nobody has the hand for it. */
 @Composable
 internal fun ChordDiagram(chord: Chord?, notes: List<String>, instrument: Instrument, modifier: Modifier = Modifier, faint: Boolean = false) {
-    val ink = if (faint) Color.Gray else Color.White
+    val ink = if (faint) MutedText else LightText
     val measurer = rememberTextMeasurer()
     val fingering = chord?.let { c -> instrument.fretted?.let { Fingering.of(it, c) } }
     val said = chord?.name(notes).orEmpty() + fingering?.frets?.joinToString(" ", ": ") { if (it == Fingering.MUTED) "x" else "$it" }.orEmpty()
@@ -65,7 +67,7 @@ private fun DrawScope.neck(fingering: Fingering, ink: Color, faint: Boolean, mea
     val across = (size.width - left * 1.5f) / (strings - 1)
     val down = (size.height - top) / Fingering.SPAN
     val dot = minOf(across, down) * 0.36f
-    val accent = if (faint) Color.Gray else AccentColor
+    val accent = if (faint) MutedText else AccentColor
     for (s in 0 until strings) drawLine(ink.copy(alpha = 0.6f), Offset(left + s * across, top), Offset(left + s * across, size.height), 1.5f)
     for (f in 0..Fingering.SPAN) {
         val nut = f == 0 && from == 1
@@ -94,7 +96,7 @@ private fun DrawScope.neck(fingering: Fingering, ink: Color, faint: Boolean, mea
 
 /** Two octaves of a keyboard with the chord's notes, its root at the bottom. */
 private fun DrawScope.keys(chord: Chord, faint: Boolean) {
-    val accent = if (faint) Color.Gray else AccentColor
+    val accent = if (faint) MutedText else AccentColor
     val pressed = chord.shape.notes.map { chord.root + it }.toSet()
     val whites = (0 until 24).filter { it % 12 !in BLACK }
     val wide = size.width / whites.size

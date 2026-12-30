@@ -1,5 +1,7 @@
 package com.varuna.rustify.ui.screens
 
+import com.varuna.rustify.ui.theme.MutedText
+import com.varuna.rustify.ui.theme.SecondaryText
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -98,11 +100,11 @@ fun ImportPlaylistScreen(repo: YtMusicRepository, onOpen: (localId: String) -> U
 
     FeedScaffold(stringResource(Res.string.import_playlist), onBack) { modifier ->
         LazyColumn(modifier.padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            item { Text(stringResource(Res.string.import_playlist_desc), color = Color.LightGray, fontSize = 13.sp) }
+            item { Text(stringResource(Res.string.import_playlist_desc), color = SecondaryText, fontSize = 13.sp) }
             item {
                 OutlinedTextField(
                     text, { text = it }, Modifier.fillMaxWidth(), minLines = 3, maxLines = 8, enabled = !working,
-                    placeholder = { Text("https://www.deezer.com/playlist/…\nhttps://music.apple.com/…\nQueen - Killer Queen", color = Color.Gray) },
+                    placeholder = { Text("https://www.deezer.com/playlist/…\nhttps://music.apple.com/…\nQueen - Killer Queen", color = MutedText) },
                 )
             }
             // Easter egg: a list to try it with, the songs the stands of one part are named after.
@@ -122,7 +124,7 @@ fun ImportPlaylistScreen(repo: YtMusicRepository, onOpen: (localId: String) -> U
                 }
             }
             if (working) item {
-                Text(if (total == 0) stringResource(Res.string.import_reading) else stringResource(Res.string.import_progress, done, total), color = Color.LightGray)
+                Text(if (total == 0) stringResource(Res.string.import_reading) else stringResource(Res.string.import_progress, done, total), color = SecondaryText)
                 if (total > 0) LinearProgressIndicator(progress = { done.toFloat() / total }, modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp))
             }
             if (failed) item { Text(stringResource(Res.string.import_failed), color = Color(0xFFE57373)) }
@@ -131,7 +133,7 @@ fun ImportPlaylistScreen(repo: YtMusicRepository, onOpen: (localId: String) -> U
             }
             if (missing.isNotEmpty()) {
                 item { FeedHeading(stringResource(Res.string.import_missing, missing.size)) }
-                items(missing) { song -> Text((song.artists + song.title).joinToString(" - "), color = Color.Gray, fontSize = 13.sp) }
+                items(missing) { song -> Text((song.artists + song.title).joinToString(" - "), color = MutedText, fontSize = 13.sp) }
             }
         }
     }

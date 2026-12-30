@@ -1,6 +1,9 @@
 // sharedUi/src/commonMain/kotlin/com/varuna/rustify/ui/screens/SettingsDjSection.kt
 package com.varuna.rustify.ui.screens
 
+import com.varuna.rustify.ui.theme.LightText
+import com.varuna.rustify.ui.theme.MutedText
+import com.varuna.rustify.ui.theme.OnAccent
 import com.varuna.rustify.ui.theme.AccentColor
 import com.varuna.rustify.ui.theme.LiquidGlassColors
 import androidx.compose.foundation.clickable
@@ -58,7 +61,7 @@ private fun voiceDotColor(l: com.varuna.rustify.dj.DjProviders.Latency?): Color 
         com.varuna.rustify.dj.DjProviders.Latency.OK -> Color(0xFFFFC107)
         com.varuna.rustify.dj.DjProviders.Latency.SLOW -> Color(0xFFFF7043)
         com.varuna.rustify.dj.DjProviders.Latency.DOWN -> Color(0xFFE53935)
-        else -> Color.Gray
+        else -> MutedText
     }
 
 /**
@@ -98,7 +101,7 @@ fun DjSettingsSection() {
                         Spacer(modifier = Modifier.height(12.dp))
 
                         // AI provider: free/keyless list plus a latency indicator and add/remove controls.
-                        Text(stringResource(Res.string.settings_dj_provider), color = Color.White, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+                        Text(stringResource(Res.string.settings_dj_provider), color = LightText, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
                         Spacer(modifier = Modifier.height(6.dp))
                         var providersVersion by remember { mutableIntStateOf(0) }
                         val djProviders = remember(providersVersion) { com.varuna.rustify.dj.DjProviders.visibleProviders(platform) }
@@ -133,11 +136,11 @@ fun DjSettingsSection() {
                                     com.varuna.rustify.dj.DjProviders.Latency.OK -> Color(0xFFFFC107)
                                     com.varuna.rustify.dj.DjProviders.Latency.SLOW -> Color(0xFFFF7043)
                                     com.varuna.rustify.dj.DjProviders.Latency.DOWN -> Color(0xFFE53935)
-                                    else -> Color.Gray
+                                    else -> MutedText
                                 }
                                 Text("●", color = dotColor, fontSize = 12.sp)
                                 Spacer(modifier = Modifier.padding(start = 8.dp))
-                                Text(p.label, color = Color.White, fontSize = 14.sp, modifier = Modifier.weight(1f))
+                                Text(p.label, color = LightText, fontSize = 14.sp, modifier = Modifier.weight(1f))
                                 TextButton(onClick = {
                                     com.varuna.rustify.dj.DjProviders.removeProvider(platform, p)
                                     providersVersion++
@@ -184,10 +187,10 @@ fun DjSettingsSection() {
 
                         Spacer(modifier = Modifier.height(12.dp))
                         val djFieldColors = TextFieldDefaults.colors(
-                            focusedTextColor = Color.White,
-                            unfocusedTextColor = Color.White,
-                            focusedContainerColor = Color.White.copy(alpha = 0.08f),
-                            unfocusedContainerColor = Color.White.copy(alpha = 0.06f)
+                            focusedTextColor = LightText,
+                            unfocusedTextColor = LightText,
+                            focusedContainerColor = LightText.copy(alpha = 0.08f),
+                            unfocusedContainerColor = LightText.copy(alpha = 0.06f)
                         )
                         OutlinedTextField(
                             value = djApiBaseUrl,
@@ -226,16 +229,16 @@ fun DjSettingsSection() {
 
                     // DJ voice (hybrid: native TTS plus an optional cloud endpoint).
                     Spacer(modifier = Modifier.height(16.dp))
-                    Text(stringResource(Res.string.settings_dj_voice), color = Color.White, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+                    Text(stringResource(Res.string.settings_dj_voice), color = LightText, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
                     // Said, not hidden: the settings stay, and apply once there is a voice.
                     if (!services.can(com.varuna.rustify.ui.AppServices.Feature.DJ_VOICE)) {
                         Hint(stringResource(Res.string.settings_dj_voice_none), Modifier.padding(top = 4.dp))
                     }
                     val djVoiceFieldColors = TextFieldDefaults.colors(
-                        focusedTextColor = Color.White,
-                        unfocusedTextColor = Color.White,
-                        focusedContainerColor = Color.White.copy(alpha = 0.08f),
-                        unfocusedContainerColor = Color.White.copy(alpha = 0.06f)
+                        focusedTextColor = LightText,
+                        unfocusedTextColor = LightText,
+                        focusedContainerColor = LightText.copy(alpha = 0.08f),
+                        unfocusedContainerColor = LightText.copy(alpha = 0.06f)
                     )
                     var djVoiceEnabled by remember { mutableStateOf(prefs.getBoolean(com.varuna.rustify.dj.DjSettings.KEY_VOICE_ENABLED, true)) }
                     var djVoiceLang by remember { mutableStateOf(prefs.getString(com.varuna.rustify.dj.DjSettings.KEY_VOICE_LANG) ?: "") }
@@ -248,7 +251,7 @@ fun DjSettingsSection() {
                         modifier = Modifier.fillMaxWidth().padding(vertical = 6.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Text(stringResource(Res.string.settings_dj_voice_enabled), color = Color.White, fontSize = 14.sp, modifier = Modifier.weight(1f))
+                        Text(stringResource(Res.string.settings_dj_voice_enabled), color = LightText, fontSize = 14.sp, modifier = Modifier.weight(1f))
                         Switch(
                             checked = djVoiceEnabled,
                             onCheckedChange = {
@@ -546,7 +549,7 @@ fun DjSettingsSection() {
                             voice.preview(onDone = { previewLoading = false })
                         },
                         enabled = !previewLoading,
-                        colors = ButtonDefaults.buttonColors(containerColor = AccentColor, contentColor = Color.Black),
+                        colors = ButtonDefaults.buttonColors(containerColor = AccentColor, contentColor = OnAccent),
                         modifier = Modifier.fillMaxWidth()
                     ) {
                         if (previewLoading) {

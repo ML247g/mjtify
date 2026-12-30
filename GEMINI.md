@@ -12,7 +12,7 @@
 - **Pruebas:**
   - Kotlin / Android: `PATH="/home/mj/.cargo/bin:$PATH" ANDROID_HOME="/home/mj/Android/Sdk" mise exec java@temurin-21.0.13.1+2.0.LTS -- ./gradlew :app:testDebugUnitTest --no-daemon -Dorg.gradle.jvmargs=-Xmx3g` (verificación R8: `:app:minifyBenchmarkWithR8`)
   - Rust (`core_engine/`): `cd core_engine && cargo test --all-targets --features mock-env && cargo clippy --all-targets --features mock-env -- -D warnings`
-- **Logotipo definitivo:** `logo/Gemini_Generated_Image_f5bd75da33dbbfd9.jpeg` (morado pastel sobre `#1D1A25`; iconos adaptativos, monocromos, legacy, TV y Wear ya generados en `app/` y `wear/`)
+- **Logotipo definitivo:** `logo/mjtify_logo.jpg` (cristal facetado amatista/lavanda `#11062E`–`#7958EB`–`#E7E1FD` sobre `#000000`; iconos adaptativos, monocromos, legacy, TV, Wear y escritorio regenerados)
 
 ## Reglas Innegociables (Siempre Activas)
 

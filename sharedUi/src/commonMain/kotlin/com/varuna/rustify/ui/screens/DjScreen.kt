@@ -1,5 +1,7 @@
 package com.varuna.rustify.ui.screens
 
+import com.varuna.rustify.ui.theme.LightText
+import com.varuna.rustify.ui.theme.MutedText
 import com.varuna.rustify.ui.theme.AccentColor
 import com.varuna.rustify.ui.theme.liquidCard
 import com.varuna.rustify.ui.theme.liquidChip
@@ -192,10 +194,10 @@ fun DjScreen(
         topBar = {
             TopAppBar(
                 windowInsets = androidx.compose.foundation.layout.WindowInsets(0, 0, 0, 0),
-                title = { Text(stringResource(Res.string.dj_title), color = Color.White, fontWeight = FontWeight.Bold) },
+                title = { Text(stringResource(Res.string.dj_title), color = LightText, fontWeight = FontWeight.Bold) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(Res.string.settings_back), tint = Color.White)
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(Res.string.settings_back), tint = LightText)
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent)
@@ -220,11 +222,11 @@ fun DjScreen(
                 Row(Modifier.padding(horizontal = 14.dp, vertical = 7.dp), verticalAlignment = Alignment.CenterVertically) {
                     Text(stringResource(Res.string.dj_current_mode, modeLabel), color = green, fontSize = 12.sp, fontWeight = FontWeight.Medium)
                     Spacer(Modifier.width(6.dp))
-                    Text(stringResource(Res.string.dj_change_in_settings), color = Color.Gray, fontSize = 11.sp)
+                    Text(stringResource(Res.string.dj_change_in_settings), color = MutedText, fontSize = 11.sp)
                 }
             }
             Spacer(Modifier.height(10.dp))
-            Text(stringResource(Res.string.dj_subtitle), color = Color.Gray, fontSize = 13.sp)
+            Text(stringResource(Res.string.dj_subtitle), color = MutedText, fontSize = 13.sp)
 
             Spacer(Modifier.height(16.dp))
             // ── Card: ask the DJ (request + mic + actions) ────────────────────────────────────
@@ -245,10 +247,10 @@ fun DjScreen(
                             }
                         },
                         colors = TextFieldDefaults.colors(
-                            focusedTextColor = Color.White,
-                            unfocusedTextColor = Color.White,
-                            focusedContainerColor = Color.White.copy(alpha = 0.08f),
-                            unfocusedContainerColor = Color.White.copy(alpha = 0.05f),
+                            focusedTextColor = LightText,
+                            unfocusedTextColor = LightText,
+                            focusedContainerColor = LightText.copy(alpha = 0.08f),
+                            unfocusedContainerColor = LightText.copy(alpha = 0.05f),
                             focusedLabelColor = green,
                             focusedIndicatorColor = green
                         )
@@ -268,14 +270,14 @@ fun DjScreen(
                         moods.forEach { (query, label) ->
                             androidx.compose.material3.AssistChip(
                                 onClick = { request = query; startDj() },
-                                label = { Text(stringResource(label), color = Color.White) },
+                                label = { Text(stringResource(label), color = LightText) },
                                 enabled = !isLoading
                             )
                         }
                         topArtists.forEach { name ->
                             androidx.compose.material3.AssistChip(
                                 onClick = { request = "more like $name"; startDj() },
-                                label = { Text(stringResource(Res.string.dj_chip_more_like, name), color = Color.White, maxLines = 1) },
+                                label = { Text(stringResource(Res.string.dj_chip_more_like, name), color = LightText, maxLines = 1) },
                                 enabled = !isLoading
                             )
                         }
@@ -297,9 +299,9 @@ fun DjScreen(
                             enabled = !isLoading && resultTracks.isNotEmpty(),
                             modifier = Modifier.weight(1f)
                         ) {
-                            Icon(Icons.AutoMirrored.Filled.QueueMusic, contentDescription = null, tint = Color.White)
+                            Icon(Icons.AutoMirrored.Filled.QueueMusic, contentDescription = null, tint = LightText)
                             Spacer(Modifier.width(6.dp))
-                            Text(stringResource(Res.string.dj_enqueue), color = Color.White)
+                            Text(stringResource(Res.string.dj_enqueue), color = LightText)
                         }
                     }
                     if (isLoading) {
@@ -320,7 +322,7 @@ fun DjScreen(
                 ) {
                     Icon(Icons.Default.Mic, contentDescription = null, tint = green)
                     Spacer(Modifier.width(6.dp))
-                    Text(stringResource(Res.string.dj_auto_start), color = Color.White)
+                    Text(stringResource(Res.string.dj_auto_start), color = LightText)
                 }
             } else {
                 Card(
@@ -351,9 +353,9 @@ fun DjScreen(
                                 Text(stringResource(Res.string.dj_auto_next), color = Color.Black)
                             }
                             OutlinedButton(onClick = { DjAutoController.stop() }, modifier = Modifier.weight(1f)) {
-                                Icon(Icons.Default.Stop, contentDescription = null, tint = Color.White)
+                                Icon(Icons.Default.Stop, contentDescription = null, tint = LightText)
                                 Spacer(Modifier.width(6.dp))
-                                Text(stringResource(Res.string.dj_auto_stop), color = Color.White)
+                                Text(stringResource(Res.string.dj_auto_stop), color = LightText)
                             }
                         }
                     }
@@ -374,7 +376,7 @@ fun DjScreen(
                         Column {
                             Text(stringResource(Res.string.dj_intro_label), color = green, fontSize = 11.sp, fontWeight = FontWeight.Bold)
                             Spacer(Modifier.height(3.dp))
-                            Text(line, color = Color.White, fontSize = 15.sp)
+                            Text(line, color = LightText, fontSize = 15.sp)
                         }
                     }
                 }
@@ -390,7 +392,7 @@ fun DjScreen(
                 Spacer(Modifier.height(16.dp))
                 Text(
                     stringResource(Res.string.dj_queue_built, resultTracks.size),
-                    color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.SemiBold
+                    color = LightText, fontSize = 14.sp, fontWeight = FontWeight.SemiBold
                 )
                 Spacer(Modifier.height(8.dp))
                 Card(
@@ -408,11 +410,11 @@ fun DjScreen(
                                 if (isNow) {
                                     Icon(Icons.Default.PlayArrow, contentDescription = null, tint = green, modifier = Modifier.size(20.dp).width(28.dp))
                                 } else {
-                                    Text((i + 1).toString().padStart(2, '0'), color = Color.Gray, fontSize = 13.sp, modifier = Modifier.width(28.dp))
+                                    Text((i + 1).toString().padStart(2, '0'), color = MutedText, fontSize = 13.sp, modifier = Modifier.width(28.dp))
                                 }
                                 Column(Modifier.weight(1f).padding(start = 8.dp)) {
-                                    Text(t.name, color = if (isNow) green else Color.White, fontSize = 14.sp, maxLines = 1, fontWeight = if (isNow) FontWeight.Bold else FontWeight.Normal)
-                                    Text(t.artists.joinToString(", ") { it.name }, color = Color.Gray, fontSize = 12.sp, maxLines = 1)
+                                    Text(t.name, color = if (isNow) green else LightText, fontSize = 14.sp, maxLines = 1, fontWeight = if (isNow) FontWeight.Bold else FontWeight.Normal)
+                                    Text(t.artists.joinToString(", ") { it.name }, color = MutedText, fontSize = 12.sp, maxLines = 1)
                                 }
                             }
                         }

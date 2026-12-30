@@ -1,6 +1,8 @@
 // sharedUi/src/commonMain/kotlin/com/varuna/rustify/ui/screens/CastingSection.kt
 package com.varuna.rustify.ui.screens
 
+import com.varuna.rustify.ui.theme.LightText
+import com.varuna.rustify.ui.theme.MutedText
 import com.varuna.rustify.ui.theme.AccentColor
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
@@ -128,7 +130,7 @@ fun CastingSection() {
                 Text(
                     active?.let { stringResource(Res.string.settings_casting_to, it.friendlyName) }
                         ?: stringResource(Res.string.settings_casting_idle),
-                    color = Color.White,
+                    color = LightText,
                     fontSize = 13.sp,
                     modifier = Modifier.weight(1f)
                 )
@@ -172,7 +174,7 @@ fun CastingSection() {
             }
 
             if (active == null && !searching && devices.isEmpty()) {
-                Text(noneFound, color = Color.Gray, fontSize = 12.sp)
+                Text(noneFound, color = MutedText, fontSize = 12.sp)
             }
             failure?.let {
                 Spacer(Modifier.height(6.dp))
@@ -196,8 +198,8 @@ fun CastingSection() {
                         .padding(vertical = 8.dp)
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
-                        Text(found.friendlyName, color = Color.White, fontSize = 14.sp)
-                        Text(found.address, color = Color.Gray, fontSize = 11.sp)
+                        Text(found.friendlyName, color = LightText, fontSize = 14.sp)
+                        Text(found.address, color = MutedText, fontSize = 11.sp)
                     }
                 }
             }

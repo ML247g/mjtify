@@ -1,5 +1,7 @@
 package com.varuna.rustify.ui.components
 
+import com.varuna.rustify.ui.theme.ContainerHighest
+import com.varuna.rustify.ui.theme.LightText
 import com.varuna.rustify.ui.theme.AccentColor
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -47,8 +49,8 @@ fun PlaylistItemCard(
             modifier = Modifier
                 .size(140.dp)
                 .clip(cardShape)
-                .border(1.dp, Color.White.copy(alpha = 0.16f), cardShape),
-            color = Color.White.copy(alpha = 0.08f)
+                .border(1.dp, LightText.copy(alpha = 0.16f), cardShape),
+            color = LightText.copy(alpha = 0.08f)
         ) {
             if (!imageUrl.isNullOrEmpty()) {
                 AsyncImage(
@@ -58,7 +60,7 @@ fun PlaylistItemCard(
                     contentScale = ContentScale.Crop
                 )
             } else {
-                val backgroundColor = if (isCircle) Color.DarkGray else AccentColor.copy(alpha = 0.8f)
+                val backgroundColor = if (isCircle) ContainerHighest else AccentColor.copy(alpha = 0.8f)
                 Box(
                     modifier = Modifier
                         .fillMaxSize()
@@ -68,7 +70,7 @@ fun PlaylistItemCard(
                     Text(
                         text = title.take(1).uppercase(), 
                         style = MaterialTheme.typography.headlineLarge, 
-                        color = Color.White
+                        color = LightText
                     )
                 }
             }

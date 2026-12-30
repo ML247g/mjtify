@@ -1,5 +1,7 @@
 package com.varuna.rustify.ui.screens
 
+import com.varuna.rustify.ui.theme.LightText
+import com.varuna.rustify.ui.theme.MutedText
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
@@ -200,12 +202,12 @@ private fun CommandPalette(shell: AppShell, host: ShellHost, onDismiss: () -> Un
         ) {
             OutlinedTextField(
                 query, { query = it }, Modifier.fillMaxWidth().padding(10.dp).focusRequester(focus), singleLine = true,
-                placeholder = { Text(stringResource(Res.string.palette_hint), color = Color.Gray) },
-                leadingIcon = { Icon(Icons.Default.Search, contentDescription = null, tint = Color.Gray) },
+                placeholder = { Text(stringResource(Res.string.palette_hint), color = MutedText) },
+                leadingIcon = { Icon(Icons.Default.Search, contentDescription = null, tint = MutedText) },
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Go),
                 keyboardActions = KeyboardActions(onGo = { run(found.getOrNull(chosen)) }),
                 colors = TextFieldDefaults.colors(
-                    focusedTextColor = Color.White, unfocusedTextColor = Color.White,
+                    focusedTextColor = LightText, unfocusedTextColor = LightText,
                     focusedContainerColor = Color.Transparent, unfocusedContainerColor = Color.Transparent,
                     focusedIndicatorColor = Color.Transparent, unfocusedIndicatorColor = Color.Transparent, cursorColor = AccentColor,
                 ),
@@ -214,16 +216,16 @@ private fun CommandPalette(shell: AppShell, host: ShellHost, onDismiss: () -> Un
                 itemsIndexed(found) { i, command ->
                     Row(
                         Modifier.fillMaxWidth().padding(horizontal = 10.dp).clip(liquidShape(12.dp))
-                            .background(if (i == chosen) Color.White.copy(alpha = 0.10f) else Color.Transparent)
+                            .background(if (i == chosen) LightText.copy(alpha = 0.10f) else Color.Transparent)
                             .clickable { run(command) }.padding(horizontal = 14.dp, vertical = 11.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         Icon(command.icon, contentDescription = null, tint = AccentColor, modifier = Modifier.size(20.dp))
                         Text(
-                            command.name, color = Color.White, fontSize = 15.sp, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                            command.name, color = LightText, fontSize = 15.sp, maxLines = 1, overflow = TextOverflow.Ellipsis,
                             modifier = Modifier.padding(horizontal = 14.dp).weight(1f),
                         )
-                        Text(command.detail, color = Color.Gray, fontSize = 12.sp, maxLines = 1)
+                        Text(command.detail, color = MutedText, fontSize = 12.sp, maxLines = 1)
                     }
                 }
             }

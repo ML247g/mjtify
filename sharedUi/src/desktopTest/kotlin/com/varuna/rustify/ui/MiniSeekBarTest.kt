@@ -54,10 +54,18 @@ class MiniSeekBarTest {
         frame()
     }
 
-    /** How far the green goes, in pixels. */
-    private fun green(): Int {
+    /** How far the active accent bar extends, in pixels. */
+    private fun filled(): Int {
+        val accent = com.varuna.rustify.ui.theme.AccentColor
         val pixels = frame().toComposeImageBitmap().toPixelMap()
-        return (0 until 400).count { pixels[it, 1].let { c -> c.alpha > 0.9f && c.green > 0.6f && c.red < 0.3f } }
+        return (0 until 400).count {
+            pixels[it, 1].let { c ->
+                c.alpha > 0.9f &&
+                    kotlin.math.abs(c.red - accent.red) < 0.12f &&
+                    kotlin.math.abs(c.green - accent.green) < 0.12f &&
+                    kotlin.math.abs(c.blue - accent.blue) < 0.12f
+            }
+        }
     }
 
     @Test
@@ -105,15 +113,15 @@ class MiniSeekBarTest {
     @Test
     fun theBarStaysWhereItWasSentUntilThePlayerGetsThere() {
         frame()
-        assertEquals(40, green(), "at 20 s")
+        assertEquals(40, filled(), "at 20 s")
         send(PointerEventType.Press, 200f, PointerType.Mouse)
         send(PointerEventType.Release, 200f, PointerType.Mouse)
-        assertTrue(green() in 198..202, "the player still says 20 s")
+        assertTrue(filled() in 198..202, "the player still says 20 s")
         position = 100_200L
         repeat(3) { frame() }
         assertNull(seek.askedMs)
         position = 150_000L
-        assertTrue(green() in 298..302, "follows it again")
+        assertTrue(filled() in 298..302, "follows it again")
     }
 
     @Test

@@ -25,7 +25,7 @@ Documentos complementarios obligatorios en este repositorio:
 ### Identidad del Producto (`mjtify`)
 
 - **Nombre de la aplicación**: `mjtify`.
-- **Logotipo e icono de lanzador**: `logo/Gemini_Generated_Image_f5bd75da33dbbfd9.jpeg` (diseño original minimalista en tonos morado pastel sobre `#1D1A25`; iconos ya generados en `app/` y `wear/`).
+- **Logotipo e icono de lanzador**: `logo/mjtify_logo.jpg` (cristal facetado amatista/lavanda `#11062E`–`#7958EB`–`#E7E1FD` sobre `#000000`; iconos adaptativos, monocromos, legacy, TV, Wear y escritorio regenerados en `app/`, `wear/` y `desktopApp/`).
 - **Alcance del branding**: **identidad propia completa de `mjtify`**, eliminando todo rastro visual de Rustify en la UI (nombres visibles, logos, iconos, colores, pantallas, diálogos y strings) y evolucionando la experiencia con tres sistemas visuales seleccionables (`Material You`, `Liquid Glass` y `Material Glass`), conservando el 100 % de las funcionalidades existentes.
 
 ## 2. Regla Suprema: Cero Regresiones Funcionales e Identidad Propia (`mjtify`)

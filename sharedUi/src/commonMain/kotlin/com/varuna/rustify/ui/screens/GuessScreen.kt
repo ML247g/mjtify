@@ -1,6 +1,10 @@
 // sharedUi/src/commonMain/kotlin/com/varuna/rustify/ui/screens/GuessScreen.kt
 package com.varuna.rustify.ui.screens
 
+import com.varuna.rustify.ui.theme.LightText
+import com.varuna.rustify.ui.theme.MutedText
+import com.varuna.rustify.ui.theme.OnAccent
+import com.varuna.rustify.ui.theme.SecondaryText
 import com.varuna.rustify.ui.theme.AccentColor
 import com.varuna.rustify.ui.theme.liquidGlass
 import com.varuna.rustify.ui.theme.liquidShape
@@ -109,28 +113,28 @@ fun GuessScreen(onBack: () -> Unit) {
         horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(Res.string.settings_back), tint = Color.White) }
-            Text(stringResource(Res.string.guess_title), color = Color.White, fontSize = 20.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
-            Text(stringResource(Res.string.guess_best, best), color = Color.Gray, fontSize = 13.sp)
+            IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(Res.string.settings_back), tint = LightText) }
+            Text(stringResource(Res.string.guess_title), color = LightText, fontSize = 20.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
+            Text(stringResource(Res.string.guess_best, best), color = MutedText, fontSize = 13.sp)
         }
         val rounds = game
         when {
             rounds == null -> CircularProgressIndicator(color = AccentColor, modifier = Modifier.padding(48.dp))
-            rounds.isEmpty() -> Text(stringResource(Res.string.guess_too_few), color = Color.Gray, textAlign = TextAlign.Center, modifier = Modifier.padding(32.dp))
+            rounds.isEmpty() -> Text(stringResource(Res.string.guess_too_few), color = MutedText, textAlign = TextAlign.Center, modifier = Modifier.padding(32.dp))
             round == null -> {
                 Text("$right / $asked", color = AccentColor, fontSize = 48.sp, fontWeight = FontWeight.Bold)
-                Button(onClick = { played++ }, colors = ButtonDefaults.buttonColors(containerColor = AccentColor, contentColor = Color.Black)) {
+                Button(onClick = { played++ }, colors = ButtonDefaults.buttonColors(containerColor = AccentColor, contentColor = OnAccent)) {
                     Text(stringResource(Res.string.guess_again))
                 }
             }
             else -> {
-                Text("${asked + 1} / $ROUNDS", color = Color.Gray)
-                if (swapped) Text(stringResource(Res.string.guess_swapped), color = Color.Gray, fontSize = 12.sp)
+                Text("${asked + 1} / $ROUNDS", color = MutedText)
+                if (swapped) Text(stringResource(Res.string.guess_swapped), color = MutedText, fontSize = 12.sp)
                 // The cover would give it away: it comes with the answer.
                 Box(contentAlignment = Alignment.Center) {
                 AsyncImage(
                     model = if (chosen != null) round.choices[round.right].imageUrl.ifBlank { null } else null, contentDescription = null, contentScale = ContentScale.Crop,
-                    modifier = Modifier.size(200.dp).clip(RoundedCornerShape(12.dp)).background(Color.White.copy(alpha = 0.08f)),
+                    modifier = Modifier.size(200.dp).clip(RoundedCornerShape(12.dp)).background(LightText.copy(alpha = 0.08f)),
                 )
                 if (!sounds) CircularProgressIndicator(color = AccentColor)
                 }
@@ -154,13 +158,13 @@ fun GuessScreen(onBack: () -> Unit) {
                                 }
                             }.padding(14.dp)
                     ) {
-                        Text(choice.trackName, color = Color.White, fontWeight = FontWeight.SemiBold)
-                        Text(choice.artistNames.joinToString(", "), color = Color.LightGray, fontSize = 12.sp)
+                        Text(choice.trackName, color = LightText, fontWeight = FontWeight.SemiBold)
+                        Text(choice.artistNames.joinToString(", "), color = SecondaryText, fontSize = 12.sp)
                     }
                 }
                 if (chosen != null) Button(
                     onClick = { chosen = null; swapped = false; asked++; at++; if (asked >= ROUNDS || at >= rounds.size) player.endSample() },
-                    colors = ButtonDefaults.buttonColors(containerColor = AccentColor, contentColor = Color.Black),
+                    colors = ButtonDefaults.buttonColors(containerColor = AccentColor, contentColor = OnAccent),
                 ) { Text(stringResource(Res.string.guess_next)) }
             }
         }

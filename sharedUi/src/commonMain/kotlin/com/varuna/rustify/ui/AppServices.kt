@@ -84,6 +84,33 @@ interface AppServices {
     @Composable
     fun CanvasVideo(url: String, fitWidth: Boolean)
 
+    /** Inline animated artwork rendered inside the square cover frame; pauses/releases when hidden. */
+    @Composable
+    fun AnimatedCoverVideo(
+        url: String,
+        isHls: Boolean,
+        playing: Boolean,
+        onFirstFrame: () -> Unit,
+        onError: () -> Unit,
+    ) {
+        androidx.compose.runtime.LaunchedEffect(url) { onError() }
+    }
+
+    /** Current metered-network and battery-saver constraints for animated artwork. */
+    fun artworkConstraints(): com.varuna.rustify.animatedartwork.DeviceArtworkConstraints =
+        com.varuna.rustify.animatedartwork.DeviceArtworkConstraints(
+            supportsVideoPlayback = can(Feature.VIDEO),
+        )
+
+    /** Reactive stream of device constraints for animated artwork, or null if static. */
+    fun artworkConstraintsFlow(): kotlinx.coroutines.flow.Flow<com.varuna.rustify.animatedartwork.DeviceArtworkConstraints>? = null
+
+    /** Size in bytes of the isolated animated artwork video disk cache. */
+    suspend fun animatedArtworkCacheBytes(): Long = 0L
+
+    /** Clears the isolated animated artwork video disk cache without touching audio cache. */
+    suspend fun clearAnimatedArtworkCache() {}
+
     /** The playing song's video ([resolveVideo]), with its own audio in place of the player's. */
     @Composable
     fun PlayerVideo(video: Pair<String, String?>)
@@ -113,6 +140,21 @@ interface AppServices {
 
     /** The system's accent colour, where it has one the person chose (Android 12 on). */
     fun systemAccent(): androidx.compose.ui.graphics.Color? = null
+
+    /** Dynamic Material You color triad resolved for [dark] mode on Android 12+, or null elsewhere. */
+    fun systemColorTokens(dark: Boolean): com.varuna.rustify.ui.theme.design.SystemColorTokens? = null
+
+    /** Whether this device supports efficient real-time blur (false on Android < 12 / API < 31). */
+    fun supportsRealtimeBlur(): Boolean = true
+
+    /** Normalized music output volume (0f..1f), or null where the platform does not expose it. */
+    fun volumeLevel(): Float? = null
+
+    /** Sets the music output volume (0f..1f) on platforms that support [volumeLevel]. */
+    fun setVolumeLevel(level: Float) {}
+
+    /** Reactive stream of normalized volume changes (0f..1f), or null if unavailable. */
+    fun volumeFlow(): kotlinx.coroutines.flow.Flow<Float>? = null
 
     /** Whether the app can wake with music here ([com.varuna.rustify.player.AlarmClock]). */
     fun hasAlarm(): Boolean = false

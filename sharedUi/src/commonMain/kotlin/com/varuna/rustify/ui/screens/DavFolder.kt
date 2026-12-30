@@ -1,6 +1,7 @@
 // sharedUi/src/commonMain/kotlin/com/varuna/rustify/ui/screens/DavFolder.kt
 package com.varuna.rustify.ui.screens
 
+import com.varuna.rustify.ui.theme.SecondaryText
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -79,6 +80,6 @@ internal fun DavFolder() {
                 SpotifyRepository.instance?.scanLocalMusic()
             }) { Text(stringResource(Res.string.settings_remove), color = Color(0xFFE57373)) }
         }
-        if (said.isNotEmpty()) Text(said, color = Color.LightGray, fontSize = 12.sp)
+        if (said.isNotEmpty()) Text(said, color = SecondaryText, fontSize = 12.sp)
     }
 }

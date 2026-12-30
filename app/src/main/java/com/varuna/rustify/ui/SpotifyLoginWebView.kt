@@ -1,5 +1,6 @@
 package com.varuna.rustify.ui
 
+import com.varuna.rustify.ui.theme.LightText
 import com.varuna.rustify.ui.theme.AccentColor
 import android.annotation.SuppressLint
 import android.os.Build
@@ -80,7 +81,7 @@ fun SpotifyLoginWebView(onLoginSuccess: (String) -> Unit, onCancel: () -> Unit) 
             ) {
                 Text(
                     "The Spotify login page did not load.",
-                    color = Color.White,
+                    color = LightText,
                     fontWeight = FontWeight.Bold,
                     fontSize = 14.sp
                 )

@@ -3,6 +3,9 @@
 
 package com.varuna.rustify.ui.screens
 
+import com.varuna.rustify.ui.theme.ContainerHighest
+import com.varuna.rustify.ui.theme.LightText
+import com.varuna.rustify.ui.theme.MutedText
 import com.varuna.rustify.ui.theme.AccentColor
 import android.annotation.SuppressLint
 import android.content.Context
@@ -91,7 +94,7 @@ internal fun BatteryOptimizationSection(context: Context) {
                     if (exempt) R.string.settings_battery_exempt
                     else R.string.settings_battery_restricted
                 ),
-                color = Color.White, fontSize = 14.sp
+                color = LightText, fontSize = 14.sp
             )
         }
         Spacer(Modifier.height(6.dp))
@@ -195,9 +198,9 @@ internal fun WebPlayerSection(context: Context) {
                 )
                 Spacer(Modifier.width(10.dp))
                 Column {
-                    Text(stringResource(step.labelRes), color = Color.White, fontSize = 13.sp)
+                    Text(stringResource(step.labelRes), color = LightText, fontSize = 13.sp)
                     if (step.detail.isNotBlank()) {
-                        Text(step.detail, color = Color.Gray, fontSize = 11.sp)
+                        Text(step.detail, color = MutedText, fontSize = 11.sp)
                     }
                 }
             }
@@ -283,8 +286,8 @@ internal fun LoggingSection(context: Context, onViewLogs: () -> Unit) {
             if (it) LogCapture.start() else LogCapture.stop()
         }
         Spacer(Modifier.height(12.dp))
-        Button(onClick = onViewLogs, colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF2A2A2A)), modifier = Modifier.fillMaxWidth()) {
-            Text(stringResource(R.string.settings_view_logs), color = Color.White)
+        Button(onClick = onViewLogs, colors = ButtonDefaults.buttonColors(containerColor = ContainerHighest), modifier = Modifier.fillMaxWidth()) {
+            Text(stringResource(R.string.settings_view_logs), color = LightText)
         }
         com.varuna.rustify.ui.screens.ReportProblemButton()
     }

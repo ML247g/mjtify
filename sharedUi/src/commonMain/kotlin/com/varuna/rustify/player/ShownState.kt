@@ -2,7 +2,10 @@ package com.varuna.rustify.player
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.State
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.produceState
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.structuralEqualityPolicy
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import kotlinx.coroutines.flow.combine
@@ -21,6 +24,23 @@ fun PlayerController.shownState(): State<AudioPlayerState> {
             .collect { (now, shown) -> if (shown || !now.sameButTheClock(value)) value = now }
     }
 }
+
+/**
+ * [shownState] stripped of the 2 Hz playback clock (`positionMs` and `bufferPercent`) using
+ * structural equality, so root screens like `TrackScreen` only recompose when track metadata,
+ * queue, play/pause, buffering, error, shuffle, or repeat actually change.
+ */
+@Composable
+fun PlayerController.structuralState(): State<AudioPlayerState> {
+    val raw = shownState()
+    return remember(raw) {
+        derivedStateOf(structuralEqualityPolicy()) { raw.value.withoutClock() }
+    }
+}
+
+/** Strips clock fields that tick at 2 Hz so structural comparisons ignore progress updates. */
+internal fun AudioPlayerState.withoutClock(): AudioPlayerState =
+    copy(positionMs = 0L, bufferPercent = 0)
 
 /** Whether nothing but where the song is, and how much of it has loaded, sets the two apart. */
 internal fun AudioPlayerState.sameButTheClock(other: AudioPlayerState): Boolean =

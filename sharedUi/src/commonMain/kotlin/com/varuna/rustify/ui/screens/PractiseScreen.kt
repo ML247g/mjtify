@@ -1,6 +1,9 @@
 // sharedUi/src/commonMain/kotlin/com/varuna/rustify/ui/screens/PractiseScreen.kt
 package com.varuna.rustify.ui.screens
 
+import com.varuna.rustify.ui.theme.LightText
+import com.varuna.rustify.ui.theme.MutedText
+import com.varuna.rustify.ui.theme.SecondaryText
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -202,13 +205,13 @@ internal fun Practising(player: PlayerController, insight: SongInsight?, onTuner
         val wide = maxWidth > 840.dp
         val head = @Composable {
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(Res.string.settings_back), tint = Color.White) }
+                IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(Res.string.settings_back), tint = LightText) }
                 Column(Modifier.weight(1f)) {
-                    Text(track?.name ?: stringResource(Res.string.practise), color = Color.White, fontSize = 18.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                    Text(track?.artists?.joinToString(", ") { it.name }.orEmpty(), color = Color.Gray, fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(track?.name ?: stringResource(Res.string.practise), color = LightText, fontSize = 18.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(track?.artists?.joinToString(", ") { it.name }.orEmpty(), color = MutedText, fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
                 if (track != null) Repertoire(track, note, notes, player)
-                IconButton(onClick = onTuner) { Icon(Icons.Default.GraphicEq, stringResource(Res.string.tuner), tint = Color.White) }
+                IconButton(onClick = onTuner) { Icon(Icons.Default.GraphicEq, stringResource(Res.string.tuner), tint = LightText) }
                 if (insight != null && track != null) ExportSong(track.name, track.artists.joinToString(", ") { it.name }, id!!, insight, note.capo, key)
             }
         }
@@ -223,12 +226,12 @@ internal fun Practising(player: PlayerController, insight: SongInsight?, onTuner
         val tools = @Composable {
             if (insight != null && bars.isNotEmpty()) Fingers(insight, bars, now, st.positionMs, shown, settings)
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                IconButton(onClick = player::skipToPrevious) { Icon(Icons.Default.SkipPrevious, stringResource(Res.string.widget_previous), tint = Color.White) }
-                IconButton(onClick = ::startOver) { Icon(Icons.Default.Replay, stringResource(Res.string.practise_start_over), tint = Color.White) }
+                IconButton(onClick = player::skipToPrevious) { Icon(Icons.Default.SkipPrevious, stringResource(Res.string.widget_previous), tint = LightText) }
+                IconButton(onClick = ::startOver) { Icon(Icons.Default.Replay, stringResource(Res.string.practise_start_over), tint = LightText) }
                 FilledIconButton(onClick = player::togglePlayPause, colors = IconButtonDefaults.filledIconButtonColors(AccentColor, Color.Black)) {
                     Icon(if (st.isPlaying) Icons.Default.Pause else Icons.Default.PlayArrow, playPauseLabel(st.isPlaying))
                 }
-                IconButton(onClick = player::skipToNext) { Icon(Icons.Default.SkipNext, stringResource(Res.string.widget_next), tint = Color.White) }
+                IconButton(onClick = player::skipToNext) { Icon(Icons.Default.SkipNext, stringResource(Res.string.widget_next), tint = LightText) }
                 if (player.can(PlayerFeature.SPEED)) Stepper(stringResource(Res.string.practise_speed), "${(speed * 100).toInt()} %", { change(speed - PlaybackSpeed.SPEED_STEP, key) }, { change(speed + PlaybackSpeed.SPEED_STEP, key) })
             }
             if (player.can(PlayerFeature.SPEED)) Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
@@ -271,16 +274,16 @@ private sealed interface LoopStep {
 
 @Composable
 private fun Said(text: String, modifier: Modifier) = Box(modifier.padding(24.dp), contentAlignment = Alignment.Center) {
-    Text(text, color = Color.Gray, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+    Text(text, color = MutedText, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
 }
 
 @Composable
 private fun Stepper(name: String, value: String, less: () -> Unit, more: () -> Unit) = Column {
-    Text(name, color = Color.Gray, fontSize = 12.sp)
+    Text(name, color = MutedText, fontSize = 12.sp)
     Row(verticalAlignment = Alignment.CenterVertically) {
-        IconButton(onClick = less, Modifier.size(36.dp).semantics { contentDescription = "$name −" }) { Text("−", color = Color.White, fontSize = 20.sp) }
-        Text(value, color = Color.White, fontWeight = FontWeight.Bold, modifier = Modifier.widthIn(min = 44.dp), textAlign = androidx.compose.ui.text.style.TextAlign.Center)
-        IconButton(onClick = more, Modifier.size(36.dp).semantics { contentDescription = "$name +" }) { Text("+", color = Color.White, fontSize = 20.sp) }
+        IconButton(onClick = less, Modifier.size(36.dp).semantics { contentDescription = "$name −" }) { Text("−", color = LightText, fontSize = 20.sp) }
+        Text(value, color = LightText, fontWeight = FontWeight.Bold, modifier = Modifier.widthIn(min = 44.dp), textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+        IconButton(onClick = more, Modifier.size(36.dp).semantics { contentDescription = "$name +" }) { Text("+", color = LightText, fontSize = 20.sp) }
     }
 }
 
@@ -310,12 +313,12 @@ private fun Stand(bars: List<ChartBar>, notes: List<String>, now: Int, a: Long?,
                     .border(1.dp, if (looped) AccentColor else Color.Transparent, liquidShape(8.dp))
                     .clickable { onBar(i) }.heightIn(min = 58.dp).padding(horizontal = 6.dp, vertical = 4.dp),
             ) {
-                Text(bar.part?.let { stringResource(it.title()) } ?: "${i + 1}", color = if (bar.part != null) AccentColor else Color.Gray, fontSize = 10.sp, maxLines = 1)
+                Text(bar.part?.let { stringResource(it.title()) } ?: "${i + 1}", color = if (bar.part != null) AccentColor else MutedText, fontSize = 10.sp, maxLines = 1)
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     val names = bar.chords.map { it.second?.name(notes) ?: "–" }
                     // What does not fit in a line goes on to the next.
                     val size = when { names.size == 1 -> 20.sp; names.sumOf { it.length + 1 } <= 8 -> 15.sp; else -> 12.sp }
-                    names.forEach { name -> Text(name, color = Color.White, fontWeight = FontWeight.Bold, fontSize = size, maxLines = 1, softWrap = false) }
+                    names.forEach { name -> Text(name, color = LightText, fontWeight = FontWeight.Bold, fontSize = size, maxLines = 1, softWrap = false) }
                 }
             }
         }
@@ -337,7 +340,7 @@ private fun Fingers(insight: SongInsight, bars: List<ChartBar>, now: Int, positi
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(20.dp)) {
         ChordDiagram(sounding ?: next, notes, settings.instrument, Modifier.height(130.dp).weight(1f, fill = false))
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
-            Text(stringResource(Res.string.chord_next), color = Color.Gray, fontSize = 11.sp)
+            Text(stringResource(Res.string.chord_next), color = MutedText, fontSize = 11.sp)
             ChordDiagram(next, notes, settings.instrument, Modifier.height(90.dp), faint = true)
         }
     }
@@ -408,7 +411,7 @@ private fun Parts(prefs: KeyValueStore) {
     val mix by Karaoke.mix.collectAsState()
     FilterChip(apart, { Karaoke.turn(if (apart) Karaoke.Apart.NOTHING else Karaoke.Apart.PARTS) }, { Text(stringResource(Res.string.practise_parts)) }, leadingIcon = { Icon(Icons.Default.Tune, null, Modifier.size(18.dp)) })
     if (!apart) return
-    karaokeSaid(state)?.let { Text(it, color = Color.LightGray, fontSize = 12.sp) }
+    karaokeSaid(state)?.let { Text(it, color = SecondaryText, fontSize = 12.sp) }
     (state as? Karaoke.State.Working)?.let { LinearProgressIndicator({ it.part }, Modifier.fillMaxWidth(), color = AccentColor) }
     if (state != Karaoke.State.Ready) return
     val levels = mix.levels
@@ -419,15 +422,15 @@ private fun Parts(prefs: KeyValueStore) {
     partNames.forEachIndexed { i, name ->
         val alone = levels[i] > 0 && levels.indices.all { it == i || levels[it] == 0f }
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(stringResource(name), color = Color.White, fontSize = 13.sp, modifier = Modifier.width(76.dp), maxLines = 1)
+            Text(stringResource(name), color = LightText, fontSize = 13.sp, modifier = Modifier.width(76.dp), maxLines = 1)
             Slider(levels[i], { v -> set { j, was -> if (j == i) v else was } }, Modifier.weight(1f))
             val title = stringResource(name)
             val solo = stringResource(Res.string.part_alone, title)
             val mute = stringResource(Res.string.part_silent, title)
             IconButton({ set { j, was -> if (j == i) (if (was > 0f) 0f else 1f) else was } }) {
-                Icon(if (levels[i] > 0f) Icons.AutoMirrored.Filled.VolumeUp else Icons.AutoMirrored.Filled.VolumeOff, mute, tint = if (levels[i] > 0f) Color.White else Color.Gray)
+                Icon(if (levels[i] > 0f) Icons.AutoMirrored.Filled.VolumeUp else Icons.AutoMirrored.Filled.VolumeOff, mute, tint = if (levels[i] > 0f) LightText else MutedText)
             }
-            IconButton({ set { j, _ -> if (alone || j == i) 1f else 0f } }) { Icon(Icons.Default.Headphones, solo, tint = if (alone) AccentColor else Color.Gray) }
+            IconButton({ set { j, _ -> if (alone || j == i) 1f else 0f } }) { Icon(Icons.Default.Headphones, solo, tint = if (alone) AccentColor else MutedText) }
         }
     }
 }
@@ -440,7 +443,7 @@ private fun Repertoire(track: FullTrack, note: SongNote, notes: SongNotes, playe
     var open by remember { mutableStateOf(false) }
     Box {
         IconButton({ open = true }) {
-            Icon(if (note.track != null) Icons.Default.Bookmark else Icons.Default.BookmarkBorder, stringResource(Res.string.practise_repertoire), tint = if (note.track != null) AccentColor else Color.White)
+            Icon(if (note.track != null) Icons.Default.Bookmark else Icons.Default.BookmarkBorder, stringResource(Res.string.practise_repertoire), tint = if (note.track != null) AccentColor else LightText)
         }
         AppMenu(open, { open = false }) {
             AppMenuItem(stringResource(if (note.track == null) Res.string.practise_repertoire_add else Res.string.practise_repertoire_remove)) {
@@ -478,7 +481,7 @@ private fun ExportSong(name: String, artist: String, id: String, insight: SongIn
     val apart = Karaoke.apart.collectAsState().value == Karaoke.Apart.PARTS && Karaoke.state.collectAsState().value == Karaoke.State.Ready
     val file = name.replace(Regex("""[\\/:*?"<>|]"""), "_").take(80)
     Box {
-        IconButton({ open = true }) { Icon(Icons.Default.GetApp, stringResource(Res.string.practise_export), tint = Color.White) }
+        IconButton({ open = true }) { Icon(Icons.Default.GetApp, stringResource(Res.string.practise_export), tint = LightText) }
         AppMenu(open, { open = false }) {
             DropdownMenuItem({ Text("ChordPro") }, {
                 open = false

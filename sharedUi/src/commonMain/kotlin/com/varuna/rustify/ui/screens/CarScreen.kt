@@ -1,6 +1,8 @@
 // sharedUi/src/commonMain/kotlin/com/varuna/rustify/ui/screens/CarScreen.kt
 package com.varuna.rustify.ui.screens
 
+import com.varuna.rustify.ui.theme.LightText
+import com.varuna.rustify.ui.theme.SecondaryText
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
@@ -82,9 +84,9 @@ internal fun CarScreen(host: ShellHost, onLeave: () -> Unit) {
 
         @Composable
         fun Song(modifier: Modifier) = Column(modifier, horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
-            AsyncImage(song?.effectiveCoverUrl(), null, Modifier.weight(1f, fill = false).aspectRatio(1f).clip(RoundedCornerShape(20.dp)).background(Color.White.copy(alpha = 0.08f)), contentScale = ContentScale.Crop)
-            Text(said.ifEmpty { song?.name.orEmpty() }, Modifier.padding(top = 12.dp), color = Color.White, fontSize = 28.sp, lineHeight = 32.sp, fontWeight = FontWeight.Bold, maxLines = 2, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center)
-            Text(song?.artists.orEmpty().joinToString(", ") { it.name }, color = Color.LightGray, fontSize = 20.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            AsyncImage(song?.effectiveCoverUrl(), null, Modifier.weight(1f, fill = false).aspectRatio(1f).clip(RoundedCornerShape(20.dp)).background(LightText.copy(alpha = 0.08f)), contentScale = ContentScale.Crop)
+            Text(said.ifEmpty { song?.name.orEmpty() }, Modifier.padding(top = 12.dp), color = LightText, fontSize = 28.sp, lineHeight = 32.sp, fontWeight = FontWeight.Bold, maxLines = 2, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center)
+            Text(song?.artists.orEmpty().joinToString(", ") { it.name }, color = SecondaryText, fontSize = 20.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
 
         @Composable
@@ -95,7 +97,7 @@ internal fun CarScreen(host: ShellHost, onLeave: () -> Unit) {
                 Big(Icons.Default.SkipNext, stringResource(Res.string.settings_headset_next), button * 0.85f) { player.skipToNext() }
             }
             Row(Modifier.fillMaxWidth(), Arrangement.SpaceEvenly, Alignment.CenterVertically) {
-                Big(if (saved) Icons.Default.Favorite else Icons.Default.FavoriteBorder, stringResource(Res.string.car_like), button * 0.7f, tint = if (saved) AccentColor else Color.White) {
+                Big(if (saved) Icons.Default.Favorite else Icons.Default.FavoriteBorder, stringResource(Res.string.car_like), button * 0.7f, tint = if (saved) AccentColor else LightText) {
                     scope.launch { TrackFavorites.toggle(platform.filesDir, song) }
                 }
                 if (ears != null) Big(Icons.Default.Mic, stringResource(Res.string.car_say), button * 0.7f, if (listening) Color(0xFFE57373) else null) {
@@ -119,7 +121,7 @@ internal fun CarScreen(host: ShellHost, onLeave: () -> Unit) {
                 lists.distinct().take(12).forEach { name ->
                     Text(
                         name, Modifier.liquidChip().clickable { scope.launch { play(host, name) } }.padding(horizontal = 22.dp, vertical = 20.dp),
-                        color = Color.White, fontSize = 18.sp, maxLines = 1,
+                        color = LightText, fontSize = 18.sp, maxLines = 1,
                     )
                 }
             }
@@ -149,7 +151,7 @@ private suspend fun play(host: ShellHost, name: String) {
 }
 
 @Composable
-private fun Big(icon: ImageVector, name: String, size: Dp, back: Color? = null, tint: Color = Color.White, onClick: () -> Unit) {
+private fun Big(icon: ImageVector, name: String, size: Dp, back: Color? = null, tint: Color = LightText, onClick: () -> Unit) {
     val bgModifier = if (back != null) Modifier.clip(CircleShape).background(back) else Modifier.liquidGlass(shape = liquidShape(999.dp), style = LiquidGlassStyle.CHIP)
     Box(Modifier.size(size).then(bgModifier).clickable(onClickLabel = name, onClick = onClick), Alignment.Center) {
         Icon(icon, name, Modifier.size(size * 0.55f), tint = tint)
