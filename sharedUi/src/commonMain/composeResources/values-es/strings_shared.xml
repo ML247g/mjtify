@@ -647,4 +647,35 @@ Ctrl + ↑ ↓: volumen</string>
     <string name="player_seekbar_capsule">Cápsula gruesa</string>
     <string name="player_seekbar_squiggly">Ondulada expresiva</string>
     <string name="player_seekbar_waveform">Ondas reactivas</string>
+
+    <string name="player_lyrics_strip_title">Franja de letra sobre la portada</string>
+    <string name="player_lyrics_strip_desc">Muestra la línea sincronizada actual sobre la carátula; tócala para abrir las letras completas.</string>
+
+    <string name="look_lg_presets_title">Presets</string>
+    <string name="look_lg_preset_crystal">Cristal</string>
+    <string name="look_lg_preset_frosted">Escarchado</string>
+    <string name="look_lg_preset_clear">Ultra claro</string>
+    <string name="look_lg_preset_contrast">Alto contraste</string>
+    <string name="look_lg_dock_opacity">Opacidad de barras flotantes</string>
+    <string name="look_lg_card_opacity">Opacidad de tarjetas</string>
+    <string name="look_lg_vibrancy">Vibrancy</string>
+    <string name="look_lg_specular">Reflejo especular</string>
+    <string name="look_lg_shadow">Profundidad de sombra</string>
+    <string name="look_lg_refraction">Refracción de lente</string>
+    <string name="look_lg_frost">Textura escarchada</string>
+    <string name="look_lg_tint_mode">Color de tinte</string>
+    <string name="look_lg_tint_accent">Acento</string>
+    <string name="look_lg_tint_neutral">Neutro</string>
+    <string name="look_lg_tint_cool">Frío</string>
+    <string name="look_lg_tint_warm">Cálido</string>
+    <string name="look_lg_zones_title">Zonas activas de cristal</string>
+    <string name="look_lg_zone_docks">Barras flotantes y minirreproductor</string>
+    <string name="look_lg_zone_cards">Tarjetas y chips</string>
+    <string name="look_lg_zone_overlays">Menús, diálogos y hojas</string>
+    <string name="look_lg_respect_battery">Reducir cristal en ahorro de batería</string>
+    <string name="look_lg_battery_saver_active">Ahorro de batería activo: el desenfoque en vivo está en pausa.</string>
+    <string name="look_nav_bar_title">Barra de navegación</string>
+    <string name="look_nav_bar_compact">Cápsula compacta</string>
+    <string name="look_nav_bar_ultra">Ultra compacta (iconos)</string>
+    <string name="look_nav_bar_standard">Estándar (ancho completo)</string>
 </resources>

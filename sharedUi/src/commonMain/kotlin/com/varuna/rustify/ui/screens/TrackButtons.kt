@@ -43,9 +43,9 @@ import com.varuna.rustify.ui.formatTrimmed
 import com.varuna.rustify.ui.resources.*
 import com.varuna.rustify.ui.theme.design.LocalDesignTokens
 import com.varuna.rustify.ui.theme.design.MjtChip
+import com.varuna.rustify.ui.theme.design.MjtGlassIconButton
 import com.varuna.rustify.ui.theme.design.SurfaceTier
 import com.varuna.rustify.ui.theme.design.mjtMenuBorder
-import com.varuna.rustify.ui.theme.design.mjtSurface
 import com.varuna.rustify.ui.toast
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
@@ -102,11 +102,10 @@ internal fun SleepTimerButton(audioPlayerService: PlayerController) {
             val left = endsAt?.takeIf { it > 0 }?.let { ((it - now) / 60_000 + 1).coerceAtLeast(1) }
             if (left != null) Text("${left}m", color = colors.primary, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
             else if (songsLeft > 1) Text("${songsLeft}♪", color = colors.primary, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
-            IconButton(
+            MjtGlassIconButton(
                 onClick = { open = true },
-                modifier = Modifier
-                    .size(48.dp)
-                    .mjtSurface(shape = CircleShape, tier = SurfaceTier.CHIP, active = active, tokens = tokens),
+                active = active,
+                modifier = Modifier.size(48.dp),
             ) {
                 Icon(
                     Icons.Default.Bedtime,
@@ -176,7 +175,7 @@ internal fun AbRepeatButton(audioPlayerService: PlayerController) {
     val looping = stringResource(Res.string.ab_repeat_looping)
     val cleared = stringResource(Res.string.ab_repeat_cleared)
     fun mmss(ms: Long) = formatMinSec(ms / 60_000, (ms / 1000) % 60)
-    IconButton(
+    MjtGlassIconButton(
         onClick = {
             audioPlayerService.pressAbRepeat()
             val now = audioPlayerService.abRepeat.value
@@ -187,9 +186,9 @@ internal fun AbRepeatButton(audioPlayerService: PlayerController) {
             }
             platform.toast(text)
         },
+        active = ab.a != null,
         modifier = Modifier
             .size(48.dp)
-            .mjtSurface(shape = CircleShape, tier = SurfaceTier.CHIP, active = ab.a != null, tokens = tokens)
             .semantics { contentDescription = description },
     ) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
@@ -231,11 +230,10 @@ internal fun SpeedButton(audioPlayerService: PlayerController) {
         if (supported && ps.snap(speed) != 1f) {
             Text("${formatSpeed(ps.snap(speed))}×", color = colors.primary, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
         }
-        IconButton(
+        MjtGlassIconButton(
             onClick = { if (supported) open = true else platform.toast(notHere) },
-            modifier = Modifier
-                .size(48.dp)
-                .mjtSurface(shape = CircleShape, tier = SurfaceTier.CHIP, active = supported && changed, tokens = tokens),
+            active = supported && changed,
+            modifier = Modifier.size(48.dp),
         ) {
             Icon(
                 Icons.Default.Speed,

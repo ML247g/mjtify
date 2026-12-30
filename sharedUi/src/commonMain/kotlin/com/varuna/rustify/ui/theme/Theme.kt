@@ -9,7 +9,9 @@ import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import com.varuna.rustify.ui.LocalAppPlatform
 import com.varuna.rustify.ui.LocalAppServices
@@ -33,7 +35,12 @@ fun RustifyTheme(
     val accent = ThemeEngine.accent
     val accentChoice = ThemeEngine.accentChoice
     val isOledBlack = ThemeEngine.isOledBlack
-    val liquidGlassConfig = ThemeEngine.liquidGlassConfig
+    val liquidGlassConfig by ThemeEngine.liquidGlassConfigFlow.collectAsState()
+    val initialConstraints = remember(services) { services.artworkConstraints() }
+    val constraintsFlow = remember(services) { services.artworkConstraintsFlow() }
+    val deviceConstraints by (constraintsFlow?.collectAsState(initial = initialConstraints)
+        ?: remember(initialConstraints) { mutableStateOf(initialConstraints) })
+    val batterySaverOn = deviceConstraints.isBatterySaverOn
     val resolvedDark = when (brightness) {
         BrightnessMode.DARK -> true
         BrightnessMode.LIGHT -> false
@@ -48,7 +55,7 @@ fun RustifyTheme(
         }
     }
 
-    val tokens = remember(mode, brightness, systemInDark, accent, isOledBlack, hardwareBlur, dynamicColors, liquidGlassConfig) {
+    val tokens = remember(mode, brightness, systemInDark, accent, isOledBlack, hardwareBlur, dynamicColors, liquidGlassConfig, batterySaverOn) {
         buildDesignTokens(
             mode = mode,
             brightness = brightness,
@@ -58,6 +65,7 @@ fun RustifyTheme(
             hardwareBlurAvailable = hardwareBlur,
             systemColors = dynamicColors,
             liquidGlassConfig = liquidGlassConfig,
+            batterySaverOn = batterySaverOn,
         )
     }
 

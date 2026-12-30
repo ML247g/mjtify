@@ -637,4 +637,35 @@ Ctrl + ↑ ↓: ses düzeyi</string>
     <string name="player_seekbar_capsule">Kalın kapsül</string>
     <string name="player_seekbar_squiggly">Dalgalı ifadeci</string>
     <string name="player_seekbar_waveform">Tepkisel dalga formu</string>
+
+    <string name="player_lyrics_strip_title">Kapak üstünde canlı söz satırı</string>
+    <string name="player_lyrics_strip_desc">Kapağın üzerinde geçerli senkronize söz satırını gösterir; tam ekran için dokunun.</string>
+
+    <string name="look_lg_presets_title">Hazır ayarlar</string>
+    <string name="look_lg_preset_crystal">Kristal</string>
+    <string name="look_lg_preset_frosted">Buzlu</string>
+    <string name="look_lg_preset_clear">Çok berrak</string>
+    <string name="look_lg_preset_contrast">Yüksek kontrast</string>
+    <string name="look_lg_dock_opacity">Yüzen çubuk opaklığı</string>
+    <string name="look_lg_card_opacity">Kart opaklığı</string>
+    <string name="look_lg_vibrancy">Canlılık</string>
+    <string name="look_lg_specular">Parlak yansıma</string>
+    <string name="look_lg_shadow">Gölge derinliği</string>
+    <string name="look_lg_refraction">Mercek kırılması</string>
+    <string name="look_lg_frost">Buzlu doku</string>
+    <string name="look_lg_tint_mode">Cam tonu rengi</string>
+    <string name="look_lg_tint_accent">Vurgu</string>
+    <string name="look_lg_tint_neutral">Nötr</string>
+    <string name="look_lg_tint_cool">Soğuk</string>
+    <string name="look_lg_tint_warm">Sıcak</string>
+    <string name="look_lg_zones_title">Aktif cam bölgeleri</string>
+    <string name="look_lg_zone_docks">Yüzen çubuklar ve mini oynatıcı</string>
+    <string name="look_lg_zone_cards">Kartlar ve çipler</string>
+    <string name="look_lg_zone_overlays">Menüler, pencereler ve paneller</string>
+    <string name="look_lg_respect_battery">Pil tasarrufunda camı azalt</string>
+    <string name="look_lg_battery_saver_active">Pil tasarrufu açık: canlı bulanıklık duraklatıldı.</string>
+    <string name="look_nav_bar_title">Gezinme çubuğu</string>
+    <string name="look_nav_bar_compact">Kompakt kapsül</string>
+    <string name="look_nav_bar_ultra">Ultra kompakt (simgeler)</string>
+    <string name="look_nav_bar_standard">Standart (tam genişlik)</string>
 </resources>

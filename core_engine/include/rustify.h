@@ -101,6 +101,7 @@ extern "C" {
  *   guessGame {}  tundle {zone}  tundlePlay {day, guess?, helped?}  tundleSuggest {text, among?}
  *   tundleOwn {heard}  tundleOwnPlay {song, tries, helped, options}
  *   accentOf {pixels}
+ *   resolveMusicVideo {videoId, title, artist, durationMs}
  *   alarmNext {zone, minutes, days}
  *   lights {beat, cover, colour, playing, address}
  *   lightsHear {rate, samples}

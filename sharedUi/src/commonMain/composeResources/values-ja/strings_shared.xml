@@ -647,4 +647,35 @@ Ctrl + ↑ ↓：音量</string>
     <string name="player_seekbar_capsule">太めカプセル</string>
     <string name="player_seekbar_squiggly">波形アニメーション</string>
     <string name="player_seekbar_waveform">リアクティブ波形</string>
+
+    <string name="player_lyrics_strip_title">ジャケット上部の歌詞ライン</string>
+    <string name="player_lyrics_strip_desc">再生中の同期歌詞を1行表示します。タップすると全画面歌詞を開きます。</string>
+
+    <string name="look_lg_presets_title">プリセット</string>
+    <string name="look_lg_preset_crystal">クリスタル</string>
+    <string name="look_lg_preset_frosted">フロスト</string>
+    <string name="look_lg_preset_clear">ウルトラクリア</string>
+    <string name="look_lg_preset_contrast">ハイコントラスト</string>
+    <string name="look_lg_dock_opacity">フローティングバーの不透明度</string>
+    <string name="look_lg_card_opacity">カードの不透明度</string>
+    <string name="look_lg_vibrancy">鮮やかさ</string>
+    <string name="look_lg_specular">鏡面反射</string>
+    <string name="look_lg_shadow">影の深さ</string>
+    <string name="look_lg_refraction">レンズ屈折</string>
+    <string name="look_lg_frost">すりガラス質感</string>
+    <string name="look_lg_tint_mode">ティントカラー</string>
+    <string name="look_lg_tint_accent">アクセント</string>
+    <string name="look_lg_tint_neutral">ニュートラル</string>
+    <string name="look_lg_tint_cool">クール</string>
+    <string name="look_lg_tint_warm">ウォーム</string>
+    <string name="look_lg_zones_title">有効なガラス領域</string>
+    <string name="look_lg_zone_docks">フローティングバーとミニプレーヤー</string>
+    <string name="look_lg_zone_cards">カードとチップ</string>
+    <string name="look_lg_zone_overlays">メニュー・ダイアログ・シート</string>
+    <string name="look_lg_respect_battery">省電力時はガラス効果を抑える</string>
+    <string name="look_lg_battery_saver_active">省電力モード中: リアルタイムぼかしは一時停止中です。</string>
+    <string name="look_nav_bar_title">ナビゲーションバー</string>
+    <string name="look_nav_bar_compact">コンパクトカプセル</string>
+    <string name="look_nav_bar_ultra">超コンパクト（アイコンのみ）</string>
+    <string name="look_nav_bar_standard">標準（全幅）</string>
 </resources>

@@ -1,9 +1,13 @@
 package com.varuna.rustify.ui.theme.design
 
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
@@ -16,16 +20,21 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.SwitchColors
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -38,12 +47,14 @@ import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.drawOutline
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.varuna.rustify.ui.SoftCover
+import com.varuna.rustify.ui.theme.LocalBackdropHazeState
 import com.varuna.rustify.ui.theme.LocalLiquidHazeState
 import dev.chrisbanes.haze.HazeInput
 import dev.chrisbanes.haze.HazeState
@@ -52,6 +63,7 @@ import dev.chrisbanes.haze.blur.HazeColorEffect
 import dev.chrisbanes.haze.blur.hazeBlur
 import dev.chrisbanes.haze.glass.ContinuousRoundedCornerShape
 import dev.chrisbanes.haze.glass.GlassStyle
+import dev.chrisbanes.haze.glass.OpticalSizeValue
 import dev.chrisbanes.haze.glass.hazeGlass
 
 /** Resolves the shape belonging to [tier] in the active visual system. */
@@ -82,24 +94,27 @@ fun mjtMenuBorder(tokens: DesignTokens = ThemeEngine.activeTokens): BorderStroke
         width = tokens.elevation.borderWidth,
         color = tokens.colors.outlineVariant,
     )
-    ThemeMode.LIQUID_GLASS -> BorderStroke(
-        width = tokens.elevation.borderWidth,
-        brush = Brush.linearGradient(
-            if (tokens.isDark) {
-                listOf(
-                    Color.White.copy(alpha = 0.34f),
-                    tokens.colors.primary.copy(alpha = 0.24f),
-                    Color.White.copy(alpha = 0.08f),
-                )
-            } else {
-                listOf(
-                    Color.White.copy(alpha = 0.90f),
-                    tokens.colors.primary.copy(alpha = 0.28f),
-                    Color(0xFF2E2546).copy(alpha = 0.14f),
-                )
-            }
-        ),
-    )
+    ThemeMode.LIQUID_GLASS -> {
+        val rim = tokens.surfaces.rimIntensity.coerceIn(0f, 1f)
+        BorderStroke(
+            width = tokens.elevation.borderWidth,
+            brush = Brush.linearGradient(
+                if (tokens.isDark) {
+                    listOf(
+                        Color.White.copy(alpha = (0.08f + 0.44f * rim).coerceIn(0f, 0.65f)),
+                        tokens.colors.primary.copy(alpha = (0.06f + 0.34f * rim).coerceIn(0f, 0.50f)),
+                        Color.White.copy(alpha = (0.03f + 0.12f * rim).coerceIn(0f, 0.20f)),
+                    )
+                } else {
+                    listOf(
+                        Color.White.copy(alpha = (0.45f + 0.48f * rim).coerceIn(0f, 0.95f)),
+                        tokens.colors.primary.copy(alpha = (0.08f + 0.32f * rim).coerceIn(0f, 0.48f)),
+                        Color(0xFF2E2546).copy(alpha = (0.06f + 0.14f * rim).coerceIn(0f, 0.24f)),
+                    )
+                }
+            ),
+        )
+    }
     ThemeMode.MATERIAL_GLASS -> BorderStroke(
         width = tokens.elevation.borderWidth,
         color = if (tokens.isDark) {
@@ -135,6 +150,8 @@ fun Modifier.mjtSurface(
     tint: Color? = null,
     active: Boolean = false,
     tokens: DesignTokens = LocalDesignTokens.current,
+    hazeState: HazeState? = null,
+    pressProgress: Float = 0f,
 ): Modifier {
     val effectiveShape = shape ?: tokens.shapeFor(tier)
     val effectiveTint = tint ?: tokens.colors.primary
@@ -172,6 +189,11 @@ fun Modifier.mjtSurface(
         }
 
         ThemeMode.LIQUID_GLASS -> {
+            val zoneEnabled = when (tier) {
+                SurfaceTier.DOCK -> tokens.surfaces.glassOnDocks
+                SurfaceTier.CARD, SurfaceTier.CHIP -> tokens.surfaces.glassOnCards
+                SurfaceTier.SHEET, SurfaceTier.DIALOG, SurfaceTier.MENU, SurfaceTier.TOP_BAR -> tokens.surfaces.glassOnOverlays
+            }
             val baseColor = when (tier) {
                 SurfaceTier.DOCK -> tokens.colors.dockBackground
                 SurfaceTier.CARD -> tokens.colors.cardBackground
@@ -181,64 +203,127 @@ fun Modifier.mjtSurface(
                 SurfaceTier.MENU -> tokens.colors.menuContainer
                 SurfaceTier.TOP_BAR -> tokens.colors.topBarContainer
             }
-            val strokeWidth = if (tier == SurfaceTier.DOCK) tokens.elevation.rimWidth else tokens.elevation.borderWidth
-            val rimStrength = tokens.surfaces.rimIntensity.coerceIn(0f, 1f)
-            val highlightTop = when {
-                active -> effectiveTint.copy(alpha = if (isDark) 0.84f else 0.90f)
-                isDark -> Color.White.copy(alpha = ((if (tokens.surfaces.useLightFallback) 0.28f else 0.42f) * (0.45f + 0.95f * rimStrength)).coerceIn(0f, 0.72f))
-                else -> Color.White.copy(alpha = (0.55f + 0.40f * rimStrength).coerceIn(0f, 0.95f))
+            if (!zoneEnabled) {
+                val solid = baseColor.copy(alpha = 0.97f).compositeOver(tokens.colors.background)
+                return this
+                    .clip(effectiveShape)
+                    .drawWithCache {
+                        val outline = effectiveShape.createOutline(size, layoutDirection, this)
+                        val strokePx = tokens.elevation.borderWidth.toPx()
+                        onDrawWithContent {
+                            drawOutline(outline, color = solid)
+                            drawContent()
+                            drawOutline(outline, color = tokens.colors.outlineVariant, style = Stroke(width = strokePx))
+                        }
+                    }
             }
-            val highlightMid = if (active) effectiveTint.copy(alpha = 0.50f) else effectiveTint.copy(alpha = ((if (isDark) 0.24f else 0.20f) * (0.5f + 0.85f * rimStrength)).coerceIn(0f, 0.55f))
-            val highlightBot = if (isDark) Color.White.copy(alpha = (0.04f + 0.14f * rimStrength).coerceIn(0f, 0.24f)) else Color(0xFF2B2242).copy(alpha = 0.14f)
-            val tintWash = effectiveTint.copy(alpha = if (active) tokens.surfaces.activeTintAlpha else tokens.surfaces.inactiveTintAlpha)
+            val glassTint = tokens.surfaces.tintOverride ?: effectiveTint
+            val resolvedRadius = when (tier) {
+                SurfaceTier.DOCK -> tokens.shapes.dockRadius
+                SurfaceTier.CHIP -> 24.dp
+                SurfaceTier.CARD -> tokens.shapes.cardRadius
+                else -> 20.dp
+            }
+            val resolvedHaze = hazeState ?: when (tier) {
+                SurfaceTier.DOCK, SurfaceTier.TOP_BAR -> LocalLiquidHazeState.current
+                SurfaceTier.CARD, SurfaceTier.CHIP -> LocalBackdropHazeState.current ?: LocalLiquidHazeState.current
+                else -> null
+            }
 
+            if (tokens.surfaces.useGlassRefraction && resolvedHaze != null) {
+                val glassStyle = rememberLiquidGlassStyle(
+                    shape = effectiveShape,
+                    cornerRadius = resolvedRadius,
+                    baseColor = baseColor,
+                    tintBase = glassTint,
+                    active = active,
+                    tokens = tokens,
+                    pressProgress = pressProgress,
+                )
+                return this
+                    .clip(effectiveShape)
+                    .hazeGlass(
+                        input = HazeInput.Sources(resolvedHaze),
+                        style = glassStyle,
+                    )
+                    .fresnelLiquidOverlay(
+                        shape = effectiveShape,
+                        cornerRadius = resolvedRadius,
+                        tokens = tokens,
+                        tint = glassTint,
+                        active = active,
+                        pressProgress = pressProgress,
+                        tier = tier,
+                    )
+            }
+
+            if (tokens.surfaces.useBlur && resolvedHaze != null && tokens.surfaces.blurRadius > 0.dp) {
+                val blurStyle = remember(isDark, tokens.colors.background, baseColor, tokens.surfaces.blurRadius) {
+                    HazeBlurStyle {
+                        blurRadius(tokens.surfaces.blurRadius)
+                        backgroundColor(tokens.colors.background)
+                        colorEffects(listOf(HazeColorEffect.tint(baseColor)))
+                    }
+                }
+                return this
+                    .clip(effectiveShape)
+                    .hazeBlur(
+                        input = HazeInput.Sources(resolvedHaze),
+                        style = blurStyle,
+                    )
+                    .fresnelLiquidOverlay(
+                        shape = effectiveShape,
+                        cornerRadius = resolvedRadius,
+                        tokens = tokens,
+                        tint = glassTint,
+                        active = active,
+                        pressProgress = pressProgress,
+                        tier = tier,
+                    )
+            }
+
+            // API 29-30 / no-Haze layered translucent glass fallback with real Fresnel rim.
+            val specStrength = tokens.surfaces.specularIntensity.coerceIn(0f, 1f)
+            val shadowStrength = tokens.surfaces.shadowIntensity.coerceIn(0f, 1f)
+            val tintWash = glassTint.copy(alpha = if (active) tokens.surfaces.activeTintAlpha else tokens.surfaces.inactiveTintAlpha)
             this
                 .clip(effectiveShape)
                 .drawWithCache {
                     val outline = effectiveShape.createOutline(size, layoutDirection, this)
-                    val strokePx = strokeWidth.toPx()
                     val volumetric = Brush.linearGradient(
                         colors = if (isDark) {
                             listOf(
-                                Color.White.copy(alpha = if (tokens.surfaces.useLightFallback) 0.10f else if (active) 0.22f else 0.15f),
+                                Color.White.copy(alpha = ((if (active) 0.18f else 0.11f) * (0.35f + 0.85f * specStrength)).coerceIn(0f, 0.28f)),
                                 tintWash,
                                 Color.Transparent,
-                                Color.Black.copy(alpha = 0.18f),
+                                Color.Black.copy(alpha = (0.05f + 0.28f * shadowStrength).coerceIn(0f, 0.36f)),
                             )
                         } else {
                             listOf(
-                                Color.White.copy(alpha = if (active) 0.52f else 0.42f),
+                                Color.White.copy(alpha = ((if (active) 0.46f else 0.34f) * (0.35f + 0.80f * specStrength)).coerceIn(0f, 0.62f)),
                                 tintWash,
                                 Color.Transparent,
-                                Color(0xFF2B2242).copy(alpha = 0.04f),
+                                Color(0xFF2B2242).copy(alpha = (0.02f + 0.12f * shadowStrength).coerceIn(0f, 0.16f)),
                             )
                         },
-                        start = Offset.Zero,
-                        end = Offset(size.width, size.height),
-                    )
-                    val caustic = Brush.verticalGradient(
-                        colors = listOf(
-                            Color.White.copy(
-                                alpha = if (tokens.surfaces.useLightFallback) 0.07f else if (tier == SurfaceTier.CARD) 0.11f else 0.15f
-                            ),
-                            Color.Transparent,
-                        ),
-                        startY = 0f,
-                        endY = (size.height * 0.30f).coerceAtLeast(1f),
-                    )
-                    val rim = Brush.linearGradient(
-                        colors = listOf(highlightTop, highlightMid, highlightBot),
                         start = Offset.Zero,
                         end = Offset(size.width, size.height),
                     )
                     onDrawWithContent {
                         drawOutline(outline, color = baseColor)
                         drawOutline(outline, brush = volumetric)
-                        drawOutline(outline, brush = caustic)
                         drawContent()
-                        drawOutline(outline, brush = rim, style = Stroke(width = strokePx))
                     }
                 }
+                .fresnelLiquidOverlay(
+                    shape = effectiveShape,
+                    cornerRadius = resolvedRadius,
+                    tokens = tokens,
+                    tint = glassTint,
+                    active = active,
+                    pressProgress = pressProgress,
+                    tier = tier,
+                )
         }
 
         ThemeMode.MATERIAL_GLASS -> {
@@ -297,16 +382,18 @@ fun Modifier.mjtBlurBar(
     tokens: DesignTokens = LocalDesignTokens.current,
 ): Modifier {
     val effectiveRadius = blurRadius ?: tokens.surfaces.blurRadius
-    if (!tokens.surfaces.useBlur || hazeState == null || effectiveRadius <= 0.dp) {
-        val fallback = tokens.colors.topBarContainer.copy(alpha = if (tokens.mode == ThemeMode.MATERIAL_YOU) 0.96f else 0.92f)
+    if (!tokens.surfaces.useBlur || !tokens.surfaces.glassOnOverlays || hazeState == null || effectiveRadius <= 0.dp) {
+        val fallback = tokens.colors.topBarContainer.copy(alpha = if (tokens.mode == ThemeMode.MATERIAL_YOU) 0.96f else 0.94f)
         return this.background(fallback)
     }
     val isDark = tokens.isDark
     val bgBase = tokens.colors.background
     val tintColor = tokens.colors.topBarContainer
-    val style = remember(isDark, bgBase, tintColor, effectiveRadius) {
+    val noise = tokens.surfaces.frostedTexture.coerceIn(0f, 0.40f)
+    val style = remember(isDark, bgBase, tintColor, effectiveRadius, noise) {
         HazeBlurStyle {
             blurRadius(effectiveRadius)
+            noiseFactor(noise)
             backgroundColor(bgBase)
             colorEffects(listOf(HazeColorEffect.tint(tintColor)))
         }
@@ -325,13 +412,81 @@ fun MjtSurface(
     shape: Shape? = null,
     tint: Color? = null,
     active: Boolean = false,
+    hazeState: HazeState? = null,
     content: @Composable BoxScope.() -> Unit,
 ) {
     val tokens = LocalDesignTokens.current
     Box(
-        modifier = modifier.mjtSurface(shape = shape, tier = tier, tint = tint, active = active, tokens = tokens),
+        modifier = modifier.mjtSurface(
+            shape = shape,
+            tier = tier,
+            tint = tint,
+            active = active,
+            tokens = tokens,
+            hazeState = hazeState,
+        ),
         content = content,
     )
+}
+
+/**
+ * Interactive icon button with live Liquid Glass refraction/Fresnel optics and tactile
+ * spring press bloom (`>= 48.dp` accessible touch target).
+ */
+@Composable
+fun MjtGlassIconButton(
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+    active: Boolean = false,
+    tint: Color? = null,
+    hazeState: HazeState? = null,
+    content: @Composable BoxScope.() -> Unit,
+) {
+    val tokens = LocalDesignTokens.current
+    val interaction = remember { MutableInteractionSource() }
+    val pressed by interaction.collectIsPressedAsState()
+    val pressProgress by animateFloatAsState(
+        targetValue = if (pressed && enabled) 1f else 0f,
+        animationSpec = spring(dampingRatio = 0.62f, stiffness = 520f),
+        label = "glass_btn_press",
+    )
+    val scale = 1f - pressProgress * 0.08f
+    val contentColor = when {
+        !enabled -> tokens.colors.textMuted.copy(alpha = 0.45f)
+        active -> tint ?: tokens.colors.primary
+        else -> tokens.colors.textPrimary
+    }
+
+    Box(
+        modifier = modifier
+            .heightIn(min = tokens.spacing.minTouchTarget)
+            .graphicsLayer {
+                scaleX = scale
+                scaleY = scale
+            }
+            .mjtSurface(
+                shape = CircleShape,
+                tier = SurfaceTier.CHIP,
+                tint = tint,
+                active = active,
+                tokens = tokens,
+                hazeState = hazeState,
+                pressProgress = pressProgress,
+            )
+            .clickable(
+                enabled = enabled,
+                role = Role.Button,
+                interactionSource = interaction,
+                indication = null,
+                onClick = onClick,
+            ),
+        contentAlignment = Alignment.Center,
+    ) {
+        CompositionLocalProvider(LocalContentColor provides contentColor) {
+            content()
+        }
+    }
 }
 
 /** Unified card container respecting theme geometry, surfaces and optional click target (>= 48.dp when interactive). */
@@ -533,46 +688,33 @@ fun MjtDock(
         else -> shape ?: tokens.shapes.dock
     }
 
-    if (tokens.mode == ThemeMode.LIQUID_GLASS && tokens.surfaces.useGlassRefraction && hazeState != null) {
+    if (tokens.mode == ThemeMode.LIQUID_GLASS && tokens.surfaces.useGlassRefraction && tokens.surfaces.glassOnDocks && hazeState != null) {
         val continuous = remember(effectiveRadius) { ContinuousRoundedCornerShape(effectiveRadius) }
-        val isDark = tokens.isDark
-        val accent = tokens.colors.primary
-        val dockBg = tokens.colors.dockBackground
-        val fallback = tokens.colors.dockBackground.copy(alpha = 0.90f)
-        val tintStrength = (tokens.surfaces.surfaceTintAlpha * 0.85f).coerceIn(0f, 0.34f)
-        val rimScale = tokens.surfaces.rimIntensity.coerceIn(0f, 1f)
-        val edgeColor = if (isDark) {
-            Color.White.copy(alpha = (0.06f + 0.30f * rimScale).coerceIn(0f, 0.50f))
-        } else {
-            Color.White.copy(alpha = (0.45f + 0.45f * rimScale).coerceIn(0f, 0.95f))
-        }
-        val glassStyle = remember(continuous, isDark, accent, dockBg, fallback, tintStrength, edgeColor, tokens.surfaces) {
-            GlassStyle.regular.then {
-                shape(continuous)
-                backgroundColor(dockBg)
-                tint(accent.copy(alpha = tintStrength))
-                fallbackColor(fallback)
-                specularIntensity(tokens.surfaces.specularIntensity)
-                ambientResponse(tokens.surfaces.ambientResponse)
-                chromaticAberrationStrength(tokens.surfaces.chromaticAberration)
-                rimHighlight(
-                    intensity = tokens.surfaces.rimIntensity,
-                    width = tokens.elevation.borderWidth,
-                    sides = 0.35f,
-                )
-                edgeOutline(
-                    color = edgeColor,
-                    width = 0.75.dp,
-                    topAndBottomStrength = 0.85f,
-                )
-            }
-        }
+        val tintBase = tokens.surfaces.tintOverride ?: tokens.colors.primary
+        val glassStyle = rememberLiquidGlassStyle(
+            shape = continuous,
+            cornerRadius = effectiveRadius,
+            baseColor = tokens.colors.dockBackground,
+            tintBase = tintBase,
+            active = false,
+            tokens = tokens,
+            pressProgress = 0f,
+        )
         Box(
             modifier = modifier
                 .clip(continuous)
                 .hazeGlass(
                     input = HazeInput.Sources(hazeState),
                     style = glassStyle,
+                )
+                .fresnelLiquidOverlay(
+                    shape = continuous,
+                    cornerRadius = effectiveRadius,
+                    tokens = tokens,
+                    tint = tintBase,
+                    active = false,
+                    pressProgress = 0f,
+                    tier = SurfaceTier.DOCK,
                 ),
             content = content,
         )
@@ -685,3 +827,164 @@ fun MjtBackdrop(
 /** Exposes active theme typography cleanly for reusable headings. */
 @Composable
 fun mjtTypography() = MaterialTheme.typography
+
+@Composable
+private fun rememberLiquidGlassStyle(
+    shape: Shape,
+    cornerRadius: Dp,
+    baseColor: Color,
+    tintBase: Color,
+    active: Boolean,
+    tokens: DesignTokens,
+    pressProgress: Float,
+): GlassStyle {
+    val isDark = tokens.isDark
+    val fallback = baseColor.copy(alpha = maxOf(baseColor.alpha, 0.90f))
+    val tintStrength = (tokens.surfaces.surfaceTintAlpha * (if (active) 1.35f else 0.90f)).coerceIn(0f, 0.40f)
+    val rimScale = tokens.surfaces.rimIntensity.coerceIn(0f, 1f)
+    val shadowAlpha = (tokens.surfaces.shadowIntensity * 0.55f).coerceIn(0f, 0.60f)
+    val blurDp = tokens.surfaces.blurRadius
+    val refract = tokens.surfaces.refractionStrength.coerceIn(0f, 1f)
+    val vibrancy = tokens.surfaces.vibrancy
+    val edgeColor = if (isDark) {
+        Color.White.copy(alpha = (0.04f + 0.36f * rimScale).coerceIn(0f, 0.55f))
+    } else {
+        Color.White.copy(alpha = (0.35f + 0.55f * rimScale).coerceIn(0f, 0.95f))
+    }
+    return remember(
+        shape,
+        cornerRadius,
+        isDark,
+        tintBase,
+        baseColor,
+        fallback,
+        tintStrength,
+        edgeColor,
+        shadowAlpha,
+        blurDp,
+        refract,
+        vibrancy,
+        pressProgress,
+        tokens.surfaces,
+    ) {
+        GlassStyle.regular.then {
+            when (shape) {
+                is ContinuousRoundedCornerShape -> shape(shape)
+                is RoundedCornerShape -> shape(shape)
+                else -> shape(ContinuousRoundedCornerShape(cornerRadius))
+            }
+            optics {
+                copy(
+                    blurRadius = OpticalSizeValue.Fixed(blurDp),
+                    refractionStrength = (0.15f + refract * 1.15f).coerceIn(0f, 1.5f),
+                    refractionHeightFraction = (0.08f + refract * 0.24f).coerceIn(0.05f, 0.36f),
+                    depth = OpticalSizeValue.Fixed((0.25f + refract * 0.75f).coerceIn(0.15f, 1.0f)),
+                )
+            }
+            backgroundColor(baseColor)
+            tint(tintBase.copy(alpha = tintStrength))
+            fallbackColor(fallback)
+            chromaMultiplier(vibrancy)
+            specularIntensity((tokens.surfaces.specularIntensity + pressProgress * 0.25f).coerceIn(0f, 1f))
+            ambientResponse(tokens.surfaces.ambientResponse)
+            chromaticAberrationStrength(tokens.surfaces.chromaticAberration)
+            edgeShadow(Color.Black.copy(alpha = shadowAlpha))
+            rimHighlight(
+                intensity = (tokens.surfaces.rimIntensity * (1f + pressProgress * 0.40f)).coerceIn(0f, 1.2f),
+                width = tokens.elevation.borderWidth,
+                sides = 0.20f,
+            )
+            edgeOutline(
+                color = edgeColor,
+                width = 0.75.dp,
+                topAndBottomStrength = 0.92f,
+            )
+        }
+    }
+}
+
+/**
+ * Draws directional Fresnel optical rim, subtle lens bevel refraction and press bloom.
+ * Uses Android 13+ AGSL `RuntimeShader` when available, otherwise clean directional Compose gradients
+ * (never a flat uniform grey border).
+ */
+private fun Modifier.fresnelLiquidOverlay(
+    shape: Shape,
+    cornerRadius: Dp,
+    tokens: DesignTokens,
+    tint: Color,
+    active: Boolean,
+    pressProgress: Float,
+    tier: SurfaceTier,
+): Modifier {
+    val isDark = tokens.isDark
+    val rimStrength = tokens.surfaces.rimIntensity.coerceIn(0f, 1f)
+    val specStrength = tokens.surfaces.specularIntensity.coerceIn(0f, 1f)
+    val refract = tokens.surfaces.refractionStrength.coerceIn(0f, 1f)
+    val strokeWidth = if (tier == SurfaceTier.DOCK) tokens.elevation.rimWidth else tokens.elevation.borderWidth
+
+    return this.drawWithCache {
+        val outline = shape.createOutline(size, layoutDirection, this)
+        val radiusPx = cornerRadius.toPx().coerceAtMost(size.minDimension * 0.5f)
+        val agslBrush = createLiquidGlassOpticalBrush(
+            widthPx = size.width,
+            heightPx = size.height,
+            cornerRadiusPx = radiusPx,
+            refractionStrength = refract,
+            specularIntensity = specStrength,
+            rimIntensity = rimStrength,
+            pressProgress = pressProgress,
+            tintColor = tint,
+            isDark = isDark,
+        )
+        val topHighlight = when {
+            active -> tint.copy(alpha = if (isDark) 0.86f else 0.92f)
+            isDark -> Color.White.copy(alpha = (0.14f + 0.56f * rimStrength + pressProgress * 0.20f).coerceIn(0f, 0.88f))
+            else -> Color.White.copy(alpha = (0.45f + 0.48f * rimStrength).coerceIn(0f, 0.98f))
+        }
+        val sideFade = if (isDark) Color.White.copy(alpha = (0.02f + 0.06f * rimStrength).coerceIn(0f, 0.12f)) else Color.White.copy(alpha = 0.12f)
+        val botBounce = if (isDark) {
+            Color.White.copy(alpha = (0.04f + 0.20f * rimStrength + pressProgress * 0.10f).coerceIn(0f, 0.34f))
+        } else {
+            Color(0xFF2B2242).copy(alpha = (0.05f + 0.12f * rimStrength).coerceIn(0f, 0.20f))
+        }
+        val fresnelStroke = Brush.verticalGradient(
+            colorStops = arrayOf(
+                0.00f to topHighlight,
+                0.32f to sideFade,
+                0.68f to sideFade,
+                1.00f to botBounce,
+            ),
+            startY = 0f,
+            endY = size.height.coerceAtLeast(1f),
+        )
+        val caustic = Brush.verticalGradient(
+            colors = listOf(
+                Color.White.copy(
+                    alpha = ((if (isDark) 0.15f else 0.34f) * specStrength + pressProgress * 0.12f).coerceIn(0f, 0.44f),
+                ),
+                Color.Transparent,
+            ),
+            startY = 0f,
+            endY = (size.height * 0.38f).coerceAtLeast(1f),
+        )
+        val strokePx = strokeWidth.toPx()
+
+        onDrawWithContent {
+            drawContent()
+            if (agslBrush != null) {
+                drawOutline(outline, brush = agslBrush)
+            } else {
+                if (specStrength > 0.02f || pressProgress > 0.01f) {
+                    drawOutline(outline, brush = caustic)
+                }
+                if (pressProgress > 0.01f) {
+                    drawOutline(outline, color = tint.copy(alpha = (pressProgress * 0.18f).coerceIn(0f, 0.22f)))
+                }
+                if (rimStrength > 0.01f) {
+                    drawOutline(outline, brush = fresnelStroke, style = Stroke(width = strokePx))
+                }
+            }
+        }
+    }
+}

@@ -34,6 +34,7 @@ fun buildDesignTokens(
     hardwareBlurAvailable: Boolean,
     systemColors: SystemColorTokens? = null,
     liquidGlassConfig: LiquidGlassConfig = LiquidGlassConfig.Default,
+    batterySaverOn: Boolean = false,
 ): DesignTokens {
     val cfg = liquidGlassConfig.clamped()
     val isDark = when (brightness) {
@@ -58,7 +59,7 @@ fun buildDesignTokens(
         ContrastUtils.tonal(resolvedPrimaryRaw, Color(0xFF7B61FF), 0.35f)
     }
 
-    val surfaces = buildSurfaces(mode, isDark, effectiveOled, hardwareBlurAvailable, cfg)
+    val surfaces = buildSurfaces(mode, isDark, effectiveOled, hardwareBlurAvailable, cfg, batterySaverOn, resolvedPrimaryRaw)
     val colors = buildColors(
         mode = mode,
         isDark = isDark,
@@ -99,6 +100,8 @@ private fun buildSurfaces(
     oled: Boolean,
     hardwareBlurAvailable: Boolean,
     cfg: LiquidGlassConfig,
+    batterySaverOn: Boolean,
+    primaryRaw: Color,
 ): SurfaceTokens = when (mode) {
     ThemeMode.MATERIAL_YOU -> SurfaceTokens(
         useBlur = false,
@@ -121,39 +124,55 @@ private fun buildSurfaces(
     )
 
     ThemeMode.LIQUID_GLASS -> {
-        val realBlur = hardwareBlurAvailable
+        val batteryReduced = batterySaverOn && cfg.respectBatterySaver
+        val realBlur = hardwareBlurAvailable && !batteryReduced
         val oledBoost = if (oled) 0.10f else 0f
+        val tintColor = when (cfg.tintMode) {
+            LiquidGlassConfig.TINT_NEUTRAL -> Color(0xFF9E9E9E)
+            LiquidGlassConfig.TINT_COOL -> Color(0xFF64B5F6)
+            LiquidGlassConfig.TINT_WARM -> Color(0xFFFFB74D)
+            else -> primaryRaw
+        }
         SurfaceTokens(
             useBlur = realBlur,
             useGlassRefraction = realBlur,
-            useAmbientBackdrop = true,
+            useAmbientBackdrop = !batteryReduced,
             useLightFallback = !realBlur,
             blurRadius = if (realBlur) cfg.blurRadiusDp.dp else 0.dp,
-            dockAlpha = if (!realBlur) {
-                maxOf(cfg.surfaceOpacity + 0.18f, 0.86f).coerceAtMost(0.96f)
-            } else {
-                (cfg.surfaceOpacity + oledBoost + if (isDark) 0.04f else 0.12f).coerceIn(0.42f, 0.94f)
+            dockAlpha = when {
+                !cfg.applyToDocks -> 0.96f
+                !realBlur -> maxOf(cfg.dockOpacity + 0.18f, 0.86f).coerceAtMost(0.96f)
+                else -> (cfg.dockOpacity + oledBoost + if (isDark) 0.02f else 0.10f).coerceIn(LiquidGlassConfig.MIN_OPACITY, 0.96f)
             },
-            cardAlpha = if (!realBlur) {
-                maxOf(cfg.surfaceOpacity + 0.14f, 0.82f).coerceAtMost(0.94f)
-            } else {
-                (cfg.surfaceOpacity + oledBoost).coerceIn(0.42f, 0.92f)
+            cardAlpha = when {
+                !cfg.applyToCards -> 0.96f
+                !realBlur -> maxOf(cfg.cardOpacity + 0.16f, 0.84f).coerceAtMost(0.96f)
+                else -> (cfg.cardOpacity + oledBoost).coerceIn(LiquidGlassConfig.MIN_OPACITY, 0.94f)
             },
-            chipAlpha = if (!realBlur) {
-                maxOf(cfg.surfaceOpacity + 0.08f, 0.76f).coerceAtMost(0.92f)
-            } else {
-                (cfg.surfaceOpacity + oledBoost - 0.06f).coerceIn(0.38f, 0.88f)
+            chipAlpha = when {
+                !cfg.applyToCards -> 0.94f
+                !realBlur -> maxOf(cfg.cardOpacity + 0.10f, 0.78f).coerceAtMost(0.94f)
+                else -> (cfg.cardOpacity + oledBoost - 0.05f).coerceIn(LiquidGlassConfig.MIN_OPACITY, 0.90f)
             },
-            sheetAlpha = if (oled) 0.92f else (cfg.surfaceOpacity + 0.24f).coerceIn(0.82f, 0.96f),
-            specularIntensity = if (realBlur) (0.16f + cfg.borderGlow * 0.76f).coerceIn(0f, 1f) else (cfg.borderGlow * 0.35f).coerceIn(0f, 0.5f),
-            rimIntensity = (0.06f + cfg.borderGlow * 0.82f).coerceIn(0f, 0.95f),
-            ambientResponse = if (realBlur) 0.26f else 0f,
-            chromaticAberration = if (realBlur) (0.08f + cfg.borderGlow * 0.18f).coerceIn(0f, 0.28f) else 0f,
-            ambientOrbAlpha = if (oled) 0.08f else if (isDark) 0.22f else 0.18f,
-            coverBackdropAlpha = if (oled) 0.12f else if (isDark) 0.28f else 0.16f,
+            sheetAlpha = if (!cfg.applyToOverlays) 0.97f else if (oled) 0.92f else (cfg.cardOpacity + 0.24f).coerceIn(0.76f, 0.96f),
+            specularIntensity = if (realBlur) cfg.specularIntensity else (cfg.specularIntensity * 0.35f).coerceIn(0f, 0.4f),
+            rimIntensity = cfg.borderGlow.coerceIn(0f, 1f),
+            ambientResponse = if (realBlur) (0.14f + cfg.vibrancy * 0.14f).coerceIn(0.1f, 0.45f) else 0f,
+            chromaticAberration = if (realBlur) (0.04f + cfg.refractionStrength * 0.24f).coerceIn(0f, 0.30f) else 0f,
+            ambientOrbAlpha = if (batteryReduced) 0f else if (oled) 0.08f else ((if (isDark) 0.18f else 0.14f) * (cfg.vibrancy / 1.15f)).coerceIn(0.08f, 0.34f),
+            coverBackdropAlpha = if (oled) 0.12f else ((if (isDark) 0.24f else 0.14f) * (cfg.vibrancy / 1.15f)).coerceIn(0.10f, 0.40f),
             activeTintAlpha = if (isDark) 0.28f else 0.20f,
             inactiveTintAlpha = (if (isDark) 0.04f else 0.03f) + cfg.surfaceTint * 0.35f,
             surfaceTintAlpha = cfg.surfaceTint,
+            vibrancy = cfg.vibrancy,
+            shadowIntensity = cfg.shadowIntensity,
+            frostedTexture = cfg.frostedTexture,
+            refractionStrength = if (realBlur) cfg.refractionStrength else (cfg.refractionStrength * 0.35f).coerceIn(0f, 0.35f),
+            glassOnDocks = cfg.applyToDocks,
+            glassOnCards = cfg.applyToCards,
+            glassOnOverlays = cfg.applyToOverlays,
+            tintOverride = tintColor,
+            batterySaverActive = batteryReduced,
         )
     }
 
@@ -271,11 +290,12 @@ private fun buildColors(
     val tertiary = ContrastUtils.ensureContrast(tertiaryRaw, background, minRatio = ContrastUtils.MIN_TEXT_CONTRAST)
     val onTertiary = ContrastUtils.bestOnColor(tertiary)
 
+    val tintSource = surfaces.tintOverride ?: primaryRaw
     val cardBaseSolid = when (mode) {
         ThemeMode.MATERIAL_YOU -> containerHigh
         ThemeMode.LIQUID_GLASS -> {
             val base = if (isOledBlack) Color(0xFF0A0812) else if (isDark) Color(0xFF171326) else Color(0xFFFFFFFF)
-            ContrastUtils.tonal(base, primaryRaw, surfaces.surfaceTintAlpha)
+            ContrastUtils.tonal(base, tintSource, surfaces.surfaceTintAlpha)
         }
         ThemeMode.MATERIAL_GLASS -> if (isOledBlack) Color(0xFF100E16) else if (isDark) Color(0xFF1D1A2B) else Color(0xFFFFFFFF)
     }
@@ -283,7 +303,7 @@ private fun buildColors(
         ThemeMode.MATERIAL_YOU -> containerHigh
         ThemeMode.LIQUID_GLASS -> {
             val base = if (isOledBlack) Color(0xFF0A0812) else if (isDark) Color(0xFF151226) else Color(0xFFFCFAFF)
-            ContrastUtils.tonal(base, primaryRaw, surfaces.surfaceTintAlpha)
+            ContrastUtils.tonal(base, tintSource, surfaces.surfaceTintAlpha)
         }
         ThemeMode.MATERIAL_GLASS -> if (isOledBlack) Color(0xFF0F0D15) else if (isDark) Color(0xFF1A1728) else Color(0xFFFAF8FE)
     }
@@ -291,7 +311,7 @@ private fun buildColors(
         ThemeMode.MATERIAL_YOU -> containerHighest
         ThemeMode.LIQUID_GLASS -> {
             val base = if (isOledBlack) Color(0xFF12101A) else if (isDark) Color(0xFF1E1930) else Color(0xFFFFFFFF)
-            ContrastUtils.tonal(base, primaryRaw, surfaces.surfaceTintAlpha)
+            ContrastUtils.tonal(base, tintSource, surfaces.surfaceTintAlpha)
         }
         ThemeMode.MATERIAL_GLASS -> if (isOledBlack) Color(0xFF15131E) else if (isDark) Color(0xFF231F33) else Color(0xFFF5F2FB)
     }
@@ -307,17 +327,26 @@ private fun buildColors(
     }
     val menuContainer = when (mode) {
         ThemeMode.MATERIAL_YOU -> containerHigh
-        ThemeMode.LIQUID_GLASS -> (if (isOledBlack) Color(0xFF12101C) else if (isDark) Color(0xFF1C182C) else Color(0xFFFCFAFF)).copy(alpha = if (isDark) 0.90f else 0.94f)
+        ThemeMode.LIQUID_GLASS -> {
+            val base = if (isOledBlack) Color(0xFF12101C) else if (isDark) Color(0xFF1C182C) else Color(0xFFFCFAFF)
+            ContrastUtils.tonal(base, tintSource, surfaces.surfaceTintAlpha * 0.7f)
+                .copy(alpha = if (!surfaces.glassOnOverlays) 0.98f else surfaces.sheetAlpha)
+        }
         ThemeMode.MATERIAL_GLASS -> (if (isOledBlack) Color(0xFF13111C) else if (isDark) Color(0xFF1F1B2E) else Color(0xFFFCFBFD)).copy(alpha = if (isDark) 0.94f else 0.96f)
     }
     val dialogContainer = when (mode) {
         ThemeMode.MATERIAL_YOU -> containerHigh
-        ThemeMode.LIQUID_GLASS -> (if (isOledBlack) Color(0xFF110F1A) else if (isDark) Color(0xFF1A162A) else Color(0xFFFAF8FE)).copy(alpha = if (isDark) 0.92f else 0.96f)
+        ThemeMode.LIQUID_GLASS -> {
+            val base = if (isOledBlack) Color(0xFF110F1A) else if (isDark) Color(0xFF1A162A) else Color(0xFFFAF8FE)
+            ContrastUtils.tonal(base, tintSource, surfaces.surfaceTintAlpha * 0.7f)
+                .copy(alpha = if (!surfaces.glassOnOverlays) 0.98f else (surfaces.sheetAlpha + 0.02f).coerceAtMost(0.98f))
+        }
         ThemeMode.MATERIAL_GLASS -> (if (isOledBlack) Color(0xFF12101A) else if (isDark) Color(0xFF1D1A2B) else Color(0xFFFAF9FD)).copy(alpha = if (isDark) 0.95f else 0.97f)
     }
     val topBarContainer = when (mode) {
         ThemeMode.MATERIAL_YOU -> background
-        ThemeMode.LIQUID_GLASS -> (if (isOledBlack) Color(0xFF0A0812) else if (isDark) Color(0xFF141122) else Color(0xFFF6F3FC)).copy(alpha = if (surfaces.useBlur) 0.56f else 0.90f)
+        ThemeMode.LIQUID_GLASS -> (if (isOledBlack) Color(0xFF0A0812) else if (isDark) Color(0xFF141122) else Color(0xFFF6F3FC))
+            .copy(alpha = if (!surfaces.glassOnOverlays) 0.98f else if (surfaces.useBlur) surfaces.dockAlpha else 0.90f)
         ThemeMode.MATERIAL_GLASS -> (if (isOledBlack) Color(0xFF0D0B14) else if (isDark) Color(0xFF161324) else Color(0xFFF6F3FB)).copy(alpha = if (surfaces.useBlur) 0.78f else 0.94f)
     }
 

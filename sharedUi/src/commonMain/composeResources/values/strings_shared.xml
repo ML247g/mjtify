@@ -649,4 +649,35 @@ Ctrl + ↑ ↓: volume</string>
     <string name="player_seekbar_capsule">Thick capsule</string>
     <string name="player_seekbar_squiggly">Squiggly expressive</string>
     <string name="player_seekbar_waveform">Reactive waveform</string>
+
+    <string name="player_lyrics_strip_title">Live lyric line above cover</string>
+    <string name="player_lyrics_strip_desc">Shows the current synced lyric line above the artwork; tap to open full-screen lyrics.</string>
+
+    <string name="look_lg_presets_title">Presets</string>
+    <string name="look_lg_preset_crystal">Crystal</string>
+    <string name="look_lg_preset_frosted">Frosted</string>
+    <string name="look_lg_preset_clear">Ultra clear</string>
+    <string name="look_lg_preset_contrast">High contrast</string>
+    <string name="look_lg_dock_opacity">Floating bar opacity</string>
+    <string name="look_lg_card_opacity">Card opacity</string>
+    <string name="look_lg_vibrancy">Vibrancy</string>
+    <string name="look_lg_specular">Specular reflection</string>
+    <string name="look_lg_shadow">Shadow depth</string>
+    <string name="look_lg_refraction">Lens refraction</string>
+    <string name="look_lg_frost">Frosted texture</string>
+    <string name="look_lg_tint_mode">Glass tint color</string>
+    <string name="look_lg_tint_accent">Accent</string>
+    <string name="look_lg_tint_neutral">Neutral</string>
+    <string name="look_lg_tint_cool">Cool</string>
+    <string name="look_lg_tint_warm">Warm</string>
+    <string name="look_lg_zones_title">Active glass zones</string>
+    <string name="look_lg_zone_docks">Floating bars and mini-player</string>
+    <string name="look_lg_zone_cards">Cards and chips</string>
+    <string name="look_lg_zone_overlays">Menus, dialogs and sheets</string>
+    <string name="look_lg_respect_battery">Reduce glass on battery saver</string>
+    <string name="look_lg_battery_saver_active">Battery saver is on: real-time blur is paused.</string>
+    <string name="look_nav_bar_title">Navigation bar</string>
+    <string name="look_nav_bar_compact">Compact capsule</string>
+    <string name="look_nav_bar_ultra">Ultra compact (icons)</string>
+    <string name="look_nav_bar_standard">Standard (full width)</string>
 </resources>

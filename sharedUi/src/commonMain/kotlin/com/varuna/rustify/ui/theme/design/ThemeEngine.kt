@@ -4,8 +4,13 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.Color
+import com.varuna.rustify.bridge.RustifyJson
 import com.varuna.rustify.platform.KeyValueStore
 import com.varuna.rustify.ui.theme.BrandPalette
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.serialization.encodeToString
 
 /**
  * Single source of truth for mjtify's reactive visual preferences and active resolved tokens.
@@ -15,10 +20,12 @@ import com.varuna.rustify.ui.theme.BrandPalette
 object ThemeEngine {
     const val KEY_THEME_MODE = "look_theme_mode"
     const val KEY_BRIGHTNESS_MODE = "look_brightness_mode"
+    const val KEY_NAV_BAR_STYLE = "look_nav_bar_style"
     const val KEY_ACCENT = "look_accent"
     const val KEY_BLACK = "look_black"
     /** Kept synchronized with [themeMode] so older backups/checks stay compatible. */
     const val KEY_LEGACY_GLASS = "look_liquid_glass"
+    const val KEY_LG_CONFIG_JSON = "look_lg_config_v2"
     const val KEY_LG_BLUR = "look_lg_blur"
     const val KEY_LG_OPACITY = "look_lg_opacity"
     const val KEY_LG_GLOW = "look_lg_glow"
@@ -53,6 +60,13 @@ object ThemeEngine {
         private set
     var isOledBlack by mutableStateOf(false)
         private set
+    private val _navBarStyle = MutableStateFlow(NavBarStyle.COMPACT_CAPSULE)
+    val navBarStyleFlow: StateFlow<NavBarStyle> = _navBarStyle.asStateFlow()
+    var navBarStyle by mutableStateOf(NavBarStyle.COMPACT_CAPSULE)
+        private set
+    private val _liquidGlassConfig = MutableStateFlow(LiquidGlassConfig.Default)
+    val liquidGlassConfigFlow: StateFlow<LiquidGlassConfig> = _liquidGlassConfig.asStateFlow()
+
     var liquidGlassConfig by mutableStateOf(LiquidGlassConfig.Default)
         private set
     /** Empty string means the default mjtify lavender accent. */
@@ -78,13 +92,37 @@ object ThemeEngine {
         accentChoice = prefs.getString(KEY_ACCENT).orEmpty()
         accent = resolveAccent(accentChoice, systemAccent) ?: DEFAULT
         val def = LiquidGlassConfig.Default
-        liquidGlassConfig = LiquidGlassConfig(
-            blurRadiusDp = prefs.getFloat(KEY_LG_BLUR, def.blurRadiusDp),
-            surfaceOpacity = prefs.getFloat(KEY_LG_OPACITY, def.surfaceOpacity),
-            borderGlow = prefs.getFloat(KEY_LG_GLOW, def.borderGlow),
-            surfaceTint = prefs.getFloat(KEY_LG_TINT, def.surfaceTint),
-            cornerRadiusDp = prefs.getFloat(KEY_LG_RADIUS, def.cornerRadiusDp),
-        ).clamped()
+        val jsonRaw = prefs.getString(KEY_LG_CONFIG_JSON)?.takeIf { it.isNotBlank() }
+        val loadedConfig = if (jsonRaw != null) {
+            runCatching { RustifyJson.decodeFromString(LiquidGlassConfig.serializer(), jsonRaw) }
+                .getOrDefault(def)
+        } else if (
+            prefs.contains(KEY_LG_BLUR) ||
+            prefs.contains(KEY_LG_OPACITY) ||
+            prefs.contains(KEY_LG_GLOW) ||
+            prefs.contains(KEY_LG_TINT) ||
+            prefs.contains(KEY_LG_RADIUS)
+        ) {
+            // Migrate legacy individual float keys to look_lg_config_v2 once.
+            val migratedOpacity = prefs.getFloat(KEY_LG_OPACITY, def.dockOpacity)
+            LiquidGlassConfig(
+                blurRadiusDp = prefs.getFloat(KEY_LG_BLUR, def.blurRadiusDp),
+                dockOpacity = migratedOpacity,
+                cardOpacity = (migratedOpacity - 0.04f).coerceIn(LiquidGlassConfig.MIN_OPACITY, LiquidGlassConfig.MAX_OPACITY),
+                borderGlow = prefs.getFloat(KEY_LG_GLOW, def.borderGlow),
+                surfaceTint = prefs.getFloat(KEY_LG_TINT, def.surfaceTint),
+                cornerRadiusDp = prefs.getFloat(KEY_LG_RADIUS, def.cornerRadiusDp),
+            ).also {
+                runCatching { prefs.putString(KEY_LG_CONFIG_JSON, RustifyJson.encodeToString(LiquidGlassConfig.serializer(), it.clamped())) }
+            }
+        } else {
+            def
+        }.clamped()
+        liquidGlassConfig = loadedConfig
+        _liquidGlassConfig.value = loadedConfig
+        val loadedNav = NavBarStyle.fromKey(prefs.getString(KEY_NAV_BAR_STYLE)) ?: NavBarStyle.COMPACT_CAPSULE
+        navBarStyle = loadedNav
+        _navBarStyle.value = loadedNav
     }
 
     fun setThemeMode(prefs: KeyValueStore, mode: ThemeMode) {
@@ -96,6 +134,12 @@ object ThemeEngine {
     fun setBrightnessMode(prefs: KeyValueStore, mode: BrightnessMode) {
         prefs.putString(KEY_BRIGHTNESS_MODE, mode.key)
         brightnessMode = mode
+    }
+
+    fun setNavBarStyle(prefs: KeyValueStore, style: NavBarStyle) {
+        prefs.putString(KEY_NAV_BAR_STYLE, style.key)
+        navBarStyle = style
+        _navBarStyle.value = style
     }
 
     fun setAccentChoice(prefs: KeyValueStore, chosen: String, systemAccent: Color?) {
@@ -111,12 +155,21 @@ object ThemeEngine {
 
     fun setLiquidGlassConfig(prefs: KeyValueStore, config: LiquidGlassConfig) {
         val clean = config.clamped()
+        runCatching {
+            prefs.putString(KEY_LG_CONFIG_JSON, RustifyJson.encodeToString(LiquidGlassConfig.serializer(), clean))
+        }
+        // Keep legacy float keys synchronized for older backup readers.
         prefs.putFloat(KEY_LG_BLUR, clean.blurRadiusDp)
-        prefs.putFloat(KEY_LG_OPACITY, clean.surfaceOpacity)
+        prefs.putFloat(KEY_LG_OPACITY, clean.dockOpacity)
         prefs.putFloat(KEY_LG_GLOW, clean.borderGlow)
         prefs.putFloat(KEY_LG_TINT, clean.surfaceTint)
         prefs.putFloat(KEY_LG_RADIUS, clean.cornerRadiusDp)
         liquidGlassConfig = clean
+        _liquidGlassConfig.value = clean
+    }
+
+    fun applyLiquidGlassPreset(prefs: KeyValueStore, preset: LiquidGlassPreset) {
+        setLiquidGlassConfig(prefs, preset.config)
     }
 
     fun resetLiquidGlassConfig(prefs: KeyValueStore) {

@@ -131,6 +131,7 @@ internal fun TrackSeekBar(
     onVisualizer: () -> Unit = {},
     onGoesWith: () -> Unit = {},
     onPractise: () -> Unit = {},
+    onChordsExpandedChange: (Boolean) -> Unit = {},
     onSeek: (Long) -> Unit,
 ) {
     TrackSeekBar(
@@ -167,6 +168,7 @@ internal fun TrackSeekBar(
     onVisualizer: () -> Unit = {},
     onGoesWith: () -> Unit = {},
     onPractise: () -> Unit = {},
+    onChordsExpandedChange: (Boolean) -> Unit = {},
     onSeek: (Long) -> Unit,
 ) {
     val selectedStyle by PlayerSeekBarSettings.style.collectAsState()
@@ -185,6 +187,10 @@ internal fun TrackSeekBar(
     var dragged by remember { mutableStateOf<Float?>(null) }
     var askedMs by remember(durationMs) { mutableStateOf<Long?>(null) }
     var chords by rememberSaveable { mutableStateOf(false) }
+    val hasChords = insight?.chords?.isNotEmpty() == true
+    LaunchedEffect(chords, hasChords) {
+        onChordsExpandedChange(chords && hasChords)
+    }
 
     LaunchedEffect(askedMs) {
         val target = askedMs ?: return@LaunchedEffect

@@ -242,20 +242,35 @@ class DesignTokensTest {
 
         val extremes = listOf(
             com.varuna.rustify.ui.theme.design.LiquidGlassConfig(
-                blurRadiusDp = 8f,
-                surfaceOpacity = com.varuna.rustify.ui.theme.design.LiquidGlassConfig.MIN_OPACITY,
+                blurRadiusDp = 6f,
+                refractionStrength = 0f,
+                dockOpacity = com.varuna.rustify.ui.theme.design.LiquidGlassConfig.MIN_OPACITY,
+                cardOpacity = com.varuna.rustify.ui.theme.design.LiquidGlassConfig.MIN_OPACITY,
+                vibrancy = com.varuna.rustify.ui.theme.design.LiquidGlassConfig.MAX_VIBRANCY,
                 borderGlow = 0f,
+                specularIntensity = 0f,
+                shadowIntensity = 0f,
+                frostedTexture = 0f,
                 surfaceTint = com.varuna.rustify.ui.theme.design.LiquidGlassConfig.MAX_TINT,
+                tintMode = com.varuna.rustify.ui.theme.design.LiquidGlassConfig.TINT_WARM,
                 cornerRadiusDp = 12f,
             ),
             com.varuna.rustify.ui.theme.design.LiquidGlassConfig(
                 blurRadiusDp = 36f,
-                surfaceOpacity = com.varuna.rustify.ui.theme.design.LiquidGlassConfig.MAX_OPACITY,
+                refractionStrength = 1f,
+                dockOpacity = com.varuna.rustify.ui.theme.design.LiquidGlassConfig.MAX_OPACITY,
+                cardOpacity = com.varuna.rustify.ui.theme.design.LiquidGlassConfig.MAX_OPACITY,
+                vibrancy = com.varuna.rustify.ui.theme.design.LiquidGlassConfig.MIN_VIBRANCY,
                 borderGlow = 1f,
+                specularIntensity = 1f,
+                shadowIntensity = 1f,
+                frostedTexture = com.varuna.rustify.ui.theme.design.LiquidGlassConfig.MAX_FROST,
                 surfaceTint = 0f,
+                tintMode = com.varuna.rustify.ui.theme.design.LiquidGlassConfig.TINT_COOL,
                 cornerRadiusDp = 32f,
             ),
-        )
+        ) + com.varuna.rustify.ui.theme.design.LiquidGlassPreset.entries.map { it.config }
+
         for (cfg in extremes) {
             for (brightness in listOf(BrightnessMode.DARK, BrightnessMode.LIGHT)) {
                 for (blur in listOf(true, false)) {
@@ -275,28 +290,120 @@ class DesignTokensTest {
                     checkContrast("$tag textSecondary/card", c.textSecondary, c.cardBackground.compositeOver(c.background))
                     checkContrast("$tag textMuted/bg", c.textMuted, c.background)
                     assertEquals(cfg.cornerRadiusDp.dp, tokens.shapes.cardRadius)
+                    assertEquals(cfg.vibrancy, tokens.surfaces.vibrancy)
+                    assertEquals(cfg.shadowIntensity, tokens.surfaces.shadowIntensity)
+                    assertEquals(cfg.frostedTexture, tokens.surfaces.frostedTexture)
+                    if (blur) {
+                        assertEquals(cfg.refractionStrength, tokens.surfaces.refractionStrength)
+                    } else {
+                        assertTrue(tokens.surfaces.refractionStrength <= 0.35f)
+                    }
                 }
             }
         }
 
-        // Verify persistence and clamping.
+        // Verify zone toggles & battery saver genuinely affect resolved tokens.
+        val zonesOff = com.varuna.rustify.ui.theme.design.LiquidGlassConfig(
+            applyToDocks = false,
+            applyToCards = false,
+            applyToOverlays = false,
+            respectBatterySaver = true,
+        )
+        val batteryTokens = buildDesignTokens(
+            mode = ThemeMode.LIQUID_GLASS,
+            brightness = BrightnessMode.DARK,
+            systemInDark = true,
+            accent = ThemeEngine.LAVENDER,
+            isOledBlack = false,
+            hardwareBlurAvailable = true,
+            liquidGlassConfig = zonesOff,
+            batterySaverOn = true,
+        )
+        assertFalse(batteryTokens.surfaces.glassOnDocks)
+        assertFalse(batteryTokens.surfaces.glassOnCards)
+        assertFalse(batteryTokens.surfaces.glassOnOverlays)
+        assertTrue(batteryTokens.surfaces.batterySaverActive)
+        assertFalse(batteryTokens.surfaces.useBlur)
+        assertFalse(batteryTokens.surfaces.useGlassRefraction)
+
+        // Verify persistence, StateFlow emission and clamping.
         val over = com.varuna.rustify.ui.theme.design.LiquidGlassConfig(
             blurRadiusDp = 999f,
-            surfaceOpacity = 0.05f,
+            refractionStrength = 3f,
+            dockOpacity = 0.05f,
+            cardOpacity = 2f,
+            vibrancy = 5f,
             borderGlow = 5f,
+            specularIntensity = -1f,
+            shadowIntensity = 2f,
+            frostedTexture = 9f,
             surfaceTint = 0.9f,
+            tintMode = "unknown",
             cornerRadiusDp = 100f,
         )
         ThemeEngine.setLiquidGlassConfig(store, over)
+        assertEquals(ThemeEngine.liquidGlassConfig, ThemeEngine.liquidGlassConfigFlow.value)
         ThemeEngine.load(MemoryStore(), null)
         assertEquals(com.varuna.rustify.ui.theme.design.LiquidGlassConfig.Default, ThemeEngine.liquidGlassConfig)
 
         ThemeEngine.load(store, null)
-        assertEquals(com.varuna.rustify.ui.theme.design.LiquidGlassConfig.MAX_BLUR_DP, ThemeEngine.liquidGlassConfig.blurRadiusDp)
-        assertEquals(com.varuna.rustify.ui.theme.design.LiquidGlassConfig.MIN_OPACITY, ThemeEngine.liquidGlassConfig.surfaceOpacity)
-        assertEquals(1f, ThemeEngine.liquidGlassConfig.borderGlow)
-        assertEquals(com.varuna.rustify.ui.theme.design.LiquidGlassConfig.MAX_TINT, ThemeEngine.liquidGlassConfig.surfaceTint)
-        assertEquals(com.varuna.rustify.ui.theme.design.LiquidGlassConfig.MAX_RADIUS_DP, ThemeEngine.liquidGlassConfig.cornerRadiusDp)
+        val loaded = ThemeEngine.liquidGlassConfig
+        assertEquals(com.varuna.rustify.ui.theme.design.LiquidGlassConfig.MAX_BLUR_DP, loaded.blurRadiusDp)
+        assertEquals(1f, loaded.refractionStrength)
+        assertEquals(com.varuna.rustify.ui.theme.design.LiquidGlassConfig.MIN_OPACITY, loaded.dockOpacity)
+        assertEquals(com.varuna.rustify.ui.theme.design.LiquidGlassConfig.MAX_OPACITY, loaded.cardOpacity)
+        assertEquals(com.varuna.rustify.ui.theme.design.LiquidGlassConfig.MAX_VIBRANCY, loaded.vibrancy)
+        assertEquals(1f, loaded.borderGlow)
+        assertEquals(0f, loaded.specularIntensity)
+        assertEquals(1f, loaded.shadowIntensity)
+        assertEquals(com.varuna.rustify.ui.theme.design.LiquidGlassConfig.MAX_FROST, loaded.frostedTexture)
+        assertEquals(com.varuna.rustify.ui.theme.design.LiquidGlassConfig.MAX_TINT, loaded.surfaceTint)
+        assertEquals(com.varuna.rustify.ui.theme.design.LiquidGlassConfig.TINT_ACCENT, loaded.tintMode)
+        assertEquals(com.varuna.rustify.ui.theme.design.LiquidGlassConfig.MAX_RADIUS_DP, loaded.cornerRadiusDp)
+
+        // Verify legacy individual keys migrate automatically to look_lg_config_v2.
+        val legacy = MemoryStore().apply {
+            putFloat(ThemeEngine.KEY_LG_BLUR, 31f)
+            putFloat(ThemeEngine.KEY_LG_OPACITY, 0.77f)
+            putFloat(ThemeEngine.KEY_LG_GLOW, 0.66f)
+            putFloat(ThemeEngine.KEY_LG_TINT, 0.22f)
+            putFloat(ThemeEngine.KEY_LG_RADIUS, 18f)
+        }
+        ThemeEngine.load(legacy, null)
+        assertEquals(31f, ThemeEngine.liquidGlassConfig.blurRadiusDp)
+        assertEquals(0.77f, ThemeEngine.liquidGlassConfig.dockOpacity)
+        assertEquals(18f, ThemeEngine.liquidGlassConfig.cornerRadiusDp)
+        assertTrue(legacy.contains(ThemeEngine.KEY_LG_CONFIG_JSON))
+
+        ThemeEngine.load(MemoryStore(), null)
+    }
+
+    @Test
+    fun navBarStylePersistsAndDefaultsToCompactCapsule() {
+        val store = MemoryStore()
+        ThemeEngine.load(store, null)
+        assertEquals(com.varuna.rustify.ui.theme.design.NavBarStyle.COMPACT_CAPSULE, ThemeEngine.navBarStyle)
+        assertEquals(com.varuna.rustify.ui.theme.design.NavBarStyle.COMPACT_CAPSULE, ThemeEngine.navBarStyleFlow.value)
+
+        ThemeEngine.setNavBarStyle(store, com.varuna.rustify.ui.theme.design.NavBarStyle.ULTRA_COMPACT)
+        assertEquals(com.varuna.rustify.ui.theme.design.NavBarStyle.ULTRA_COMPACT, ThemeEngine.navBarStyle)
+        assertEquals(com.varuna.rustify.ui.theme.design.NavBarStyle.ULTRA_COMPACT, ThemeEngine.navBarStyleFlow.value)
+
+        // Reload via fresh store resets, reload via store restores.
+        ThemeEngine.load(MemoryStore(), null)
+        assertEquals(com.varuna.rustify.ui.theme.design.NavBarStyle.COMPACT_CAPSULE, ThemeEngine.navBarStyle)
+
+        ThemeEngine.load(store, null)
+        assertEquals(com.varuna.rustify.ui.theme.design.NavBarStyle.ULTRA_COMPACT, ThemeEngine.navBarStyle)
+
+        ThemeEngine.setNavBarStyle(store, com.varuna.rustify.ui.theme.design.NavBarStyle.STANDARD)
+        ThemeEngine.load(store, null)
+        assertEquals(com.varuna.rustify.ui.theme.design.NavBarStyle.STANDARD, ThemeEngine.navBarStyle)
+
+        // Invalid persisted key falls back to COMPACT_CAPSULE.
+        val invalid = MemoryStore().apply { putString(ThemeEngine.KEY_NAV_BAR_STYLE, "unknown_style") }
+        ThemeEngine.load(invalid, null)
+        assertEquals(com.varuna.rustify.ui.theme.design.NavBarStyle.COMPACT_CAPSULE, ThemeEngine.navBarStyle)
 
         ThemeEngine.load(MemoryStore(), null)
     }

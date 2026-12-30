@@ -637,4 +637,35 @@ Ctrl + ↑ ↓: głośność</string>
     <string name="player_seekbar_capsule">Gruba kapsuła</string>
     <string name="player_seekbar_squiggly">Falisty ekspresyjny</string>
     <string name="player_seekbar_waveform">Reaktywna fala</string>
+
+    <string name="player_lyrics_strip_title">Wers tekstu nad okładką</string>
+    <string name="player_lyrics_strip_desc">Pokazuje bieżący zsynchronizowany wers nad okładką; dotknij, aby otworzyć pełny tekst.</string>
+
+    <string name="look_lg_presets_title">Predefiniowane</string>
+    <string name="look_lg_preset_crystal">Kryształ</string>
+    <string name="look_lg_preset_frosted">Matowe</string>
+    <string name="look_lg_preset_clear">Ultraprzejrzyste</string>
+    <string name="look_lg_preset_contrast">Wysoki kontrast</string>
+    <string name="look_lg_dock_opacity">Nieprzezroczystość pasków</string>
+    <string name="look_lg_card_opacity">Nieprzezroczystość kart</string>
+    <string name="look_lg_vibrancy">Nasycenie</string>
+    <string name="look_lg_specular">Odbicie lustrzane</string>
+    <string name="look_lg_shadow">Głębia cienia</string>
+    <string name="look_lg_refraction">Załamanie soczewki</string>
+    <string name="look_lg_frost">Tekstura szronu</string>
+    <string name="look_lg_tint_mode">Kolor odcienia</string>
+    <string name="look_lg_tint_accent">Akcent</string>
+    <string name="look_lg_tint_neutral">Neutralny</string>
+    <string name="look_lg_tint_cool">Chłodny</string>
+    <string name="look_lg_tint_warm">Ciepły</string>
+    <string name="look_lg_zones_title">Aktywne strefy szkła</string>
+    <string name="look_lg_zone_docks">Paski pływające i miniodtwarzacz</string>
+    <string name="look_lg_zone_cards">Karty i chipy</string>
+    <string name="look_lg_zone_overlays">Menu, okna i panele</string>
+    <string name="look_lg_respect_battery">Ogranicz szkło w oszczędzaniu baterii</string>
+    <string name="look_lg_battery_saver_active">Oszczędzanie baterii włączone: rozmycie wstrzymane.</string>
+    <string name="look_nav_bar_title">Pasek nawigacji</string>
+    <string name="look_nav_bar_compact">Kompaktowa kapsuła</string>
+    <string name="look_nav_bar_ultra">Ultrakompaktowy (ikony)</string>
+    <string name="look_nav_bar_standard">Standardowy (pełna szerokość)</string>
 </resources>

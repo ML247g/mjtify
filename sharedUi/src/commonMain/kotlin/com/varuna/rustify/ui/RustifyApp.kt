@@ -20,7 +20,11 @@ import com.varuna.rustify.ui.theme.AccentColor
 import com.varuna.rustify.ui.theme.LiquidAmbientBackdrop
 import com.varuna.rustify.ui.theme.LiquidBackdropSurface
 import com.varuna.rustify.ui.theme.LiquidGlassStyle
+import com.varuna.rustify.ui.theme.design.NavBarStyle
+import com.varuna.rustify.ui.theme.design.ThemeEngine
+import com.varuna.rustify.ui.theme.design.ThemeMode
 import com.varuna.rustify.ui.theme.LocalFloatingBottomInset
+import com.varuna.rustify.ui.theme.LocalBackdropHazeState
 import com.varuna.rustify.ui.theme.LocalLiquidHazeState
 import com.varuna.rustify.ui.theme.Look
 import com.varuna.rustify.ui.theme.liquidGlass
@@ -30,7 +34,11 @@ import dev.chrisbanes.haze.hazeSource
 import dev.chrisbanes.haze.rememberHazeState
 import com.varuna.rustify.bridge.effectiveCoverUrl
 import com.varuna.rustify.platform.IO
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
+import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -40,10 +48,16 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.LibraryMusic
@@ -461,6 +475,7 @@ fun RustifyApp(
 
 
     val hazeState = rememberHazeState()
+    val backdropHazeState = rememberHazeState()
     var floatingBottomPx by remember { mutableIntStateOf(0) }
     val density = LocalDensity.current
     val floatingBottomDp = if (isTravelScreen) 0.dp else with(density) { floatingBottomPx.toDp() }
@@ -486,25 +501,27 @@ fun RustifyApp(
 
     CompositionLocalProvider(
         LocalLiquidHazeState provides if (allowHazeSource) hazeState else null,
+        LocalBackdropHazeState provides if (allowHazeSource) backdropHazeState else null,
         LocalFloatingBottomInset provides floatingBottomDp,
     ) {
     Box(modifier = Modifier.fillMaxSize()) {
         val tabs = isBottomNavScreen && !isLandscape
+        val isFullBleedScreen = isTravelScreen || currentScreen is Screen.TrackDetail
         val contentBottomPadding = when {
-            isTravelScreen || currentScreen is Screen.TrackDetail -> 0.dp
+            isFullBleedScreen -> 0.dp
             fullBleedUnderDock -> 0.dp
             else -> floatingBottomDp
         }
         val contentModifier = if (isLandscape) {
             modifier.fillMaxSize()
-                .then(if (isTravelScreen) Modifier else Modifier.displayCutoutPadding())
+                .then(if (isFullBleedScreen) Modifier else Modifier.displayCutoutPadding())
                 .padding(bottom = contentBottomPadding)
         } else {
             modifier.fillMaxSize()
-                .then(if (isTravelScreen) Modifier else Modifier.statusBarsPadding())
+                .then(if (isFullBleedScreen) Modifier else Modifier.statusBarsPadding())
                 .padding(bottom = contentBottomPadding)
                 .then(
-                    if (currentScreen is Screen.TrackDetail || (!tabs && currentTrack == null && !isTravelScreen && !fullBleedUnderDock))
+                    if (!isFullBleedScreen && !tabs && currentTrack == null && !fullBleedUnderDock)
                         Modifier.navigationBarsPadding()
                     else Modifier
                 )
@@ -1169,7 +1186,10 @@ fun RustifyApp(
                 .fillMaxSize()
                 .then(if (allowHazeSource) Modifier.hazeSource(hazeState) else Modifier)
         ) {
-            LiquidAmbientBackdrop(coverUrl = currentTrack?.effectiveCoverUrl())
+            LiquidAmbientBackdrop(
+                coverUrl = currentTrack?.effectiveCoverUrl(),
+                modifier = Modifier.then(if (allowHazeSource) Modifier.hazeSource(backdropHazeState) else Modifier),
+            )
             if (isLandscape && isBottomNavScreen) {
                 Row(modifier = contentModifier) {
                     Spacer(modifier = Modifier.width(96.dp))
@@ -1303,116 +1323,203 @@ fun RustifyApp(
                     )
                 }
                 if (tabs) {
+                    val navBarStyle by ThemeEngine.navBarStyleFlow.collectAsState()
+                    val activeDownloads by services.activeDownloadCount.collectAsState()
+                    val hPad = when (navBarStyle) {
+                        NavBarStyle.COMPACT_CAPSULE -> 26.dp
+                        NavBarStyle.ULTRA_COMPACT -> 44.dp
+                        NavBarStyle.STANDARD -> 10.dp
+                    }
+                    val topPad = if (navBarStyle == NavBarStyle.STANDARD) 4.dp else 2.dp
+                    val barHeight = when (navBarStyle) {
+                        NavBarStyle.COMPACT_CAPSULE -> 58.dp
+                        NavBarStyle.ULTRA_COMPACT -> 52.dp
+                        NavBarStyle.STANDARD -> 68.dp
+                    }
+                    val capsuleRadiusDp = when (navBarStyle) {
+                        NavBarStyle.COMPACT_CAPSULE -> if (designTokens.mode == ThemeMode.LIQUID_GLASS) 29f else minOf(designTokens.shapes.dockRadius.value, 28f)
+                        NavBarStyle.ULTRA_COMPACT -> 26f
+                        NavBarStyle.STANDARD -> designTokens.shapes.dockRadius.value
+                    }
                     Box(
                         modifier = Modifier
                             .fillMaxWidth()
                             .navigationBarsPadding()
-                            .padding(horizontal = 14.dp, vertical = 8.dp)
+                            .padding(start = hPad, end = hPad, top = topPad, bottom = 6.dp)
                     ) {
                         LiquidBackdropSurface(
-                            modifier = Modifier.fillMaxWidth(),
-                            shape = ContinuousRoundedCornerShape(30.dp),
-                            cornerRadiusDp = 30f,
+                            modifier = Modifier.fillMaxWidth().height(barHeight),
+                            shape = ContinuousRoundedCornerShape(capsuleRadiusDp.dp),
+                            cornerRadiusDp = capsuleRadiusDp,
                             style = LiquidGlassStyle.DOCK,
                             coverUrl = currentTrack?.effectiveCoverUrl(),
                         ) {
-                            NavigationBar(
-                                containerColor = Color.Transparent,
-                                contentColor = AccentColor,
-                                windowInsets = WindowInsets(0, 0, 0, 0),
-                                tonalElevation = 0.dp,
-                            ) {
-                                NavigationBarItem(
-                                    selected = currentScreen == Screen.Home,
-                                    onClick = {
-                                        if (currentScreen != Screen.Home) {
-                                            navigationStack.removeAll { bottomNavScreens.contains(it) }
-                                            navigationStack.add(Screen.Home)
-                                        }
-                                    },
-                                    icon = {
-                                        val activeDownloads by services.activeDownloadCount.collectAsState()
-                                        if (activeDownloads > 0 && currentScreen != Screen.Home) {
-                                            androidx.compose.material3.BadgedBox(
-                                                badge = {
-                                                    androidx.compose.material3.Badge(containerColor = Color.Red) {
-                                                        Text(activeDownloads.toString(), color = LightText)
-                                                    }
-                                                }
-                                            ) {
-                                                Icon(Icons.Default.Home, contentDescription = stringResource(Res.string.nav_home))
-                                            }
-                                        } else {
-                                            Icon(Icons.Default.Home, contentDescription = stringResource(Res.string.nav_home))
-                                        }
-                                    },
-                                    label = { Text(stringResource(Res.string.nav_home)) },
-                                    colors = NavigationBarItemDefaults.colors(
-                                        selectedIconColor = navColors.primary,
-                                        selectedTextColor = navColors.primary,
-                                        unselectedIconColor = navColors.textSecondary,
-                                        unselectedTextColor = navColors.textSecondary,
-                                        indicatorColor = navColors.secondaryContainer,
-                                    )
-                                )
-                                NavigationBarItem(
-                                    selected = currentScreen == Screen.Search,
-                                    onClick = {
-                                        if (currentScreen != Screen.Search) {
-                                            navigationStack.removeAll { bottomNavScreens.contains(it) }
-                                            navigationStack.add(Screen.Search)
-                                        }
-                                    },
-                                    icon = {
-                                        Icon(
-                                            Icons.Default.Search, contentDescription = stringResource(Res.string.nav_search),
-                                            modifier = Modifier.pointerInput(Unit) {
-                                                detectTapGestures(
-                                                    onLongPress = { com.varuna.rustify.ui.screens.Overlays.palette = true },
-                                                    onTap = {
-                                                        if (navigationStack.lastOrNull() != Screen.Search) {
-                                                            navigationStack.removeAll { bottomNavScreens.contains(it) }
-                                                            navigationStack.add(Screen.Search)
-                                                        }
-                                                    },
-                                                )
-                                            },
-                                        )
-                                    },
-                                    label = { Text(stringResource(Res.string.nav_search)) },
-                                    colors = NavigationBarItemDefaults.colors(
-                                        selectedIconColor = navColors.primary,
-                                        selectedTextColor = navColors.primary,
-                                        unselectedIconColor = navColors.textSecondary,
-                                        unselectedTextColor = navColors.textSecondary,
-                                        indicatorColor = navColors.secondaryContainer,
-                                    )
-                                )
-                                NavigationBarItem(
-                                    selected = currentScreen == Screen.Library,
-                                    onClick = {
-                                        if (currentScreen != Screen.Library) {
-                                            navigationStack.removeAll { bottomNavScreens.contains(it) }
-                                            navigationStack.add(Screen.Library)
-                                        }
-                                    },
-                                    icon = { Icon(Icons.Default.LibraryMusic, contentDescription = stringResource(Res.string.nav_library)) },
-                                    label = { Text(stringResource(Res.string.nav_library)) },
-                                    colors = NavigationBarItemDefaults.colors(
-                                        selectedIconColor = navColors.primary,
-                                        selectedTextColor = navColors.primary,
-                                        unselectedIconColor = navColors.textSecondary,
-                                        unselectedTextColor = navColors.textSecondary,
-                                        indicatorColor = navColors.secondaryContainer,
-                                    )
-                                )
-                            }
+                            MjtBottomNavBar(
+                                style = navBarStyle,
+                                currentScreen = currentScreen,
+                                activeDownloads = activeDownloads,
+                                colors = navColors,
+                                onSelect = { target ->
+                                    if (currentScreen != target) {
+                                        navigationStack.removeAll { bottomNavScreens.contains(it) }
+                                        navigationStack.add(target)
+                                    }
+                                },
+                                onSearchLongPress = { com.varuna.rustify.ui.screens.Overlays.palette = true },
+                            )
                         }
                     }
                 }
             }
         }
     }
+    }
+}
+
+/**
+ * Sleek bottom navigation bar supporting three persisted proportions:
+ * - [NavBarStyle.COMPACT_CAPSULE]: stylized floating capsule (`58.dp`, icon + small label)
+ * - [NavBarStyle.ULTRA_COMPACT]: icons-only floating pill (`52.dp`)
+ * - [NavBarStyle.STANDARD]: full-width bar (`68.dp`, larger icon + label)
+ *
+ * Every tab keeps a `>= 48.dp` accessible touch target, active downloads badge on Home,
+ * and long-press command palette on Search.
+ */
+@OptIn(ExperimentalFoundationApi::class)
+@Composable
+private fun MjtBottomNavBar(
+    style: NavBarStyle,
+    currentScreen: Screen,
+    activeDownloads: Int,
+    colors: com.varuna.rustify.ui.theme.design.ColorTokens,
+    onSelect: (Screen) -> Unit,
+    onSearchLongPress: () -> Unit,
+) {
+    val showLabels = style != NavBarStyle.ULTRA_COMPACT
+    val iconSize = if (style == NavBarStyle.COMPACT_CAPSULE) 22.dp else 24.dp
+    val pillW = when (style) {
+        NavBarStyle.COMPACT_CAPSULE -> 50.dp
+        NavBarStyle.ULTRA_COMPACT -> 54.dp
+        NavBarStyle.STANDARD -> 56.dp
+    }
+    val pillH = when (style) {
+        NavBarStyle.COMPACT_CAPSULE -> 28.dp
+        NavBarStyle.ULTRA_COMPACT -> 36.dp
+        NavBarStyle.STANDARD -> 30.dp
+    }
+    val labelSize = if (style == NavBarStyle.COMPACT_CAPSULE) 11.sp else 12.sp
+
+    @Composable
+    fun NavTabItem(
+        selected: Boolean,
+        label: String,
+        onClick: () -> Unit,
+        onLongClick: (() -> Unit)? = null,
+        icon: @Composable () -> Unit,
+    ) {
+        val tint = if (selected) colors.primary else colors.textSecondary
+        val tapModifier = if (onLongClick != null) {
+            Modifier.combinedClickable(role = Role.Tab, onClick = onClick, onLongClick = onLongClick)
+        } else {
+            Modifier.clickable(role = Role.Tab, onClick = onClick)
+        }
+        Box(
+            modifier = Modifier
+                .fillMaxHeight()
+                .heightIn(min = 48.dp)
+                .padding(horizontal = 4.dp)
+                .clip(CircleShape)
+                .then(tapModifier),
+            contentAlignment = Alignment.Center,
+        ) {
+            Column(
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.Center,
+            ) {
+                Box(
+                    modifier = Modifier
+                        .width(pillW)
+                        .height(pillH)
+                        .clip(CircleShape)
+                        .background(if (selected) colors.secondaryContainer else Color.Transparent),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    androidx.compose.runtime.CompositionLocalProvider(
+                        androidx.compose.material3.LocalContentColor provides tint,
+                    ) {
+                        icon()
+                    }
+                }
+                if (showLabels) {
+                    Spacer(Modifier.height(1.dp))
+                    Text(
+                        text = label,
+                        color = tint,
+                        fontSize = labelSize,
+                        fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Medium,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
+            }
+        }
+    }
+
+    Row(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(horizontal = if (style == NavBarStyle.STANDARD) 8.dp else 6.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        val homeLabel = stringResource(Res.string.nav_home)
+        val searchLabel = stringResource(Res.string.nav_search)
+        val libraryLabel = stringResource(Res.string.nav_library)
+
+        Box(modifier = Modifier.weight(1f).fillMaxHeight(), contentAlignment = Alignment.Center) {
+            NavTabItem(
+                selected = currentScreen == Screen.Home,
+                label = homeLabel,
+                onClick = { onSelect(Screen.Home) },
+            ) {
+                if (activeDownloads > 0 && currentScreen != Screen.Home) {
+                    androidx.compose.material3.BadgedBox(
+                        badge = {
+                            androidx.compose.material3.Badge(
+                                containerColor = colors.error,
+                                contentColor = colors.onError,
+                            ) {
+                                Text(activeDownloads.toString())
+                            }
+                        }
+                    ) {
+                        Icon(Icons.Default.Home, contentDescription = homeLabel, modifier = Modifier.size(iconSize))
+                    }
+                } else {
+                    Icon(Icons.Default.Home, contentDescription = homeLabel, modifier = Modifier.size(iconSize))
+                }
+            }
+        }
+
+        Box(modifier = Modifier.weight(1f).fillMaxHeight(), contentAlignment = Alignment.Center) {
+            NavTabItem(
+                selected = currentScreen == Screen.Search,
+                label = searchLabel,
+                onClick = { onSelect(Screen.Search) },
+                onLongClick = onSearchLongPress,
+            ) {
+                Icon(Icons.Default.Search, contentDescription = searchLabel, modifier = Modifier.size(iconSize))
+            }
+        }
+
+        Box(modifier = Modifier.weight(1f).fillMaxHeight(), contentAlignment = Alignment.Center) {
+            NavTabItem(
+                selected = currentScreen == Screen.Library,
+                label = libraryLabel,
+                onClick = { onSelect(Screen.Library) },
+            ) {
+                Icon(Icons.Default.LibraryMusic, contentDescription = libraryLabel, modifier = Modifier.size(iconSize))
+            }
+        }
     }
 }
 

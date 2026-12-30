@@ -1,6 +1,5 @@
 package com.varuna.rustify.ui.screens
 
-import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.LinearEasing
@@ -11,9 +10,8 @@ import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
-import androidx.compose.animation.scaleIn
-import androidx.compose.animation.scaleOut
-import androidx.compose.animation.togetherWith
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -21,10 +19,12 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.displayCutoutPadding
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -51,6 +51,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -97,12 +98,17 @@ import com.varuna.rustify.ui.coverPaletteOf
 import com.varuna.rustify.ui.shiftCoverHue
 import com.varuna.rustify.ui.components.TrackOptionsMenuBottomSheet
 import com.varuna.rustify.ui.resources.*
+import com.varuna.rustify.ui.theme.LocalBackdropHazeState
+import com.varuna.rustify.ui.theme.LocalLiquidHazeState
 import com.varuna.rustify.ui.theme.design.ContrastUtils
 import com.varuna.rustify.ui.theme.design.LocalDesignTokens
+import com.varuna.rustify.ui.theme.design.MjtGlassIconButton
 import com.varuna.rustify.ui.theme.design.MjtSurface
 import com.varuna.rustify.ui.theme.design.SurfaceTier
 import com.varuna.rustify.ui.theme.design.ThemeMode
 import com.varuna.rustify.ui.theme.design.mjtSurface
+import dev.chrisbanes.haze.hazeSource
+import dev.chrisbanes.haze.rememberHazeState
 import com.varuna.rustify.ui.toast
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
@@ -316,46 +322,68 @@ fun TrackScreen(
     var canvasUrl by remember(trackId) { mutableStateOf<String?>(null) }
     var mediaTab by rememberSaveable { mutableIntStateOf(0) } // 0=image, 1=canvas, 2=video
     var videoUrl by remember(trackId) { mutableStateOf<Pair<String, String?>?>(null) }
+    var videoAspectRatio by remember(trackId) { mutableStateOf(16f / 9f) }
     val prefs = platform.prefs("RustifyPrefs")
     val maxQuality = remember { prefs.getBoolean("high_quality_video", true) }
-    var videoLookup by remember(trackId) { mutableIntStateOf(0) } // 0=idle, 1=loading, 2=unavailable
     var resolvedYtId by remember(trackId) { mutableStateOf<String?>(null) }
+    var chordsExpanded by remember(trackId) { mutableStateOf(false) }
 
-    // Quietly probe video availability via fast Rust InnerTube (zero yt-dlp startup overhead).
-    // Video tab stays completely hidden unless a playable video URL is confirmed.
+    val lyricsStripEnabled by PlayerLyricsStripSettings.enabled.collectAsState()
+    LaunchedEffect(platform) {
+        PlayerLyricsStripSettings.load(platform.prefs())
+    }
+    val lyricsOffsetVersion by com.varuna.rustify.bridge.LyricsOffsetStore.version.collectAsState()
+    val lyricOffsetMs = remember(trackToShow?.id, lyricsOffsetVersion) {
+        com.varuna.rustify.bridge.LyricsOffsetStore.get(platform.filesDir, trackToShow?.id ?: "")
+    }
+
+    // Quietly probe for a REAL (non-Art-Track) music video via Rust InnerTube + official video search.
+    // The Video tab stays completely hidden unless a genuine playable video URL is confirmed.
     val canHaveVideo = services.can(com.varuna.rustify.ui.AppServices.Feature.VIDEO) &&
         !TrackRef.isLocal(trackId) && !TrackRef.isStream(trackId)
-    LaunchedEffect(trackId, canHaveVideo) {
+    LaunchedEffect(trackId, trackToShow?.name, canHaveVideo) {
+        val currentTrack = trackToShow ?: return@LaunchedEffect
         if (!canHaveVideo) {
             videoUrl = null
             resolvedYtId = null
-            videoLookup = 2
             if (mediaTab == 2) mediaTab = 0
             return@LaunchedEffect
         }
-        videoLookup = 1
-        val ytId = TrackRef.youtubeVideoIdOf(trackId)
+        val audioYtId = TrackRef.youtubeVideoIdOf(trackId)
             ?: runCatching {
                 kotlinx.coroutines.withContext(Dispatchers.IO) {
                     Regex("[A-Za-z0-9_-]{11}")
                         .find(NativeEngine.resolveYouTubeId(trackId, ""))?.value
                 }
-            }.getOrNull()
-        resolvedYtId = ytId
-        val fast = if (!ytId.isNullOrBlank()) {
-            runCatching { com.varuna.rustify.bridge.resolveVideoFromCore(ytId) }.getOrNull()
+            }.getOrNull().orEmpty()
+        val artistName = currentTrack.artists.joinToString(" ") { it.name }
+        val resolved = runCatching {
+            com.varuna.rustify.bridge.resolveMusicVideoFromCore(
+                youtubeId = audioYtId,
+                title = currentTrack.name,
+                artist = artistName,
+                durationMs = currentTrack.durationMs.toLong(),
+            )
+        }.getOrNull()
+        if (resolved != null) {
+            resolvedYtId = resolved.videoId ?: audioYtId.ifBlank { null }
+            val w = resolved.width
+            val h = resolved.height
+            if (w != null && h != null && w > 0 && h > 0) {
+                videoAspectRatio = (w.toFloat() / h.toFloat()).coerceIn(0.5f, 2.5f)
+            }
+            videoUrl = resolved.url to resolved.audioUrl
         } else {
-            null
+            resolvedYtId = null
+            videoUrl = null
+            if (mediaTab == 2) mediaTab = 0
         }
-        videoUrl = fast
-        videoLookup = if (fast != null) 0 else 2
-        if (fast == null && mediaTab == 2) mediaTab = 0
     }
 
-    // Upgrade to high quality lazily only when the user actually switches to Video mode.
+    // Upgrade to high quality lazily only when the user actually switches to Video mode and non-HLS.
     LaunchedEffect(mediaTab, resolvedYtId, maxQuality) {
         val ytId = resolvedYtId
-        if (mediaTab == 2 && maxQuality && !ytId.isNullOrBlank()) {
+        if (mediaTab == 2 && maxQuality && !ytId.isNullOrBlank() && videoUrl?.second == null) {
             val hq = runCatching { services.resolveVideo(ytId, maxQuality = true) }.getOrNull()
             if (hq != null) videoUrl = hq
         }
@@ -366,6 +394,9 @@ fun TrackScreen(
     }
     LaunchedEffect(LyricsOpen.shown) {
         if (LyricsOpen.shown && mediaTab == 2) mediaTab = 0
+    }
+    com.varuna.rustify.ui.PlatformBackHandler(enabled = LyricsOpen.shown) {
+        LyricsOpen.close()
     }
 
     LaunchedEffect(trackToShow?.id, artworkConfig, deviceConstraints) {
@@ -493,15 +524,17 @@ fun TrackScreen(
                         }
                     }
 
-                    // Shared media showcase slot: smoothly swaps Cover Art ↔ Animated Lyrics,
-                    // or displays centered aspect-locked Video / Canvas cleanly inside controls.
-                    val mediaShowcase: @Composable () -> Unit = {
-                        val videoShape = RoundedCornerShape(20.dp)
+                    // Shared media showcase slot: Cover Art / Animated Artwork or centered aspect-locked Video.
+                    // Full-screen Apple Music-style lyrics are presented via AppleMusicLyricsOverlay instead
+                    // of squeezing lyrics inside the artwork box.
+                    val mediaShowcase: @Composable (androidx.compose.ui.unit.Dp) -> Unit = { targetSize ->
+                        val videoShape = RoundedCornerShape(18.dp)
                         when {
                             showVideo -> Box(
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .height(coverSize)
+                                    .aspectRatio(videoAspectRatio, matchHeightConstraintsFirst = false)
+                                    .heightIn(max = targetSize)
                                     .clip(videoShape)
                                     .background(Color.Black.copy(alpha = 0.85f))
                                     .border(1.dp, colors.cardBorder, videoShape),
@@ -511,48 +544,53 @@ fun TrackScreen(
                             }
                             showCanvas -> Box(
                                 modifier = Modifier
-                                    .size(coverSize)
+                                    .size(targetSize)
                                     .clickable(
                                         indication = null,
                                         interactionSource = remember { MutableInteractionSource() },
                                     ) { uiVisible = false },
                             )
-                            else -> Box(
-                                modifier = Modifier.size(coverSize),
-                                contentAlignment = Alignment.Center,
+                            else -> TrackCoverSimple(
+                                imgUrl = displayImgUrl,
+                                contentDescription = track.name,
+                                size = targetSize,
+                                playing = isPlaying || isBuffering,
+                                accentColor = rawAdaptiveAccent,
+                                animatedUrl = inlineAnimated?.videoUrl,
+                                animatedIsHls = inlineAnimated?.mediaType == ArtworkMediaType.HLS,
+                                onAnimatedError = { inlinePlaybackFailed = true },
+                            )
+                        }
+                    }
+
+                    // Video tab is strictly hidden for audio-only tracks (shown ONLY when a real video is resolved).
+                    val mediaTabs = buildList {
+                        add(0 to stringResource(Res.string.track_tab_image))
+                        val videoFeature = services.can(com.varuna.rustify.ui.AppServices.Feature.VIDEO)
+                        if (videoFeature && !canvasUrl.isNullOrEmpty()) add(1 to stringResource(Res.string.track_tab_canvas))
+                        if (videoFeature && videoUrl != null) add(2 to stringResource(Res.string.track_tab_video))
+                    }
+                    val tabSelector: @Composable () -> Unit = {
+                        if (mediaTabs.size > 1) {
+                            MjtSurface(
+                                shape = CircleShape,
+                                tier = SurfaceTier.CHIP,
+                                tint = adaptiveAccent,
                             ) {
-                                AnimatedContent(
-                                    targetState = lyricsActive,
-                                    transitionSpec = {
-                                        (fadeIn(tween(260)) + scaleIn(tween(280), initialScale = 0.94f)) togetherWith
-                                            (fadeOut(tween(200)) + scaleOut(tween(200), targetScale = 0.95f))
-                                    },
-                                    label = "cover_lyrics_swap",
-                                ) { showingLyrics ->
-                                    if (showingLyrics) {
-                                        LyricsPanelHost(
-                                            track = track,
-                                            lyricsResult = lyricsResult,
-                                            lyricsLoading = lyricsLoading,
-                                            isPlaying = isPlaying,
-                                            isCurrentTrack = isCurrentTrack,
-                                            positionMs = positionProvider,
-                                            accentColor = adaptiveAccent,
-                                            audioPlayerService = audioPlayerService,
-                                            onPlayPause = onPlayPauseAction,
-                                            onLyricsChanged = { lyricsResult = it },
-                                            embedded = true,
-                                        )
-                                    } else {
-                                        TrackCoverSimple(
-                                            imgUrl = displayImgUrl,
-                                            contentDescription = track.name,
-                                            size = coverSize,
-                                            playing = isPlaying || isBuffering,
-                                            accentColor = rawAdaptiveAccent,
-                                            animatedUrl = inlineAnimated?.videoUrl,
-                                            animatedIsHls = inlineAnimated?.mediaType == ArtworkMediaType.HLS,
-                                            onAnimatedError = { inlinePlaybackFailed = true },
+                                Row(modifier = Modifier.padding(2.dp)) {
+                                    mediaTabs.forEach { (mode, label) ->
+                                        val selected = mediaTab == mode
+                                        val onSelected = remember(adaptiveAccent) { ContrastUtils.bestOnColor(adaptiveAccent) }
+                                        Text(
+                                            text = label,
+                                            color = if (selected) onSelected else colors.textPrimary,
+                                            fontSize = 12.sp,
+                                            fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
+                                            modifier = Modifier
+                                                .clip(CircleShape)
+                                                .background(if (selected) adaptiveAccent else Color.Transparent)
+                                                .clickable { mediaTab = mode }
+                                                .padding(horizontal = 14.dp, vertical = 6.dp),
                                         )
                                     }
                                 }
@@ -561,38 +599,46 @@ fun TrackScreen(
                     }
 
                     Box(modifier = Modifier.fillMaxSize()) {
-                        // ── Background layer (NEVER apply Haze/blur over SurfaceView/TextureView video/canvas) ──
-                        if (showCanvas) {
-                            val canvasFitWidth = remember {
-                                platform.prefs("rustify_settings").getBoolean("canvas_fit_width", true)
-                            }
-                            services.CanvasVideo(url = canvasUrl!!, fitWidth = canvasFitWidth)
-                        } else {
-                            // SimpMusic-style animated cover-color dynamic backdrop reactive to playback & lyrics.
-                            val bgBase = colors.background
-                            Box(Modifier.fillMaxSize().background(bgBase))
-                            if (!imgUrl.isNullOrEmpty() && tokens.mode != ThemeMode.MATERIAL_YOU) {
-                                com.varuna.rustify.ui.SoftCover(
-                                    imgUrl,
-                                    alpha = when (tokens.mode) {
-                                        ThemeMode.LIQUID_GLASS -> if (colors.isDark) 0.34f else 0.16f
-                                        ThemeMode.MATERIAL_GLASS -> if (colors.isDark) 0.22f else 0.10f
-                                        ThemeMode.MATERIAL_YOU -> 0f
-                                    },
+                        val trackHaze = rememberHazeState()
+                        val trackHazeActive = tokens.surfaces.useBlur && !showVideo
+
+                        // ── Edge-to-Edge background layer (captured as Haze source for live glass blur/refraction) ──
+                        Box(
+                            modifier = Modifier
+                                .fillMaxSize()
+                                .then(if (trackHazeActive) Modifier.hazeSource(trackHaze) else Modifier),
+                        ) {
+                            if (showCanvas) {
+                                val canvasFitWidth = remember {
+                                    platform.prefs("rustify_settings").getBoolean("canvas_fit_width", true)
+                                }
+                                services.CanvasVideo(url = canvasUrl!!, fitWidth = canvasFitWidth)
+                            } else {
+                                val bgBase = colors.background
+                                Box(Modifier.fillMaxSize().background(bgBase))
+                                if (!imgUrl.isNullOrEmpty() && tokens.mode != ThemeMode.MATERIAL_YOU) {
+                                    com.varuna.rustify.ui.SoftCover(
+                                        imgUrl,
+                                        alpha = when (tokens.mode) {
+                                            ThemeMode.LIQUID_GLASS -> if (colors.isDark) 0.34f else 0.16f
+                                            ThemeMode.MATERIAL_GLASS -> if (colors.isDark) 0.22f else 0.10f
+                                            ThemeMode.MATERIAL_YOU -> 0f
+                                        },
+                                        modifier = Modifier.fillMaxSize(),
+                                    )
+                                }
+                                TrackDynamicBackdrop(
+                                    primaryBlob = backdropPrimary,
+                                    secondaryBlob = backdropSecondary,
+                                    tertiaryBlob = backdropTertiary,
+                                    isPlaying = isPlaying && isCurrentTrack,
+                                    lyricsActive = lyricsActive,
+                                    isDark = colors.isDark,
+                                    isOledBlack = tokens.isOledBlack,
+                                    themeMode = tokens.mode,
                                     modifier = Modifier.fillMaxSize(),
                                 )
                             }
-                            TrackDynamicBackdrop(
-                                primaryBlob = backdropPrimary,
-                                secondaryBlob = backdropSecondary,
-                                tertiaryBlob = backdropTertiary,
-                                isPlaying = isPlaying && isCurrentTrack,
-                                lyricsActive = lyricsActive,
-                                isDark = colors.isDark,
-                                isOledBlack = tokens.isOledBlack,
-                                themeMode = tokens.mode,
-                                modifier = Modifier.fillMaxSize(),
-                            )
                         }
 
                         if (showCanvas && !uiVisible) {
@@ -606,11 +652,15 @@ fun TrackScreen(
                             )
                         }
 
-                        // ── Foreground UI Layer ──
+                        CompositionLocalProvider(
+                            LocalLiquidHazeState provides if (trackHazeActive) trackHaze else null,
+                            LocalBackdropHazeState provides if (trackHazeActive) trackHaze else null,
+                        ) {
+                        // ── Main Player Foreground Layer ──
                         AnimatedVisibility(
-                            visible = uiVisible,
-                            enter = fadeIn(animationSpec = tween(240)),
-                            exit = fadeOut(animationSpec = tween(220)),
+                            visible = uiVisible && !LyricsOpen.shown,
+                            enter = fadeIn(animationSpec = tween(220)),
+                            exit = fadeOut(animationSpec = tween(180)),
                         ) {
                             Box(modifier = Modifier.fillMaxSize()) {
                                 if (showCanvas) {
@@ -631,69 +681,177 @@ fun TrackScreen(
                                 }
 
                                 if (isLandscape) {
-                                    Row(
-                                        modifier = Modifier
-                                            .fillMaxSize()
-                                            .statusBarsPadding()
-                                            .navigationBarsPadding()
-                                            .displayCutoutPadding()
-                                            .padding(top = 56.dp, start = 24.dp, end = 24.dp, bottom = 12.dp),
-                                        verticalAlignment = Alignment.CenterVertically,
-                                    ) {
-                                        Box(
-                                            modifier = Modifier.weight(0.46f),
-                                            contentAlignment = Alignment.Center,
-                                        ) {
-                                            mediaShowcase()
-                                        }
-                                        Spacer(modifier = Modifier.width(24.dp))
-                                        Column(
-                                            modifier = Modifier
-                                                .weight(0.54f)
-                                                .verticalScroll(rememberScrollState()),
-                                            horizontalAlignment = Alignment.CenterHorizontally,
-                                        ) {
-                                            TrackScreenControls(
-                                                track = track,
-                                                lyricsResult = lyricsResult,
-                                                onLyricsChanged = { lyricsResult = it },
-                                                lyricsLoading = lyricsLoading,
-                                                isBuffering = isBuffering,
-                                                isPlaying = isPlaying,
-                                                bufferPercent = bufferProvider,
-                                                hasPrevious = hasPrevious,
-                                                hasNext = hasNext,
-                                                isCurrentTrack = isCurrentTrack,
-                                                positionMs = positionProvider,
-                                                totalDuration = totalDuration,
-                                                playerState = playerState,
-                                                audioPlayerService = audioPlayerService,
-                                                spotifyRepo = spotifyRepo,
-                                                onShowMappingDialog = { showMappingDialog = true },
-                                                onShowQueue = { showQueueBottomSheet = true },
-                                                onAlbumClick = onAlbumClick,
-                                                onArtistClick = onArtistClick,
-                                                coroutineScope = coroutineScope,
-                                                ytmRepo = ytmRepo,
-                                                isError = isError,
-                                                onSearch = onSearch,
-                                                coverAccent = adaptiveAccent,
-                                            )
-                                        }
-                                    }
-                                } else {
                                     Column(
                                         modifier = Modifier
                                             .fillMaxSize()
                                             .statusBarsPadding()
                                             .navigationBarsPadding()
-                                            .padding(top = 108.dp, start = 20.dp, end = 20.dp, bottom = 20.dp)
-                                            .verticalScroll(rememberScrollState()),
-                                        horizontalAlignment = Alignment.CenterHorizontally,
-                                        verticalArrangement = Arrangement.Center,
+                                            .displayCutoutPadding()
+                                            .padding(horizontal = 24.dp, vertical = 6.dp),
                                     ) {
-                                        mediaShowcase()
-                                        Spacer(modifier = Modifier.height(22.dp))
+                                        Row(
+                                            modifier = Modifier.fillMaxWidth(),
+                                            horizontalArrangement = Arrangement.spacedBy(6.dp),
+                                            verticalAlignment = Alignment.CenterVertically,
+                                        ) {
+                                            MjtGlassIconButton(
+                                                onClick = onBackClick,
+                                                modifier = Modifier.size(48.dp),
+                                            ) {
+                                                Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(Res.string.settings_back), tint = colors.textPrimary)
+                                            }
+                                            Spacer(Modifier.weight(1f))
+                                            tabSelector()
+                                            Spacer(Modifier.weight(1f))
+                                            AbRepeatButton(audioPlayerService)
+                                            SpeedButton(audioPlayerService)
+                                            SleepTimerButton(audioPlayerService)
+                                            MjtGlassIconButton(
+                                                onClick = { showOptionsMenu = true },
+                                                modifier = Modifier.size(48.dp),
+                                            ) {
+                                                Icon(Icons.Default.MoreVert, contentDescription = stringResource(Res.string.cd_more_options), tint = colors.textPrimary)
+                                            }
+                                        }
+                                        Row(
+                                            modifier = Modifier.weight(1f).fillMaxWidth(),
+                                            verticalAlignment = Alignment.CenterVertically,
+                                        ) {
+                                            BoxWithConstraints(
+                                                modifier = Modifier.weight(0.46f).fillMaxSize().padding(end = 16.dp),
+                                                contentAlignment = Alignment.Center,
+                                            ) {
+                                                mediaShowcase(minOf(maxWidth, maxHeight).coerceIn(140.dp, 300.dp))
+                                            }
+                                            Column(
+                                                modifier = Modifier
+                                                    .weight(0.54f)
+                                                    .verticalScroll(rememberScrollState()),
+                                                horizontalAlignment = Alignment.CenterHorizontally,
+                                            ) {
+                                                if (lyricsStripEnabled && !showVideo && !lyricsResult?.synced.isNullOrEmpty()) {
+                                                    LiveLyricStrip(
+                                                        trackId = track.id,
+                                                        lyricsResult = lyricsResult,
+                                                        offsetMs = lyricOffsetMs,
+                                                        positionMs = positionProvider,
+                                                        accentColor = adaptiveAccent,
+                                                        onClick = { LyricsOpen.shown = true },
+                                                        modifier = Modifier.padding(bottom = 8.dp),
+                                                    )
+                                                }
+                                                TrackScreenControls(
+                                                    track = track,
+                                                    lyricsResult = lyricsResult,
+                                                    onLyricsChanged = { lyricsResult = it },
+                                                    lyricsLoading = lyricsLoading,
+                                                    isBuffering = isBuffering,
+                                                    isPlaying = isPlaying,
+                                                    bufferPercent = bufferProvider,
+                                                    hasPrevious = hasPrevious,
+                                                    hasNext = hasNext,
+                                                    isCurrentTrack = isCurrentTrack,
+                                                    positionMs = positionProvider,
+                                                    totalDuration = totalDuration,
+                                                    playerState = playerState,
+                                                    audioPlayerService = audioPlayerService,
+                                                    spotifyRepo = spotifyRepo,
+                                                    onShowMappingDialog = { showMappingDialog = true },
+                                                    onShowQueue = { showQueueBottomSheet = true },
+                                                    onAlbumClick = onAlbumClick,
+                                                    onArtistClick = onArtistClick,
+                                                    coroutineScope = coroutineScope,
+                                                    ytmRepo = ytmRepo,
+                                                    isError = isError,
+                                                    onSearch = onSearch,
+                                                    coverAccent = adaptiveAccent,
+                                                    onChordsExpandedChange = { chordsExpanded = it },
+                                                )
+                                            }
+                                        }
+                                    }
+                                } else {
+                                    // Portrait: fits completely on ONE screen without scroll in normal state.
+                                    // Scroll activates ONLY when chords are expanded, an error banner shows, or on very small screens.
+                                    val needsScroll = chordsExpanded || isError || screenHeightDp < 600
+                                    Column(
+                                        modifier = Modifier
+                                            .fillMaxSize()
+                                            .statusBarsPadding()
+                                            .navigationBarsPadding()
+                                            .padding(horizontal = 20.dp, vertical = 4.dp)
+                                            .then(if (needsScroll) Modifier.verticalScroll(rememberScrollState()) else Modifier),
+                                        horizontalAlignment = Alignment.CenterHorizontally,
+                                    ) {
+                                        // 1. Top Bar (directly in flow — zero wasted top inset gap).
+                                        Row(
+                                            modifier = Modifier.fillMaxWidth().padding(top = 4.dp),
+                                            horizontalArrangement = Arrangement.spacedBy(6.dp),
+                                            verticalAlignment = Alignment.CenterVertically,
+                                        ) {
+                                            MjtGlassIconButton(
+                                                onClick = onBackClick,
+                                                modifier = Modifier.size(48.dp),
+                                            ) {
+                                                Icon(
+                                                    Icons.AutoMirrored.Filled.ArrowBack,
+                                                    contentDescription = stringResource(Res.string.settings_back),
+                                                    tint = colors.textPrimary,
+                                                )
+                                            }
+                                            Spacer(Modifier.weight(1f))
+                                            AbRepeatButton(audioPlayerService)
+                                            SpeedButton(audioPlayerService)
+                                            SleepTimerButton(audioPlayerService)
+                                            MjtGlassIconButton(
+                                                onClick = { showOptionsMenu = true },
+                                                modifier = Modifier.size(48.dp),
+                                            ) {
+                                                Icon(
+                                                    Icons.Default.MoreVert,
+                                                    contentDescription = stringResource(Res.string.cd_more_options),
+                                                    tint = colors.textPrimary,
+                                                )
+                                            }
+                                        }
+
+                                        // 2. Optional Image / Video / Canvas selector (hidden when audio-only).
+                                        if (mediaTabs.size > 1) {
+                                            Spacer(Modifier.height(4.dp))
+                                            tabSelector()
+                                        }
+
+                                        // 3. Optional compact 1-line synced lyric strip (tap opens full-screen Apple Music lyrics).
+                                        if (lyricsStripEnabled && !showVideo && !lyricsResult?.synced.isNullOrEmpty()) {
+                                            Spacer(Modifier.height(6.dp))
+                                            LiveLyricStrip(
+                                                trackId = track.id,
+                                                lyricsResult = lyricsResult,
+                                                offsetMs = lyricOffsetMs,
+                                                positionMs = positionProvider,
+                                                accentColor = adaptiveAccent,
+                                                onClick = { LyricsOpen.shown = true },
+                                            )
+                                        }
+
+                                        // 4. Adaptive Cover Art / Centered Video showcase slot.
+                                        if (needsScroll) {
+                                            Spacer(Modifier.height(10.dp))
+                                            mediaShowcase(minOf(screenWidthDp - 64, 240).coerceAtLeast(160).dp)
+                                            Spacer(Modifier.height(10.dp))
+                                        } else {
+                                            BoxWithConstraints(
+                                                modifier = Modifier
+                                                    .weight(1f)
+                                                    .fillMaxWidth()
+                                                    .padding(vertical = 8.dp),
+                                                contentAlignment = Alignment.Center,
+                                            ) {
+                                                mediaShowcase(minOf(maxWidth, maxHeight).coerceIn(140.dp, 320.dp))
+                                            }
+                                        }
+
+                                        // 5. Controls & bottom contextual bar (always completely visible).
                                         TrackScreenControls(
                                             track = track,
                                             lyricsResult = lyricsResult,
@@ -719,98 +877,36 @@ fun TrackScreen(
                                             isError = isError,
                                             onSearch = onSearch,
                                             coverAccent = adaptiveAccent,
+                                            onChordsExpandedChange = { chordsExpanded = it },
                                         )
+                                        Spacer(Modifier.height(6.dp))
                                     }
-                                }
-
-                                // ── Top Bar (all actions >= 48.dp) ──
-                                // Video tab is strictly hidden for audio-only tracks (shown ONLY when videoUrl != null).
-                                val mediaTabs = buildList {
-                                    add(0 to stringResource(Res.string.track_tab_image))
-                                    val videoFeature = services.can(com.varuna.rustify.ui.AppServices.Feature.VIDEO)
-                                    if (videoFeature && !canvasUrl.isNullOrEmpty()) add(1 to stringResource(Res.string.track_tab_canvas))
-                                    if (videoFeature && videoUrl != null) add(2 to stringResource(Res.string.track_tab_video))
-                                }
-                                val tabSelector: @Composable () -> Unit = {
-                                    if (mediaTabs.size > 1) {
-                                        MjtSurface(
-                                            shape = CircleShape,
-                                            tier = SurfaceTier.CHIP,
-                                            tint = adaptiveAccent,
-                                            modifier = Modifier.padding(top = if (isLandscape) 0.dp else 4.dp),
-                                        ) {
-                                            Row(modifier = Modifier.padding(3.dp)) {
-                                                mediaTabs.forEach { (mode, label) ->
-                                                    val selected = mediaTab == mode
-                                                    val onSelected = remember(adaptiveAccent) { ContrastUtils.bestOnColor(adaptiveAccent) }
-                                                    Text(
-                                                        text = label,
-                                                        color = if (selected) onSelected else colors.textPrimary,
-                                                        fontSize = 12.sp,
-                                                        fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
-                                                        modifier = Modifier
-                                                            .clip(CircleShape)
-                                                            .background(if (selected) adaptiveAccent else Color.Transparent)
-                                                            .clickable { mediaTab = mode }
-                                                            .padding(horizontal = 14.dp, vertical = 7.dp),
-                                                    )
-                                                }
-                                            }
-                                        }
-                                    }
-                                }
-
-                                Column(
-                                    modifier = Modifier
-                                        .fillMaxWidth()
-                                        .statusBarsPadding()
-                                        .padding(top = if (isLandscape) 6.dp else 8.dp, start = 10.dp, end = 10.dp)
-                                        .align(Alignment.TopCenter),
-                                    horizontalAlignment = Alignment.CenterHorizontally,
-                                ) {
-                                    Row(
-                                        modifier = Modifier.fillMaxWidth(),
-                                        horizontalArrangement = Arrangement.spacedBy(6.dp),
-                                        verticalAlignment = Alignment.CenterVertically,
-                                    ) {
-                                        IconButton(
-                                            onClick = onBackClick,
-                                            modifier = Modifier
-                                                .size(48.dp)
-                                                .mjtSurface(shape = CircleShape, tier = SurfaceTier.CHIP, tokens = tokens),
-                                        ) {
-                                            Icon(
-                                                Icons.AutoMirrored.Filled.ArrowBack,
-                                                contentDescription = stringResource(Res.string.settings_back),
-                                                tint = colors.textPrimary,
-                                            )
-                                        }
-                                        if (isLandscape) {
-                                            Spacer(Modifier.weight(1f))
-                                            tabSelector()
-                                            Spacer(Modifier.weight(1f))
-                                        } else {
-                                            Spacer(Modifier.weight(1f))
-                                        }
-                                        AbRepeatButton(audioPlayerService)
-                                        SpeedButton(audioPlayerService)
-                                        SleepTimerButton(audioPlayerService)
-                                        IconButton(
-                                            onClick = { showOptionsMenu = true },
-                                            modifier = Modifier
-                                                .size(48.dp)
-                                                .mjtSurface(shape = CircleShape, tier = SurfaceTier.CHIP, tokens = tokens),
-                                        ) {
-                                            Icon(
-                                                Icons.Default.MoreVert,
-                                                contentDescription = stringResource(Res.string.cd_more_options),
-                                                tint = colors.textPrimary,
-                                            )
-                                        }
-                                    }
-                                    if (!isLandscape) tabSelector()
                                 }
                             }
+                        }
+
+                        // ── Full-screen Apple Music-style Lyrics Overlay directly over TrackDynamicBackdrop ──
+                        AnimatedVisibility(
+                            visible = LyricsOpen.shown,
+                            enter = fadeIn(tween(240)) + slideInVertically(tween(280)) { it / 12 },
+                            exit = fadeOut(tween(180)) + slideOutVertically(tween(200)) { it / 12 },
+                        ) {
+                            AppleMusicLyricsOverlay(
+                                track = track,
+                                lyricsResult = lyricsResult,
+                                lyricsLoading = lyricsLoading,
+                                isPlaying = isPlaying,
+                                isCurrentTrack = isCurrentTrack,
+                                hasPrevious = hasPrevious,
+                                hasNext = hasNext,
+                                positionMs = positionProvider,
+                                accentColor = adaptiveAccent,
+                                audioPlayerService = audioPlayerService,
+                                onPlayPause = onPlayPauseAction,
+                                onLyricsChanged = { lyricsResult = it },
+                                onDismiss = { LyricsOpen.close() },
+                            )
+                        }
                         }
                     }
                 }

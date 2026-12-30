@@ -564,14 +564,17 @@ fun PlaylistScreen(
                             SwipeToDismissBox(
                                 state = dismissState,
                                 backgroundContent = {
-                                    Box(
-                                        modifier = Modifier
-                                            .fillMaxSize()
-                                            .background(if (dismissState.targetValue == SwipeToDismissBoxValue.StartToEnd) AccentColor else Color.Transparent)
-                                            .padding(horizontal = 20.dp),
-                                        contentAlignment = Alignment.CenterStart
-                                    ) {
-                                        if (dismissState.targetValue == SwipeToDismissBoxValue.StartToEnd) {
+                                    val swiping = dismissState.dismissDirection == SwipeToDismissBoxValue.StartToEnd
+                                    if (!swiping) {
+                                        Box(modifier = Modifier.fillMaxSize())
+                                    } else {
+                                        Box(
+                                            modifier = Modifier
+                                                .fillMaxSize()
+                                                .background(if (dismissState.targetValue == SwipeToDismissBoxValue.StartToEnd) AccentColor else Color.Transparent)
+                                                .padding(horizontal = 20.dp),
+                                            contentAlignment = Alignment.CenterStart
+                                        ) {
                                             Icon(
                                                 imageVector = Icons.AutoMirrored.Filled.PlaylistAdd,
                                                 contentDescription = stringResource(Res.string.track_menu_add_queue),

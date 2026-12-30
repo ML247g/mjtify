@@ -32,8 +32,11 @@ private fun LiquidGlassStyle.toTier(): SurfaceTier = when (this) {
     LiquidGlassStyle.SHEET -> SurfaceTier.SHEET
 }
 
-/** Shared Haze backdrop state captured by the root content layer for real-time refraction/blur. */
+/** Shared Haze backdrop state captured by the root content layer for floating chrome (MiniPlayer, Dock). */
 val LocalLiquidHazeState = compositionLocalOf<HazeState?> { null }
+
+/** Haze state capturing only the root ambient backdrop so cards/chips inside scrolling screens blur cleanly without self-capturing. */
+val LocalBackdropHazeState = compositionLocalOf<HazeState?> { null }
 
 /** Measured height of the floating bottom chrome (MiniPlayer + Dock) for full-bleed scroll lists. */
 val LocalFloatingBottomInset = compositionLocalOf<Dp> { 0.dp }
@@ -63,11 +66,20 @@ fun Modifier.liquidGlass(
     active: Boolean = false,
 ): Modifier {
     val tokens = LocalDesignTokens.current
-    val resolvedShape = if (tokens.mode == ThemeMode.LIQUID_GLASS) shape else when (style) {
-        LiquidGlassStyle.DOCK -> tokens.shapes.dock
-        LiquidGlassStyle.CARD -> tokens.shapes.card
-        LiquidGlassStyle.CHIP -> tokens.shapes.chip
-        LiquidGlassStyle.SHEET -> tokens.shapes.sheet
+    val resolvedShape = when {
+        shape === androidx.compose.foundation.shape.CircleShape -> shape
+        tokens.mode == ThemeMode.LIQUID_GLASS -> when (style) {
+            LiquidGlassStyle.DOCK -> ContinuousRoundedCornerShape(tokens.shapes.dockRadius)
+            LiquidGlassStyle.CARD -> ContinuousRoundedCornerShape(tokens.shapes.cardRadius)
+            LiquidGlassStyle.CHIP -> shape
+            LiquidGlassStyle.SHEET -> tokens.shapes.sheet
+        }
+        else -> when (style) {
+            LiquidGlassStyle.DOCK -> tokens.shapes.dock
+            LiquidGlassStyle.CARD -> tokens.shapes.card
+            LiquidGlassStyle.CHIP -> tokens.shapes.chip
+            LiquidGlassStyle.SHEET -> tokens.shapes.sheet
+        }
     }
     return this.mjtSurface(
         shape = resolvedShape,
@@ -86,7 +98,7 @@ fun Modifier.liquidCard(
     active: Boolean = false,
 ): Modifier {
     val tokens = LocalDesignTokens.current
-    val shape = if (tokens.mode == ThemeMode.LIQUID_GLASS) liquidShape(radius) else tokens.shapes.card
+    val shape = if (tokens.mode == ThemeMode.LIQUID_GLASS) ContinuousRoundedCornerShape(tokens.shapes.cardRadius) else tokens.shapes.card
     return this.mjtSurface(shape = shape, tier = SurfaceTier.CARD, tint = tint, active = active, tokens = tokens)
 }
 
@@ -105,10 +117,11 @@ fun Modifier.liquidChip(
 @Composable
 fun Modifier.liquidBlurBar(
     hazeState: HazeState? = LocalLiquidHazeState.current,
-    blurRadius: Dp = 20.dp,
+    blurRadius: Dp? = null,
 ): Modifier {
     val tokens = LocalDesignTokens.current
-    val capped = if (tokens.mode == ThemeMode.MATERIAL_GLASS) minOf(blurRadius, tokens.surfaces.blurRadius) else blurRadius
+    val effective = blurRadius ?: tokens.surfaces.blurRadius
+    val capped = if (tokens.mode == ThemeMode.MATERIAL_GLASS) minOf(effective, tokens.surfaces.blurRadius) else effective
     return this.mjtBlurBar(hazeState = hazeState, blurRadius = capped, tokens = tokens)
 }
 
@@ -123,17 +136,18 @@ fun LiquidAmbientBackdrop(
 @Composable
 fun LiquidBackdropSurface(
     modifier: Modifier = Modifier,
-    shape: Shape = RoundedCornerShape(24.dp),
-    cornerRadiusDp: Float = 24f,
+    shape: Shape? = null,
+    cornerRadiusDp: Float? = null,
     style: LiquidGlassStyle = LiquidGlassStyle.DOCK,
     coverUrl: String? = null,
     hazeState: HazeState? = LocalLiquidHazeState.current,
     content: @Composable BoxScope.() -> Unit,
 ) {
+    val tokens = LocalDesignTokens.current
     if (style == LiquidGlassStyle.DOCK) {
         MjtDock(
             modifier = modifier,
-            shape = shape,
+            shape = shape ?: tokens.shapes.dock,
             cornerRadiusDp = cornerRadiusDp,
             coverUrl = coverUrl,
             hazeState = hazeState,
@@ -141,7 +155,7 @@ fun LiquidBackdropSurface(
         )
     } else {
         androidx.compose.foundation.layout.Box(
-            modifier = modifier.liquidGlass(shape = shape, style = style),
+            modifier = modifier.liquidGlass(shape = shape ?: tokens.shapes.card, style = style),
             content = content,
         )
     }

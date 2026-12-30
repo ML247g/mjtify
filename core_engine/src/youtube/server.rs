@@ -303,6 +303,174 @@ fn same_artist(meta: &SpotifyTrackMeta, found: &YouTubeTrack) -> bool {
     })
 }
 
+/// Resolves a **real** music video (never a static YouTube Music Art Track / ATV square cover).
+///
+/// 1) Probes `video_id` via InnerTube first. If playable and not an Art Track, returns it directly.
+/// 2) Otherwise searches YouTube Videos for the official music video, filtering out Topic channels,
+///    the rejected ATV id, and duration mismatches, and probes up to the top 2 candidates.
+/// 3) Returns `Err` when no genuine non-ATV video exists so the UI hides the Video selector.
+pub async fn resolve_music_video<E: Env>(
+    video_id: &str,
+    title: &str,
+    artist: &str,
+    duration_ms: u64,
+    cache_dir: &str,
+) -> Result<crate::youtube::innertube::InnertubeVideo, String> {
+    let trimmed_id = video_id.trim();
+    let mut rejected_id: Option<&str> = None;
+
+    if !trimmed_id.is_empty() {
+        match crate::youtube::innertube::resolve_video::<E>(trimmed_id).await {
+            Ok(mut v) if !v.is_art_track => {
+                v.video_id = Some(trimmed_id.to_string());
+                E::log(
+                    crate::env::LogLevel::Info,
+                    "VideoResolve",
+                    &format!(
+                        "direct real video id={trimmed_id} hls={} dims={:?}x{:?} client={}",
+                        v.hls, v.width, v.height, v.client
+                    ),
+                );
+                return Ok(v);
+            }
+            Ok(v) => {
+                rejected_id = Some(trimmed_id);
+                E::log(
+                    crate::env::LogLevel::Info,
+                    "VideoResolve",
+                    &format!(
+                        "{trimmed_id} is an audio-only art track (dims={:?}x{:?}); searching for official music video",
+                        v.width, v.height
+                    ),
+                );
+            }
+            Err(err) => {
+                E::log(
+                    crate::env::LogLevel::Warn,
+                    "VideoResolve",
+                    &format!("direct probe failed for {trimmed_id}: {err}"),
+                );
+            }
+        }
+    }
+
+    let clean_title = title.trim();
+    let clean_artist = artist.trim();
+    if clean_title.is_empty() {
+        return Err("no real music video available".into());
+    }
+
+    let scraper = crate::youtube::scraper::YouTubeScraper::new_with_cache(cache_dir);
+    let queries = [
+        format!("{clean_title} {clean_artist} official music video").trim().to_string(),
+        format!("{clean_title} {clean_artist} official video").trim().to_string(),
+    ];
+    let want_live = clean_title.to_ascii_lowercase().contains("live");
+    let target_sec = duration_ms / 1000;
+    let title_norm = clean_text(clean_title);
+    let artist_norm = clean_text(clean_artist);
+    let title_words: Vec<&str> = title_norm.split_whitespace().collect();
+
+    let mut tested = HashSet::new();
+    if let Some(rej) = rejected_id {
+        tested.insert(rej.to_string());
+    }
+
+    for query in queries {
+        let Ok(results) = scraper.search_videos(&query).await else {
+            continue;
+        };
+        let mut ranked: Vec<(i32, YouTubeTrack)> = results
+            .into_iter()
+            .filter(|c| !tested.contains(&c.id))
+            .filter(|c| {
+                let auth = c.author.trim_end().to_ascii_lowercase();
+                !auth.ends_with(" - topic") && auth != "topic"
+            })
+            .filter(|c| {
+                if target_sec > 0 && c.duration_sec > 0 {
+                    c.duration_sec.abs_diff(target_sec as u32) <= 90
+                } else {
+                    true
+                }
+            })
+            .filter_map(|c| {
+                let ct = clean_text(&c.title);
+                let ca = clean_text(&c.author);
+                let ct_words: HashSet<&str> = ct.split_whitespace().collect();
+                let shared = title_words.iter().filter(|w| ct_words.contains(*w)).count();
+                let matches_title = !title_words.is_empty() && (shared * 2 >= title_words.len() || ct.contains(&title_norm));
+                let matches_artist = artist_norm.is_empty() || ct.contains(&artist_norm) || ca.contains(&artist_norm);
+                if !matches_title {
+                    return None;
+                }
+                let mut score: i32 = if matches_artist { 40 } else { 0 };
+                let lower = c.title.to_ascii_lowercase();
+                if lower.contains("official music video") {
+                    score += 60;
+                } else if lower.contains("official video") {
+                    score += 45;
+                } else if lower.contains(" mv") || lower.contains("(mv)") || lower.contains("[mv]") {
+                    score += 30;
+                }
+                if lower.contains("lyric") || lower.contains("lyrics") {
+                    score -= 40;
+                }
+                if lower.contains("audio") {
+                    score -= 50;
+                }
+                if lower.contains("sped up") || lower.contains("slowed") || lower.contains("nightcore") {
+                    score -= 60;
+                }
+                if !want_live && lower.contains("live") {
+                    score -= 25;
+                }
+                if score < 0 {
+                    return None;
+                }
+                Some((score, c))
+            })
+            .collect();
+        ranked.sort_by_key(|(score, _)| std::cmp::Reverse(*score));
+
+        for (_, cand) in ranked.into_iter().take(2) {
+            if !tested.insert(cand.id.clone()) {
+                continue;
+            }
+            match crate::youtube::innertube::resolve_video::<E>(&cand.id).await {
+                Ok(mut v) if !v.is_art_track => {
+                    v.video_id = Some(cand.id.clone());
+                    E::log(
+                        crate::env::LogLevel::Info,
+                        "VideoResolve",
+                        &format!(
+                            "matched official video id={} title='{}' hls={} dims={:?}x{:?} client={}",
+                            cand.id, cand.title, v.hls, v.width, v.height, v.client
+                        ),
+                    );
+                    return Ok(v);
+                }
+                Ok(_) => {
+                    E::log(
+                        crate::env::LogLevel::Info,
+                        "VideoResolve",
+                        &format!("candidate {} flagged as art track; skipping", cand.id),
+                    );
+                }
+                Err(err) => {
+                    E::log(
+                        crate::env::LogLevel::Warn,
+                        "VideoResolve",
+                        &format!("candidate {} failed: {err}", cand.id),
+                    );
+                }
+            }
+        }
+    }
+
+    Err("no real music video available".into())
+}
+
 /// Only a match that could check the length is worth keeping for good.
 fn should_remember_match(meta: &SpotifyTrackMeta) -> bool {
     meta.duration_ms > 0

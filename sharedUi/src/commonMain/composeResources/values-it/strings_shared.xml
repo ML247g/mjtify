@@ -649,4 +649,35 @@ Ctrl + ↑ ↓: volume</string>
     <string name="player_seekbar_capsule">Capsula spessa</string>
     <string name="player_seekbar_squiggly">Ondulata espressiva</string>
     <string name="player_seekbar_waveform">Onda reattiva</string>
+
+    <string name="player_lyrics_strip_title">Riga di testo sopra la copertina</string>
+    <string name="player_lyrics_strip_desc">Mostra la riga sincronizzata attuale sopra la copertina; tocca per aprire il testo completo.</string>
+
+    <string name="look_lg_presets_title">Predefiniti</string>
+    <string name="look_lg_preset_crystal">Cristallo</string>
+    <string name="look_lg_preset_frosted">Satinato</string>
+    <string name="look_lg_preset_clear">Ultra chiaro</string>
+    <string name="look_lg_preset_contrast">Alto contrasto</string>
+    <string name="look_lg_dock_opacity">Opacità barre mobili</string>
+    <string name="look_lg_card_opacity">Opacità schede</string>
+    <string name="look_lg_vibrancy">Vividezza</string>
+    <string name="look_lg_specular">Riflesso speculare</string>
+    <string name="look_lg_shadow">Profondità ombra</string>
+    <string name="look_lg_refraction">Rifrazione della lente</string>
+    <string name="look_lg_frost">Trama satinata</string>
+    <string name="look_lg_tint_mode">Colore tinta</string>
+    <string name="look_lg_tint_accent">Accento</string>
+    <string name="look_lg_tint_neutral">Neutro</string>
+    <string name="look_lg_tint_cool">Freddo</string>
+    <string name="look_lg_tint_warm">Caldo</string>
+    <string name="look_lg_zones_title">Zone vetro attive</string>
+    <string name="look_lg_zone_docks">Barre mobili e mini-player</string>
+    <string name="look_lg_zone_cards">Schede e chip</string>
+    <string name="look_lg_zone_overlays">Menu, dialoghi e fogli</string>
+    <string name="look_lg_respect_battery">Riduci vetro in risparmio batteria</string>
+    <string name="look_lg_battery_saver_active">Risparmio batteria attivo: sfocatura in tempo reale in pausa.</string>
+    <string name="look_nav_bar_title">Barra di navigazione</string>
+    <string name="look_nav_bar_compact">Capsula compatta</string>
+    <string name="look_nav_bar_ultra">Ultra compatta (icone)</string>
+    <string name="look_nav_bar_standard">Standard (larghezza piena)</string>
 </resources>

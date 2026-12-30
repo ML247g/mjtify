@@ -48,7 +48,6 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
@@ -632,17 +631,6 @@ fun ContinueListeningRow(
                             )
                         }
                     }
-                    // The progress line is the whole reason this row is not just "recently played":
-                    // it says how far in you were.
-                    LinearProgressIndicator(
-                        progress = { session.progress },
-                        color = AccentColor,
-                        trackColor = Color(0xFF404040),
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(top = 6.dp)
-                            .height(3.dp)
-                    )
                     Text(
                         text = session.label,
                         color = LightText,
@@ -651,13 +639,11 @@ fun ContinueListeningRow(
                         overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.padding(top = 6.dp)
                     )
-                    // The track, and where it sits — not the album's subtitle. The bar above is
-                    // progress through this track, and without naming it the bar reads as progress
-                    // through the album.
+                    // Track name & queue index without mid-track progress bar (always restarts from 0:00).
                     if (session.positionLabel.isNotBlank()) {
                         Text(
                             text = session.positionLabel,
-                            color = Color(0xFF9E9E9E),
+                            color = com.varuna.rustify.ui.theme.design.LocalDesignTokens.current.colors.textSecondary,
                             fontSize = 11.sp,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis

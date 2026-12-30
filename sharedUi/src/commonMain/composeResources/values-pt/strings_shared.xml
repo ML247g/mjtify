@@ -649,4 +649,35 @@ Ctrl + ↑ ↓: volume</string>
     <string name="player_seekbar_capsule">Cápsula grossa</string>
     <string name="player_seekbar_squiggly">Ondulada expressiva</string>
     <string name="player_seekbar_waveform">Forma de onda reativa</string>
+
+    <string name="player_lyrics_strip_title">Linha de letra sobre a capa</string>
+    <string name="player_lyrics_strip_desc">Mostra a linha sincronizada atual acima da capa; toque para abrir a letra completa.</string>
+
+    <string name="look_lg_presets_title">Predefinições</string>
+    <string name="look_lg_preset_crystal">Cristal</string>
+    <string name="look_lg_preset_frosted">Fosco</string>
+    <string name="look_lg_preset_clear">Ultra claro</string>
+    <string name="look_lg_preset_contrast">Alto contraste</string>
+    <string name="look_lg_dock_opacity">Opacidade das barras flutuantes</string>
+    <string name="look_lg_card_opacity">Opacidade dos cartões</string>
+    <string name="look_lg_vibrancy">Vivacidade</string>
+    <string name="look_lg_specular">Reflexo especular</string>
+    <string name="look_lg_shadow">Profundidade da sombra</string>
+    <string name="look_lg_refraction">Refração da lente</string>
+    <string name="look_lg_frost">Textura fosca</string>
+    <string name="look_lg_tint_mode">Cor da tonalidade</string>
+    <string name="look_lg_tint_accent">Destaque</string>
+    <string name="look_lg_tint_neutral">Neutro</string>
+    <string name="look_lg_tint_cool">Frio</string>
+    <string name="look_lg_tint_warm">Quente</string>
+    <string name="look_lg_zones_title">Zonas de vidro ativas</string>
+    <string name="look_lg_zone_docks">Barras flutuantes e miniplayer</string>
+    <string name="look_lg_zone_cards">Cartões e chips</string>
+    <string name="look_lg_zone_overlays">Menus, diálogos e painéis</string>
+    <string name="look_lg_respect_battery">Reduzir vidro na economia de bateria</string>
+    <string name="look_lg_battery_saver_active">Economia de bateria ativa: desfoque em tempo real pausado.</string>
+    <string name="look_nav_bar_title">Barra de navegação</string>
+    <string name="look_nav_bar_compact">Cápsula compacta</string>
+    <string name="look_nav_bar_ultra">Ultracompacta (ícones)</string>
+    <string name="look_nav_bar_standard">Padrão (largura total)</string>
 </resources>

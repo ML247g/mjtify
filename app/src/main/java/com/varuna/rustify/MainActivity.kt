@@ -375,9 +375,12 @@ class MainActivity : ComponentActivity() {
         // Coil's loader (the disk cache, its size from cache_max_mb) is RustifyApplication's: built by
         // the first get() in the process, whoever makes it.
 
-        // The app is dark whatever the phone is: with the default a phone in light mode drew a black clock on black.
+        // Edge-to-edge with transparent bars and no forced contrast scrim (Android 10+).
         val bars = androidx.activity.SystemBarStyle.dark(android.graphics.Color.TRANSPARENT)
         enableEdgeToEdge(bars, bars)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            window.isNavigationBarContrastEnforced = false
+        }
         setContent {
             val localNetworkLauncher = androidx.activity.compose.rememberLauncherForActivityResult(
                 androidx.activity.result.contract.ActivityResultContracts.RequestPermission()
@@ -457,6 +460,12 @@ class MainActivity : ComponentActivity() {
             ) {
                 com.varuna.rustify.ui.RememberStringEnvironment()
                 RustifyTheme {
+                    val isDarkTheme = com.varuna.rustify.ui.theme.design.LocalDesignTokens.current.isDark
+                    androidx.compose.runtime.SideEffect {
+                        val controller = androidx.core.view.WindowCompat.getInsetsController(window, window.decorView)
+                        controller.isAppearanceLightStatusBars = !isDarkTheme
+                        controller.isAppearanceLightNavigationBars = !isDarkTheme
+                    }
                     Surface(
                         modifier = Modifier.fillMaxSize(),
                         color = androidx.compose.material3.MaterialTheme.colorScheme.background

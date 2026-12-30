@@ -289,6 +289,21 @@ object CoreRequests {
     suspend fun accentOf(pixels: IntArray): Int? =
         decodeCheckedWire(ask("accentOf") { put("pixels", JsonArray(pixels.map(::JsonPrimitive))) })
 
+    /** Resolves a genuine non-ATV music video via Rust InnerTube + official video fallback. */
+    suspend fun resolveMusicVideo(
+        videoId: String,
+        title: String,
+        artist: String,
+        durationMs: Long,
+    ): ResolvedMusicVideo? = runCatching {
+        decodeCheckedWire<ResolvedMusicVideo>(ask("resolveMusicVideo") {
+            put("videoId", videoId)
+            put("title", title)
+            put("artist", artist)
+            put("durationMs", durationMs)
+        })
+    }.getOrNull()?.takeIf { it.url.isNotEmpty() && !it.isArtTrack }
+
     /** The next time it is [minutes] past midnight on one of [days] (bits from Monday, 0 for any), ms since the epoch. */
     suspend fun alarmNext(zone: String, minutes: Int, days: Int): Long =
         decodeCheckedWire(ask("alarmNext") { put("zone", Json.parseToJsonElement(zone)); put("minutes", minutes); put("days", days) })
@@ -752,3 +767,16 @@ object CoreRequests {
     suspend fun ytmSyncHistory(zoneJson: String): PlayImportReport =
         decodeCheckedWire(ask("ytmSyncHistory") { put("zone", RustifyJson.parseToJsonElement(zoneJson)) })
 }
+
+/** Wire model for `core_engine`'s `InnertubeVideo` returned by `resolveMusicVideo`. */
+@kotlinx.serialization.Serializable
+data class ResolvedMusicVideo(
+    val url: String = "",
+    val audioUrl: String? = null,
+    val hls: Boolean = false,
+    val isArtTrack: Boolean = false,
+    val width: Int? = null,
+    val height: Int? = null,
+    val videoId: String? = null,
+    val client: String = "",
+)

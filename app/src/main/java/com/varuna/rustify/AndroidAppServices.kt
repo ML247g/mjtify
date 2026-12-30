@@ -214,7 +214,7 @@ class AndroidAppServices(context: Context) : AppServices {
             if (cached != null && cached.expiresAtMs > now) return cached.pair
             if (cached != null) videoCache.remove(key)
         }
-        // Fast path: Rust InnerTube direct stream (~200-400 ms, no Python/yt-dlp spin-up).
+        // Fast path: Rust InnerTube direct stream (~200-400 ms, rejects Art Tracks automatically).
         val coreFast = runCatching { com.varuna.rustify.bridge.resolveVideoFromCore(youtubeId) }.getOrNull()
         val resolved = if (coreFast != null && !maxQuality) {
             coreFast

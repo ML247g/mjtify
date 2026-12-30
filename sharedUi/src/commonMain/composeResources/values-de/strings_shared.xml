@@ -649,4 +649,35 @@ Strg + ↑ ↓: Lautstärke</string>
     <string name="player_seekbar_capsule">Dicke Kapsel</string>
     <string name="player_seekbar_squiggly">Wellenförmig expressiv</string>
     <string name="player_seekbar_waveform">Reaktive Wellenform</string>
+
+    <string name="player_lyrics_strip_title">Aktuelle Textzeile über dem Cover</string>
+    <string name="player_lyrics_strip_desc">Zeigt die aktuelle synchronisierte Zeile über dem Cover; antippen für Vollbild-Songtext.</string>
+
+    <string name="look_lg_presets_title">Voreinstellungen</string>
+    <string name="look_lg_preset_crystal">Kristall</string>
+    <string name="look_lg_preset_frosted">Mattiert</string>
+    <string name="look_lg_preset_clear">Ultraklar</string>
+    <string name="look_lg_preset_contrast">Hoher Kontrast</string>
+    <string name="look_lg_dock_opacity">Deckkraft schwebender Leisten</string>
+    <string name="look_lg_card_opacity">Kartendeckkraft</string>
+    <string name="look_lg_vibrancy">Leuchtkraft</string>
+    <string name="look_lg_specular">Spiegelglanz</string>
+    <string name="look_lg_shadow">Schattentiefe</string>
+    <string name="look_lg_refraction">Linsenbrechung</string>
+    <string name="look_lg_frost">Frosttextur</string>
+    <string name="look_lg_tint_mode">Tönungsfarbe</string>
+    <string name="look_lg_tint_accent">Akzent</string>
+    <string name="look_lg_tint_neutral">Neutral</string>
+    <string name="look_lg_tint_cool">Kühl</string>
+    <string name="look_lg_tint_warm">Warm</string>
+    <string name="look_lg_zones_title">Aktive Glaszonen</string>
+    <string name="look_lg_zone_docks">Schwebende Leisten und Mini-Player</string>
+    <string name="look_lg_zone_cards">Karten und Chips</string>
+    <string name="look_lg_zone_overlays">Menüs, Dialoge und Sheets</string>
+    <string name="look_lg_respect_battery">Glas im Energiesparmodus reduzieren</string>
+    <string name="look_lg_battery_saver_active">Energiesparmodus aktiv: Echtzeit-Unschärfe pausiert.</string>
+    <string name="look_nav_bar_title">Navigationsleiste</string>
+    <string name="look_nav_bar_compact">Kompakte Kapsel</string>
+    <string name="look_nav_bar_ultra">Ultrakompakt (Symbole)</string>
+    <string name="look_nav_bar_standard">Standard (volle Breite)</string>
 </resources>

@@ -9,6 +9,8 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -19,7 +21,11 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
@@ -229,23 +235,39 @@ fun CanvasVideoPlayer(url: String, fitWidth: Boolean = true) {
 }
 
 /**
- * Plays the matched YouTube video (with its own audio) centered inside the track screen's media
- * area using a [TextureView] so it clips cleanly to rounded corners and never punches a hole
- * through overlays or controls.
+ * Plays the matched YouTube music video centered inside the track screen's media area using a
+ * [TextureView] so it clips cleanly to rounded corners and never punches a hole through overlays.
+ * Shows a subtle loading indicator until ExoPlayer fires `onRenderedFirstFrame`.
  */
 @Composable
 fun YouTubeVideoPlayer(videoUrlPair: Pair<String, String?>, audioPlayerService: AudioPlayerService) {
     val shown by audioPlayerService.shownState()
     val videoRatio = shown.videoSizeRatio?.takeIf { it in 0.35f..3.5f } ?: (16f / 9f)
     var textureViewRef by remember { mutableStateOf<TextureView?>(null) }
+    var firstFrameRendered by remember(videoUrlPair) { mutableStateOf(false) }
 
     DisposableEffect(videoUrlPair) {
+        val player = AudioPlayerService.exoPlayerInstance
+        val listener = object : Player.Listener {
+            override fun onRenderedFirstFrame() {
+                android.util.Log.i("VideoPlayback", "first frame rendered ratio=$videoRatio")
+                firstFrameRendered = true
+            }
+
+            override fun onPlaybackStateChanged(playbackState: Int) {
+                if (playbackState == Player.STATE_ENDED || playbackState == Player.STATE_IDLE) {
+                    firstFrameRendered = false
+                }
+            }
+        }
+        player?.addListener(listener)
         audioPlayerService.switchToVideoStream(videoUrlPair.first, videoUrlPair.second)
         onDispose {
+            player?.removeListener(listener)
             audioPlayerService.switchToAudioStream()
-            val player = AudioPlayerService.exoPlayerInstance
-            textureViewRef?.let { player?.clearVideoTextureView(it) }
-            player?.clearVideoSurface()
+            val live = AudioPlayerService.exoPlayerInstance
+            textureViewRef?.let { live?.clearVideoTextureView(it) }
+            live?.clearVideoSurface()
         }
     }
 
@@ -253,9 +275,11 @@ fun YouTubeVideoPlayer(videoUrlPair: Pair<String, String?>, audioPlayerService: 
         AndroidView(
             modifier = Modifier
                 .fillMaxWidth()
-                .aspectRatio(videoRatio),
+                .aspectRatio(videoRatio)
+                .clip(RoundedCornerShape(18.dp))
+                .graphicsLayer { alpha = if (firstFrameRendered) 1f else 0f },
             factory = { ctx ->
-                android.view.TextureView(ctx).also { tv ->
+                TextureView(ctx).also { tv ->
                     textureViewRef = tv
                     AudioPlayerService.exoPlayerInstance?.setVideoTextureView(tv)
                 }
@@ -267,5 +291,11 @@ fun YouTubeVideoPlayer(videoUrlPair: Pair<String, String?>, audioPlayerService: 
                 AudioPlayerService.exoPlayerInstance?.setVideoTextureView(tv)
             },
         )
+        if (!firstFrameRendered) {
+            CircularProgressIndicator(
+                color = com.varuna.rustify.ui.theme.design.LocalDesignTokens.current.colors.primary,
+                strokeWidth = 2.5.dp,
+            )
+        }
     }
 }

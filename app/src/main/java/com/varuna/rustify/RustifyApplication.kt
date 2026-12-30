@@ -22,7 +22,10 @@ class RustifyApplication : Application(), coil3.SingletonImageLoader.Factory {
         super.onCreate()
         com.varuna.rustify.bridge.DavMusic.prefs = AndroidAppPlatform(this).prefs()
         com.varuna.rustify.player.SongInsights.ears = com.varuna.rustify.audio.AndroidEars(this)
-        CoroutineScope(Dispatchers.IO).launch { com.varuna.rustify.update.AppUpdate.forgetInstalled(this@RustifyApplication) }
+        CoroutineScope(Dispatchers.IO).launch {
+            com.varuna.rustify.update.AppUpdate.forgetInstalled(this@RustifyApplication)
+            com.varuna.rustify.util.AppUpdateCleanup.runOnStartup(this@RustifyApplication)
+        }
     }
 
     /** The interface is not seen any more, while the music may go on for hours. */

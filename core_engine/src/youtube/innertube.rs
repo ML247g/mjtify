@@ -106,13 +106,29 @@ pub struct InnertubeAudio {
     pub client: String,
 }
 
-/// A playable video with its own sound in one stream, for a player that can read it (AVPlayer, ffmpeg).
+/// A playable video stream resolved from InnerTube.
+/// Supports HLS manifests, progressive MP4s, and adaptive H.264 video + audio pairs.
+/// Also flags YouTube Music Art Tracks (`is_art_track == true`), whose video stream is just a
+/// static square cover image rather than a real music video.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct InnertubeVideo {
     pub url: String,
+    /// Optional separate audio stream URL when using an adaptive video format.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub audio_url: Option<String>,
     /// An HLS manifest rather than one file.
     pub hls: bool,
+    /// True when the video is a YouTube Music Art Track (static square cover image).
+    #[serde(default)]
+    pub is_art_track: bool,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub width: Option<u32>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub height: Option<u32>,
+    /// The actual YouTube video ID backing this stream (may differ from the audio match ID).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub video_id: Option<String>,
     /// Which [`ClientProfile::key`] produced it.
     pub client: String,
 }
@@ -307,26 +323,145 @@ pub fn pick(player: &Value, prefs: &AudioPrefs, client: &str) -> Result<Innertub
     })
 }
 
-/// The video to show from a `/player` answer, or says why there is none: the HLS manifest, which adapts
-/// to the connection, or else the best progressive MP4. Adaptive formats are not looked at: each holds
-/// only the picture or only the sound.
+/// Detects whether a `/player` payload is a YouTube Music Art Track (ATV) — a static square
+/// album cover encoded as video rather than a real music video (OMV).
+pub fn detect_art_track(player: &Value, width: Option<u32>, height: Option<u32>) -> bool {
+    let details = &player["videoDetails"];
+    if details["musicVideoType"].as_str() == Some("MUSIC_VIDEO_TYPE_ATV") {
+        return true;
+    }
+    if details["author"]
+        .as_str()
+        .is_some_and(|a| a.trim_end().to_ascii_lowercase().ends_with(" - topic"))
+    {
+        return true;
+    }
+    if details["shortDescription"]
+        .as_str()
+        .is_some_and(|d| d.trim_start().starts_with("Provided to YouTube by"))
+    {
+        return true;
+    }
+    if let (Some(w), Some(h)) = (width, height) {
+        if w > 0 && w == h {
+            return true;
+        }
+    }
+    false
+}
+
+/// Picks the best playable video from a `/player` answer:
+/// 1) `hlsManifestUrl` (adaptive HLS)
+/// 2) Progressive MP4 (`height >= 720`, or when no adaptive H.264+audio pair exists)
+/// 3) Adaptive H.264 (`avc1`, `height <= 1080`) video + best default audio stream
+/// 4) Any remaining progressive MP4
 pub fn pick_video(player: &Value, client: &str) -> Result<InnertubeVideo, String> {
     let status = player["playabilityStatus"]["status"].as_str().unwrap_or("");
     if status != "OK" {
         let reason = player["playabilityStatus"]["reason"].as_str().unwrap_or("");
         return Err(format!("{status} {reason}").trim().to_string());
     }
-    if let Some(url) = player["streamingData"]["hlsManifestUrl"].as_str() {
-        return Ok(InnertubeVideo { url: url.to_string(), hls: true, client: client.to_string() });
-    }
     let formats = player["streamingData"]["formats"].as_array().cloned().unwrap_or_default();
-    formats
+    let adaptive = player["streamingData"]["adaptiveFormats"].as_array().cloned().unwrap_or_default();
+    let dim = |f: &Value, key: &str| f[key].as_u64().map(|v| v as u32);
+
+    let progressive = formats
         .iter()
         .filter(|f| f["mimeType"].as_str().is_some_and(|m| m.starts_with("video/mp4")))
         .filter(|f| f["url"].as_str().is_some())
-        .max_by_key(|f| f["bitrate"].as_u64().unwrap_or(0))
-        .map(|f| InnertubeVideo { url: f["url"].as_str().unwrap_or_default().to_string(), hls: false, client: client.to_string() })
-        .ok_or_else(|| "no directly playable video format".to_string())
+        .max_by_key(|f| (dim(f, "height").unwrap_or(0), f["bitrate"].as_u64().unwrap_or(0)));
+
+    let adaptive_video = adaptive
+        .iter()
+        .filter(|f| {
+            f["mimeType"]
+                .as_str()
+                .is_some_and(|m| m.starts_with("video/mp4") && m.contains("avc1"))
+        })
+        .filter(|f| f["url"].as_str().is_some())
+        .filter(|f| dim(f, "height").is_none_or(|h| h <= 1080))
+        .max_by_key(|f| (dim(f, "height").unwrap_or(0), f["bitrate"].as_u64().unwrap_or(0)));
+
+    let adaptive_audio = adaptive
+        .iter()
+        .filter(|f| {
+            f["mimeType"]
+                .as_str()
+                .is_some_and(|m| m.starts_with("audio/mp4") || m.starts_with("audio/webm"))
+        })
+        .filter(|f| f["url"].as_str().is_some())
+        .filter(|f| !f["isDrc"].as_bool().unwrap_or(false))
+        .filter(|f| f["audioTrack"]["audioIsDefault"].as_bool().unwrap_or(true))
+        .max_by_key(|f| {
+            let is_aac = f["mimeType"].as_str().is_some_and(|m| m.starts_with("audio/mp4"));
+            (is_aac, f["bitrate"].as_u64().unwrap_or(0))
+        });
+
+    let probe_dims = adaptive_video
+        .or(progressive)
+        .map(|f| (dim(f, "width"), dim(f, "height")))
+        .unwrap_or((None, None));
+    let art_track = detect_art_track(player, probe_dims.0, probe_dims.1);
+
+    if let Some(url) = player["streamingData"]["hlsManifestUrl"].as_str() {
+        return Ok(InnertubeVideo {
+            url: url.to_string(),
+            audio_url: None,
+            hls: true,
+            is_art_track: art_track,
+            width: probe_dims.0,
+            height: probe_dims.1,
+            video_id: player["videoDetails"]["videoId"].as_str().map(str::to_string),
+            client: client.to_string(),
+        });
+    }
+
+    if let Some(p) = progressive {
+        let p_height = dim(p, "height").unwrap_or(0);
+        if p_height >= 720 || adaptive_video.is_none() || adaptive_audio.is_none() {
+            let (w, h) = (dim(p, "width"), dim(p, "height"));
+            return Ok(InnertubeVideo {
+                url: p["url"].as_str().unwrap_or_default().to_string(),
+                audio_url: None,
+                hls: false,
+                is_art_track: detect_art_track(player, w, h),
+                width: w,
+                height: h,
+                video_id: player["videoDetails"]["videoId"].as_str().map(str::to_string),
+                client: client.to_string(),
+            });
+        }
+    }
+
+    if let (Some(v), Some(a)) = (adaptive_video, adaptive_audio) {
+        let (w, h) = (dim(v, "width"), dim(v, "height"));
+        return Ok(InnertubeVideo {
+            url: v["url"].as_str().unwrap_or_default().to_string(),
+            audio_url: Some(a["url"].as_str().unwrap_or_default().to_string()),
+            hls: false,
+            is_art_track: detect_art_track(player, w, h),
+            width: w,
+            height: h,
+            video_id: player["videoDetails"]["videoId"].as_str().map(str::to_string),
+            client: client.to_string(),
+        });
+    }
+
+    if let Some(p) = progressive {
+        let (w, h) = (dim(p, "width"), dim(p, "height"));
+        return Ok(InnertubeVideo {
+            url: p["url"].as_str().unwrap_or_default().to_string(),
+            audio_url: None,
+            hls: false,
+            is_art_track: detect_art_track(player, w, h),
+            width: w,
+            height: h,
+            video_id: player["videoDetails"]["videoId"].as_str().map(str::to_string),
+            client: client.to_string(),
+        });
+    }
+
+    Err("no directly playable video format".to_string())
 }
 
 fn expire_param(url: &str) -> Option<i64> {
@@ -508,25 +643,45 @@ mod tests {
     }
 
     #[test]
-    fn a_video_prefers_the_manifest_then_the_best_progressive_mp4_and_never_an_adaptive_one() {
+    fn a_video_prefers_manifest_then_progressive_or_adaptive_pair() {
         let ok = |data: Value| json!({"playabilityStatus": {"status": "OK"}, "streamingData": data});
         let formats = json!([
-            {"mimeType": "video/mp4; codecs=\"avc1\"", "bitrate": 400_000, "url": "https://v/18"},
-            {"mimeType": "video/mp4; codecs=\"avc1\"", "bitrate": 900_000, "url": "https://v/22"},
+            {"mimeType": "video/mp4; codecs=\"avc1\"", "bitrate": 400_000, "width": 640, "height": 360, "url": "https://v/18"},
+            {"mimeType": "video/mp4; codecs=\"avc1\"", "bitrate": 900_000, "width": 1280, "height": 720, "url": "https://v/22"},
             {"mimeType": "video/webm", "bitrate": 2_000_000, "url": "https://v/43"},
             {"mimeType": "video/mp4", "bitrate": 3_000_000, "signatureCipher": "s=xx"}
         ]);
 
         let both = pick_video(&ok(json!({"hlsManifestUrl": "https://m/x.m3u8", "formats": formats})), "c").unwrap();
-        assert_eq!(both, InnertubeVideo { url: "https://m/x.m3u8".into(), hls: true, client: "c".into() });
+        assert_eq!(both.url, "https://m/x.m3u8");
+        assert!(both.hls);
+        assert!(!both.is_art_track);
+        assert_eq!(both.client, "c");
 
         let plain = pick_video(&ok(json!({"formats": formats})), "c").unwrap();
-        assert_eq!((plain.url.as_str(), plain.hls), ("https://v/22", false));
+        assert_eq!((plain.url.as_str(), plain.hls, plain.audio_url.as_deref()), ("https://v/22", false, None));
 
-        // Picture or sound alone: there is nothing here that shows the video with its sound.
-        assert!(pick_video(&ok(json!({"adaptiveFormats": super::tests::formats()})), "c").is_err());
+        // Adaptive H.264 video + default audio pair is resolved cleanly.
+        let adaptive = pick_video(&ok(json!({"adaptiveFormats": super::tests::formats()})), "c").unwrap();
+        assert_eq!(adaptive.url, "https://v/137");
+        assert_eq!(adaptive.audio_url.as_deref(), Some("https://a/140?expire=1792536061&x=1"));
+        assert!(!adaptive.hls);
+
+        // Video only with no audio stream cannot play sound.
+        let video_only = json!([{"itag": 137, "mimeType": "video/mp4; codecs=\"avc1\"", "bitrate": 4_000_000, "url": "https://v/137"}]);
+        assert!(pick_video(&ok(json!({"adaptiveFormats": video_only})), "c").is_err());
+
         let refused = json!({"playabilityStatus": {"status": "LOGIN_REQUIRED", "reason": "Sign in"}});
         assert_eq!(pick_video(&refused, "c").unwrap_err(), "LOGIN_REQUIRED Sign in");
+    }
+
+    #[test]
+    fn art_track_detection_flags_atv_topic_provided_and_square_covers() {
+        assert!(detect_art_track(&json!({"videoDetails": {"musicVideoType": "MUSIC_VIDEO_TYPE_ATV"}}), Some(1280), Some(720)));
+        assert!(detect_art_track(&json!({"videoDetails": {"author": "Ashe - Topic"}}), Some(1280), Some(720)));
+        assert!(detect_art_track(&json!({"videoDetails": {"shortDescription": "Provided to YouTube by Sony Music\n\nStop"}}), Some(1280), Some(720)));
+        assert!(detect_art_track(&json!({"videoDetails": {"author": "AsheVEVO"}}), Some(720), Some(720)));
+        assert!(!detect_art_track(&json!({"videoDetails": {"author": "Ashe", "musicVideoType": "MUSIC_VIDEO_TYPE_OMV"}}), Some(1920), Some(1080)));
     }
 
     fn mock_visitor() {

@@ -649,4 +649,35 @@ Ctrl + ↑ ↓ : volume</string>
     <string name="player_seekbar_capsule">Capsule épaisse</string>
     <string name="player_seekbar_squiggly">Ondulée expressive</string>
     <string name="player_seekbar_waveform">Onde réactive</string>
+
+    <string name="player_lyrics_strip_title">Ligne de paroles sur la pochette</string>
+    <string name="player_lyrics_strip_desc">Affiche la ligne synchronisée actuelle au-dessus de la pochette ; touchez pour ouvrir en plein écran.</string>
+
+    <string name="look_lg_presets_title">Préréglages</string>
+    <string name="look_lg_preset_crystal">Cristal</string>
+    <string name="look_lg_preset_frosted">Givré</string>
+    <string name="look_lg_preset_clear">Ultra clair</string>
+    <string name="look_lg_preset_contrast">Contraste élevé</string>
+    <string name="look_lg_dock_opacity">Opacité des barres flottantes</string>
+    <string name="look_lg_card_opacity">Opacité des cartes</string>
+    <string name="look_lg_vibrancy">Éclat des couleurs</string>
+    <string name="look_lg_specular">Reflet spéculaire</string>
+    <string name="look_lg_shadow">Profondeur d'ombre</string>
+    <string name="look_lg_refraction">Réfraction de lentille</string>
+    <string name="look_lg_frost">Texture givrée</string>
+    <string name="look_lg_tint_mode">Couleur de teinte</string>
+    <string name="look_lg_tint_accent">Accent</string>
+    <string name="look_lg_tint_neutral">Neutre</string>
+    <string name="look_lg_tint_cool">Froid</string>
+    <string name="look_lg_tint_warm">Chaud</string>
+    <string name="look_lg_zones_title">Zones en verre actives</string>
+    <string name="look_lg_zone_docks">Barres flottantes et mini-lecteur</string>
+    <string name="look_lg_zone_cards">Cartes et puces</string>
+    <string name="look_lg_zone_overlays">Menus, dialogues et feuilles</string>
+    <string name="look_lg_respect_battery">Réduire le verre en économie d'énergie</string>
+    <string name="look_lg_battery_saver_active">Économie d'énergie active : flou en direct en pause.</string>
+    <string name="look_nav_bar_title">Barre de navigation</string>
+    <string name="look_nav_bar_compact">Capsule compacte</string>
+    <string name="look_nav_bar_ultra">Ultra compacte (icônes)</string>
+    <string name="look_nav_bar_standard">Standard (pleine largeur)</string>
 </resources>

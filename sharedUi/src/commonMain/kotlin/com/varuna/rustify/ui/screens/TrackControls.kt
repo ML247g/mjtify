@@ -145,6 +145,7 @@ fun TrackScreenControls(
     isError: Boolean = isCurrentTrack && playerState.isError,
     onSearch: (String) -> Unit = {},
     coverAccent: Color = LocalDesignTokens.current.colors.primary,
+    onChordsExpandedChange: (Boolean) -> Unit = {},
 ) {
     val tokens = LocalDesignTokens.current
     val colors = tokens.colors
@@ -167,14 +168,14 @@ fun TrackScreenControls(
             LinearProgressIndicator(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(bottom = 10.dp)
+                    .padding(bottom = 4.dp)
                     .height(2.dp)
                     .clip(CircleShape),
                 color = effectiveAccent,
                 trackColor = Color.Transparent,
             )
         } else {
-            Spacer(modifier = Modifier.height(12.dp))
+            Spacer(modifier = Modifier.height(6.dp))
         }
 
         // ── Title, Artist, Album & Like ──
@@ -192,7 +193,7 @@ fun TrackScreenControls(
                     text = track.name,
                     style = MaterialTheme.typography.headlineSmall.copy(
                         fontWeight = FontWeight.Bold,
-                        fontSize = 24.sp,
+                        fontSize = 22.sp,
                     ),
                     color = colors.textPrimary,
                     maxLines = 1,
@@ -276,14 +277,14 @@ fun TrackScreenControls(
         // Album access pill (skip for YTM synthetic albums)
         val album = track.album
         if (!isYtm && album != null && album.name.isNotBlank()) {
-            Spacer(modifier = Modifier.height(6.dp))
+            Spacer(modifier = Modifier.height(4.dp))
             Row(
                 modifier = Modifier
                     .mjtSurface(shape = CircleShape, tier = SurfaceTier.CHIP, tint = effectiveAccent, tokens = tokens)
                     .clickable(role = Role.Button) {
                         onAlbumClick(album.id, album.name, album.images)
                     }
-                    .padding(horizontal = 12.dp, vertical = 6.dp),
+                    .padding(horizontal = 10.dp, vertical = 4.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(6.dp),
             ) {
@@ -305,7 +306,7 @@ fun TrackScreenControls(
             }
         }
 
-        Spacer(modifier = Modifier.height(14.dp))
+        Spacer(modifier = Modifier.height(6.dp))
 
         // ── Chapters + Seek bar (reads positionMs lambda internally) ──
         ChapterBar(track, audioPlayerService, positionMs) { if (isCurrentTrack) audioPlayerService.seekTo(it) }
@@ -319,14 +320,15 @@ fun TrackScreenControls(
             onVisualizer = { Overlays.visualizer = true },
             onGoesWith = { Overlays.goesWith = track },
             onPractise = { Overlays.practise = true },
+            onChordsExpandedChange = onChordsExpandedChange,
         ) {
             if (isCurrentTrack) audioPlayerService.seekTo(it)
         }
 
-        Spacer(modifier = Modifier.height(16.dp))
+        Spacer(modifier = Modifier.height(10.dp))
 
         // ── Primary Transport Controls (5 balanced buttons, every touch target >= 48.dp) ──
-        val playSize = if (com.varuna.rustify.ui.windowWidthDp() < 360) 64.dp else 72.dp
+        val playSize = if (com.varuna.rustify.ui.windowWidthDp() < 360) 58.dp else 64.dp
         Row(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceEvenly,
@@ -338,7 +340,7 @@ fun TrackScreenControls(
                     tint = effectiveAccent,
                     tokens = tokens,
                 )
-                .padding(horizontal = 8.dp, vertical = 12.dp),
+                .padding(horizontal = 6.dp, vertical = 8.dp),
         ) {
             // 1. Independent Shuffle toggle
             ModeToggleButton(
@@ -406,7 +408,7 @@ fun TrackScreenControls(
 
         // ── Contextual Action Row (source mapping, DJ mood, Queue, Lyrics — all >= 48.dp) ──
         // Note: on-screen volume slider was removed per explicit user request (hardware keys control volume).
-        Spacer(modifier = Modifier.height(14.dp))
+        Spacer(modifier = Modifier.height(8.dp))
         val isLocal = TrackRef.isLocal(track.id) || TrackRef.isStream(track.id)
         val djServices = LocalAppServices.current
         val djActive = djServices.djActive()
@@ -511,7 +513,23 @@ private fun ModeToggleButton(
     icon: @Composable (Color) -> Unit,
 ) {
     val colors = LocalDesignTokens.current.colors
-    IconButton(onClick = onClick, modifier = Modifier.size(48.dp)) {
+    val interaction = remember { MutableInteractionSource() }
+    val pressed by interaction.collectIsPressedAsState()
+    val scale by animateFloatAsState(
+        targetValue = if (pressed) 0.88f else 1f,
+        animationSpec = spring(dampingRatio = 0.62f, stiffness = 520f),
+        label = "mode_toggle_scale",
+    )
+    IconButton(
+        onClick = onClick,
+        interactionSource = interaction,
+        modifier = Modifier
+            .size(48.dp)
+            .graphicsLayer {
+                scaleX = scale
+                scaleY = scale
+            },
+    ) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             icon(if (active) accentColor else colors.textSecondary)
             Spacer(Modifier.height(3.dp))

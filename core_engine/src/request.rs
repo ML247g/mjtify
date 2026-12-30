@@ -64,6 +64,7 @@ pub const METHODS: &[&str] = &[
     "listeningDay",
     "songStory",
     "accentOf",
+    "resolveMusicVideo",
     "alarmNext",
     "lights",
     "lightsHear",
@@ -850,6 +851,21 @@ fn run(method: &str, args: &Value) -> Result<String, String> {
             json!({ "success": true }).to_string()
         }
 
+        // {videoId, title, artist, durationMs} → InnertubeVideo (never an audio-only art track)
+        "resolveMusicVideo" => {
+            let video_id = args["videoId"].as_str().unwrap_or("").to_string();
+            let title: String = arg(args, "title")?;
+            let artist: String = arg(args, "artist")?;
+            let duration_ms = args["durationMs"].as_u64().unwrap_or(0);
+            let cache_dir = youtube::server::get_cache_dir().unwrap_or_default();
+            serialize_result(rt.block_on(youtube::server::resolve_music_video::<Real>(
+                &video_id,
+                &title,
+                &artist,
+                duration_ms,
+                &cache_dir,
+            )))
+        }
         // {id} → YtmTrack, for a link that carries nothing else
         "ytmTrack" => serialize_result(rt.block_on(youtube::ytmusic::ytm_track(&arg::<String>(args, "id")?))),
         // {id} → [YtmTrack]

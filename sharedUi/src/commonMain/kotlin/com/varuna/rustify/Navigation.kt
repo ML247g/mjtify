@@ -212,11 +212,12 @@ suspend fun resumeListening(
     // The stand-in queue holds one track. The real one replaces it below, without interrupting it.
     val stub = session.stub()
     if (stub != null) {
+        // Always start tracks from 0:00 while preserving the album/playlist context and queue.
         audioPlayerService.loadPlaylist(
             listOf(stub),
             0,
             context = context,
-            startPositionMs = session.positionMs.coerceAtLeast(0L)
+            startPositionMs = 0L
         )
         onPlaying()
     }

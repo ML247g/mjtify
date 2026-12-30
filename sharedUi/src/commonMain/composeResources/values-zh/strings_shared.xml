@@ -649,4 +649,35 @@ Ctrl + ↑ ↓：音量</string>
     <string name="player_seekbar_capsule">加粗胶囊</string>
     <string name="player_seekbar_squiggly">灵动波浪</string>
     <string name="player_seekbar_waveform">动态频谱波形</string>
+
+    <string name="player_lyrics_strip_title">封面上方实时歌词条</string>
+    <string name="player_lyrics_strip_desc">在封面顶部显示当前同步歌词；点击打开全屏歌词。</string>
+
+    <string name="look_lg_presets_title">预设</string>
+    <string name="look_lg_preset_crystal">水晶</string>
+    <string name="look_lg_preset_frosted">磨砂</string>
+    <string name="look_lg_preset_clear">超透</string>
+    <string name="look_lg_preset_contrast">高对比度</string>
+    <string name="look_lg_dock_opacity">悬浮栏不透明度</string>
+    <string name="look_lg_card_opacity">卡片不透明度</string>
+    <string name="look_lg_vibrancy">色彩鲜活度</string>
+    <string name="look_lg_specular">镜面反光</string>
+    <string name="look_lg_shadow">阴影深度</string>
+    <string name="look_lg_refraction">透镜折射</string>
+    <string name="look_lg_frost">磨砂质感</string>
+    <string name="look_lg_tint_mode">玻璃色调</string>
+    <string name="look_lg_tint_accent">强调色</string>
+    <string name="look_lg_tint_neutral">中性</string>
+    <string name="look_lg_tint_cool">冷色</string>
+    <string name="look_lg_tint_warm">暖色</string>
+    <string name="look_lg_zones_title">启用玻璃的区域</string>
+    <string name="look_lg_zone_docks">悬浮栏和迷你播放器</string>
+    <string name="look_lg_zone_cards">卡片与标签</string>
+    <string name="look_lg_zone_overlays">菜单、对话框和面板</string>
+    <string name="look_lg_respect_battery">省电模式下减弱玻璃效果</string>
+    <string name="look_lg_battery_saver_active">已开启省电模式：实时模糊已暂停。</string>
+    <string name="look_nav_bar_title">导航栏</string>
+    <string name="look_nav_bar_compact">紧凑胶囊</string>
+    <string name="look_nav_bar_ultra">超紧凑（仅图标）</string>
+    <string name="look_nav_bar_standard">标准（全宽）</string>
 </resources>

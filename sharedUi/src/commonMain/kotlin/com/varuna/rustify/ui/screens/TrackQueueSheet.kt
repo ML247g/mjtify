@@ -60,6 +60,7 @@ import sh.calvin.reorderable.ReorderableItem
 import sh.calvin.reorderable.rememberReorderableLazyListState
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import org.jetbrains.compose.resources.pluralStringResource
@@ -86,10 +87,16 @@ fun QueueBottomSheet(
     audioPlayerService: PlayerController,
     onDismiss: () -> Unit
 ) {
+    val tokens = com.varuna.rustify.ui.theme.design.LocalDesignTokens.current
+    val sheetBg = tokens.colors.sheetContainer
+        .copy(alpha = maxOf(tokens.colors.sheetContainer.alpha, 0.95f))
+        .compositeOver(tokens.colors.background)
+    val sheetScrim = Color.Black.copy(alpha = if (tokens.isDark) 0.70f else 0.48f)
     ModalBottomSheet(
         onDismissRequest = onDismiss,
-        containerColor = LiquidGlassColors.sheetContainer,
-        contentColor = com.varuna.rustify.ui.theme.design.LocalDesignTokens.current.colors.textPrimary,
+        containerColor = sheetBg,
+        contentColor = tokens.colors.textPrimary,
+        scrimColor = sheetScrim,
     ) {
         Column(
             modifier = Modifier
@@ -360,18 +367,26 @@ fun QueueBottomSheet(
                                 enableDismissFromEndToStart = !isDragging,
                                 backgroundContent = {
                                     val direction = dismissState.dismissDirection
-                                    Box(
-                                        modifier = Modifier
-                                            .fillMaxSize()
-                                            .background(Color(0xFFCC2200))
-                                            .padding(horizontal = 20.dp),
-                                        contentAlignment = if (direction == SwipeToDismissBoxValue.StartToEnd) Alignment.CenterStart else Alignment.CenterEnd
-                                    ) {
-                                        Icon(
-                                            imageVector = Icons.Default.Delete,
-                                            contentDescription = stringResource(Res.string.settings_remove),
-                                            tint = LightText
-                                        )
+                                    val swiping = direction != SwipeToDismissBoxValue.Settled
+                                    if (!swiping) {
+                                        Box(modifier = Modifier.fillMaxSize())
+                                    } else {
+                                        val swipeAlpha = (dismissState.progress * 3f).coerceIn(0.35f, 1f)
+                                        Box(
+                                            modifier = Modifier
+                                                .fillMaxSize()
+                                                .padding(vertical = 2.dp)
+                                                .clip(RoundedCornerShape(12.dp))
+                                                .background(tokens.colors.error.copy(alpha = swipeAlpha))
+                                                .padding(horizontal = 20.dp),
+                                            contentAlignment = if (direction == SwipeToDismissBoxValue.StartToEnd) Alignment.CenterStart else Alignment.CenterEnd,
+                                        ) {
+                                            Icon(
+                                                imageVector = Icons.Default.Delete,
+                                                contentDescription = stringResource(Res.string.settings_remove),
+                                                tint = tokens.colors.onError,
+                                            )
+                                        }
                                     }
                                 },
                                 content = {

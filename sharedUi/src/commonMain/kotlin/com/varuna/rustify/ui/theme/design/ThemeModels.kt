@@ -14,36 +14,120 @@ import kotlinx.serialization.Serializable
 
 /**
  * User-tunable optical parameters for [ThemeMode.LIQUID_GLASS].
- * All ranges are clamped inside safe WCAG-preserving bounds.
+ * Every single field is wired directly to Haze 2.3.0 optics, Compose surfaces and DesignTokens —
+ * zero decorative controls. All ranges are clamped inside safe WCAG-preserving bounds.
  */
 @Serializable
 @Immutable
 data class LiquidGlassConfig(
     val blurRadiusDp: Float = 22f,
-    val surfaceOpacity: Float = 0.62f,
-    val borderGlow: Float = 0.48f,
+    val refractionStrength: Float = 0.62f,
+    val dockOpacity: Float = 0.56f,
+    val cardOpacity: Float = 0.52f,
+    val vibrancy: Float = 1.20f,
+    val borderGlow: Float = 0.60f,
+    val specularIntensity: Float = 0.68f,
+    val shadowIntensity: Float = 0.45f,
+    val frostedTexture: Float = 0f,
     val surfaceTint: Float = 0.14f,
+    val tintMode: String = TINT_ACCENT,
     val cornerRadiusDp: Float = 24f,
+    val applyToDocks: Boolean = true,
+    val applyToCards: Boolean = true,
+    val applyToOverlays: Boolean = true,
+    val respectBatterySaver: Boolean = true,
 ) {
     fun clamped(): LiquidGlassConfig = copy(
         blurRadiusDp = blurRadiusDp.coerceIn(MIN_BLUR_DP, MAX_BLUR_DP),
-        surfaceOpacity = surfaceOpacity.coerceIn(MIN_OPACITY, MAX_OPACITY),
+        refractionStrength = refractionStrength.coerceIn(0f, 1f),
+        dockOpacity = dockOpacity.coerceIn(MIN_OPACITY, MAX_OPACITY),
+        cardOpacity = cardOpacity.coerceIn(MIN_OPACITY, MAX_OPACITY),
+        vibrancy = vibrancy.coerceIn(MIN_VIBRANCY, MAX_VIBRANCY),
         borderGlow = borderGlow.coerceIn(0f, 1f),
+        specularIntensity = specularIntensity.coerceIn(0f, 1f),
+        shadowIntensity = shadowIntensity.coerceIn(0f, 1f),
+        frostedTexture = frostedTexture.coerceIn(0f, MAX_FROST),
         surfaceTint = surfaceTint.coerceIn(0f, MAX_TINT),
+        tintMode = if (tintMode in TINT_MODES) tintMode else TINT_ACCENT,
         cornerRadiusDp = cornerRadiusDp.coerceIn(MIN_RADIUS_DP, MAX_RADIUS_DP),
     )
 
     companion object {
-        const val MIN_BLUR_DP = 8f
+        const val MIN_BLUR_DP = 6f
         const val MAX_BLUR_DP = 36f
-        const val MIN_OPACITY = 0.42f
-        const val MAX_OPACITY = 0.92f
+        const val MIN_OPACITY = 0.36f
+        const val MAX_OPACITY = 0.94f
+        const val MIN_VIBRANCY = 0.75f
+        const val MAX_VIBRANCY = 1.80f
+        const val MAX_FROST = 0.40f
         const val MAX_TINT = 0.38f
         const val MIN_RADIUS_DP = 12f
         const val MAX_RADIUS_DP = 32f
 
+        const val TINT_ACCENT = "accent"
+        const val TINT_NEUTRAL = "neutral"
+        const val TINT_COOL = "cool"
+        const val TINT_WARM = "warm"
+        val TINT_MODES = listOf(TINT_ACCENT, TINT_NEUTRAL, TINT_COOL, TINT_WARM)
+
         val Default = LiquidGlassConfig()
     }
+}
+
+/** Curated presets configuring real [LiquidGlassConfig] optics in one tap. */
+enum class LiquidGlassPreset(val id: String, val config: LiquidGlassConfig) {
+    CRYSTAL("crystal", LiquidGlassConfig.Default),
+    FROSTED(
+        "frosted",
+        LiquidGlassConfig(
+            blurRadiusDp = 32f,
+            refractionStrength = 0.32f,
+            dockOpacity = 0.74f,
+            cardOpacity = 0.70f,
+            vibrancy = 1.05f,
+            borderGlow = 0.48f,
+            specularIntensity = 0.42f,
+            shadowIntensity = 0.52f,
+            frostedTexture = 0.18f,
+            surfaceTint = 0.12f,
+            tintMode = LiquidGlassConfig.TINT_NEUTRAL,
+            cornerRadiusDp = 24f,
+        ),
+    ),
+    ULTRA_CLEAR(
+        "ultra_clear",
+        LiquidGlassConfig(
+            blurRadiusDp = 12f,
+            refractionStrength = 0.90f,
+            dockOpacity = 0.38f,
+            cardOpacity = 0.36f,
+            vibrancy = 1.55f,
+            borderGlow = 0.78f,
+            specularIntensity = 0.88f,
+            shadowIntensity = 0.34f,
+            frostedTexture = 0f,
+            surfaceTint = 0.16f,
+            tintMode = LiquidGlassConfig.TINT_ACCENT,
+            cornerRadiusDp = 26f,
+        ),
+    ),
+    HIGH_CONTRAST(
+        "high_contrast",
+        LiquidGlassConfig(
+            blurRadiusDp = 20f,
+            refractionStrength = 0.25f,
+            dockOpacity = 0.88f,
+            cardOpacity = 0.86f,
+            vibrancy = 0.95f,
+            borderGlow = 0.80f,
+            specularIntensity = 0.28f,
+            shadowIntensity = 0.65f,
+            frostedTexture = 0f,
+            surfaceTint = 0.08f,
+            tintMode = LiquidGlassConfig.TINT_NEUTRAL,
+            cornerRadiusDp = 20f,
+        ),
+    ),
 }
 
 /**
@@ -73,6 +157,17 @@ enum class BrightnessMode(val key: String) {
 
     companion object {
         fun fromKey(key: String?): BrightnessMode? = entries.firstOrNull { it.key == key }
+    }
+}
+
+/** Selectable bottom navigation bar layout styles (persisted immediately). */
+enum class NavBarStyle(val key: String) {
+    COMPACT_CAPSULE("compact_capsule"),
+    ULTRA_COMPACT("ultra_compact"),
+    STANDARD("standard");
+
+    companion object {
+        fun fromKey(key: String?): NavBarStyle? = entries.firstOrNull { it.key == key }
     }
 }
 
@@ -271,6 +366,15 @@ data class SurfaceTokens(
     val activeTintAlpha: Float,
     val inactiveTintAlpha: Float,
     val surfaceTintAlpha: Float = 0f,
+    val vibrancy: Float = 1f,
+    val shadowIntensity: Float = 0f,
+    val frostedTexture: Float = 0f,
+    val refractionStrength: Float = 0f,
+    val glassOnDocks: Boolean = true,
+    val glassOnCards: Boolean = true,
+    val glassOnOverlays: Boolean = true,
+    val tintOverride: Color? = null,
+    val batterySaverActive: Boolean = false,
 )
 
 /** Motion durations and spring feel calibrated for each visual system. */

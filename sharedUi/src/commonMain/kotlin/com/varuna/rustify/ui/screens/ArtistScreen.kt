@@ -343,19 +343,22 @@ fun ArtistScreen(
                                 state = dismissState,
                                 enableDismissFromEndToStart = false,
                                 backgroundContent = {
-                                    val color by animateColorAsState(
-                                        if (dismissState.targetValue == SwipeToDismissBoxValue.StartToEnd) AccentColor else Color.Transparent,
-                                        animationSpec = androidx.compose.animation.core.tween(300),
-                                        label = "SwipeBackgroundColor"
-                                    )
-                                    Box(
-                                        modifier = Modifier
-                                            .fillMaxSize()
-                                            .background(color)
-                                            .padding(horizontal = 20.dp),
-                                        contentAlignment = Alignment.CenterStart
-                                    ) {
-                                        if (dismissState.targetValue == SwipeToDismissBoxValue.StartToEnd) {
+                                    val swiping = dismissState.dismissDirection == SwipeToDismissBoxValue.StartToEnd
+                                    if (!swiping) {
+                                        Box(modifier = Modifier.fillMaxSize())
+                                    } else {
+                                        val color by animateColorAsState(
+                                            if (dismissState.targetValue == SwipeToDismissBoxValue.StartToEnd) AccentColor else Color.Transparent,
+                                            animationSpec = androidx.compose.animation.core.tween(220),
+                                            label = "SwipeBackgroundColor"
+                                        )
+                                        Box(
+                                            modifier = Modifier
+                                                .fillMaxSize()
+                                                .background(color)
+                                                .padding(horizontal = 20.dp),
+                                            contentAlignment = Alignment.CenterStart
+                                        ) {
                                             Icon(
                                                 imageVector = Icons.AutoMirrored.Filled.PlaylistAdd,
                                                 contentDescription = stringResource(Res.string.track_menu_add_queue),

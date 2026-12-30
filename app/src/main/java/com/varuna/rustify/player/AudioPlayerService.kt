@@ -701,7 +701,13 @@ class AudioPlayerService private constructor(private val context: Context) : Pla
 
             override fun onPlayerError(error: PlaybackException) {
                 listenerTracker.onError()
-                android.util.Log.e("AudioPlayerService", "ExoPlayer error: ${error.message}")
+                android.util.Log.e("AudioPlayerService", "ExoPlayer error: ${error.errorCodeName} ${error.message}")
+
+                if (_state.value.isVideoMode) {
+                    android.util.Log.w("VideoPlayback", "error ${error.errorCodeName}; falling back to audio")
+                    switchToAudioStream()
+                    return
+                }
 
                 _state.value = _state.value.copy(
                     isBuffering = false,
@@ -3399,27 +3405,48 @@ class AudioPlayerService private constructor(private val context: Context) : Pla
     }
 
     private var activeVideoUrl: String? = null
+    private var activeVideoTrackId: String? = null
 
     override fun switchToVideoStream(videoUrl: String, audioUrl: String?) {
         mainScope.launch {
-            if (_state.value.isVideoMode && activeVideoUrl == videoUrl) return@launch
+            val trackId = _state.value.currentTrack?.id
+            if (_state.value.isVideoMode && activeVideoUrl == videoUrl && activeVideoTrackId == trackId) return@launch
             val pos = exoPlayer.currentPosition.coerceAtLeast(0L)
             val isPlaying = exoPlayer.playWhenReady
-            val currentItem = exoPlayer.currentMediaItem ?: return@launch
-            val videoItem = currentItem.buildUpon().setUri(videoUrl).build()
+            val baseBuilder = exoPlayer.currentMediaItem?.buildUpon()
+                ?: androidx.media3.common.MediaItem.Builder().setMediaId(trackId.orEmpty())
+            val isHls = videoUrl.contains(".m3u8", ignoreCase = true) ||
+                videoUrl.contains("manifest.googlevideo.com", ignoreCase = true)
+            val videoItem = baseBuilder.setUri(videoUrl).apply {
+                if (isHls) setMimeType(androidx.media3.common.MimeTypes.APPLICATION_M3U8)
+            }.build()
 
-            val mediaSource = if (audioUrl != null) {
-                val audioItem = currentItem.buildUpon().setUri(audioUrl).build()
-                val videoSource = DefaultMediaSourceFactory(dataSourceFactory).createMediaSource(videoItem)
-                val audioSource = DefaultMediaSourceFactory(dataSourceFactory).createMediaSource(audioItem)
-                androidx.media3.exoplayer.source.MergingMediaSource(videoSource, audioSource)
-            } else {
-                DefaultMediaSourceFactory(dataSourceFactory).createMediaSource(videoItem)
+            val mediaSource = when {
+                isHls -> androidx.media3.exoplayer.hls.HlsMediaSource.Factory(dataSourceFactory)
+                    .createMediaSource(videoItem)
+                audioUrl != null -> {
+                    val audioItem = (exoPlayer.currentMediaItem?.buildUpon() ?: androidx.media3.common.MediaItem.Builder())
+                        .setUri(audioUrl)
+                        .build()
+                    val videoSource = DefaultMediaSourceFactory(dataSourceFactory).createMediaSource(videoItem)
+                    val audioSource = DefaultMediaSourceFactory(dataSourceFactory).createMediaSource(audioItem)
+                    androidx.media3.exoplayer.source.MergingMediaSource(videoSource, audioSource)
+                }
+                else -> DefaultMediaSourceFactory(dataSourceFactory).createMediaSource(videoItem)
             }
 
             AudioOffload.videoMode = true
             activeVideoUrl = videoUrl
+            activeVideoTrackId = trackId
             applyAudioOffload()
+            exoPlayer.trackSelectionParameters = exoPlayer.trackSelectionParameters
+                .buildUpon()
+                .setTrackTypeDisabled(androidx.media3.common.C.TRACK_TYPE_VIDEO, false)
+                .build()
+            android.util.Log.i(
+                "VideoPlayback",
+                "switchToVideoStream track=$trackId hls=$isHls merged=${audioUrl != null} pos=${pos}ms playing=$isPlaying",
+            )
             exoPlayer.setMediaSource(mediaSource, pos)
             exoPlayer.prepare()
             exoPlayer.playWhenReady = isPlaying
@@ -3431,6 +3458,14 @@ class AudioPlayerService private constructor(private val context: Context) : Pla
         mainScope.launch {
             if (!_state.value.isVideoMode && activeVideoUrl == null) return@launch
             val trackId = _state.value.currentTrack?.id ?: return@launch
+            if (activeVideoTrackId != null && activeVideoTrackId != trackId) {
+                // Track changed while video was disposing; avoid overwriting the new track's source.
+                activeVideoUrl = null
+                activeVideoTrackId = null
+                AudioOffload.videoMode = false
+                _state.value = _state.value.copy(isVideoMode = false)
+                return@launch
+            }
             val audioUrl = resolvedStreamUrls[trackId] ?: return@launch
             val pos = exoPlayer.currentPosition.coerceAtLeast(0L)
             val isPlaying = exoPlayer.playWhenReady
@@ -3441,7 +3476,9 @@ class AudioPlayerService private constructor(private val context: Context) : Pla
             val mediaSource = mediaSourceFor(trackId, item)
             AudioOffload.videoMode = false
             activeVideoUrl = null
+            activeVideoTrackId = null
             applyAudioOffload()
+            android.util.Log.i("VideoPlayback", "switchToAudioStream track=$trackId pos=${pos}ms playing=$isPlaying")
             exoPlayer.setMediaSource(mediaSource, pos)
             exoPlayer.prepare()
             exoPlayer.playWhenReady = isPlaying

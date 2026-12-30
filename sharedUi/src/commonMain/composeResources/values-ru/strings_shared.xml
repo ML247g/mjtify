@@ -649,4 +649,35 @@ Ctrl + ↑ ↓: громкость</string>
     <string name="player_seekbar_capsule">Толстая капсула</string>
     <string name="player_seekbar_squiggly">Волнистый выразительный</string>
     <string name="player_seekbar_waveform">Реактивная волна</string>
+
+    <string name="player_lyrics_strip_title">Строка текста над обложкой</string>
+    <string name="player_lyrics_strip_desc">Показывает текущую синхронизированную строку над обложкой; нажмите для полного экрана.</string>
+
+    <string name="look_lg_presets_title">Пресеты</string>
+    <string name="look_lg_preset_crystal">Кристалл</string>
+    <string name="look_lg_preset_frosted">Матовое</string>
+    <string name="look_lg_preset_clear">Ультрапрозрачное</string>
+    <string name="look_lg_preset_contrast">Высокий контраст</string>
+    <string name="look_lg_dock_opacity">Непрозрачность панелей</string>
+    <string name="look_lg_card_opacity">Непрозрачность карточек</string>
+    <string name="look_lg_vibrancy">Насыщенность</string>
+    <string name="look_lg_specular">Блик</string>
+    <string name="look_lg_shadow">Глубина тени</string>
+    <string name="look_lg_refraction">Преломление линзы</string>
+    <string name="look_lg_frost">Матовая текстура</string>
+    <string name="look_lg_tint_mode">Цвет оттенка</string>
+    <string name="look_lg_tint_accent">Акцент</string>
+    <string name="look_lg_tint_neutral">Нейтральный</string>
+    <string name="look_lg_tint_cool">Холодный</string>
+    <string name="look_lg_tint_warm">Тёплый</string>
+    <string name="look_lg_zones_title">Активные зоны стекла</string>
+    <string name="look_lg_zone_docks">Плавающие панели и мини-плеер</string>
+    <string name="look_lg_zone_cards">Карточки и чипы</string>
+    <string name="look_lg_zone_overlays">Меню, диалоги и листы</string>
+    <string name="look_lg_respect_battery">Уменьшать эффект в режиме энергосбережения</string>
+    <string name="look_lg_battery_saver_active">Энергосбережение включено: живое размытие на паузе.</string>
+    <string name="look_nav_bar_title">Панель навигации</string>
+    <string name="look_nav_bar_compact">Компактная капсула</string>
+    <string name="look_nav_bar_ultra">Ультракомпактная (значки)</string>
+    <string name="look_nav_bar_standard">Стандартная (полная ширина)</string>
 </resources>

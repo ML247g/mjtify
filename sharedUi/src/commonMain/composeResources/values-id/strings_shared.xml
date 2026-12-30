@@ -637,4 +637,35 @@ Ctrl + ↑ ↓: volume</string>
     <string name="player_seekbar_capsule">Kapsul tebal</string>
     <string name="player_seekbar_squiggly">Bergelombang ekspresif</string>
     <string name="player_seekbar_waveform">Gelombang reaktif</string>
+
+    <string name="player_lyrics_strip_title">Baris lirik di atas sampul</string>
+    <string name="player_lyrics_strip_desc">Menampilkan baris lirik tersinkron saat ini di atas sampul; ketuk untuk layar penuh.</string>
+
+    <string name="look_lg_presets_title">Preset</string>
+    <string name="look_lg_preset_crystal">Kristal</string>
+    <string name="look_lg_preset_frosted">Buram halus</string>
+    <string name="look_lg_preset_clear">Sangat bening</string>
+    <string name="look_lg_preset_contrast">Kontras tinggi</string>
+    <string name="look_lg_dock_opacity">Opasitas bilah mengambang</string>
+    <string name="look_lg_card_opacity">Opasitas kartu</string>
+    <string name="look_lg_vibrancy">Vibransi</string>
+    <string name="look_lg_specular">Pantulan spekular</string>
+    <string name="look_lg_shadow">Kedalaman bayangan</string>
+    <string name="look_lg_refraction">Refraksi lensa</string>
+    <string name="look_lg_frost">Tekstur buram</string>
+    <string name="look_lg_tint_mode">Warna tinta kaca</string>
+    <string name="look_lg_tint_accent">Aksen</string>
+    <string name="look_lg_tint_neutral">Netral</string>
+    <string name="look_lg_tint_cool">Dingin</string>
+    <string name="look_lg_tint_warm">Hangat</string>
+    <string name="look_lg_zones_title">Zona kaca aktif</string>
+    <string name="look_lg_zone_docks">Bilah mengambang dan pemutar mini</string>
+    <string name="look_lg_zone_cards">Kartu dan chip</string>
+    <string name="look_lg_zone_overlays">Menu, dialog dan panel</string>
+    <string name="look_lg_respect_battery">Kurangi kaca saat hemat baterai</string>
+    <string name="look_lg_battery_saver_active">Hemat baterai aktif: buram langsung dijeda.</string>
+    <string name="look_nav_bar_title">Bilah navigasi</string>
+    <string name="look_nav_bar_compact">Kapsul ringkas</string>
+    <string name="look_nav_bar_ultra">Ultra ringkas (ikon)</string>
+    <string name="look_nav_bar_standard">Standar (lebar penuh)</string>
 </resources>
