@@ -29,9 +29,9 @@ object ProblemReport {
      * nobody, and the report is shared or taken to GitHub instead. A token to write to GitHub cannot be
      * in here: whoever unpacks the app would have it.
      */
-    const val RELAY = "https://rustify-reports.nyohhira.es/"
+    const val RELAY = ""
 
-    private const val NEW_ISSUE = "https://github.com/PabloSoage/Rustify/issues/new"
+    private const val NEW_ISSUE = "https://github.com/ML247g/mjtify/issues/new"
     private const val LOG_LINES = 150
     /** GitHub refuses a longer address. */
     private const val LONGEST_ADDRESS = 7_000
@@ -45,7 +45,7 @@ object ProblemReport {
     }
 
     fun write(platform: AppPlatform, what: String, crash: String?, log: String?): String = compose(
-        about = "Rustify ${platform.appVersion.ifEmpty { "?" }}, ${platform.kind.name.lowercase()}, ${defaultLanguage()}",
+        about = "mjtify ${platform.appVersion.ifEmpty { "?" }}, ${platform.kind.name.lowercase()}, ${defaultLanguage()}",
         what = what, crash = crash, log = log,
     )
 

@@ -20,14 +20,14 @@
     <!-- The desktop's window, tray, links and update check (DesktopSettingsSections, DesktopTray, DesktopLinks). -->
     <string name="desktop_window_section">ウィンドウ</string>
     <string name="desktop_close_to_tray">ウィンドウを閉じても再生を続ける</string>
-    <string name="desktop_close_to_tray_desc">Rustify はシステムトレイに残ります。トレイのメニューの「終了」で閉じます。</string>
-    <string name="desktop_close_to_tray_unavailable">このデスクトップにはシステムトレイがないため、ウィンドウを閉じると Rustify は終了します。</string>
-    <string name="desktop_logs_desc">起動してから Rustify が書き出した記録です。閉じるまでメモリに保持されます。</string>
+    <string name="desktop_close_to_tray_desc">mjtify はシステムトレイに残ります。トレイのメニューの「終了」で閉じます。</string>
+    <string name="desktop_close_to_tray_unavailable">このデスクトップにはシステムトレイがないため、ウィンドウを閉じると mjtify は終了します。</string>
+    <string name="desktop_logs_desc">起動してから mjtify が書き出した記録です。閉じるまでメモリに保持されます。</string>
     <string name="desktop_update_package">このコンピューター用: %1$s</string>
     <string name="desktop_update_ready">保存して確認しました: %1$s</string>
     <string name="desktop_update_open_folder">フォルダを開く</string>
-    <string name="desktop_link_not_understood">Rustify はそのリンクを開けません</string>
-    <string name="tray_show">Rustify を表示</string>
+    <string name="desktop_link_not_understood">mjtify はそのリンクを開けません</string>
+    <string name="tray_show">mjtify を表示</string>
     <string name="tray_quit">終了</string>
     <!-- The DJ's voice on a computer with no speech command (desktop). -->
     <string name="settings_dj_voice_none">このコンピューターには音声合成エンジンが見つからないため、DJ は話しません。Linux では speech-dispatcher（spd-say）または espeak-ng をインストールしてください。</string>
@@ -45,8 +45,8 @@
     <string name="settings_dj_local_no_models">このサーバーにはまだモデルがありません。先にモデルをダウンロードまたは読み込んでください。</string>
     <string name="settings_dj_local_rescan">再検索</string>
     <!-- The DJ's local mode on the desktop: the model server Rustify downloads and runs itself. -->
-    <string name="settings_dj_local_managed">Rustify 内蔵：llama.cpp とここにダウンロードしたモデル</string>
-    <string name="settings_dj_local_managed_desc">Ollama や LM Studio がなくても、Rustify はこのコンピューター用の llama.cpp サーバー（可能なら CUDA、Vulkan、Metal、なければ CPU 版）と小さなモデルをダウンロードし、アプリを開いている間だけ 127.0.0.1 で実行できます。</string>
+    <string name="settings_dj_local_managed">mjtify 内蔵：llama.cpp とここにダウンロードしたモデル</string>
+    <string name="settings_dj_local_managed_desc">Ollama や LM Studio がなくても、mjtify はこのコンピューター用の llama.cpp サーバー（可能なら CUDA、Vulkan、Metal、なければ CPU 版）と小さなモデルをダウンロードし、アプリを開いている間だけ 127.0.0.1 で実行できます。</string>
     <string name="settings_dj_local_model_size">%1$s · 約 %2$s</string>
     <string name="settings_dj_local_on_disk">ダウンロード済み</string>
     <string name="settings_dj_local_downloading_what">%1$s をダウンロード中… %2$s</string>
@@ -61,8 +61,8 @@
     <string name="settings_dj_local_delete">モデルを削除</string>
     <!-- デスクトップでの DJ のモデルとのチャット（DesktopChatModel 上の NanoChatScreen）。 -->
     <string name="chat_title_desktop">DJ のモデルとチャット</string>
-    <string name="chat_empty_desktop">何でも質問できます。曲の再生・キューへの追加・検索、ミックスの作成、一時停止やスキップも頼めます。DJ が使うモデルと話します：このコンピューターのモデルサーバー（Ollama、LM Studio、llama.cpp、または Rustify 内蔵）、または設定で DJ に外部 AI を選んでいればその AI です。ローカルモデルなら会話はこのコンピューターから出ません。再生や検索を頼んだときは、アプリの通常の検索と同じくその検索だけが送信されます。</string>
-    <string name="chat_no_model">話せるモデルがありません：このコンピューターで動いているモデルがありません。Ollama、LM Studio、llama-server を起動するか、下で Rustify 内蔵のものを入手してください。または設定で DJ に外部 AI を選んでください。</string>
+    <string name="chat_empty_desktop">何でも質問できます。曲の再生・キューへの追加・検索、ミックスの作成、一時停止やスキップも頼めます。DJ が使うモデルと話します：このコンピューターのモデルサーバー（Ollama、LM Studio、llama.cpp、または mjtify 内蔵）、または設定で DJ に外部 AI を選んでいればその AI です。ローカルモデルなら会話はこのコンピューターから出ません。再生や検索を頼んだときは、アプリの通常の検索と同じくその検索だけが送信されます。</string>
+    <string name="chat_no_model">話せるモデルがありません：このコンピューターで動いているモデルがありません。Ollama、LM Studio、llama-server を起動するか、下で mjtify 内蔵のものを入手してください。または設定で DJ に外部 AI を選んでください。</string>
     <string name="chat_no_service">DJ に設定したサービスに問い合わせます。DJ の設定で外部 AI (API) を選んでください。</string>
     <string name="chat_no_model_short">動いているモデルなし</string>
     <string name="chat_no_images">ここでは写真は使えません：モデルにはテキストだけで問い合わせます。モデルサーバーが画像を読めるのはビジョンモデルのときだけで、動いているモデルがそうとは限らないためです。</string>
@@ -85,7 +85,7 @@
     <string name="drive_kind_places">前回の続き</string>
     <string name="web_downloads_on_server">ダウンロードはサーバーのダウンロード用フォルダーに保存され、どのブラウザーから開いてもその音楽に加わります。</string>
     <string name="web_downloads_no_folder">サーバーにダウンロード用フォルダーがありません。ブラウザーからダウンロードするには --download-dir を付けて起動してください。</string>
-    <string name="server_link_title">自分の Rustify サーバー</string>
+    <string name="server_link_title">自分の mjtify サーバー</string>
     <string name="server_link_address">サーバーのアドレス（https://…、またはネットワーク内の http://）</string>
     <string name="server_link_ok">連携しました。サーバーの Web 版で Spotify アカウントが使えます。</string>
     <string name="server_link_insecure">ネットワーク外のアドレスへ暗号化なしの http では送れません。セッションが丸見えになります。https を使ってください。</string>
@@ -93,7 +93,7 @@
     <string name="server_link_wrong_token">サーバーがその名前とパスワードを受け付けませんでした。</string>
     <string name="server_link_refused">サーバーが Spotify にログインできませんでした: %1$s</string>
     <string name="server_link_failed">サーバーに接続できませんでした: %1$s</string>
-    <string name="web_sign_in_from_app">アプリからも: スマホかパソコンの Rustify で「設定」→「連携」→「自分の Rustify サーバー」を開き、このアドレス（%1$s）とこのサーバーの名前とパスワードを入力します。Spotify のセッションが何もコピーせずにここへ届きます。</string>
+    <string name="web_sign_in_from_app">アプリからも: スマホかパソコンの mjtify で「設定」→「連携」→「自分の mjtify サーバー」を開き、このアドレス（%1$s）とこのサーバーの名前とパスワードを入力します。Spotify のセッションが何もコピーせずにここへ届きます。</string>
     <string name="web_sign_in_check_again">連携しました: もう一度確認</string>
     <string name="web_sign_in_or_paste">または Cookie を手で貼り付け:</string>
     <string name="web_sign_in_window">Spotify でログイン</string>
@@ -105,7 +105,7 @@
     <string name="server_link_password">パスワード</string>
     <!-- MCP 経由の AI エージェント (DesktopMcp、docs serie-4.x/34)。 -->
     <string name="desktop_mcp_section">AI エージェント (MCP)</string>
-    <string name="desktop_mcp_enable">AI エージェントによる Rustify の操作を許可</string>
+    <string name="desktop_mcp_enable">AI エージェントによる mjtify の操作を許可</string>
     <string name="desktop_mcp_enable_desc">このコンピューター内 (127.0.0.1) だけに MCP エンドポイントを開きます。あなたのユーザーだけが読めるトークンで保護されます。エージェントは再生中の曲の確認、検索、キューへの追加、再生操作ができます。</string>
     <string name="desktop_mcp_listening">待ち受け中: %1$s</string>
     <string name="desktop_mcp_copy_config">エージェント設定をコピー</string>
@@ -123,7 +123,7 @@
     <string name="drive_passphrase_forgotten">忘れました</string>
     <string name="drive_start_over_desc">Drive の暗号化コピーを削除し、この端末の内容から暗号化なしの新しいコピーを作ります。そのコピーにしかなかったものは失われます。</string>
     <string name="drive_start_over">削除してやり直す</string>
-    <string name="web_mcp_enable_desc">AIエージェントが、このサーバーの /mcp を通じて、開いている Rustify のページで再生中の曲の確認、検索、キューへの追加、再生操作を行えます。設定に含まれるトークンが必要で、それ以外は何も開きません。</string>
+    <string name="web_mcp_enable_desc">AIエージェントが、このサーバーの /mcp を通じて、開いている mjtify のページで再生中の曲の確認、検索、キューへの追加、再生操作を行えます。設定に含まれるトークンが必要で、それ以外は何も開きません。</string>
     <string name="web_mcp_failed">サーバーが応答しませんでした</string>
     <string name="smart_downloads">スマートダウンロード</string>
     <string name="smart_downloads_enable">オフライン用に音楽を保存する</string>
@@ -139,7 +139,7 @@
     <string name="home_mix_discoveries">新しい発見</string>
     <string name="home_local_music">ローカルの音楽</string>
     <string name="my_devices">マイデバイス</string>
-    <string name="my_devices_desc">他のデバイスの再生内容の確認、操作、再生の引き継ぎ、同時再生ができます。デバイス同士は Google ドライブのコピーに保存された鍵でつながり、Rustify が開いているか再生中のときだけ表示されます。</string>
+    <string name="my_devices_desc">他のデバイスの再生内容の確認、操作、再生の引き継ぎ、同時再生ができます。デバイス同士は Google ドライブのコピーに保存された鍵でつながり、mjtify が開いているか再生中のときだけ表示されます。</string>
     <string name="my_devices_enable">デバイスを接続する</string>
     <string name="my_devices_needs_drive">先にこのデバイスと他の各デバイスで Google ドライブを連携してください。</string>
     <string name="my_devices_next">他のデバイスで Google ドライブを同期すると、ここに表示されます。</string>
@@ -164,7 +164,7 @@
     <string name="ytm_account_desc">任意。アカウントのライブラリをこのデバイスのものと並べて表示し、「いいね」やプレイリストへの追加をアカウントにも保存します。曲の再生にアカウントは使いません。</string>
     <string name="ytm_account_connect">アカウントを接続</string>
     <string name="ytm_account_disconnect">接続を解除</string>
-    <string name="ytm_account_risk">YouTube Music には他のアプリ向けの公式な方法がありません。Rustify は Google アカウントのセッションを暗号化してこのデバイスにのみ保存し、Google ドライブやバックアップには含めません。Google から確認を求められたり、アカウントが制限されたりする可能性があります。心配な場合はサブアカウントを使ってください。</string>
+    <string name="ytm_account_risk">YouTube Music には他のアプリ向けの公式な方法がありません。mjtify は Google アカウントのセッションを暗号化してこのデバイスにのみ保存し、Google ドライブやバックアップには含めません。Google から確認を求められたり、アカウントが制限されたりする可能性があります。心配な場合はサブアカウントを使ってください。</string>
     <string name="ytm_account_sign_in">Google でログイン</string>
     <string name="ytm_account_paste">詳細: Cookie を貼り付ける</string>
     <string name="ytm_account_paste_help">music.youtube.com にログインしたブラウザで開発者ツールの「ネットワーク」を開き、music.youtube.com へのリクエストを選んで Cookie ヘッダーの値全体をコピーしてください。</string>
@@ -212,7 +212,7 @@ Ctrl + ↑ ↓：音量</string>
     <string name="report_send">送信</string>
     <string name="report_sent">送信しました。ありがとうございます！</string>
     <string name="report_not_sent">送信できませんでした</string>
-    <string name="report_crash_title">Rustifyが予期せず終了しました</string>
+    <string name="report_crash_title">mjtifyが予期せず終了しました</string>
     <string name="report_crash_text">報告しますか？送信前にすべて確認できます。</string>
     <string name="smart_playlists">スマートプレイリスト</string>
     <string name="smart_playlists_desc">再生履歴から自動で作られ、開くたびに最新になります。</string>
@@ -291,7 +291,7 @@ Ctrl + ↑ ↓：音量</string>
     <string name="what_song">この曲は何？</string>
     <string name="what_song_listening">聞き取り中… 送信されるのは音の指紋だけで、録音は送信されません。</string>
     <string name="what_song_unknown">認識できませんでした。スピーカーに近づけてください。</string>
-    <string name="what_song_no_mic">Rustify はマイクを使えません。</string>
+    <string name="what_song_no_mic">mjtify はマイクを使えません。</string>
     <string name="backend_audius">Audius（アーティスト投稿）</string>
     <string name="backend_archive">Internet Archive（フリーコレクション）</string>
     <string name="backend_commons">Wikimedia Commons</string>
@@ -321,7 +321,7 @@ Ctrl + ↑ ↓：音量</string>
     <string name="alarm_time">時刻を変更</string>
     <string name="alarm_next">次回：%1$s</string>
     <string name="alarm_note">音楽で起こします。再生できないときは端末のアラーム音が鳴ります。</string>
-    <string name="alarm_note_desktop">Rustify が開いていてパソコンが起動中のときに鳴ります。</string>
+    <string name="alarm_note_desktop">mjtify が開いていてパソコンが起動中のときに鳴ります。</string>
     <string name="alarm_wakes_with">流すもの</string>
     <string name="alarm_last">最後に再生していた曲</string>
     <string name="alarm_volume">音量を%1$d%まで徐々に上げる</string>
@@ -471,7 +471,7 @@ Ctrl + ↑ ↓：音量</string>
     <string name="cd_lyrics">歌詞</string>
     <string name="cd_reorder">ドラッグして並べ替え</string>
     <string name="login_failed_fmt">サインインできませんでした：%1$s</string>
-    <string name="keepup_playlist_about">この4週間にRustifyで最も再生された曲。自動で更新されます。</string>
+    <string name="keepup_playlist_about">この4週間にmjtifyで最も再生された曲。自動で更新されます。</string>
     <string name="dz_tp_no_arl">使えるARLがありません。先にテストしてください</string>
     <string name="dz_tp_arl_expired">ARLが無効か期限切れです</string>
     <string name="dz_tp_not_there">Deezerに曲が見つかりませんでした</string>
@@ -540,7 +540,7 @@ Ctrl + ↑ ↓：音量</string>
     <string name="sounds_understood">理解した内容：%1$s</string>
     <string name="sounds_not_understood">どんな音か分かりませんでした。気分、ジャンル、楽器、年代、またはよく聴くアーティストを試してください。</string>
     <string name="sounds_unknown_artist">%1$s はあなたの音楽にないため、比較できません。</string>
-    <string name="sounds_none">まだ選べる曲がありません。Rustify は再生した曲の音を学習します。この端末にある曲はまとめて学習できます。</string>
+    <string name="sounds_none">まだ選べる曲がありません。mjtify は再生した曲の音を学習します。この端末にある曲はまとめて学習できます。</string>
     <string name="sounds_unheard">この端末で未解析の曲：%1$d</string>
     <string name="sounds_listening">音楽を解析中：%1$d / %2$d</string>
     <string name="sounds_listen_now">今すぐ解析</string>
@@ -566,7 +566,7 @@ Ctrl + ↑ ↓：音量</string>
     <string name="sounds_map_drawing">マップに線を描くと、その近くの曲が順番に再生されます。</string>
     <string name="sounds_map_draw">線を描いて再生</string>
     <string name="sounds_map_whole">全体を表示</string>
-    <string name="sounds_map_few">マップには Rustify で聴いた曲が %1$d 曲以上必要です。</string>
+    <string name="sounds_map_few">マップには mjtify で聴いた曲が %1$d 曲以上必要です。</string>
     <string name="sounds_map_playing">マップから再生：%1$d 曲</string>
     <string name="sounds_map_nothing">線の近くに曲がありません。</string>
     <string name="sounds_map_told">%1$d 曲のマップ。エリア：%2$s</string>

@@ -176,7 +176,7 @@ object Orders {
     }
 
     private suspend fun call(name: String, args: kotlinx.serialization.json.JsonObjectBuilder.() -> Unit = {}): JsonElement {
-        val all = tools ?: throw McpToolError("Rustify is still starting")
+        val all = tools ?: throw McpToolError("mjtify is still starting")
         return all.all.first { it.name == name }.run(buildJsonObject(args))
     }
 

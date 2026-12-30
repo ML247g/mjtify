@@ -8,7 +8,7 @@
     <string name="entity_menu_share_album">Album teilen</string>
     <string name="entity_menu_share_playlist">Playlist teilen</string>
     <string name="entity_menu_share_artist">Künstler teilen</string>
-    <string name="entity_menu_share_rustify">Als Rustify-Link teilen</string>
+    <string name="entity_menu_share_rustify">Als mjtify-Link teilen</string>
 
     <!-- Go to artist -->
     <string name="entity_menu_go_artist">Zum Künstler</string>

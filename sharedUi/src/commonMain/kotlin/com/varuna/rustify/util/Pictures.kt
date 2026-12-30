@@ -18,7 +18,7 @@ object Pictures {
     /** [artist] - [title] as a file name no system refuses. */
     fun fileName(artist: String, title: String, extension: String): String =
         listOf(artist, title).filter { it.isNotBlank() }.joinToString(" - ")
-            .replace(Regex("""[\\/:*?"<>|\x00-\x1f]"""), "_").trim(' ', '.').take(120).ifEmpty { "Rustify" } + ".$extension"
+            .replace(Regex("""[\\/:*?"<>|\x00-\x1f]"""), "_").trim(' ', '.').take(120).ifEmpty { "mjtify" } + ".$extension"
 
     /** The first of [urls] that answers, written to [sink]; throws when none does. */
     suspend fun save(urls: List<String>, sink: FileSink) {

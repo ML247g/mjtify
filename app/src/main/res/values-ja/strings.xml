@@ -74,15 +74,15 @@
     <string name="web_player_adblock_desc">uBlock Origin のフィルターリストで、ウェブプレーヤー内のサードパーティ広告とトラッカーを遮断します。Spotify 自身のサーバーは決して遮断しません。ページの動作がおかしいときはオフにしてください。</string>
     <!-- E120 — Doze の除外 -->
     <string name="settings_battery_title">バックグラウンド再生</string>
-    <string name="settings_battery_exempt">電池の最適化はRustifyで無効です</string>
-    <string name="settings_battery_restricted">電池の最適化がRustifyを制限しています</string>
+    <string name="settings_battery_exempt">電池の最適化はmjtifyで無効です</string>
+    <string name="settings_battery_restricted">電池の最適化がmjtifyを制限しています</string>
     <string name="settings_battery_desc">画面を消したまま時間が経つと、Androidはネットワークを停止しウェイクロックを無視するため、次の曲を読み込めず再生が止まります。復帰には画面を点ける必要があります。回避するにはバックグラウンド動作を許可するしかありません。アプリを再インストールすると設定は戻ります。</string>
     <string name="settings_battery_allow">バックグラウンド動作を許可</string>
     <string name="settings_battery_vendor_hint">メーカー独自の電池管理がAndroidのものとは別に動作しており、ここではAndroid側しか確認できません。正しく設定していても赤のままになることがあります。アプリの電池設定を「制限なし」にし、自動起動も有効にしたうえで、再生が止まるかどうかを確認してください。</string>
     <!-- E117 — 再生エンジンとしてのウェブプレーヤー（フォールバックと自己診断つき） -->
     <string name="settings_playback_engine">再生エンジン</string>
     <string name="web_player_backend">Spotifyのウェブプレーヤーを優先（実験的）</string>
-    <string name="web_player_backend_desc">Rustifyの操作でSpotify本体のウェブプレーヤーを制御して再生します。ローカルファイルやYouTube Music、ページが再生できない曲は上のバックエンドに引き継がれます。</string>
+    <string name="web_player_backend_desc">mjtifyの操作でSpotify本体のウェブプレーヤーを制御して再生します。ローカルファイルやYouTube Music、ページが再生できない曲は上のバックエンドに引き継がれます。</string>
     <string name="wp_test_run">ウェブプレーヤーをテスト</string>
     <string name="wp_test_hint">必要な条件を順に確認し、実際に再生を開始します。再生中の曲、なければお気に入りを使います。</string>
     <string name="notif_save">ライブラリに保存</string>
@@ -176,7 +176,7 @@
     <string name="jam_hosting">ホスト中です。このコードを共有してください:</string>
     <string name="jam_joined">Jam に参加中</string>
     <string name="jam_reconnecting">再接続中…</string>
-    <string name="jam_invite">コード %1$s で Rustify の Jam に参加してください</string>
+    <string name="jam_invite">コード %1$s で mjtify の Jam に参加してください</string>
     <string name="jam_share">コードを共有</string>
     <string name="jam_people">ルームの人数: %1$d</string>
     <string name="jam_host">ホスト</string>
@@ -191,7 +191,7 @@
     <string name="settings_jam_default">既定</string>
     <string name="settings_stereo">ステレオツール</string>
     <string name="settings_offload_blocked_stereo">ステレオツールが有効な間は使用されません。アプリ内で音声を処理します。</string>
-    <string name="settings_offload_blocked_drift">Rustify を再起動するまでオフ：この端末ではチップ再生中に曲の位置がずれました（進捗バーが先走る・先頭に戻る）。曲が途中で終わらないようにオフにしています。</string>
+    <string name="settings_offload_blocked_drift">mjtify を再起動するまでオフ：この端末ではチップ再生中に曲の位置がずれました（進捗バーが先走る・先頭に戻る）。曲が途中で終わらないようにオフにしています。</string>
     <string name="settings_disconnect">ヘッドホンが外れたとき</string>
     <string name="settings_disconnect_desc">すぐに一時停止するので、スピーカーから音が出ることはありません。この時間内にヘッドホン、車、ケーブルが戻れば、自動で再開します。</string>
     <string name="settings_disconnect_seconds">%1$d 秒</string>
@@ -211,7 +211,7 @@
     <string name="notif_mode_in_order">順番に再生</string>
     <string name="notif_mode_shuffle">シャッフル</string>
     <string name="notif_channel">再生</string>
-    <string name="notif_channel_desc">Rustify の再生コントロール</string>
+    <string name="notif_channel_desc">mjtify の再生コントロール</string>
     <string name="notif_mode_repeat">リピート</string>
     <string name="settings_headphones">ヘッドホンと車</string>
     <string name="settings_video">動画</string>
@@ -220,19 +220,19 @@
     <string name="settings_silent_pause">音量ゼロで一時停止</string>
     <string name="settings_silent_pause_desc">音量を上げると再開します。</string>
     <string name="settings_home_icon">ホーム画面のアイコン</string>
-    <string name="settings_home_icon_desc">色をタップするとその色のRustifyを追加します。いつものアイコンはアプリ一覧に残ります。</string>
+    <string name="settings_home_icon_desc">色をタップするとその色のmjtifyを追加します。いつものアイコンはアプリ一覧に残ります。</string>
     <string name="playback_retrying">再試行中（%1$d/2）…</string>
     <string name="travel_no_maps_app">経路を開けるアプリがありません</string>
     <string name="settings_offload_blocked_karaoke">カラオケ中は使用されません。ボーカルはアプリ内でミックスされます。</string>
     <string name="settings_offload_blocked_metronome">メトロノームの使用中は使われません。クリック音はアプリ内で加えられます。</string>
     <string name="settings_karaoke">カラオケ</string>
     <string name="settings_watch">スマートウォッチ</string>
-    <string name="settings_watch_hint">Wear OS版Rustifyは、ここで再生中の曲と歌詞を表示し、スマホなしで聴けるよう曲を時計に保存します。</string>
+    <string name="settings_watch_hint">Wear OS版mjtifyは、ここで再生中の曲と歌詞を表示し、スマホなしで聴けるよう曲を時計に保存します。</string>
     <string name="settings_watch_none">このスマホに接続された時計はありません。</string>
-    <string name="settings_watch_ready">Rustifyインストール済み</string>
-    <string name="settings_watch_without">Rustifyなし</string>
+    <string name="settings_watch_ready">mjtifyインストール済み</string>
+    <string name="settings_watch_without">mjtifyなし</string>
     <string name="settings_watch_how">時計へのインストール方法</string>
-    <string name="update_available_subtitle">新しいバージョンのRustifyをダウンロードしてインストールできます。</string>
+    <string name="update_available_subtitle">新しいバージョンのmjtifyをダウンロードしてインストールできます。</string>
     <string name="update_version_transition">インストール済み: %1$s → 新規: %2$s</string>
     <string name="update_later">後で</string>
 </resources>

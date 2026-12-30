@@ -7,11 +7,11 @@
     <string name="settings_view_logs">查看日志</string>
 
     <!-- Settings: Rustify link (wrapper) -->
-    <string name="settings_rustify_link">Rustify 链接</string>
+    <string name="settings_rustify_link">mjtify 链接</string>
     <string name="settings_wrapper_host">自有主机（例如 user.github.io）</string>
     <string name="settings_wrapper_host_desc">你控制的、托管 assetlinks.json 的域名。留空则使用 rustify://（无强验证）。已验证的主机在构建时确定。</string>
-    <string name="settings_share_as_rustify">以 Rustify 链接分享</string>
-    <string name="settings_share_as_rustify_desc">包装分享的 Spotify 链接，使其在 Rustify 中打开。</string>
+    <string name="settings_share_as_rustify">以 mjtify 链接分享</string>
+    <string name="settings_share_as_rustify_desc">包装分享的 Spotify 链接，使其在 mjtify 中打开。</string>
 
     <!-- Log viewer -->
     <string name="log_viewer_title">日志</string>

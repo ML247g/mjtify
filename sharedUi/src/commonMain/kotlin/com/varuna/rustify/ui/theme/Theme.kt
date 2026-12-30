@@ -1,14 +1,10 @@
 package com.varuna.rustify.ui.theme
 
-import androidx.compose.ui.unit.dp
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Shapes
 import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
-import androidx.compose.ui.graphics.Color
 import com.varuna.rustify.ui.LocalAppPlatform
 import com.varuna.rustify.ui.LocalAppServices
 
@@ -39,28 +35,19 @@ fun RustifyTheme(
             secondaryContainer = accent.copy(alpha = 0.32f).compositeOver(background),
             onSecondaryContainer = LightText,
             // Menus, sheets and dialogs (obsidian-glass containers).
-            surfaceContainerLow = Color(0xFF151220),
+            surfaceContainerLow = BrandPalette.ObsidianContainerLow,
             surfaceContainer = DarkSurface,
-            surfaceContainerHigh = Color(0xFF1E1A2E),
-            surfaceContainerHighest = Color(0xFF2A2540),
-            outline = Color(0x55FFFFFF),
-            outlineVariant = Color(0x24FFFFFF),
+            surfaceContainerHigh = BrandPalette.ObsidianContainerHigh,
+            surfaceContainerHighest = BrandPalette.ObsidianContainerHighest,
+            outline = BrandPalette.Outline,
+            outlineVariant = BrandPalette.OutlineVariant,
         )
     }
 
     MaterialTheme(
         colorScheme = colorScheme,
         typography = Typography,
-        shapes = SHAPES,
+        shapes = BrandShapes.MaterialShapes,
         content = content
     )
 }
-
-/** Menus and text fields, chips, and then the larger liquid glass containers. */
-private val SHAPES = Shapes(
-    extraSmall = RoundedCornerShape(16.dp),
-    small = RoundedCornerShape(50),
-    medium = RoundedCornerShape(20.dp),
-    large = RoundedCornerShape(24.dp),
-    extraLarge = RoundedCornerShape(28.dp),
-)

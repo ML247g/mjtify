@@ -93,7 +93,7 @@ fun BlendScreen(spotifyRepo: SpotifyRepository, onPlay: (List<FullTrack>, Int) -
         when {
             taste.songs == 0 -> platform.toast(Res.string.blend_nothing_played, long = true)
             copy || !platform.share(taste.text) -> {
-                platform.copyToClipboard("Rustify", taste.text)
+                platform.copyToClipboard("mjtify", taste.text)
                 platform.toast(Res.string.blend_copied)
             }
         }

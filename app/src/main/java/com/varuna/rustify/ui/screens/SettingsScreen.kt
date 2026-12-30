@@ -317,7 +317,7 @@ private fun measureStorage(context: Context, smart: String): List<StoragePart> {
         StoragePart(R.string.storage_lists, files.listFiles { f -> f.name.endsWith("_cache.json") }.orEmpty().sumOf { it.length() }, Color(0xFF8BC34A)),
         StoragePart(0, sizeOf(File(context.noBackupFilesDir, "youtubedl-android")), Color(0xFFE91E63), name = "yt-dlp"),
         StoragePart(0, sizeOf(File(context.dataDir, "app_webview"), File(cache, "WebView")), Color(0xFF607D8B), name = "WebView"),
-        StoragePart(0, sizeOf(File(context.applicationInfo.sourceDir).parentFile!!), Color(0xFF795548), name = "Rustify"),
+        StoragePart(0, sizeOf(File(context.applicationInfo.sourceDir).parentFile!!), Color(0xFF795548), name = "mjtify"),
     )
     // Of the whole folder, so that nothing the app keeps goes unsaid.
     val rest = sizeOf(context.dataDir, File(context.applicationInfo.sourceDir).parentFile!!) - known.sumOf { it.bytes }

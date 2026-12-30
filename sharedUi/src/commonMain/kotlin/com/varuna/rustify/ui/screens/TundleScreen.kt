@@ -287,7 +287,7 @@ private fun TundleOver(game: Tundle, track: FullTrack?, onPlay: (FullTrack) -> U
                 }
             }
             if (another == null) Text(stringResource(Res.string.tundle_streak, game.streak, game.longest), color = Color.White, fontSize = 15.sp)
-            Text("Rustify", color = Color.White.copy(alpha = 0.8f), fontSize = 12.sp, fontWeight = FontWeight.Bold)
+            Text(com.varuna.rustify.ui.theme.BrandIdentity.APP_NAME, color = Color.White.copy(alpha = 0.8f), fontSize = 12.sp, fontWeight = FontWeight.Bold)
         }
     }
     Button(
@@ -295,7 +295,7 @@ private fun TundleOver(game: Tundle, track: FullTrack?, onPlay: (FullTrack) -> U
         onClick = {
             scope.launch {
                 val picture = layer.toImageBitmap()
-                val file = withContext(Dispatchers.IO) { platform.shareFile("rustify_tundle_${game.number}.png", picture.toPngBytes()) }
+                val file = withContext(Dispatchers.IO) { platform.shareFile("mjtify_tundle_${game.number}.png", picture.toPngBytes()) }
                 share(file, game.share, "image/png")
             }
         },

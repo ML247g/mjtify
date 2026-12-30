@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Rustify</string>
+    <string name="app_name">mjtify</string>
 
     <!-- Bottom Nav -->
     <string name="nav_home">Home</string>
@@ -182,7 +182,7 @@
     <string name="radio_empty">Nessun brano simile trovato</string>
     <string name="new_releases_title">Nuove uscite</string>
     <string name="track_menu_share">Condividi</string>
-    <string name="track_menu_share_rustify">Condividi come link Rustify</string>
+    <string name="track_menu_share_rustify">Condividi come link mjtify</string>
     <string name="share_track">Condividi brano</string>
     <string name="share_no_link">Nessun link disponibile per questo brano</string>
     <string name="error_session_expired">La tua sessione Spotify è scaduta. Accedi di nuovo dalle Impostazioni e riapri il link.</string>
@@ -602,8 +602,8 @@
     <string name="error_playlist_not_writable">Non puoi aggiungere brani a questa playlist: non è tua.</string>
     <!-- E120 — Doze exemption -->
     <string name="settings_battery_title">Riproduzione in background</string>
-    <string name="settings_battery_exempt">L'ottimizzazione della batteria è disattivata per Rustify</string>
-    <string name="settings_battery_restricted">L'ottimizzazione della batteria limita Rustify</string>
+    <string name="settings_battery_exempt">L'ottimizzazione della batteria è disattivata per mjtify</string>
+    <string name="settings_battery_restricted">L'ottimizzazione della batteria limita mjtify</string>
     <string name="settings_battery_desc">Con lo schermo spento da un po', Android sospende l'accesso alla rete e ignora i wake lock: il brano successivo non può essere caricato e la riproduzione si ferma finché non riattivi il telefono. Consentire l'uso in background è l'unico rimedio. Reinstallare l'app annulla questa impostazione.</string>
     <string name="settings_battery_allow">Consenti in background</string>
     <string name="track_video_unavailable">Nessun video trovato per questo brano</string>
@@ -611,7 +611,7 @@
     <!-- E117 — Web player as a playback engine, with fallback and a self-test -->
     <string name="settings_playback_engine">Motore di riproduzione</string>
     <string name="web_player_backend">Preferisci il lettore web di Spotify (sperimentale)</string>
-    <string name="web_player_backend_desc">I brani sono riprodotti dal lettore web di Spotify, guidato dai comandi di Rustify. Ciò che non può riprodurre (file locali, YouTube Music o un brano che la pagina rifiuta di avviare) passa alle sorgenti qui sopra.</string>
+    <string name="web_player_backend_desc">I brani sono riprodotti dal lettore web di Spotify, guidato dai comandi di mjtify. Ciò che non può riprodurre (file locali, YouTube Music o un brano che la pagina rifiuta di avviare) passa alle sorgenti qui sopra.</string>
     <string name="web_player_open">Apri la finestra del lettore</string>
     <string name="web_player_windows_only">Richiede Windows: il browser integrato di questo sistema non ha un DRM accettato dalla pagina di Spotify.</string>
     <string name="wp_test_run">Prova il lettore web</string>
@@ -654,7 +654,7 @@
     <string name="track_already_listened">Già ascoltato</string>
     <!-- Data export (point L) -->
     <string name="settings_data_export">I tuoi dati</string>
-    <string name="settings_data_export_desc">Salva tutto ciò che Rustify conserva (gli abbinamenti YouTube scelti, cosa stavi ascoltando, cosa hai già ascoltato e i componenti installati) in un unico file che puoi leggere, tenere o portare su un altro telefono. Non contiene mai la tua sessione Spotify né alcuna password. Il ripristino sostituisce ciò che è qui con il contenuto del file.</string>
+    <string name="settings_data_export_desc">Salva tutto ciò che mjtify conserva (gli abbinamenti YouTube scelti, cosa stavi ascoltando, cosa hai già ascoltato e i componenti installati) in un unico file che puoi leggere, tenere o portare su un altro telefono. Non contiene mai la tua sessione Spotify né alcuna password. Il ripristino sostituisce ciò che è qui con il contenuto del file.</string>
     <string name="settings_data_export_button">Esporta</string>
     <string name="settings_data_restore_button">Ripristina</string>
     <string name="settings_data_export_ok">Esportato</string>
@@ -672,21 +672,21 @@
     <!-- Casting (E16) -->
     <string name="settings_casting">Riproduci su un altro dispositivo</string>
     <string name="settings_casting_enabled">Consenti la trasmissione</string>
-    <string name="settings_casting_desc">Invia la musica a un altoparlante, TV o ricevitore del tuo wifi. Durante la trasmissione quel dispositivo prende l'audio da questo telefono: Rustify apre quindi una porta nella tua rete, solo per quel dispositivo e nessun altro, e la chiude quando ti fermi. La ricerca non apre nulla. Disattivato finché non lo attivi. Il telefono deve restare acceso e sullo stesso wifi: non è Spotify Connect, e se il telefono se ne va la musica si ferma.</string>
+    <string name="settings_casting_desc">Invia la musica a un altoparlante, TV o ricevitore del tuo wifi. Durante la trasmissione quel dispositivo prende l'audio da questo telefono: mjtify apre quindi una porta nella tua rete, solo per quel dispositivo e nessun altro, e la chiude quando ti fermi. La ricerca non apre nulla. Disattivato finché non lo attivi. Il telefono deve restare acceso e sullo stesso wifi: non è Spotify Connect, e se il telefono se ne va la musica si ferma.</string>
     <string name="settings_casting_search">Cerca</string>
     <string name="settings_casting_searching">Ricerca…</string>
     <string name="settings_casting_none">Non è stato trovato nulla. Alcune reti wifi (hotel, bar) impediscono ai dispositivi di comunicare tra loro, e lì la trasmissione non può funzionare.</string>
     <string name="settings_casting_idle">Nessuna trasmissione</string>
     <string name="settings_casting_to">In riproduzione su %1$s</string>
     <string name="settings_casting_stop">Ferma</string>
-    <string name="settings_local_network_permission_denied">Senza l'autorizzazione per i dispositivi nelle vicinanze, Rustify non può raggiungere la tua rete locale.</string>
+    <string name="settings_local_network_permission_denied">Senza l'autorizzazione per i dispositivi nelle vicinanze, mjtify non può raggiungere la tua rete locale.</string>
     <string name="settings_open_app_settings">Apri impostazioni dell'app</string>
     <string name="cast_track_not_on_device">“%1$s” non è ancora su questo dispositivo, quindi non c'è nulla da inviare</string>
 
     <!-- Autoplay radio at the end of a queue -->
     <string name="settings_autoplay_radio">Quando finisce una coda</string>
     <string name="settings_autoplay_radio_enabled">Continua con musica simile</string>
-    <string name="settings_autoplay_radio_desc">Quando finisce l'ultimo brano di un album, una playlist o una coda, Rustify prosegue con una radio creata a partire da lì. Disattivalo se preferisci che la musica si fermi.</string>
+    <string name="settings_autoplay_radio_desc">Quando finisce l'ultimo brano di un album, una playlist o una coda, mjtify prosegue con una radio creata a partire da lì. Disattivalo se preferisci che la musica si fermi.</string>
     <!-- 4.0: the app works without a Spotify account -->
     <string name="spotify_sign_in">Collega Spotify</string>
     <string name="spotify_sign_in_title">La tua libreria Spotify non è collegata</string>
@@ -812,7 +812,7 @@
     <string name="settings_blocklist_empty">Niente di bloccato.</string>
     <string name="settings_blocklist_artist">Artista: %1$s</string>
     <string name="settings_blocklist_unblock">Consenti</string>
-    <string name="settings_lastfm_desc">Invia ciò che ascolti al tuo profilo Last.fm, con la stessa regola di ListenBrainz (4 minuti o metà brano) e una coda offline. Rustify non ha una propria chiave Last.fm: creane una su last.fm/api/account/create e inserisci la chiave API e il segreto condiviso. La password serve una sola volta per accedere e non viene conservata.</string>
+    <string name="settings_lastfm_desc">Invia ciò che ascolti al tuo profilo Last.fm, con la stessa regola di ListenBrainz (4 minuti o metà brano) e una coda offline. mjtify non ha una propria chiave Last.fm: creane una su last.fm/api/account/create e inserisci la chiave API e il segreto condiviso. La password serve una sola volta per accedere e non viene conservata.</string>
     <string name="settings_lastfm_api_key">Chiave API</string>
     <string name="settings_lastfm_secret">Segreto condiviso</string>
     <string name="settings_lastfm_user">Utente Last.fm</string>
@@ -826,7 +826,7 @@
     <string name="jam_hosting">Sei l'host. Condividi questo codice:</string>
     <string name="jam_joined">Sei nel Jam</string>
     <string name="jam_reconnecting">Riconnessione…</string>
-    <string name="jam_invite">Entra nel mio Jam di Rustify con il codice %1$s</string>
+    <string name="jam_invite">Entra nel mio Jam di mjtify con il codice %1$s</string>
     <string name="jam_share">Condividi il codice</string>
     <string name="jam_people">Nella stanza: %1$d</string>
     <string name="jam_host">host</string>
@@ -849,7 +849,7 @@
     <string name="settings_stereo_voice_desc">Cancella ciò che è al centro (di solito la voce) e conserva i bassi. Per il karaoke; funziona meglio con i mix da studio.</string>
     <string name="settings_stereo_balance">Bilanciamento: %1$d</string>
     <string name="settings_offload_blocked_stereo">Non in uso con uno strumento stereo attivo: elabora l'audio nell'app.</string>
-    <string name="settings_offload_blocked_drift">Disattivato fino al riavvio di Rustify: su questo telefono il lettore perdeva la posizione del brano mentre lo suonava il chip (la barra correva avanti o andava in loop). Disattivato per non far finire i brani in anticipo.</string>
+    <string name="settings_offload_blocked_drift">Disattivato fino al riavvio di mjtify: su questo telefono il lettore perdeva la posizione del brano mentre lo suonava il chip (la barra correva avanti o andava in loop). Disattivato per non far finire i brani in anticipo.</string>
     <string name="settings_disconnect">Quando le cuffie si scollegano</string>
     <string name="settings_disconnect_desc">La musica va subito in pausa, così non esce mai dall'altoparlante. Se cuffie, auto o cavo tornano entro questo tempo, riprende da sola.</string>
     <string name="settings_disconnect_seconds">%1$d s</string>
@@ -1022,7 +1022,7 @@
     <string name="library_order_added">Aggiunti</string>
     <string name="library_order_alpha">A–Z</string>
     <string name="settings_keepup_title">Tieni aggiornato Spotify</string>
-    <string name="settings_keepup_desc">Una volta al giorno, ciò che ascolti di più in Rustify viene scritto nel tuo account Spotify come playlist privata (“%1$s”), così i suoi consigli seguono i tuoi ascolti. Non conta per la cronologia di Spotify né per Wrapped: conta solo ciò che suona nella modalità lettore web di Spotify.</string>
+    <string name="settings_keepup_desc">Una volta al giorno, ciò che ascolti di più in mjtify viene scritto nel tuo account Spotify come playlist privata (“%1$s”), così i suoi consigli seguono i tuoi ascolti. Non conta per la cronologia di Spotify né per Wrapped: conta solo ciò che suona nella modalità lettore web di Spotify.</string>
     <string name="settings_keepup_like">Metti anche “Mi piace” ai brani ascoltati fino in fondo %1$d volte in 30 giorni</string>
     <string name="settings_keepup_follow">Segui anche gli artisti ascoltati %1$d volte in 30 giorni</string>
     <string name="settings_keepup_undo">Annulla i “Mi piace” (%1$d) e gli artisti seguiti (%2$d) automatici</string>
@@ -1048,7 +1048,7 @@
     <string name="recap_yours">Il tuo %1$d</string>
     <string name="recap_clock">Quando ascolti</string>
     <string name="spotify_plays_title">Ciò che ascolti su Spotify</string>
-    <string name="spotify_plays_desc">Aggiunge a queste statistiche ciò che ascolti nelle app di Spotify, su qualsiasi dispositivo. Spotify ricorda solo gli ultimi 50 brani, quindi viene interrogato ogni tanto, su Android anche con Rustify chiuso. Ognuno conta per la durata intera.</string>
+    <string name="spotify_plays_desc">Aggiunge a queste statistiche ciò che ascolti nelle app di Spotify, su qualsiasi dispositivo. Spotify ricorda solo gli ultimi 50 brani, quindi viene interrogato ogni tanto, su Android anche con mjtify chiuso. Ognuno conta per la durata intera.</string>
     <string name="spotify_plays_done">%1$d nuovi ascolti da Spotify</string>
     <string name="spotify_plays_failed">Impossibile leggere gli ascolti di Spotify: %1$s</string>
     <string name="metrics_genres">Generi</string>
@@ -1058,7 +1058,7 @@
     <string name="metrics_genres_failed">MusicBrainz non ha risposto. Il resto verrà cercato la prossima volta.</string>
     <string name="spotify_plays_last">Ultimo controllo: %1$s</string>
     <string name="spotify_plays_now">Controlla ora</string>
-    <string name="support_rustify">Sostieni Rustify</string>
+    <string name="support_rustify">Sostieni mjtify</string>
     <string name="provider_spotify">Spotify</string>
     <string name="onboarding_title">Collega la tua musica</string>
     <string name="onboarding_subtitle">Uno, tutti e due o nessuno. La musica locale, la radio, i download e le tue statistiche funzionano senza account, e puoi collegarne uno più tardi nelle Impostazioni.</string>
@@ -1084,10 +1084,10 @@
     <string name="update_later">Più tardi</string>
     <string name="update_verifying">Controllo del download…</string>
     <string name="update_installing">Installazione aggiornamento e riavvio…</string>
-    <string name="update_succeeded_toast">Rustify è stato aggiornato alla versione %1$s.</string>
+    <string name="update_succeeded_toast">mjtify è stato aggiornato alla versione %1$s.</string>
     <string name="update_failed_toast">Impossibile completare l’aggiornamento a %1$s. La versione precedente è stata mantenuta.</string>
     <string name="ytm_plays_title">Ciò che ascolti su YouTube Music</string>
-    <string name="ytm_plays_desc">Aggiunge a queste statistiche ciò che ascolti nelle app di YouTube Music, su qualsiasi dispositivo. Indica solo il giorno di ciò che hai ascoltato oggi e ieri, quindi viene interrogato ogni poche ore mentre Rustify è aperto, e questi ascolti non contano nelle ore del giorno. Ognuno conta per la sua durata intera.</string>
+    <string name="ytm_plays_desc">Aggiunge a queste statistiche ciò che ascolti nelle app di YouTube Music, su qualsiasi dispositivo. Indica solo il giorno di ciò che hai ascoltato oggi e ieri, quindi viene interrogato ogni poche ore mentre mjtify è aperto, e questi ascolti non contano nelle ore del giorno. Ognuno conta per la sua durata intera.</string>
     <string name="ytm_plays_done">%1$d nuovi ascolti da YouTube Music</string>
     <string name="ytm_plays_failed">Impossibile leggere gli ascolti di YouTube Music: %1$s</string>
     <string name="tui_accounts">Account</string>

@@ -8,7 +8,7 @@
     <string name="entity_menu_share_album">分享专辑</string>
     <string name="entity_menu_share_playlist">分享歌单</string>
     <string name="entity_menu_share_artist">分享艺人</string>
-    <string name="entity_menu_share_rustify">以 Rustify 链接分享</string>
+    <string name="entity_menu_share_rustify">以 mjtify 链接分享</string>
 
     <!-- Go to artist -->
     <string name="entity_menu_go_artist">查看艺人</string>

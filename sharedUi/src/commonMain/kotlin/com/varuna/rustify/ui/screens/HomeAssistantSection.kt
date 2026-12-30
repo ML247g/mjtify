@@ -69,7 +69,7 @@ internal fun HomeAssistantSection() {
                     prefs.putBoolean(ORDERS_FROM_APPS, it)
                     on = it
                 }
-                if (on) TextButton({ platform.copyToClipboard("Rustify", ORDER_ACTION) }) { Text(ORDER_ACTION, color = AccentColor, fontSize = 12.sp) }
+                if (on) TextButton({ platform.copyToClipboard("mjtify", ORDER_ACTION) }) { Text(ORDER_ACTION, color = AccentColor, fontSize = 12.sp) }
             }
         }
         AppPlatform.Kind.IOS -> SettingsCard { Hint(stringResource(Res.string.orders_shortcuts)) }

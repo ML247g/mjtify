@@ -7,11 +7,11 @@
     <string name="settings_view_logs">Посмотреть журнал</string>
 
     <!-- Settings: Rustify link (wrapper) -->
-    <string name="settings_rustify_link">Ссылка Rustify</string>
+    <string name="settings_rustify_link">Ссылка mjtify</string>
     <string name="settings_wrapper_host">Свой хост (напр. user.github.io)</string>
     <string name="settings_wrapper_host_desc">Ваш домен, на котором лежит assetlinks.json. Оставьте пустым, чтобы использовать rustify:// (без строгой проверки). Проверенный хост задаётся при сборке.</string>
-    <string name="settings_share_as_rustify">Делиться ссылкой Rustify</string>
-    <string name="settings_share_as_rustify_desc">Оборачивает ссылки Spotify, чтобы они открывались в Rustify.</string>
+    <string name="settings_share_as_rustify">Делиться ссылкой mjtify</string>
+    <string name="settings_share_as_rustify_desc">Оборачивает ссылки Spotify, чтобы они открывались в mjtify.</string>
 
     <!-- Log viewer -->
     <string name="log_viewer_title">Журналы</string>

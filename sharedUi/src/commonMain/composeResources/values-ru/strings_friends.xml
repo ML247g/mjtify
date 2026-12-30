@@ -2,7 +2,7 @@
 <resources>
     <string name="friends">Друзья</string>
     <string name="friends_desc">Общайтесь с кем хотите, отправляйте друг другу песни и смотрите, что они слушают, если они не против. Аккаунта нет: вы — ключ на этом устройстве, а сообщения идут зашифрованными через публичные реле Nostr.</string>
-    <string name="friends_limits">Только с теми, кто тоже пользуется Rustify. Когда приложение закрыто, уведомлений нет: присланное придёт при открытии.</string>
+    <string name="friends_limits">Только с теми, кто тоже пользуется mjtify. Когда приложение закрыто, уведомлений нет: присланное придёт при открытии.</string>
     <string name="friends_web">Здесь ключ хранится на вашем сервере, а не в этом браузере.</string>
     <string name="friends_name">Имя, которое они видят</string>
     <string name="friends_enable">Друзья и чат</string>
@@ -34,7 +34,7 @@
     <string name="friends_write">Сообщение</string>
     <string name="friends_reply">Ответить</string>
     <string name="friends_not_sent">Ещё не отправлено</string>
-    <string name="friends_open_link">Открыть в Rustify</string>
+    <string name="friends_open_link">Открыть в mjtify</string>
     <string name="friends_jam">зовёт вас в Jam</string>
     <string name="friends_jam_join">Войти в Jam</string>
     <string name="friends_plays_now">Играет</string>

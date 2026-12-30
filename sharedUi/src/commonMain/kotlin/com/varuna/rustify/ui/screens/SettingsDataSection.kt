@@ -81,7 +81,7 @@ fun DataExportSection() {
             modifier = Modifier.fillMaxWidth()
         ) {
             Button(
-                onClick = { export("rustify-data.json") { it.write(NativeEngine.exportData("Rustify").encodeToByteArray()) } },
+                onClick = { export("mjtify-data.json") { it.write(NativeEngine.exportData("mjtify").encodeToByteArray()) } },
                 colors = ButtonDefaults.buttonColors(containerColor = AccentColor),
                 modifier = Modifier.weight(1f)
             ) {

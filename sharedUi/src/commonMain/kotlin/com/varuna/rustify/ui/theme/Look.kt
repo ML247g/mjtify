@@ -10,14 +10,14 @@ import com.varuna.rustify.platform.KeyValueStore
 val AccentColor: Color get() = Look.accent
 
 /** What the screens are drawn on. */
-val AppBackground: Color get() = if (Look.black) Color.Black else Color(0xFF0E0C16)
+val AppBackground: Color get() = if (Look.black) Color.Black else BrandPalette.ObsidianDeep
 
 /**
  * How the app looks (Settings, Appearance). [accent] and [black] are snapshot state: whatever drew
  * with them is drawn again when they change.
  */
 object Look {
-    val LAVENDER = Color(0xFFC4B0FF)
+    val LAVENDER = BrandPalette.LavenderCore
     val GREEN = Color(0xFF1DB954)
     /** Default mjtify accent matching the pastel violet launcher icon. */
     val DEFAULT = LAVENDER

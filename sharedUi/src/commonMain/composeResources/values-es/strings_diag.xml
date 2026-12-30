@@ -7,11 +7,11 @@
     <string name="settings_view_logs">Ver logs</string>
 
     <!-- Ajustes: Enlace Rustify (wrapper) -->
-    <string name="settings_rustify_link">Enlace Rustify</string>
+    <string name="settings_rustify_link">Enlace mjtify</string>
     <string name="settings_wrapper_host">Host propio (p. ej. usuario.github.io)</string>
     <string name="settings_wrapper_host_desc">Un dominio que controles y que aloje assetlinks.json. Déjalo vacío para usar rustify:// (sin verificación fuerte). El host verificado se fija al compilar.</string>
-    <string name="settings_share_as_rustify">Compartir como enlace Rustify</string>
-    <string name="settings_share_as_rustify_desc">Envuelve los enlaces de Spotify compartidos para que abran en Rustify.</string>
+    <string name="settings_share_as_rustify">Compartir como enlace mjtify</string>
+    <string name="settings_share_as_rustify_desc">Envuelve los enlaces de Spotify compartidos para que abran en mjtify.</string>
 
     <!-- Visor de logs -->
     <string name="log_viewer_title">Logs</string>

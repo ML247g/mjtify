@@ -176,5 +176,5 @@ internal fun SessionSheet(track: FullTrack, player: PlayerController, onDismiss:
 }
 
 private object SmartName {
-    fun of(track: FullTrack): String = track.name.replace(Regex("[\\\\/:*?\"<>|\\n\\r]"), "_").trim(' ', '.').take(100).ifBlank { "Rustify" }
+    fun of(track: FullTrack): String = track.name.replace(Regex("[\\\\/:*?\"<>|\\n\\r]"), "_").trim(' ', '.').take(100).ifBlank { "mjtify" }
 }

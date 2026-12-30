@@ -156,6 +156,6 @@ private fun LyricsCard(track: FullTrack, lines: List<String>, colour: Color) {
             }
         }
         Text(lines.joinToString("\n"), color = Color.White, fontSize = 20.sp, lineHeight = 27.sp, fontWeight = FontWeight.Bold)
-        Text("Rustify", color = Color.White.copy(alpha = 0.7f), fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
+        Text(com.varuna.rustify.ui.theme.BrandIdentity.APP_NAME, color = Color.White.copy(alpha = 0.7f), fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
     }
 }

@@ -2,7 +2,7 @@
 <resources>
     <string name="friends">Teman</string>
     <string name="friends_desc">Bicara dengan orang pilihanmu, saling kirim lagu, dan lihat yang mereka putar jika mereka mau. Tidak ada akun: kamu adalah kunci yang disimpan di perangkat ini, dan pesan berjalan terenkripsi lewat relay Nostr publik.</string>
-    <string name="friends_limits">Hanya dengan orang lain yang memakai Rustify. Tidak ada notifikasi saat aplikasi tertutup: yang dikirim kepadamu tiba saat kamu membukanya.</string>
+    <string name="friends_limits">Hanya dengan orang lain yang memakai mjtify. Tidak ada notifikasi saat aplikasi tertutup: yang dikirim kepadamu tiba saat kamu membukanya.</string>
     <string name="friends_web">Di sini kunci disimpan di servermu, bukan di browser ini.</string>
     <string name="friends_name">Nama yang mereka lihat</string>
     <string name="friends_enable">Teman dan chat</string>
@@ -34,7 +34,7 @@
     <string name="friends_write">Pesan</string>
     <string name="friends_reply">Balas</string>
     <string name="friends_not_sent">Belum terkirim</string>
-    <string name="friends_open_link">Buka di Rustify</string>
+    <string name="friends_open_link">Buka di mjtify</string>
     <string name="friends_jam">mengundangmu ke Jam</string>
     <string name="friends_jam_join">Gabung ke Jam</string>
     <string name="friends_plays_now">Memutar</string>

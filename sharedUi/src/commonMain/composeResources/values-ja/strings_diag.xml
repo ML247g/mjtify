@@ -7,11 +7,11 @@
     <string name="settings_view_logs">ログを表示</string>
 
     <!-- 設定: Rustifyリンク (ラッパー) -->
-    <string name="settings_rustify_link">Rustifyリンク</string>
+    <string name="settings_rustify_link">mjtifyリンク</string>
     <string name="settings_wrapper_host">自分のホスト (例: user.github.io)</string>
     <string name="settings_wrapper_host_desc">assetlinks.jsonをホストする自分のドメイン。空欄の場合はrustify://（強い検証なし）にフォールバックします。検証されるホストはビルド時に固定されます。</string>
-    <string name="settings_share_as_rustify">Rustifyリンクとして共有</string>
-    <string name="settings_share_as_rustify_desc">共有するSpotifyリンクをラップしてRustifyで開きます。</string>
+    <string name="settings_share_as_rustify">mjtifyリンクとして共有</string>
+    <string name="settings_share_as_rustify_desc">共有するSpotifyリンクをラップしてmjtifyで開きます。</string>
 
     <!-- ログビューア -->
     <string name="log_viewer_title">ログ</string>

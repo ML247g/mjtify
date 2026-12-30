@@ -67,7 +67,7 @@ internal fun QueueShare(player: PlayerController) {
     val platform = LocalAppPlatform.current
     val scope = rememberCoroutineScope()
     val songs = player.shownState().value.queue
-    val name = player.activeSavedQueue.collectAsState().value ?: "Rustify"
+    val name = player.activeSavedQueue.collectAsState().value ?: com.varuna.rustify.ui.theme.BrandIdentity.APP_NAME
     var open by remember { mutableStateOf(false) }
     val save = rememberSaveFile("application/octet-stream") { r -> if (r != null) platform.toast(if (r.isSuccess) Res.string.practise_exported else Res.string.practise_export_failed) }
     val read = rememberOpenFile(listOf("application/json", "application/octet-stream", "*/*"), { _, bytes -> checkNotNull(MixSet.read(bytes.decodeToString())) }) { r ->

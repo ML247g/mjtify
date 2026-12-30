@@ -329,8 +329,8 @@ private fun MyCard(ui: Friends.Ui) {
         }
         FlowRowOf {
             TextButton({ shown = !shown }) { Text(stringResource(if (shown) Res.string.friends_hide_code else Res.string.friends_show_code), color = AccentColor) }
-            TextButton({ if (!platform.share(link.link)) platform.copyToClipboard("Rustify", link.link) }) { Text(stringResource(Res.string.jam_share), color = AccentColor) }
-            TextButton({ platform.copyToClipboard("Rustify", link.link); platform.toast(Res.string.party_copied) }) { Text(stringResource(Res.string.friends_copy), color = AccentColor) }
+            TextButton({ if (!platform.share(link.link)) platform.copyToClipboard("mjtify", link.link) }) { Text(stringResource(Res.string.jam_share), color = AccentColor) }
+            TextButton({ platform.copyToClipboard("mjtify", link.link); platform.toast(Res.string.party_copied) }) { Text(stringResource(Res.string.friends_copy), color = AccentColor) }
         }
     }
 }
@@ -359,7 +359,7 @@ private fun Identity(ui: Friends.Ui) {
     SettingsCard {
         Text(stringResource(Res.string.friends_other_device), color = Color.White, fontWeight = FontWeight.Bold)
         Hint(stringResource(Res.string.friends_other_device_desc))
-        TextButton({ platform.copyToClipboard("Rustify", Friends.key()); platform.toast(Res.string.party_copied) }) { Text(stringResource(Res.string.friends_copy_key), color = AccentColor) }
+        TextButton({ platform.copyToClipboard("mjtify", Friends.key()); platform.toast(Res.string.party_copied) }) { Text(stringResource(Res.string.friends_copy_key), color = AccentColor) }
         OutlinedTextField(
             key, { key = it.trim().take(64) }, Modifier.fillMaxWidth(), singleLine = true, visualTransformation = PasswordVisualTransformation(),
             label = { Text(stringResource(Res.string.friends_paste_key)) },
@@ -500,7 +500,7 @@ private fun Bubble(m: ChatMessage, answered: ChatMessage?, player: PlayerControl
                 }
                 IconButton({ open = false; onReply() }) { Icon(Icons.AutoMirrored.Filled.Reply, stringResource(Res.string.friends_reply), tint = Color.White, modifier = Modifier.size(20.dp)) }
             }
-            if (m.text.isNotEmpty()) IconButton({ open = false; platform.copyToClipboard("Rustify", m.text) }) {
+            if (m.text.isNotEmpty()) IconButton({ open = false; platform.copyToClipboard("mjtify", m.text) }) {
                 Icon(Icons.Default.ContentCopy, stringResource(Res.string.friends_copy), tint = Color.White, modifier = Modifier.size(18.dp))
             }
         }

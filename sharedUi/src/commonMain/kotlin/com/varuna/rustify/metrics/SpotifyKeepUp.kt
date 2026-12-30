@@ -39,7 +39,7 @@ object SpotifyKeepUp {
     private const val K_AUTO_LIKED = "spotify_keepup_auto_liked"
     private const val K_AUTO_FOLLOWED = "spotify_keepup_auto_followed"
 
-    const val PLAYLIST_NAME = "Escuchado en Rustify"
+    const val PLAYLIST_NAME = "Escuchado en mjtify"
 
     private const val DAY_MS = 24L * 3_600_000
     const val PLAYLIST_WINDOW_MS = 28 * DAY_MS

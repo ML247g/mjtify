@@ -24,7 +24,7 @@ object Ics {
 
     /** The hour is the one of the place, as it is said on the ticket: it goes with no zone. */
     fun of(shows: List<Show>, stamp: String): String = buildList {
-        addAll(listOf("BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Rustify//Concerts//EN"))
+        addAll(listOf("BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//mjtify//Concerts//EN"))
         for (show in shows) {
             val (year, month, day, hour, minute) = AT.find(show.startsAt)?.destructured ?: continue
             add("BEGIN:VEVENT")

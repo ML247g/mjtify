@@ -78,7 +78,7 @@ internal fun ColumnScope.PartyTool() {
             DrawnCode(code, stringResource(Res.string.party_code))
         }
         if (party.open) {
-            party.address?.let { TextButton({ platform.copyToClipboard("Rustify", it); platform.toast(Res.string.party_copied) }) { Text(it, color = AccentColor, fontSize = 12.sp) } }
+            party.address?.let { TextButton({ platform.copyToClipboard("mjtify", it); platform.toast(Res.string.party_copied) }) { Text(it, color = AccentColor, fontSize = 12.sp) } }
             OnlyHere(party.address)
             OutlinedButton({ Party.end(services) }) { Text(stringResource(Res.string.party_end)) }
         } else Button({ Party.open(player, services) }) { Text(stringResource(Res.string.party_start)) }

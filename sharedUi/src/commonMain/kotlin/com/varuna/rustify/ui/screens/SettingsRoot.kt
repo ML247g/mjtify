@@ -34,7 +34,6 @@ import com.varuna.rustify.ui.resources.settings_cat_advanced
 import com.varuna.rustify.ui.resources.settings_sound
 import com.varuna.rustify.ui.resources.settings_search_none
 import com.varuna.rustify.ui.resources.settings_search
-import com.varuna.rustify.ui.resources.support_rustify
 import com.varuna.rustify.ui.resources.settings_advanced_sum
 import com.varuna.rustify.ui.resources.settings_backup_sum
 import com.varuna.rustify.ui.resources.settings_backup
@@ -54,6 +53,8 @@ import com.varuna.rustify.ui.resources.settings_playback
 import com.varuna.rustify.ui.resources.settings_look_sum
 import com.varuna.rustify.ui.resources.settings_look
 import com.varuna.rustify.ui.theme.AccentColor
+import com.varuna.rustify.ui.theme.BrandIdentity
+import com.varuna.rustify.ui.theme.BrandPalette
 import com.varuna.rustify.ui.theme.LiquidGlassColors
 import com.varuna.rustify.ui.theme.LiquidGlassStyle
 import com.varuna.rustify.ui.theme.liquidGlass
@@ -248,11 +249,6 @@ private fun ColumnScope.SettingsMenu(shell: AppShell, query: String, onQuery: (S
         MENU.forEach { group ->
             SettingLinks { group.forEach { SettingLink(stringResource(it.name), it.icon, stringResource(it.about)) { onOpen(it, null) } } }
         }
-        val platform = LocalAppPlatform.current
-        SettingLinks {
-            SettingLink("Ko-fi", KofiMark, stringResource(Res.string.support_rustify)) { platform.openUrl("https://ko-fi.com/pablosoage") }
-            SettingLink("GitHub Sponsors", SponsorsMark, stringResource(Res.string.support_rustify)) { platform.openUrl("https://github.com/sponsors/PabloSoage") }
-        }
         VersionLine(shell)
         return
     }
@@ -335,7 +331,7 @@ private fun CategorySections(slot: SettingsSlot, shell: AppShell, host: ShellHos
                     }
                     if (written) {
                         val folder = com.varuna.rustify.ui.NowPlayingFiles.folder(platform).fullPath
-                        TextButton({ platform.copyToClipboard("Rustify", folder) }) { Text(folder, color = AccentColor, fontSize = 12.sp) }
+                        TextButton({ platform.copyToClipboard(BrandIdentity.APP_NAME, folder) }) { Text(folder, color = AccentColor, fontSize = 12.sp) }
                     }
                 }
             }
@@ -611,8 +607,8 @@ private fun ColumnScope.VersionLine(shell: AppShell) {
 
     Spacer(modifier = Modifier.height(24.dp))
     Text(
-        "Rustify ${platform.appVersion} 🦀",
-        color = Color(0xFF555555), fontSize = 12.sp,
+        "${BrandIdentity.APP_NAME} ${platform.appVersion}",
+        color = BrandPalette.TextMuted, fontSize = 12.sp,
         modifier = Modifier
             .align(Alignment.CenterHorizontally)
             // No ripple: the default highlight looked poor over the text.

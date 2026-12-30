@@ -2,7 +2,7 @@
 <resources>
     <string name="friends">Friends</string>
     <string name="friends_desc">Talk with people you choose, send each other songs and see what they play if they want you to. There is no account: you are a key kept on this device, and messages travel encrypted through public Nostr relays.</string>
-    <string name="friends_limits">Only with other people who use Rustify. There are no notifications while the app is closed: what was sent to you arrives when you open it.</string>
+    <string name="friends_limits">Only with other people who use mjtify. There are no notifications while the app is closed: what was sent to you arrives when you open it.</string>
     <string name="friends_web">Here the key is kept on your server, not in this browser.</string>
     <string name="friends_name">The name they see</string>
     <string name="friends_enable">Friends and chat</string>
@@ -34,7 +34,7 @@
     <string name="friends_write">Message</string>
     <string name="friends_reply">Reply</string>
     <string name="friends_not_sent">Not sent yet</string>
-    <string name="friends_open_link">Open in Rustify</string>
+    <string name="friends_open_link">Open in mjtify</string>
     <string name="friends_jam">invites you to a Jam</string>
     <string name="friends_jam_join">Join the Jam</string>
     <string name="friends_plays_now">Playing</string>

@@ -2,7 +2,7 @@
 <resources>
     <string name="friends">好友</string>
     <string name="friends_desc">与你选择的人聊天、互送歌曲，并在对方允许时查看他们在听什么。无需账号：你就是保存在本设备上的一把密钥，消息经加密后通过公共 Nostr 中继传送。</string>
-    <string name="friends_limits">仅限同样使用 Rustify 的人。应用关闭时没有通知：发给你的内容会在打开应用时送达。</string>
+    <string name="friends_limits">仅限同样使用 mjtify 的人。应用关闭时没有通知：发给你的内容会在打开应用时送达。</string>
     <string name="friends_web">在这里，密钥保存在你的服务器上，而不是此浏览器中。</string>
     <string name="friends_name">对方看到的名字</string>
     <string name="friends_enable">好友与聊天</string>
@@ -34,7 +34,7 @@
     <string name="friends_write">消息</string>
     <string name="friends_reply">回复</string>
     <string name="friends_not_sent">尚未发送</string>
-    <string name="friends_open_link">在 Rustify 中打开</string>
+    <string name="friends_open_link">在 mjtify 中打开</string>
     <string name="friends_jam">邀请你加入 Jam</string>
     <string name="friends_jam_join">加入 Jam</string>
     <string name="friends_plays_now">正在播放</string>

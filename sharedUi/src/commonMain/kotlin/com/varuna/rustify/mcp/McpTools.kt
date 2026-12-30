@@ -78,7 +78,7 @@ class McpTools(private val host: McpHost) {
     val all: List<McpTool> = listOf(
         McpTool(
             name = "get_playback",
-            description = "What Rustify is playing now: the track, whether it plays, position and length in milliseconds, " +
+            description = "What mjtify is playing now: the track, whether it plays, position and length in milliseconds, " +
                 "shuffle and repeat, the queue's length and where in it, the volume and the sleep timer.",
             inputSchema = schema(),
             readOnly = true,
@@ -136,14 +136,14 @@ class McpTools(private val host: McpHost) {
         },
         McpTool(
             name = "set_volume",
-            description = "Sets Rustify's own volume, from 0.0 (silent) to 1.0 (full).",
+            description = "Sets mjtify's own volume, from 0.0 (silent) to 1.0 (full).",
             inputSchema = schema(required = listOf("level")) {
                 putJsonObject("level") { put("type", "number"); put("minimum", 0); put("maximum", 1) }
             },
         ) { args ->
             val level = args.double("level") ?: throw McpToolError("level is required")
             if (!host.setVolume(level.toFloat().coerceIn(0f, 1f))) {
-                throw McpToolError("This platform's volume is the system's; Rustify does not set it")
+                throw McpToolError("This platform's volume is the system's; mjtify does not set it")
             }
             playback()
         },
@@ -374,12 +374,12 @@ class McpTools(private val host: McpHost) {
         ) { args -> addToPlaylist(args) },
         McpTool(
             name = "open_link",
-            description = "Opens a link in Rustify as if it had been clicked: a Spotify, YouTube or YouTube Music track, " +
+            description = "Opens a link in mjtify as if it had been clicked: a Spotify, YouTube or YouTube Music track, " +
                 "album, artist or playlist URL, or a rustify:// link. The window shows it (and a track link plays).",
             inputSchema = schema(required = listOf("url")) { putJsonObject("url") { put("type", "string"); put("minLength", 1) } },
         ) { args ->
             val url = args.string("url") ?: throw McpToolError("url is required")
-            if (!host.openLink(url)) throw McpToolError("Not a link Rustify opens: $url")
+            if (!host.openLink(url)) throw McpToolError("Not a link mjtify opens: $url")
             buildJsonObject { put("opened", true) }
         },
         McpTool(
@@ -663,7 +663,7 @@ class McpTools(private val host: McpHost) {
     // --- helpers ---------------------------------------------------------------------------------
 
     private fun repo(): SpotifyRepository = host.repository()
-        ?: throw McpToolError("Rustify is still starting; try again in a moment")
+        ?: throw McpToolError("mjtify is still starting; try again in a moment")
 
     private suspend fun remember(tracks: List<FullTrack>) = knownLock.withLock {
         tracks.forEach { t -> t.id?.takeIf { it.isNotBlank() }?.let { known.remove(it); known[it] = t } }
@@ -760,7 +760,7 @@ fun rustifyMcpServer(host: McpHost, version: String): McpServer = McpServer(
     name = "rustify",
     version = version.ifBlank { "dev" },
     tools = McpTools(host).all,
-    instructions = "Controls the Rustify music player running on this computer. Call get_playback first to see " +
+    instructions = "Controls the mjtify music player running on this computer. Call get_playback first to see " +
         "what is playing. To play something: search, then play_tracks with the ids (or play_collection for an " +
         "album or playlist). Track ids are only known once a tool has listed them.",
 )

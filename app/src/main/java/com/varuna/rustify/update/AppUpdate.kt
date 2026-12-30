@@ -208,7 +208,7 @@ object AppUpdate {
             val dir = File(context.cacheDir, "updates").apply { mkdirs() }
             // Clear stale downloads so cacheDir doesn't accumulate old APKs.
             dir.listFiles()?.forEach { runCatching { it.delete() } }
-            val out = File(dir, VerifiedDownload.safeName(info.apkName, "rustify-update.apk"))
+            val out = File(dir, VerifiedDownload.safeName(info.apkName, "mjtify-update.apk"))
             VerifiedDownload.fetch(url, sha256, info.apkSize, out, allowedRepo = FULL_REPO, onProgress = onProgress)
             try {
                 verify(context, out)
@@ -222,7 +222,7 @@ object AppUpdate {
     /**
      * Refuses an APK that is not this app signed with this app's key. Android's installer would refuse it
      * too, but only as an update: with another package name it would install as a new app, and the user
-     * would have been told it was Rustify.
+     * would have been told it was mjtify.
      */
     private fun verify(context: Context, apk: File) {
         val pm = context.packageManager
@@ -233,7 +233,7 @@ object AppUpdate {
             throw VerifiedDownload.Refused("The download is another app (${found.packageName})")
         }
         val ours = signers(mine)
-        if (ours.isEmpty() || signers(found) != ours) throw VerifiedDownload.Refused("The download is not signed with Rustify's key")
+        if (ours.isEmpty() || signers(found) != ours) throw VerifiedDownload.Refused("The download is not signed with mjtify's key")
     }
 
     private fun signers(info: PackageInfo): Set<String> =

@@ -32,7 +32,7 @@ internal object FollowedSongs {
         KidsMode.load(platform)
         if (platform.kind != AppPlatform.Kind.WEB) {
             if (Orders.host == null) Orders.host = AppHost(player, platform)
-            HomeAssistant.follow(player, platform, services.driveAuth?.device?.name ?: "Rustify", scope)
+            HomeAssistant.follow(player, platform, services.driveAuth?.device?.name ?: "mjtify", scope)
         }
     }
 }

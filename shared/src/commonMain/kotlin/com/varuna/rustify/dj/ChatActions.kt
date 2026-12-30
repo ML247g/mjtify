@@ -32,7 +32,7 @@ object ChatActions {
      * [device] is where the app runs ("this computer" on the desktop).
      */
     fun systemPrompt(nowPlaying: String?, upNext: List<String>, device: String = "this phone"): String = buildString {
-        append("You are the music assistant inside Rustify, a music player app, running on ").append(device).append(". ")
+        append("You are the music assistant inside mjtify, a music player app, running on ").append(device).append(". ")
         append("Talk about music normally. You can also control the app: when the user asks you to play, ")
         append("queue or find music, start a mix, or pause, resume or skip, answer with one short sentence ")
         append("and end with one last line exactly like this:\n")

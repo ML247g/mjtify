@@ -9,7 +9,7 @@
     <!-- A feature this platform does not have yet (docs serie-4.x/27), said rather than hidden. -->
     <string name="feature_not_on_platform">В этой версии пока недоступно</string>
     <!-- The desktop's shell (AppShell): sign-in and the screens it does not have yet. -->
-    <string name="desktop_sign_in_help">Rustify входит через сессию вашего браузера, как на телефоне: откройте open.spotify.com, где вы уже вошли, скопируйте значение cookie sp_dc и вставьте его сюда. Оно остаётся на этом компьютере.</string>
+    <string name="desktop_sign_in_help">mjtify входит через сессию вашего браузера, как на телефоне: откройте open.spotify.com, где вы уже вошли, скопируйте значение cookie sp_dc и вставьте его сюда. Оно остаётся на этом компьютере.</string>
     <string name="desktop_sign_in_cookie">Cookie sp_dc</string>
     <!-- The sign-in window (desktopApp/login), and the pasted cookie as its fallback. -->
     <string name="desktop_sign_in_waiting">Вход в окне Spotify…</string>
@@ -22,14 +22,14 @@
     <!-- The desktop's window, tray, links and update check (DesktopSettingsSections, DesktopTray, DesktopLinks). -->
     <string name="desktop_window_section">Окно</string>
     <string name="desktop_close_to_tray">Продолжать играть, когда окно закрыто</string>
-    <string name="desktop_close_to_tray_desc">Rustify остаётся в области уведомлений; пункт «Выход» в его меню закрывает программу.</string>
-    <string name="desktop_close_to_tray_unavailable">На этом рабочем столе нет области уведомлений, поэтому закрытие окна завершает Rustify.</string>
-    <string name="desktop_logs_desc">Что Rustify записал с момента запуска; хранится в памяти, пока он не закроется.</string>
+    <string name="desktop_close_to_tray_desc">mjtify остаётся в области уведомлений; пункт «Выход» в его меню закрывает программу.</string>
+    <string name="desktop_close_to_tray_unavailable">На этом рабочем столе нет области уведомлений, поэтому закрытие окна завершает mjtify.</string>
+    <string name="desktop_logs_desc">Что mjtify записал с момента запуска; хранится в памяти, пока он не закроется.</string>
     <string name="desktop_update_package">Для этого компьютера: %1$s</string>
     <string name="desktop_update_ready">Сохранено и проверено: %1$s</string>
     <string name="desktop_update_open_folder">Открыть папку</string>
-    <string name="desktop_link_not_understood">Rustify не может открыть эту ссылку</string>
-    <string name="tray_show">Показать Rustify</string>
+    <string name="desktop_link_not_understood">mjtify не может открыть эту ссылку</string>
+    <string name="tray_show">Показать mjtify</string>
     <string name="tray_quit">Выход</string>
     <!-- The DJ's voice on a computer with no speech command (desktop). -->
     <string name="settings_dj_voice_none">На этом компьютере не найден голосовой движок, поэтому диджей молчит. В Linux установите speech-dispatcher (spd-say) или espeak-ng.</string>
@@ -47,8 +47,8 @@
     <string name="settings_dj_local_no_models">На этом сервере ещё нет моделей: сначала скачайте или загрузите одну.</string>
     <string name="settings_dj_local_rescan">Искать снова</string>
     <!-- The DJ's local mode on the desktop: the model server Rustify downloads and runs itself. -->
-    <string name="settings_dj_local_managed">Собственный сервер Rustify: llama.cpp со скачанной здесь моделью</string>
-    <string name="settings_dj_local_managed_desc">Без Ollama и LM Studio Rustify может скачать сервер llama.cpp для этого компьютера (с CUDA, Vulkan или Metal, если возможно, иначе для процессора) и одну небольшую модель и запускать его только на 127.0.0.1, пока приложение открыто.</string>
+    <string name="settings_dj_local_managed">Собственный сервер mjtify: llama.cpp со скачанной здесь моделью</string>
+    <string name="settings_dj_local_managed_desc">Без Ollama и LM Studio mjtify может скачать сервер llama.cpp для этого компьютера (с CUDA, Vulkan или Metal, если возможно, иначе для процессора) и одну небольшую модель и запускать его только на 127.0.0.1, пока приложение открыто.</string>
     <string name="settings_dj_local_model_size">%1$s · около %2$s</string>
     <string name="settings_dj_local_on_disk">скачано</string>
     <string name="settings_dj_local_downloading_what">Скачивается %1$s… %2$s</string>
@@ -63,8 +63,8 @@
     <string name="settings_dj_local_delete">Удалить модель</string>
     <!-- The chat with the DJ's model on the desktop (NanoChatScreen over DesktopChatModel). -->
     <string name="chat_title_desktop">Чат с моделью диджея</string>
-    <string name="chat_empty_desktop">Спросите что угодно или попросите включить музыку, поставить в очередь или найти её, запустить микс, поставить на паузу или переключить. Это та же модель, что у диджея: сервер моделей на этом компьютере (Ollama, LM Studio, llama.cpp или собственный Rustify) либо внешний ИИ, выбранный для диджея в Настройках. С локальной моделью разговор остаётся на компьютере; когда она что-то включает или ищет, наружу уходит только этот запрос, как любой поиск в приложении.</string>
-    <string name="chat_no_model">Не с чем общаться: на этом компьютере не запущена ни одна модель. Запустите Ollama, LM Studio или llama-server, скачайте ниже собственный сервер Rustify или выберите внешний ИИ для диджея в Настройках.</string>
+    <string name="chat_empty_desktop">Спросите что угодно или попросите включить музыку, поставить в очередь или найти её, запустить микс, поставить на паузу или переключить. Это та же модель, что у диджея: сервер моделей на этом компьютере (Ollama, LM Studio, llama.cpp или собственный mjtify) либо внешний ИИ, выбранный для диджея в Настройках. С локальной моделью разговор остаётся на компьютере; когда она что-то включает или ищет, наружу уходит только этот запрос, как любой поиск в приложении.</string>
+    <string name="chat_no_model">Не с чем общаться: на этом компьютере не запущена ни одна модель. Запустите Ollama, LM Studio или llama-server, скачайте ниже собственный сервер mjtify или выберите внешний ИИ для диджея в Настройках.</string>
     <string name="chat_no_service">Спрашивает сервис, заданный для диджея. Выберите «Внешний ИИ (API)» в настройках диджея.</string>
     <string name="chat_no_model_short">модель не запущена</string>
     <string name="chat_no_images">Фото здесь нельзя: модель получает только текст, ведь сервер читает картинки лишь с моделью, которая их понимает, а запущенная может их не понимать.</string>
@@ -87,7 +87,7 @@
     <string name="drive_kind_places">Где вы остановились</string>
     <string name="web_downloads_on_server">Загрузки сохраняются на сервере, в его папке загрузок, и становятся частью его музыки в любом браузере, который его открывает.</string>
     <string name="web_downloads_no_folder">У сервера нет папки для загрузок. Запустите его с --download-dir, чтобы скачивать из браузера.</string>
-    <string name="server_link_title">Ваш сервер Rustify</string>
+    <string name="server_link_title">Ваш сервер mjtify</string>
     <string name="server_link_address">Адрес сервера (https://… или http:// в вашей сети)</string>
     <string name="server_link_ok">Привязано: у веб-интерфейса сервера теперь ваш аккаунт Spotify.</string>
     <string name="server_link_insecure">По обычному http за пределы вашей сети нельзя: сессия ушла бы в открытом виде. Используйте https.</string>
@@ -95,7 +95,7 @@
     <string name="server_link_wrong_token">Сервер не принял это имя и пароль.</string>
     <string name="server_link_refused">Сервер не смог войти в Spotify: %1$s</string>
     <string name="server_link_failed">Сервер недоступен: %1$s</string>
-    <string name="web_sign_in_from_app">Или из приложения: в Rustify на телефоне или компьютере откройте Настройки → Интеграции → Ваш сервер Rustify и введите этот адрес (%1$s), имя и пароль этого сервера. Сессия Spotify попадёт сюда без копирования.</string>
+    <string name="web_sign_in_from_app">Или из приложения: в mjtify на телефоне или компьютере откройте Настройки → Интеграции → Ваш сервер mjtify и введите этот адрес (%1$s), имя и пароль этого сервера. Сессия Spotify попадёт сюда без копирования.</string>
     <string name="web_sign_in_check_again">Готово: проверить снова</string>
     <string name="web_sign_in_or_paste">Или вставьте cookie вручную:</string>
     <string name="web_sign_in_window">Войти через Spotify</string>
@@ -107,7 +107,7 @@
     <string name="server_link_password">Его пароль</string>
     <!-- AI agents over MCP (DesktopMcp, docs serie-4.x/34). -->
     <string name="desktop_mcp_section">ИИ-агенты (MCP)</string>
-    <string name="desktop_mcp_enable">Разрешить ИИ-агентам управлять Rustify</string>
+    <string name="desktop_mcp_enable">Разрешить ИИ-агентам управлять mjtify</string>
     <string name="desktop_mcp_enable_desc">Открывает точку доступа MCP только на этом компьютере (127.0.0.1) под защитой токена, который может прочитать лишь ваш пользователь. Агенты видят, что играет, ищут, добавляют в очередь и управляют воспроизведением.</string>
     <string name="desktop_mcp_listening">Доступно по адресу %1$s</string>
     <string name="desktop_mcp_copy_config">Скопировать настройку для агента</string>
@@ -125,7 +125,7 @@
     <string name="drive_passphrase_forgotten">Не помню</string>
     <string name="drive_start_over_desc">Зашифрованная копия на Диске будет удалена, а новая, без шифрования, создана из данных этого устройства. То, что было только в той копии, пропадёт.</string>
     <string name="drive_start_over">Удалить и начать заново</string>
-    <string name="web_mcp_enable_desc">ИИ-агенты видят, что играет, ищут, добавляют в очередь и управляют воспроизведением на открытой у вас странице Rustify через /mcp этого сервера. Им нужен токен из настройки; больше он ничего не открывает.</string>
+    <string name="web_mcp_enable_desc">ИИ-агенты видят, что играет, ищут, добавляют в очередь и управляют воспроизведением на открытой у вас странице mjtify через /mcp этого сервера. Им нужен токен из настройки; больше он ничего не открывает.</string>
     <string name="web_mcp_failed">Сервер не ответил</string>
     <string name="smart_downloads">Умные загрузки</string>
     <string name="smart_downloads_enable">Хранить музыку на случай, когда нет сети</string>
@@ -141,7 +141,7 @@
     <string name="home_mix_discoveries">Открытия</string>
     <string name="home_local_music">Локальная музыка</string>
     <string name="my_devices">Мои устройства</string>
-    <string name="my_devices_desc">Смотрите, что играют другие ваши устройства, управляйте ими, переносите музыку с одного на другое или играйте на всех сразу. Они находят друг друга по ключу из вашей копии в Google Диске и только пока Rustify на них открыт или играет.</string>
+    <string name="my_devices_desc">Смотрите, что играют другие ваши устройства, управляйте ими, переносите музыку с одного на другое или играйте на всех сразу. Они находят друг друга по ключу из вашей копии в Google Диске и только пока mjtify на них открыт или играет.</string>
     <string name="my_devices_enable">Подключить мои устройства</string>
     <string name="my_devices_needs_drive">Сначала привяжите Google Диск — здесь и на каждом из ваших устройств.</string>
     <string name="my_devices_next">Синхронизируйте Google Диск на других устройствах, и они появятся здесь.</string>
@@ -166,7 +166,7 @@
     <string name="ytm_account_desc">Необязательно. Показывает медиатеку аккаунта рядом с медиатекой устройства и сохраняет туда ваши лайки и добавления в плейлисты. Сами треки по-прежнему играют без вашего аккаунта.</string>
     <string name="ytm_account_connect">Подключить аккаунт</string>
     <string name="ytm_account_disconnect">Отключить</string>
-    <string name="ytm_account_risk">У YouTube Music нет официального способа делать это из других приложений. Rustify хранит сессию вашего аккаунта Google в зашифрованном виде только на этом устройстве: никогда не в Google Диске и не в резервной копии. Google может попросить подтвердить аккаунт или ограничить его; если это вас беспокоит, используйте запасной.</string>
+    <string name="ytm_account_risk">У YouTube Music нет официального способа делать это из других приложений. mjtify хранит сессию вашего аккаунта Google в зашифрованном виде только на этом устройстве: никогда не в Google Диске и не в резервной копии. Google может попросить подтвердить аккаунт или ограничить его; если это вас беспокоит, используйте запасной.</string>
     <string name="ytm_account_sign_in">Войти через Google</string>
     <string name="ytm_account_paste">Дополнительно: вставить cookie</string>
     <string name="ytm_account_paste_help">В браузере, где вы вошли на music.youtube.com, откройте инструменты разработчика, вкладку «Сеть», выберите любой запрос к music.youtube.com и скопируйте полностью значение его заголовка Cookie.</string>
@@ -214,7 +214,7 @@ Ctrl + ↑ ↓: громкость</string>
     <string name="report_send">Отправить</string>
     <string name="report_sent">Отправлено. Спасибо!</string>
     <string name="report_not_sent">Не удалось отправить</string>
-    <string name="report_crash_title">Rustify неожиданно закрылся</string>
+    <string name="report_crash_title">mjtify неожиданно закрылся</string>
     <string name="report_crash_text">Сообщить об этом? Вы увидите всё до отправки.</string>
     <string name="smart_playlists">Умные плейлисты</string>
     <string name="smart_playlists_desc">Составляются из того, что вы слушаете, и обновляются при каждом открытии.</string>
@@ -293,11 +293,11 @@ Ctrl + ↑ ↓: громкость</string>
     <string name="what_song">Что за песня?</string>
     <string name="what_song_listening">Слушаю… Отправляется только отпечаток звука, а не запись.</string>
     <string name="what_song_unknown">Не распознано. Попробуйте ближе к динамику.</string>
-    <string name="what_song_no_mic">Rustify не может использовать микрофон.</string>
+    <string name="what_song_no_mic">mjtify не может использовать микрофон.</string>
     <string name="backend_audius">Audius (загрузки артистов)</string>
     <string name="backend_archive">Internet Archive (свободные коллекции)</string>
     <string name="backend_commons">Wikimedia Commons</string>
-    <string name="what_song_waiting">Нет сети. Отпечаток сохранён, Rustify спросит позже.</string>
+    <string name="what_song_waiting">Нет сети. Отпечаток сохранён, mjtify спросит позже.</string>
     <string name="what_song_pending">Ожидают сети: %1$d</string>
     <string name="what_song_non_stop">Слушать дальше (вечеринки, фильмы, радио)</string>
     <string name="what_song_history">Распознанные</string>
@@ -323,7 +323,7 @@ Ctrl + ↑ ↓: громкость</string>
     <string name="alarm_time">Изменить время</string>
     <string name="alarm_next">Следующий: %1$s</string>
     <string name="alarm_note">Будит музыкой. Если играть нечего, прозвучит сигнал телефона.</string>
-    <string name="alarm_note_desktop">Звонит, пока Rustify открыт, а компьютер не спит.</string>
+    <string name="alarm_note_desktop">Звонит, пока mjtify открыт, а компьютер не спит.</string>
     <string name="alarm_wakes_with">Будит с</string>
     <string name="alarm_last">То, что играло последним</string>
     <string name="alarm_volume">До %1$d% громкости, постепенно</string>
@@ -473,7 +473,7 @@ Ctrl + ↑ ↓: громкость</string>
     <string name="cd_lyrics">Текст песни</string>
     <string name="cd_reorder">Перетащите, чтобы изменить порядок</string>
     <string name="login_failed_fmt">Не удалось войти: %1$s</string>
-    <string name="keepup_playlist_about">Самое прослушиваемое в Rustify за последние четыре недели. Обновляется сам.</string>
+    <string name="keepup_playlist_about">Самое прослушиваемое в mjtify за последние четыре недели. Обновляется сам.</string>
     <string name="dz_tp_no_arl">нет рабочего ARL: сначала проверьте один</string>
     <string name="dz_tp_arl_expired">ARL недействителен или истёк</string>
     <string name="dz_tp_not_there">песня не найдена на Deezer</string>
@@ -542,7 +542,7 @@ Ctrl + ↑ ↓: громкость</string>
     <string name="sounds_understood">Понято: %1$s</string>
     <string name="sounds_not_understood">Непонятно, как это должно звучать. Попробуйте настроение, стиль, инструмент, десятилетие или одного из ваших исполнителей.</string>
     <string name="sounds_unknown_artist">%1$s нет в вашей музыке, сравнить не с чем.</string>
-    <string name="sounds_none">Пока не из чего выбирать. Rustify узнаёт звучание песни, когда вы её слушаете, или всех сразу, если они на устройстве.</string>
+    <string name="sounds_none">Пока не из чего выбирать. mjtify узнаёт звучание песни, когда вы её слушаете, или всех сразу, если они на устройстве.</string>
     <string name="sounds_unheard">Ещё не прослушано песен на устройстве: %1$d</string>
     <string name="sounds_listening">Слушаю вашу музыку: %1$d из %2$d</string>
     <string name="sounds_listen_now">Прослушать</string>
@@ -568,7 +568,7 @@ Ctrl + ↑ ↓: громкость</string>
     <string name="sounds_map_drawing">Проведите линию по карте: песни вдоль неё прозвучат по порядку.</string>
     <string name="sounds_map_draw">Нарисовать линию для прослушивания</string>
     <string name="sounds_map_whole">Вся карта</string>
-    <string name="sounds_map_few">Для карты нужно хотя бы %1$d песен, прослушанных в Rustify.</string>
+    <string name="sounds_map_few">Для карты нужно хотя бы %1$d песен, прослушанных в mjtify.</string>
     <string name="sounds_map_playing">Играют песни с карты: %1$d</string>
     <string name="sounds_map_nothing">Рядом с этой линией нет песен.</string>
     <string name="sounds_map_told">Карта из %1$d песен. Области: %2$s</string>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Rustify</string>
+    <string name="app_name">mjtify</string>
 
     <!-- Bottom Nav -->
     <string name="nav_home">ホーム</string>
@@ -79,7 +79,7 @@
     <string name="track_tab_video">動画</string>
     <string name="track_canvas_none">キャンバスは利用できません</string>
     <string name="track_menu_share">共有</string>
-    <string name="track_menu_share_rustify">Rustifyリンクで共有</string>
+    <string name="track_menu_share_rustify">mjtifyリンクで共有</string>
     <string name="share_track">トラックを共有</string>
     <string name="share_no_link">このトラックのリンクはありません</string>
     <string name="error_session_expired">Spotify のセッションが期限切れです。設定から再度ログインして、リンクを開き直してください。</string>
@@ -358,8 +358,8 @@
     <string name="error_playlist_not_writable">このプレイリストには曲を追加できません（自分のものではありません）。</string>
     <!-- E120 — Doze の除外 -->
     <string name="settings_battery_title">バックグラウンド再生</string>
-    <string name="settings_battery_exempt">電池の最適化はRustifyで無効です</string>
-    <string name="settings_battery_restricted">電池の最適化がRustifyを制限しています</string>
+    <string name="settings_battery_exempt">電池の最適化はmjtifyで無効です</string>
+    <string name="settings_battery_restricted">電池の最適化がmjtifyを制限しています</string>
     <string name="settings_battery_desc">画面を消したまま時間が経つと、Androidはネットワークを停止しウェイクロックを無視するため、次の曲を読み込めず再生が止まります。復帰には画面を点ける必要があります。回避するにはバックグラウンド動作を許可するしかありません。アプリを再インストールすると設定は戻ります。</string>
     <string name="settings_battery_allow">バックグラウンド動作を許可</string>
     <string name="track_video_unavailable">この曲の動画は見つかりませんでした</string>
@@ -367,7 +367,7 @@
     <!-- E117 — 再生エンジンとしてのウェブプレーヤー（フォールバックと自己診断つき） -->
     <string name="settings_playback_engine">再生エンジン</string>
     <string name="web_player_backend">Spotifyのウェブプレーヤーを優先（実験的）</string>
-    <string name="web_player_backend_desc">Rustifyの操作でSpotify本体のウェブプレーヤーを制御して再生します。ローカルファイルやYouTube Music、ページが再生できない曲は上のバックエンドに引き継がれます。</string>
+    <string name="web_player_backend_desc">mjtifyの操作でSpotify本体のウェブプレーヤーを制御して再生します。ローカルファイルやYouTube Music、ページが再生できない曲は上のバックエンドに引き継がれます。</string>
     <string name="web_player_open">プレーヤーのウィンドウを開く</string>
     <string name="web_player_windows_only">Windows が必要です。このシステムの WebView には Spotify のページが受け付ける DRM がありません。</string>
     <string name="wp_test_run">ウェブプレーヤーをテスト</string>
@@ -651,7 +651,7 @@
     <string name="track_already_listened">再生済み</string>
     <!-- データのエクスポート (point L) -->
     <string name="settings_data_export">あなたのデータ</string>
-    <string name="settings_data_export_desc">Rustify が保持しているもの—選んだ YouTube の対応付け、途中まで聴いていたもの、再生済みの曲、インストール済みのアドオン—をひとつのファイルに保存します。読むことも、保管することも、別の端末へ移すこともできます。Spotify のセッションやパスワードは決して含まれません。復元すると、ここにあるものはファイルの内容で置き換わります。</string>
+    <string name="settings_data_export_desc">mjtify が保持しているもの—選んだ YouTube の対応付け、途中まで聴いていたもの、再生済みの曲、インストール済みのアドオン—をひとつのファイルに保存します。読むことも、保管することも、別の端末へ移すこともできます。Spotify のセッションやパスワードは決して含まれません。復元すると、ここにあるものはファイルの内容で置き換わります。</string>
     <string name="settings_data_export_button">エクスポート</string>
     <string name="settings_data_restore_button">復元</string>
     <string name="settings_data_export_ok">エクスポートしました</string>
@@ -669,14 +669,14 @@
     <!-- キャスト (E16) -->
     <string name="settings_casting">別の機器で再生</string>
     <string name="settings_casting_enabled">キャストを許可</string>
-    <string name="settings_casting_desc">Wi-Fi 上のスピーカー、テレビ、レシーバーへ音楽を送ります。キャスト中はその機器がこの端末から音声を取得するため、Rustify はネットワークに入り口をひとつ開きます。開くのはその機器だけに対してで、停止すれば閉じます。検索だけでは何も開きません。既定ではオフです。なお端末はスリープせず同じ Wi-Fi にいる必要があります。Spotify Connect とは違い、端末が離れると再生は止まります。</string>
+    <string name="settings_casting_desc">Wi-Fi 上のスピーカー、テレビ、レシーバーへ音楽を送ります。キャスト中はその機器がこの端末から音声を取得するため、mjtify はネットワークに入り口をひとつ開きます。開くのはその機器だけに対してで、停止すれば閉じます。検索だけでは何も開きません。既定ではオフです。なお端末はスリープせず同じ Wi-Fi にいる必要があります。Spotify Connect とは違い、端末が離れると再生は止まります。</string>
     <string name="settings_casting_search">検索</string>
     <string name="settings_casting_searching">検索中…</string>
     <string name="settings_casting_none">見つかりませんでした。ホテルやカフェなど、機器どうしの通信を遮断する Wi-Fi ではキャストは動作しません。</string>
     <string name="settings_casting_idle">キャストしていません</string>
     <string name="settings_casting_to">%1$s で再生中</string>
     <string name="settings_casting_stop">停止</string>
-    <string name="settings_local_network_permission_denied">近隣のデバイスへのアクセス権限がない場合、Rustify はローカルネットワークに接続できません。</string>
+    <string name="settings_local_network_permission_denied">近隣のデバイスへのアクセス権限がない場合、mjtify はローカルネットワークに接続できません。</string>
     <string name="settings_open_app_settings">アプリの設定を開く</string>
     <string name="cast_track_not_on_device">「%1$s」はこのデバイスにまだないため、送信できません</string>
 
@@ -809,7 +809,7 @@
     <string name="settings_blocklist_empty">ブロックしたものはありません。</string>
     <string name="settings_blocklist_artist">アーティスト: %1$s</string>
     <string name="settings_blocklist_unblock">許可</string>
-    <string name="settings_lastfm_desc">聴いた曲を Last.fm のプロフィールに送信します。ListenBrainz と同じ条件 (4 分または曲の半分) で、オフライン時はキューに保存します。Rustify には独自の Last.fm キーがないため、last.fm/api/account/create で作成し、API キーと共有シークレットを入力してください。パスワードはログインに一度だけ使い、保存しません。</string>
+    <string name="settings_lastfm_desc">聴いた曲を Last.fm のプロフィールに送信します。ListenBrainz と同じ条件 (4 分または曲の半分) で、オフライン時はキューに保存します。mjtify には独自の Last.fm キーがないため、last.fm/api/account/create で作成し、API キーと共有シークレットを入力してください。パスワードはログインに一度だけ使い、保存しません。</string>
     <string name="settings_lastfm_api_key">API キー</string>
     <string name="settings_lastfm_secret">共有シークレット</string>
     <string name="settings_lastfm_user">Last.fm ユーザー</string>
@@ -823,7 +823,7 @@
     <string name="jam_hosting">ホスト中です。このコードを共有してください:</string>
     <string name="jam_joined">Jam に参加中</string>
     <string name="jam_reconnecting">再接続中…</string>
-    <string name="jam_invite">コード %1$s で Rustify の Jam に参加してください</string>
+    <string name="jam_invite">コード %1$s で mjtify の Jam に参加してください</string>
     <string name="jam_share">コードを共有</string>
     <string name="jam_people">ルームの人数: %1$d</string>
     <string name="jam_host">ホスト</string>
@@ -846,7 +846,7 @@
     <string name="settings_stereo_voice_desc">中央にある音 (通常はボーカル) を打ち消し、低音は残します。カラオケ向けで、スタジオミックスで効果的です。</string>
     <string name="settings_stereo_balance">バランス: %1$d</string>
     <string name="settings_offload_blocked_stereo">ステレオツールが有効な間は使用されません。アプリ内で音声を処理します。</string>
-    <string name="settings_offload_blocked_drift">Rustify を再起動するまでオフ：この端末ではチップ再生中に曲の位置がずれました（進捗バーが先走る・先頭に戻る）。曲が途中で終わらないようにオフにしています。</string>
+    <string name="settings_offload_blocked_drift">mjtify を再起動するまでオフ：この端末ではチップ再生中に曲の位置がずれました（進捗バーが先走る・先頭に戻る）。曲が途中で終わらないようにオフにしています。</string>
     <string name="settings_disconnect">ヘッドホンが外れたとき</string>
     <string name="settings_disconnect_desc">すぐに一時停止するので、スピーカーから音が出ることはありません。この時間内にヘッドホン、車、ケーブルが戻れば、自動で再開します。</string>
     <string name="settings_disconnect_seconds">%1$d 秒</string>
@@ -1015,7 +1015,7 @@
     <string name="library_order_added">追加順</string>
     <string name="library_order_alpha">名前順</string>
     <string name="settings_keepup_title">Spotifyを最新に保つ</string>
-    <string name="settings_keepup_desc">1日1回、Rustifyでよく聴く曲をSpotifyアカウントの非公開プレイリスト（「%1$s」）に書き込み、おすすめに反映させます。Spotifyの再生履歴やWrappedには数えられません。数えられるのはSpotifyウェブプレーヤーモードで再生した曲だけです。</string>
+    <string name="settings_keepup_desc">1日1回、mjtifyでよく聴く曲をSpotifyアカウントの非公開プレイリスト（「%1$s」）に書き込み、おすすめに反映させます。Spotifyの再生履歴やWrappedには数えられません。数えられるのはSpotifyウェブプレーヤーモードで再生した曲だけです。</string>
     <string name="settings_keepup_like">30日間に%1$d回最後まで聴いた曲にも「いいね」する</string>
     <string name="settings_keepup_follow">30日間に%1$d回聴いたアーティストもフォローする</string>
     <string name="settings_keepup_undo">自動の「いいね」（%1$d）とフォロー（%2$d）を取り消す</string>
@@ -1041,7 +1041,7 @@
     <string name="recap_yours">あなたの %1$d 年</string>
     <string name="recap_clock">聴く時間帯</string>
     <string name="spotify_plays_title">Spotifyで聴いた曲</string>
-    <string name="spotify_plays_desc">Spotify公式アプリで聴いた曲を、どの端末のものでもこの統計に加えます。Spotifyが覚えているのは直近50曲だけなので、定期的に確認します（AndroidではRustifyを閉じていても）。各曲は全長で数えます。</string>
+    <string name="spotify_plays_desc">Spotify公式アプリで聴いた曲を、どの端末のものでもこの統計に加えます。Spotifyが覚えているのは直近50曲だけなので、定期的に確認します（Androidではmjtifyを閉じていても）。各曲は全長で数えます。</string>
     <string name="spotify_plays_done">Spotifyの新しい再生: %1$d 件</string>
     <string name="spotify_plays_failed">Spotifyの再生履歴を読み込めませんでした: %1$s</string>
     <string name="metrics_genres">ジャンル</string>
@@ -1051,7 +1051,7 @@
     <string name="metrics_genres_failed">MusicBrainz から応答がありません。残りは次回検索します。</string>
     <string name="spotify_plays_last">最終確認: %1$s</string>
     <string name="spotify_plays_now">今すぐ確認</string>
-    <string name="support_rustify">Rustifyを支援する</string>
+    <string name="support_rustify">mjtifyを支援する</string>
     <string name="provider_spotify">Spotify</string>
     <string name="onboarding_title">音楽サービスを連携</string>
     <string name="onboarding_subtitle">片方でも、両方でも、なしでもかまいません。ローカル音楽、ラジオ、ダウンロード、統計はアカウントなしで使え、あとから設定で接続できます。</string>
@@ -1077,10 +1077,10 @@
     <string name="update_later">後で</string>
     <string name="update_verifying">ダウンロードを確認中…</string>
     <string name="update_installing">更新をインストールして再起動中…</string>
-    <string name="update_succeeded_toast">Rustifyをバージョン %1$s に更新しました。</string>
+    <string name="update_succeeded_toast">mjtifyをバージョン %1$s に更新しました。</string>
     <string name="update_failed_toast">%1$s への更新を完了できませんでした。以前のバージョンを維持しています。</string>
     <string name="ytm_plays_title">YouTube Music で聴いた曲</string>
-    <string name="ytm_plays_desc">どの端末でも、YouTube Music のアプリで聴いた曲をこの統計に加えます。わかるのは今日と昨日に再生した日だけなので、Rustify を開いている間に数時間ごとに問い合わせ、時間帯別の集計には含めません。1 回ごとに曲の全長で数えます。</string>
+    <string name="ytm_plays_desc">どの端末でも、YouTube Music のアプリで聴いた曲をこの統計に加えます。わかるのは今日と昨日に再生した日だけなので、mjtify を開いている間に数時間ごとに問い合わせ、時間帯別の集計には含めません。1 回ごとに曲の全長で数えます。</string>
     <string name="ytm_plays_done">YouTube Music から新しい再生 %1$d 件</string>
     <string name="ytm_plays_failed">YouTube Music の再生履歴を読み込めませんでした: %1$s</string>
     <string name="tui_accounts">アカウント</string>

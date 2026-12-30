@@ -88,15 +88,15 @@
     <string name="web_player_adblock_desc">使用 uBlock Origin 的列表过滤网页播放器中的第三方广告和跟踪器。Spotify 自己的服务器不会被过滤。如果页面异常，请关闭。</string>
     <!-- E120 — Doze exemption -->
     <string name="settings_battery_title">后台播放</string>
-    <string name="settings_battery_exempt">已对 Rustify 关闭电池优化</string>
-    <string name="settings_battery_restricted">电池优化正在限制 Rustify</string>
+    <string name="settings_battery_exempt">已对 mjtify 关闭电池优化</string>
+    <string name="settings_battery_restricted">电池优化正在限制 mjtify</string>
     <string name="settings_battery_desc">屏幕关闭一段时间后，Android 会暂停网络访问并忽略唤醒锁，因此下一首歌无法加载，播放会停止，直到你唤醒手机。允许后台使用是唯一的解决办法。重新安装应用会重置此设置。</string>
     <string name="settings_battery_allow">允许后台使用</string>
     <string name="settings_battery_vendor_hint">手机厂商在 Android 之外还有自己的电池管理，而这里只能读取 Android 的设置，所以即使设置正确，这里也可能一直显示红色。请将应用的电池设置改为“无限制”并开启自启动，然后看看播放是否还会停止。</string>
     <!-- E117 — Web player as a playback engine, with fallback and a self-test -->
     <string name="settings_playback_engine">播放引擎</string>
     <string name="web_player_backend">优先使用 Spotify 网页播放器（实验性）</string>
-    <string name="web_player_backend_desc">歌曲由 Spotify 自己的网页播放器播放，由 Rustify 控制。它无法播放的内容（本地文件、YouTube Music 或页面拒绝启动的歌曲）会改用上面的来源。</string>
+    <string name="web_player_backend_desc">歌曲由 Spotify 自己的网页播放器播放，由 mjtify 控制。它无法播放的内容（本地文件、YouTube Music 或页面拒绝启动的歌曲）会改用上面的来源。</string>
     <string name="wp_test_run">测试网页播放器</string>
     <string name="wp_test_hint">按顺序检查所有条件，并真正播放一首歌曲。使用正在播放的内容或你喜欢的歌曲。</string>
     <string name="notif_save">保存到音乐库</string>
@@ -179,7 +179,7 @@
     <string name="jam_hosting">你是房主。分享此代码：</string>
     <string name="jam_joined">你已加入 Jam</string>
     <string name="jam_reconnecting">正在重新连接……</string>
-    <string name="jam_invite">加入我的 Rustify Jam，代码：%1$s</string>
+    <string name="jam_invite">加入我的 mjtify Jam，代码：%1$s</string>
     <string name="jam_share">分享代码</string>
     <string name="jam_people">房间内：%1$d 人</string>
     <string name="jam_host">房主</string>
@@ -194,7 +194,7 @@
     <string name="settings_jam_default">默认</string>
     <string name="settings_stereo">立体声工具</string>
     <string name="settings_offload_blocked_stereo">立体声工具开启时不使用：它在应用内处理音频。</string>
-    <string name="settings_offload_blocked_drift">在 Rustify 重启前保持关闭：在这部手机上，芯片播放时播放器丢失了歌曲位置（进度条超前或循环）。已关闭，以免歌曲提前结束。</string>
+    <string name="settings_offload_blocked_drift">在 mjtify 重启前保持关闭：在这部手机上，芯片播放时播放器丢失了歌曲位置（进度条超前或循环）。已关闭，以免歌曲提前结束。</string>
     <string name="settings_disconnect">耳机断开时</string>
     <string name="settings_disconnect_desc">音乐会立即暂停，绝不会从扬声器播放。如果耳机、汽车或线缆在此时间内恢复连接，会自动继续播放。</string>
     <string name="settings_disconnect_seconds">%1$d 秒</string>
@@ -214,7 +214,7 @@
     <string name="notif_mode_in_order">顺序播放</string>
     <string name="notif_mode_shuffle">随机播放</string>
     <string name="notif_channel">播放</string>
-    <string name="notif_channel_desc">Rustify 的播放控件</string>
+    <string name="notif_channel_desc">mjtify 的播放控件</string>
     <string name="notif_mode_repeat">循环播放</string>
     <string name="settings_headphones">耳机和汽车</string>
     <string name="settings_video">视频</string>
@@ -223,19 +223,19 @@
     <string name="settings_silent_pause">音量为零时暂停</string>
     <string name="settings_silent_pause_desc">调高音量后继续播放。</string>
     <string name="settings_home_icon">主屏幕图标</string>
-    <string name="settings_home_icon_desc">点按一种颜色即可添加该颜色的 Rustify。原来的图标仍在应用列表中。</string>
+    <string name="settings_home_icon_desc">点按一种颜色即可添加该颜色的 mjtify。原来的图标仍在应用列表中。</string>
     <string name="playback_retrying">正在重试（%1$d/2）…</string>
     <string name="travel_no_maps_app">没有应用可以打开路线</string>
     <string name="settings_offload_blocked_karaoke">卡拉 OK 时不使用：人声在应用内重新混合。</string>
     <string name="settings_offload_blocked_metronome">开启节拍器时不使用：节拍声在应用内加入。</string>
     <string name="settings_karaoke">卡拉 OK</string>
     <string name="settings_watch">手表</string>
-    <string name="settings_watch_hint">Wear OS 版 Rustify 显示此处播放的内容和歌词，并可把歌曲存到手表，出门不用带手机。</string>
+    <string name="settings_watch_hint">Wear OS 版 mjtify 显示此处播放的内容和歌词，并可把歌曲存到手表，出门不用带手机。</string>
     <string name="settings_watch_none">没有手表连接到这部手机。</string>
-    <string name="settings_watch_ready">已安装 Rustify</string>
-    <string name="settings_watch_without">未安装 Rustify</string>
+    <string name="settings_watch_ready">已安装 mjtify</string>
+    <string name="settings_watch_without">未安装 mjtify</string>
     <string name="settings_watch_how">如何安装到手表</string>
-    <string name="update_available_subtitle">新版本的 Rustify 已准备好下载和安装。</string>
+    <string name="update_available_subtitle">新版本的 mjtify 已准备好下载和安装。</string>
     <string name="update_version_transition">已安装：%1$s → 新版本：%2$s</string>
     <string name="update_later">稍后</string>
 </resources>

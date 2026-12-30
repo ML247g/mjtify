@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Rustify</string>
+    <string name="app_name">mjtify</string>
 
     <!-- Bottom Nav -->
     <string name="nav_home">首页</string>
@@ -182,7 +182,7 @@
     <string name="radio_empty">没有找到相关歌曲</string>
     <string name="new_releases_title">新发行</string>
     <string name="track_menu_share">分享</string>
-    <string name="track_menu_share_rustify">以 Rustify 链接分享</string>
+    <string name="track_menu_share_rustify">以 mjtify 链接分享</string>
     <string name="share_track">分享歌曲</string>
     <string name="share_no_link">这首歌没有可用的链接</string>
     <string name="error_session_expired">你的 Spotify 会话已过期。请在设置中重新登录，然后再次打开链接。</string>
@@ -602,8 +602,8 @@
     <string name="error_playlist_not_writable">无法向此歌单添加歌曲：它不是你的。</string>
     <!-- E120 — Doze exemption -->
     <string name="settings_battery_title">后台播放</string>
-    <string name="settings_battery_exempt">已对 Rustify 关闭电池优化</string>
-    <string name="settings_battery_restricted">电池优化正在限制 Rustify</string>
+    <string name="settings_battery_exempt">已对 mjtify 关闭电池优化</string>
+    <string name="settings_battery_restricted">电池优化正在限制 mjtify</string>
     <string name="settings_battery_desc">屏幕关闭一段时间后，Android 会暂停网络访问并忽略唤醒锁，因此下一首歌无法加载，播放会停止，直到你唤醒手机。允许后台使用是唯一的解决办法。重新安装应用会重置此设置。</string>
     <string name="settings_battery_allow">允许后台使用</string>
     <string name="track_video_unavailable">没有找到这首歌的视频</string>
@@ -611,7 +611,7 @@
     <!-- E117 — Web player as a playback engine, with fallback and a self-test -->
     <string name="settings_playback_engine">播放引擎</string>
     <string name="web_player_backend">优先使用 Spotify 网页播放器（实验性）</string>
-    <string name="web_player_backend_desc">歌曲由 Spotify 自己的网页播放器播放，由 Rustify 控制。它无法播放的内容（本地文件、YouTube Music 或页面拒绝启动的歌曲）会改用上面的来源。</string>
+    <string name="web_player_backend_desc">歌曲由 Spotify 自己的网页播放器播放，由 mjtify 控制。它无法播放的内容（本地文件、YouTube Music 或页面拒绝启动的歌曲）会改用上面的来源。</string>
     <string name="web_player_open">打开播放器窗口</string>
     <string name="web_player_windows_only">需要 Windows：此系统的 WebView 没有 Spotify 页面接受的 DRM。</string>
     <string name="wp_test_run">测试网页播放器</string>
@@ -654,7 +654,7 @@
     <string name="track_already_listened">已听过</string>
     <!-- Data export (point L) -->
     <string name="settings_data_export">你的数据</string>
-    <string name="settings_data_export_desc">将 Rustify 保存的所有内容（你选择的 YouTube 匹配、正在听的内容、已听过的内容和已安装的插件）存为一个文件，你可以查看、保存或转移到另一部手机。其中绝不包含你的 Spotify 会话或任何密码。恢复时会用文件中的内容替换这里的内容。</string>
+    <string name="settings_data_export_desc">将 mjtify 保存的所有内容（你选择的 YouTube 匹配、正在听的内容、已听过的内容和已安装的插件）存为一个文件，你可以查看、保存或转移到另一部手机。其中绝不包含你的 Spotify 会话或任何密码。恢复时会用文件中的内容替换这里的内容。</string>
     <string name="settings_data_export_button">导出</string>
     <string name="settings_data_restore_button">恢复</string>
     <string name="settings_data_export_ok">已导出</string>
@@ -672,21 +672,21 @@
     <!-- Casting (E16) -->
     <string name="settings_casting">在其他设备上播放</string>
     <string name="settings_casting_enabled">允许投放</string>
-    <string name="settings_casting_desc">将音乐发送到 Wi-Fi 中的音箱、电视或接收器。投放时，该设备从这部手机获取音频：Rustify 会在你的网络中仅为该设备打开一个入口，停止后立即关闭。搜索不会打开任何入口。默认关闭，需自行开启。手机必须保持开机并连接同一 Wi-Fi：这不是 Spotify Connect，手机离开后音乐就会停止。</string>
+    <string name="settings_casting_desc">将音乐发送到 Wi-Fi 中的音箱、电视或接收器。投放时，该设备从这部手机获取音频：mjtify 会在你的网络中仅为该设备打开一个入口，停止后立即关闭。搜索不会打开任何入口。默认关闭，需自行开启。手机必须保持开机并连接同一 Wi-Fi：这不是 Spotify Connect，手机离开后音乐就会停止。</string>
     <string name="settings_casting_search">搜索</string>
     <string name="settings_casting_searching">正在搜索……</string>
     <string name="settings_casting_none">没有找到设备。有些 Wi-Fi 网络（酒店、咖啡馆）禁止设备互相通信，在那里无法投放。</string>
     <string name="settings_casting_idle">未在投放</string>
     <string name="settings_casting_to">正在 %1$s 上播放</string>
     <string name="settings_casting_stop">停止</string>
-    <string name="settings_local_network_permission_denied">没有附近设备权限，Rustify 无法访问你的本地网络。</string>
+    <string name="settings_local_network_permission_denied">没有附近设备权限，mjtify 无法访问你的本地网络。</string>
     <string name="settings_open_app_settings">打开应用设置</string>
     <string name="cast_track_not_on_device">“%1$s”还不在此设备上，没有可发送的内容</string>
 
     <!-- Autoplay radio at the end of a queue -->
     <string name="settings_autoplay_radio">队列结束时</string>
     <string name="settings_autoplay_radio_enabled">继续播放相似的音乐</string>
-    <string name="settings_autoplay_radio_desc">专辑、歌单或队列的最后一首歌结束后，Rustify 会以此为基础继续播放电台。如果希望音乐就此停止，请关闭。</string>
+    <string name="settings_autoplay_radio_desc">专辑、歌单或队列的最后一首歌结束后，mjtify 会以此为基础继续播放电台。如果希望音乐就此停止，请关闭。</string>
     <!-- 4.0: the app works without a Spotify account -->
     <string name="spotify_sign_in">连接 Spotify</string>
     <string name="spotify_sign_in_title">你的 Spotify 音乐库未连接</string>
@@ -812,7 +812,7 @@
     <string name="settings_blocklist_empty">没有屏蔽任何内容。</string>
     <string name="settings_blocklist_artist">艺人：%1$s</string>
     <string name="settings_blocklist_unblock">允许</string>
-    <string name="settings_lastfm_desc">将你听的内容发送到 Last.fm 个人资料，规则与 ListenBrainz 相同（4 分钟或半首歌），并有离线队列。Rustify 没有自己的 Last.fm 密钥：请在 last.fm/api/account/create 创建一个，并输入 API 密钥和共享密钥。密码仅用于登录一次，不会保存。</string>
+    <string name="settings_lastfm_desc">将你听的内容发送到 Last.fm 个人资料，规则与 ListenBrainz 相同（4 分钟或半首歌），并有离线队列。mjtify 没有自己的 Last.fm 密钥：请在 last.fm/api/account/create 创建一个，并输入 API 密钥和共享密钥。密码仅用于登录一次，不会保存。</string>
     <string name="settings_lastfm_api_key">API 密钥</string>
     <string name="settings_lastfm_secret">共享密钥</string>
     <string name="settings_lastfm_user">Last.fm 用户名</string>
@@ -826,7 +826,7 @@
     <string name="jam_hosting">你是房主。分享此代码：</string>
     <string name="jam_joined">你已加入 Jam</string>
     <string name="jam_reconnecting">正在重新连接……</string>
-    <string name="jam_invite">加入我的 Rustify Jam，代码：%1$s</string>
+    <string name="jam_invite">加入我的 mjtify Jam，代码：%1$s</string>
     <string name="jam_share">分享代码</string>
     <string name="jam_people">房间内：%1$d 人</string>
     <string name="jam_host">房主</string>
@@ -849,7 +849,7 @@
     <string name="settings_stereo_voice_desc">消除居中的声音（通常是人声）并保留低音。适合卡拉 OK；对录音室混音效果最好。</string>
     <string name="settings_stereo_balance">平衡：%1$d</string>
     <string name="settings_offload_blocked_stereo">立体声工具开启时不使用：它在应用内处理音频。</string>
-    <string name="settings_offload_blocked_drift">在 Rustify 重启前保持关闭：在这部手机上，芯片播放时播放器丢失了歌曲位置（进度条超前或循环）。已关闭，以免歌曲提前结束。</string>
+    <string name="settings_offload_blocked_drift">在 mjtify 重启前保持关闭：在这部手机上，芯片播放时播放器丢失了歌曲位置（进度条超前或循环）。已关闭，以免歌曲提前结束。</string>
     <string name="settings_disconnect">耳机断开时</string>
     <string name="settings_disconnect_desc">音乐会立即暂停，绝不会从扬声器播放。如果耳机、汽车或线缆在此时间内恢复连接，会自动继续播放。</string>
     <string name="settings_disconnect_seconds">%1$d 秒</string>
@@ -1014,7 +1014,7 @@
     <string name="library_order_added">添加时间</string>
     <string name="library_order_alpha">A–Z</string>
     <string name="settings_keepup_title">让 Spotify 保持同步</string>
-    <string name="settings_keepup_desc">每天一次，将你在 Rustify 中最常听的内容写入 Spotify 账号的私密歌单（“%1$s”），让它的推荐跟上你的口味。这不计入 Spotify 的历史记录或 Wrapped：只有在 Spotify 网页播放器模式下播放的才计入。</string>
+    <string name="settings_keepup_desc">每天一次，将你在 mjtify 中最常听的内容写入 Spotify 账号的私密歌单（“%1$s”），让它的推荐跟上你的口味。这不计入 Spotify 的历史记录或 Wrapped：只有在 Spotify 网页播放器模式下播放的才计入。</string>
     <string name="settings_keepup_like">同时喜欢 30 天内完整播放 %1$d 次的歌曲</string>
     <string name="settings_keepup_follow">同时关注 30 天内播放 %1$d 次的艺人</string>
     <string name="settings_keepup_undo">撤销自动喜欢（%1$d）和关注（%2$d）</string>
@@ -1040,7 +1040,7 @@
     <string name="recap_yours">你的 %1$d</string>
     <string name="recap_clock">你的听歌时间</string>
     <string name="spotify_plays_title">你在 Spotify 中播放的内容</string>
-    <string name="spotify_plays_desc">将你在任何设备的 Spotify 应用中听的内容加入这些统计。Spotify 只记住最近 50 首歌曲，因此会定期查询，在 Android 上 Rustify 关闭时也会。每首都按完整时长计算。</string>
+    <string name="spotify_plays_desc">将你在任何设备的 Spotify 应用中听的内容加入这些统计。Spotify 只记住最近 50 首歌曲，因此会定期查询，在 Android 上 mjtify 关闭时也会。每首都按完整时长计算。</string>
     <string name="spotify_plays_done">来自 Spotify 的 %1$d 次新播放</string>
     <string name="spotify_plays_failed">无法读取 Spotify 的播放记录：%1$s</string>
     <string name="metrics_genres">流派</string>
@@ -1050,7 +1050,7 @@
     <string name="metrics_genres_failed">MusicBrainz 没有响应。其余的下次再查询。</string>
     <string name="spotify_plays_last">上次检查：%1$s</string>
     <string name="spotify_plays_now">立即检查</string>
-    <string name="support_rustify">支持 Rustify</string>
+    <string name="support_rustify">支持 mjtify</string>
     <string name="provider_spotify">Spotify</string>
     <string name="onboarding_title">连接你的音乐</string>
     <string name="onboarding_subtitle">连接一个、两个或都不连接都可以。本地音乐、电台、下载和统计无需账号即可使用，之后也可以在设置中连接。</string>
@@ -1076,10 +1076,10 @@
     <string name="update_later">稍后</string>
     <string name="update_verifying">正在检查下载…</string>
     <string name="update_installing">正在安装更新并重启…</string>
-    <string name="update_succeeded_toast">Rustify 已更新至版本 %1$s。</string>
+    <string name="update_succeeded_toast">mjtify 已更新至版本 %1$s。</string>
     <string name="update_failed_toast">未能完成至 %1$s 的更新，已保留原版本。</string>
     <string name="ytm_plays_title">你在 YouTube Music 听的内容</string>
-    <string name="ytm_plays_desc">把你在任何设备上通过 YouTube Music 官方应用听的内容加入这些统计。它只提供今天和昨天播放的日期，因此在 Rustify 打开时每隔几小时查询一次，且这些播放不计入一天中的时段。每次均按歌曲全长计算。</string>
+    <string name="ytm_plays_desc">把你在任何设备上通过 YouTube Music 官方应用听的内容加入这些统计。它只提供今天和昨天播放的日期，因此在 mjtify 打开时每隔几小时查询一次，且这些播放不计入一天中的时段。每次均按歌曲全长计算。</string>
     <string name="ytm_plays_done">来自 YouTube Music 的 %1$d 次新播放</string>
     <string name="ytm_plays_failed">无法读取 YouTube Music 的播放记录：%1$s</string>
     <string name="tui_accounts">账号</string>

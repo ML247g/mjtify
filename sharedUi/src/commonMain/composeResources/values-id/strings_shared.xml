@@ -5,7 +5,7 @@
     <string name="share_copied">Disalin ke papan klip</string>
     <string name="share_image_copied">Gambar disalin ke papan klip</string>
     <string name="feature_not_on_platform">Belum tersedia di versi ini</string>
-    <string name="desktop_sign_in_help">Rustify masuk dengan sesi browsermu, seperti di ponsel: buka open.spotify.com dalam keadaan sudah masuk, salin nilai cookie sp_dc, lalu tempel di sini. Nilai itu tetap di komputer ini.</string>
+    <string name="desktop_sign_in_help">mjtify masuk dengan sesi browsermu, seperti di ponsel: buka open.spotify.com dalam keadaan sudah masuk, salin nilai cookie sp_dc, lalu tempel di sini. Nilai itu tetap di komputer ini.</string>
     <string name="desktop_sign_in_cookie">Cookie sp_dc</string>
     <string name="desktop_sign_in_waiting">Masuk di jendela Spotify…</string>
     <string name="desktop_sign_in_waiting_help">Masuk di sana seperti di ponsel. Jendelanya menutup sendiri setelah Spotify mengizinkanmu masuk.</string>
@@ -16,14 +16,14 @@
     <string name="desktop_settings_not_here">Sisa kategori ini belum ada di desktop: akan hadir bersama fitur yang diaturnya.</string>
     <string name="desktop_window_section">Jendela</string>
     <string name="desktop_close_to_tray">Tetap memutar saat jendela ditutup</string>
-    <string name="desktop_close_to_tray_desc">Rustify tetap di baki sistem; Keluar di menunya menutupnya.</string>
-    <string name="desktop_close_to_tray_unavailable">Desktop ini tidak punya baki sistem, jadi menutup jendela berarti keluar dari Rustify.</string>
-    <string name="desktop_logs_desc">Yang ditulis Rustify sejak dimulai, disimpan di memori sampai ditutup.</string>
+    <string name="desktop_close_to_tray_desc">mjtify tetap di baki sistem; Keluar di menunya menutupnya.</string>
+    <string name="desktop_close_to_tray_unavailable">Desktop ini tidak punya baki sistem, jadi menutup jendela berarti keluar dari mjtify.</string>
+    <string name="desktop_logs_desc">Yang ditulis mjtify sejak dimulai, disimpan di memori sampai ditutup.</string>
     <string name="desktop_update_package">Untuk komputer ini: %1$s</string>
     <string name="desktop_update_ready">Tersimpan dan diperiksa: %1$s</string>
     <string name="desktop_update_open_folder">Buka foldernya</string>
-    <string name="desktop_link_not_understood">Rustify tidak bisa membuka tautan itu</string>
-    <string name="tray_show">Tampilkan Rustify</string>
+    <string name="desktop_link_not_understood">mjtify tidak bisa membuka tautan itu</string>
+    <string name="tray_show">Tampilkan mjtify</string>
     <string name="tray_quit">Keluar</string>
     <string name="settings_dj_voice_none">Tidak ada mesin suara di komputer ini, jadi DJ tetap diam. Di Linux, pasang speech-dispatcher (spd-say) atau espeak-ng.</string>
     <string name="dj_mode_local_desktop">Model lokal (komputer ini)</string>
@@ -38,8 +38,8 @@
     <string name="settings_dj_local_model">Model</string>
     <string name="settings_dj_local_no_models">Server ini belum punya model: unduh atau muat satu di sana dulu.</string>
     <string name="settings_dj_local_rescan">Cari lagi</string>
-    <string name="settings_dj_local_managed">Milik Rustify sendiri: llama.cpp dengan model yang diunduh di sini</string>
-    <string name="settings_dj_local_managed_desc">Tanpa Ollama atau LM Studio, Rustify bisa mengunduh server llama.cpp untuk komputer ini (dengan CUDA, Vulkan, atau Metal jika bisa, atau untuk CPU) dan satu model kecil, lalu menjalankannya hanya di 127.0.0.1 selama aplikasi terbuka.</string>
+    <string name="settings_dj_local_managed">Milik mjtify sendiri: llama.cpp dengan model yang diunduh di sini</string>
+    <string name="settings_dj_local_managed_desc">Tanpa Ollama atau LM Studio, mjtify bisa mengunduh server llama.cpp untuk komputer ini (dengan CUDA, Vulkan, atau Metal jika bisa, atau untuk CPU) dan satu model kecil, lalu menjalankannya hanya di 127.0.0.1 selama aplikasi terbuka.</string>
     <string name="settings_dj_local_model_size">%1$s · sekitar %2$s</string>
     <string name="settings_dj_local_on_disk">terunduh</string>
     <string name="settings_dj_local_downloading_what">Mengunduh %1$s… %2$s</string>
@@ -53,8 +53,8 @@
     <string name="settings_dj_local_stop">Hentikan</string>
     <string name="settings_dj_local_delete">Hapus model</string>
     <string name="chat_title_desktop">Chat dengan model DJ</string>
-    <string name="chat_empty_desktop">Tanya apa saja, atau minta memutar, mengantrekan, mencari musik, memulai mix, menjeda, atau melewati. Ini model yang ditanya DJ: server model di komputer ini (Ollama, LM Studio, llama.cpp, atau milik Rustify), atau AI eksternal yang dipilih untuk DJ di Setelan jika dipakai. Dengan model lokal, percakapan tetap di komputer ini; saat memutar atau mencari sesuatu, hanya pencarian itu yang keluar, seperti pencarian lain di aplikasi.</string>
-    <string name="chat_no_model">Tidak ada model untuk diajak chat: tidak ada yang berjalan di komputer ini. Jalankan Ollama, LM Studio, atau llama-server, atau ambil milik Rustify di bawah; atau pilih AI eksternal untuk DJ di Setelan.</string>
+    <string name="chat_empty_desktop">Tanya apa saja, atau minta memutar, mengantrekan, mencari musik, memulai mix, menjeda, atau melewati. Ini model yang ditanya DJ: server model di komputer ini (Ollama, LM Studio, llama.cpp, atau milik mjtify), atau AI eksternal yang dipilih untuk DJ di Setelan jika dipakai. Dengan model lokal, percakapan tetap di komputer ini; saat memutar atau mencari sesuatu, hanya pencarian itu yang keluar, seperti pencarian lain di aplikasi.</string>
+    <string name="chat_no_model">Tidak ada model untuk diajak chat: tidak ada yang berjalan di komputer ini. Jalankan Ollama, LM Studio, atau llama-server, atau ambil milik mjtify di bawah; atau pilih AI eksternal untuk DJ di Setelan.</string>
     <string name="chat_no_service">Bertanya pada layanan yang diatur untuk DJ. Pilih “AI eksternal (API)” di setelan DJ.</string>
     <string name="chat_no_model_short">tidak ada model berjalan</string>
     <string name="chat_no_images">Tidak ada foto di sini: model hanya ditanya dengan teks, karena server model hanya membaca gambar dengan model visi, dan yang berjalan mungkin bukan.</string>
@@ -76,7 +76,7 @@
     <string name="drive_kind_places">Terakhir kali sampai mana</string>
     <string name="web_downloads_on_server">Unduhan disimpan di server, di folder unduhannya, dan masuk ke musiknya untuk tiap browser yang membukanya.</string>
     <string name="web_downloads_no_folder">Server tidak punya folder unduhan. Jalankan dengan --download-dir untuk mengunduh dari browser.</string>
-    <string name="server_link_title">Server Rustify-mu</string>
+    <string name="server_link_title">Server mjtify-mu</string>
     <string name="server_link_address">Alamat server (https://…, atau http:// di jaringanmu)</string>
     <string name="server_link_ok">Terhubung: antarmuka web server kini punya akun Spotify-mu.</string>
     <string name="server_link_insecure">Jangan lewat http biasa ke alamat di luar jaringanmu: sesinya akan terkirim tanpa enkripsi. Pakai https.</string>
@@ -84,7 +84,7 @@
     <string name="server_link_wrong_token">Server tidak menerima nama dan kata sandi itu.</string>
     <string name="server_link_refused">Server tidak bisa masuk ke Spotify: %1$s</string>
     <string name="server_link_failed">Server tidak bisa dijangkau: %1$s</string>
-    <string name="web_sign_in_from_app">Atau dari aplikasi: di Rustify pada ponsel atau komputermu, buka Setelan → Integrasi → Server Rustify-mu, lalu masukkan alamat ini (%1$s) dengan nama dan kata sandi server ini. Sesi Spotify-mu pindah ke sini tanpa menyalin apa pun.</string>
+    <string name="web_sign_in_from_app">Atau dari aplikasi: di mjtify pada ponsel atau komputermu, buka Setelan → Integrasi → Server mjtify-mu, lalu masukkan alamat ini (%1$s) dengan nama dan kata sandi server ini. Sesi Spotify-mu pindah ke sini tanpa menyalin apa pun.</string>
     <string name="web_sign_in_check_again">Sudah kuhubungkan: periksa lagi</string>
     <string name="web_sign_in_or_paste">Atau tempel cookie secara manual:</string>
     <string name="web_sign_in_window">Masuk dengan Spotify</string>
@@ -95,7 +95,7 @@
     <string name="server_link_user">Nama akun server</string>
     <string name="server_link_password">Kata sandinya</string>
     <string name="desktop_mcp_section">Agen AI (MCP)</string>
-    <string name="desktop_mcp_enable">Izinkan agen AI mengendalikan Rustify</string>
+    <string name="desktop_mcp_enable">Izinkan agen AI mengendalikan mjtify</string>
     <string name="desktop_mcp_enable_desc">Membuka endpoint MCP hanya di komputer ini (127.0.0.1), dijaga token yang hanya bisa dibaca penggunamu. Agen bisa melihat yang diputar, mencari, mengantrekan, dan mengendalikan pemutaran.</string>
     <string name="desktop_mcp_listening">Mendengarkan di %1$s</string>
     <string name="desktop_mcp_copy_config">Salin konfigurasi agen</string>
@@ -113,7 +113,7 @@
     <string name="drive_passphrase_forgotten">Aku lupa</string>
     <string name="drive_start_over_desc">Salinan terenkripsi di Drive akan dihapus dan dibuat yang baru, tanpa enkripsi, dari yang ada di perangkat ini. Yang hanya ada di salinan itu hilang.</string>
     <string name="drive_start_over">Hapus dan mulai lagi</string>
-    <string name="web_mcp_enable_desc">Agen AI bisa melihat yang diputar, mencari, mengantrekan, dan mengendalikan pemutaran di halaman Rustify yang kamu buka, lewat /mcp server ini. Mereka perlu token di konfigurasi, yang tidak membuka hal lain.</string>
+    <string name="web_mcp_enable_desc">Agen AI bisa melihat yang diputar, mencari, mengantrekan, dan mengendalikan pemutaran di halaman mjtify yang kamu buka, lewat /mcp server ini. Mereka perlu token di konfigurasi, yang tidak membuka hal lain.</string>
     <string name="web_mcp_failed">Server tidak menjawab</string>
     <string name="smart_downloads">Unduhan pintar</string>
     <string name="smart_downloads_enable">Simpan musik untuk saat tidak ada jaringan</string>
@@ -129,7 +129,7 @@
     <string name="home_mix_discoveries">Penemuan</string>
     <string name="home_local_music">Musik lokal</string>
     <string name="my_devices">Perangkatku</string>
-    <string name="my_devices_desc">Lihat yang diputar perangkatmu yang lain, kendalikan, pindahkan musik dari satu ke yang lain, atau putar di semuanya sekaligus. Mereka saling menemukan lewat kunci di salinan Google Drive-mu, dan hanya selama Rustify terbuka atau memutar di sana.</string>
+    <string name="my_devices_desc">Lihat yang diputar perangkatmu yang lain, kendalikan, pindahkan musik dari satu ke yang lain, atau putar di semuanya sekaligus. Mereka saling menemukan lewat kunci di salinan Google Drive-mu, dan hanya selama mjtify terbuka atau memutar di sana.</string>
     <string name="my_devices_enable">Hubungkan perangkatku</string>
     <string name="my_devices_needs_drive">Hubungkan Google Drive dulu, di sini dan di tiap perangkatmu.</string>
     <string name="my_devices_next">Sinkronkan Google Drive di perangkatmu yang lain dan mereka akan muncul di sini.</string>
@@ -154,7 +154,7 @@
     <string name="ytm_account_desc">Opsional. Menampilkan koleksi akunmu di samping yang ada di perangkat ini, dan juga menyimpan suka serta tambahan playlist di sana. Lagu tetap diputar tanpa akunmu.</string>
     <string name="ytm_account_connect">Hubungkan akun</string>
     <string name="ytm_account_disconnect">Putuskan</string>
-    <string name="ytm_account_risk">YouTube Music tidak punya cara resmi bagi aplikasi lain. Rustify menyimpan sesi akun Google-mu, terenkripsi, hanya di perangkat ini: tidak pernah di Google Drive atau di cadangan. Google bisa memintamu memverifikasi akun atau membatasinya; jika khawatir, pakai akun sekunder.</string>
+    <string name="ytm_account_risk">YouTube Music tidak punya cara resmi bagi aplikasi lain. mjtify menyimpan sesi akun Google-mu, terenkripsi, hanya di perangkat ini: tidak pernah di Google Drive atau di cadangan. Google bisa memintamu memverifikasi akun atau membatasinya; jika khawatir, pakai akun sekunder.</string>
     <string name="ytm_account_sign_in">Masuk dengan Google</string>
     <string name="ytm_account_paste">Lanjutan: tempel cookie</string>
     <string name="ytm_account_paste_help">Di browser yang sudah masuk ke music.youtube.com, buka alat pengembang, Jaringan, pilih permintaan apa pun ke music.youtube.com, lalu salin seluruh nilai header Cookie-nya.</string>
@@ -202,7 +202,7 @@ Ctrl + ↑ ↓: volume</string>
     <string name="report_send">Kirim</string>
     <string name="report_sent">Terkirim. Terima kasih!</string>
     <string name="report_not_sent">Tidak bisa dikirim</string>
-    <string name="report_crash_title">Rustify tertutup tiba-tiba</string>
+    <string name="report_crash_title">mjtify tertutup tiba-tiba</string>
     <string name="report_crash_text">Mau melaporkannya? Kamu akan melihat semuanya sebelum dikirim.</string>
     <string name="smart_playlists">Playlist pintar</string>
     <string name="smart_playlists_desc">Terbentuk sendiri dari yang kamu putar, dan selalu terbaru tiap kali dibuka.</string>
@@ -281,11 +281,11 @@ Ctrl + ↑ ↓: volume</string>
     <string name="what_song">Lagu apa ini?</string>
     <string name="what_song_listening">Mendengarkan… Hanya sidik jari suaranya yang dikirim, tidak pernah rekamannya.</string>
     <string name="what_song_unknown">Tidak dikenali. Coba lebih dekat ke speaker.</string>
-    <string name="what_song_no_mic">Rustify tidak bisa memakai mikrofon.</string>
+    <string name="what_song_no_mic">mjtify tidak bisa memakai mikrofon.</string>
     <string name="backend_audius">Audius (unggahan artis)</string>
     <string name="backend_archive">Internet Archive (koleksi bebas)</string>
     <string name="backend_commons">Wikimedia Commons</string>
-    <string name="what_song_waiting">Tidak ada koneksi. Sidik jarinya disimpan dan Rustify akan bertanya saat ada koneksi.</string>
+    <string name="what_song_waiting">Tidak ada koneksi. Sidik jarinya disimpan dan mjtify akan bertanya saat ada koneksi.</string>
     <string name="what_song_pending">Menunggu koneksi: %1$d</string>
     <string name="what_song_non_stop">Terus mendengarkan (pesta, film, radio)</string>
     <string name="what_song_history">Dikenali</string>
@@ -311,7 +311,7 @@ Ctrl + ↑ ↓: volume</string>
     <string name="alarm_time">Ubah waktu</string>
     <string name="alarm_next">Berikutnya: %1$s</string>
     <string name="alarm_note">Membangunkan dengan musik. Jika tidak ada yang bisa diputar, suara alarm ponsel berbunyi.</string>
-    <string name="alarm_note_desktop">Berbunyi selama Rustify terbuka dan komputer menyala.</string>
+    <string name="alarm_note_desktop">Berbunyi selama mjtify terbuka dan komputer menyala.</string>
     <string name="alarm_wakes_with">Bangun dengan</string>
     <string name="alarm_last">Yang terakhir diputar</string>
     <string name="alarm_volume">Hingga volume %1$d%, perlahan-lahan</string>
@@ -461,7 +461,7 @@ Ctrl + ↑ ↓: volume</string>
     <string name="cd_lyrics">Lirik</string>
     <string name="cd_reorder">Seret untuk mengurutkan</string>
     <string name="login_failed_fmt">Tidak bisa masuk: %1$s</string>
-    <string name="keepup_playlist_about">Yang paling sering diputar di Rustify dalam empat minggu terakhir. Memperbarui diri sendiri.</string>
+    <string name="keepup_playlist_about">Yang paling sering diputar di mjtify dalam empat minggu terakhir. Memperbarui diri sendiri.</string>
     <string name="dz_tp_no_arl">tidak ada ARL yang berfungsi: uji satu dulu</string>
     <string name="dz_tp_arl_expired">ARL tidak valid atau sudah kedaluwarsa</string>
     <string name="dz_tp_not_there">lagu tidak ditemukan di Deezer</string>
@@ -530,7 +530,7 @@ Ctrl + ↑ ↓: volume</string>
     <string name="sounds_understood">Dipahami: %1$s</string>
     <string name="sounds_not_understood">Tidak ada yang menyebutkan seperti apa bunyinya. Coba suasana hati, gaya, alat musik, dekade, atau artismu.</string>
     <string name="sounds_unknown_artist">%1$s tidak ada di musikmu, jadi tidak ada yang bisa dibandingkan.</string>
-    <string name="sounds_none">Belum ada yang bisa dipilih. Rustify mempelajari bunyi tiap lagu saat kamu memutarnya, atau sekaligus jika ada di perangkat ini.</string>
+    <string name="sounds_none">Belum ada yang bisa dipilih. mjtify mempelajari bunyi tiap lagu saat kamu memutarnya, atau sekaligus jika ada di perangkat ini.</string>
     <string name="sounds_unheard">Lagu di perangkat ini yang belum dianalisis: %1$d</string>
     <string name="sounds_listening">Menganalisis musikmu: %1$d dari %2$d</string>
     <string name="sounds_listen_now">Analisis sekarang</string>
@@ -556,7 +556,7 @@ Ctrl + ↑ ↓: volume</string>
     <string name="sounds_map_drawing">Gambar garis di atas peta: lagu di sampingnya diputar sesuai urutan itu.</string>
     <string name="sounds_map_draw">Gambar garis untuk memutar</string>
     <string name="sounds_map_whole">Lihat seluruh peta</string>
-    <string name="sounds_map_few">Peta ini butuh minimal %1$d lagu yang sudah kamu dengarkan dengan Rustify.</string>
+    <string name="sounds_map_few">Peta ini butuh minimal %1$d lagu yang sudah kamu dengarkan dengan mjtify.</string>
     <string name="sounds_map_playing">Memutar lagu dari peta: %1$d</string>
     <string name="sounds_map_nothing">Tidak ada lagu di samping garis itu.</string>
     <string name="sounds_map_told">Peta %1$d lagu. Area: %2$s</string>

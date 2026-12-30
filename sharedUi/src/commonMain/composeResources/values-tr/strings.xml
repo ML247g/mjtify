@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Rustify</string>
+    <string name="app_name">mjtify</string>
 
     <string name="nav_home">Ana sayfa</string>
     <string name="nav_search">Ara</string>
@@ -174,7 +174,7 @@
     <string name="radio_empty">İlgili parça bulunamadı</string>
     <string name="new_releases_title">Yeni çıkanlar</string>
     <string name="track_menu_share">Paylaş</string>
-    <string name="track_menu_share_rustify">Rustify bağlantısı olarak paylaş</string>
+    <string name="track_menu_share_rustify">mjtify bağlantısı olarak paylaş</string>
     <string name="share_track">Parçayı paylaş</string>
     <string name="share_no_link">Bu parça için bağlantı yok</string>
     <string name="error_session_expired">Spotify oturumunun süresi doldu. Ayarlar’dan yeniden giriş yap ve bağlantıyı tekrar aç.</string>
@@ -576,15 +576,15 @@
     <string name="error_rate_limited">Spotify uygulamanın isteklerini sınırlıyor. Biraz bekleyip yeniden dene.</string>
     <string name="error_playlist_not_writable">Bu listeye şarkı ekleyemezsin — sana ait değil.</string>
     <string name="settings_battery_title">Arka planda oynatma</string>
-    <string name="settings_battery_exempt">Pil optimizasyonu Rustify için kapalı</string>
-    <string name="settings_battery_restricted">Pil optimizasyonu Rustify’ı kısıtlıyor</string>
+    <string name="settings_battery_exempt">Pil optimizasyonu mjtify için kapalı</string>
+    <string name="settings_battery_restricted">Pil optimizasyonu mjtify’ı kısıtlıyor</string>
     <string name="settings_battery_desc">Ekran bir süre kapalı kalınca Android ağ erişimini keser ve uyanık tutma isteklerini yok sayar; sonraki parça yüklenemez ve telefonu uyandırana kadar müzik durur. Tek çözüm arka planda kullanıma izin vermektir. Uygulamayı yeniden yüklemek bunu sıfırlar.</string>
     <string name="settings_battery_allow">Arka planda kullanıma izin ver</string>
     <string name="track_video_unavailable">Bu parça için video bulunamadı</string>
     <string name="settings_battery_vendor_hint">Telefonunun üreticisi, Android’inkinin üstüne kendi pil yönetimini ekler ve burada yalnızca Android’inki okunabilir — bu yüzden her şeyi doğru ayarlasan da kırmızı kalabilir. Uygulamanın pil ayarını “Kısıtlama yok” yap, otomatik başlatmayı aç, sonra oynatmanın hâlâ durup durmadığına bak.</string>
     <string name="settings_playback_engine">Oynatma motoru</string>
     <string name="web_player_backend">Spotify’ın web oynatıcısını tercih et (deneysel)</string>
-    <string name="web_player_backend_desc">Parçaları Spotify’ın kendi web oynatıcısı çalar, Rustify’ın düğmeleri onu yönetir. Çalamadıkları — yerel dosyalar, YouTube Music veya sayfanın başlatmadığı bir parça — yukarıdaki kaynaklara geçer.</string>
+    <string name="web_player_backend_desc">Parçaları Spotify’ın kendi web oynatıcısı çalar, mjtify’ın düğmeleri onu yönetir. Çalamadıkları — yerel dosyalar, YouTube Music veya sayfanın başlatmadığı bir parça — yukarıdaki kaynaklara geçer.</string>
     <string name="web_player_open">Oynatıcının penceresini aç</string>
     <string name="web_player_windows_only">Windows gerekir: bu sistemin web görünümünde Spotify sayfasının kabul ettiği DRM yok.</string>
     <string name="wp_test_run">Web oynatıcıyı dene</string>
@@ -625,7 +625,7 @@
     <string name="settings_drive_not_configured">Google Drive yedeği tek seferlik bir Google Cloud kurulumu ister: kendi OAuth istemcilerini oluştur ve default_web_client_id değerini ayarla (README’deki kılavuza bak).</string>
     <string name="track_already_listened">Daha önce dinlendi</string>
     <string name="settings_data_export">Verilerin</string>
-    <string name="settings_data_export_desc">Rustify’ın sakladığı her şeyi — seçtiğin YouTube eşleşmelerini, yarıda bıraktıklarını, dinlediklerini ve yüklü eklentilerini — okuyabileceğin, saklayabileceğin veya başka telefona taşıyabileceğin tek bir dosyaya kaydet. Spotify oturumunu veya parolalarını asla içermez. Geri yükleme, buradakilerin yerine dosyadakileri koyar.</string>
+    <string name="settings_data_export_desc">mjtify’ın sakladığı her şeyi — seçtiğin YouTube eşleşmelerini, yarıda bıraktıklarını, dinlediklerini ve yüklü eklentilerini — okuyabileceğin, saklayabileceğin veya başka telefona taşıyabileceğin tek bir dosyaya kaydet. Spotify oturumunu veya parolalarını asla içermez. Geri yükleme, buradakilerin yerine dosyadakileri koyar.</string>
     <string name="settings_data_export_button">Dışa aktar</string>
     <string name="settings_data_restore_button">Geri al</string>
     <string name="settings_data_export_ok">Dışa aktarıldı</string>
@@ -641,20 +641,20 @@
 
     <string name="settings_casting">Başka cihazda çal</string>
     <string name="settings_casting_enabled">Yayınlamaya izin ver</string>
-    <string name="settings_casting_desc">Müziği aynı Wi-Fi’daki bir hoparlöre, televizyona veya alıcıya gönder. Yayınlarken o cihaz sesi bu telefondan alır — yani Rustify ağında yalnızca o cihaza bir kapı açar, başka kimseye değil, ve durdurduğunda kapatır. Arama yapmak hiçbir şey açmaz. Sen açana kadar kapalıdır. Telefonun uyanık ve aynı Wi-Fi’da kalması gerekir: bu Spotify Connect değildir, telefon giderse müzik durur.</string>
+    <string name="settings_casting_desc">Müziği aynı Wi-Fi’daki bir hoparlöre, televizyona veya alıcıya gönder. Yayınlarken o cihaz sesi bu telefondan alır — yani mjtify ağında yalnızca o cihaza bir kapı açar, başka kimseye değil, ve durdurduğunda kapatır. Arama yapmak hiçbir şey açmaz. Sen açana kadar kapalıdır. Telefonun uyanık ve aynı Wi-Fi’da kalması gerekir: bu Spotify Connect değildir, telefon giderse müzik durur.</string>
     <string name="settings_casting_search">Ara</string>
     <string name="settings_casting_searching">Aranıyor…</string>
     <string name="settings_casting_none">Hiçbir şey bulunamadı. Bazı Wi-Fi ağları — oteller, kafeler — cihazların birbiriyle konuşmasını engeller; oralarda yayınlama çalışmaz.</string>
     <string name="settings_casting_idle">Yayınlanmıyor</string>
     <string name="settings_casting_to">%1$s üzerinde çalıyor</string>
     <string name="settings_casting_stop">Durdur</string>
-    <string name="settings_local_network_permission_denied">Yakındaki cihazlar izni olmadan Rustify yerel ağına ulaşamaz.</string>
+    <string name="settings_local_network_permission_denied">Yakındaki cihazlar izni olmadan mjtify yerel ağına ulaşamaz.</string>
     <string name="settings_open_app_settings">Uygulama ayarlarını aç</string>
     <string name="cast_track_not_on_device">"%1$s" henüz bu cihazda değil, gönderilecek bir şey yok</string>
 
     <string name="settings_autoplay_radio">Sıra bitince</string>
     <string name="settings_autoplay_radio_enabled">Benzer müzikle devam et</string>
-    <string name="settings_autoplay_radio_desc">Albümün, listenin veya sıranın son şarkısı bitince Rustify ondan türetilen bir radyoyla devam eder. Müziğin dediğin yerde durmasını istersen bunu kapat.</string>
+    <string name="settings_autoplay_radio_desc">Albümün, listenin veya sıranın son şarkısı bitince mjtify ondan türetilen bir radyoyla devam eder. Müziğin dediğin yerde durmasını istersen bunu kapat.</string>
     <string name="spotify_sign_in">Spotify’ı bağla</string>
     <string name="spotify_sign_in_title">Spotify kitaplığın bağlı değil</string>
     <string name="spotify_session_expired">Spotify oturumunun süresi doldu</string>
@@ -779,7 +779,7 @@
     <string name="settings_blocklist_empty">Engellenen bir şey yok.</string>
     <string name="settings_blocklist_artist">Sanatçı: %1$s</string>
     <string name="settings_blocklist_unblock">İzin ver</string>
-    <string name="settings_lastfm_desc">Dinlediklerini Last.fm profiline gönderir; kural ListenBrainz ile aynıdır (4 dakika veya şarkının yarısı) ve çevrimdışı sırası vardır. Rustify’ın kendi Last.fm anahtarı yok: last.fm/api/account/create adresinde bir tane oluşturup API anahtarını ve paylaşılan gizli anahtarı gir. Parola giriş için bir kez kullanılır ve saklanmaz.</string>
+    <string name="settings_lastfm_desc">Dinlediklerini Last.fm profiline gönderir; kural ListenBrainz ile aynıdır (4 dakika veya şarkının yarısı) ve çevrimdışı sırası vardır. mjtify’ın kendi Last.fm anahtarı yok: last.fm/api/account/create adresinde bir tane oluşturup API anahtarını ve paylaşılan gizli anahtarı gir. Parola giriş için bir kez kullanılır ve saklanmaz.</string>
     <string name="settings_lastfm_api_key">API anahtarı</string>
     <string name="settings_lastfm_secret">Paylaşılan gizli anahtar</string>
     <string name="settings_lastfm_user">Last.fm kullanıcısı</string>
@@ -793,7 +793,7 @@
     <string name="jam_hosting">Ev sahibi sensin. Bu kodu paylaş:</string>
     <string name="jam_joined">Jam’desin</string>
     <string name="jam_reconnecting">Yeniden bağlanıyor…</string>
-    <string name="jam_invite">Rustify Jam’ime %1$s koduyla katıl</string>
+    <string name="jam_invite">mjtify Jam’ime %1$s koduyla katıl</string>
     <string name="jam_share">Kodu paylaş</string>
     <string name="jam_people">Odada: %1$d</string>
     <string name="jam_host">ev sahibi</string>
@@ -816,7 +816,7 @@
     <string name="settings_stereo_voice_desc">Ortadakini (genelde vokali) siler, bası korur. Karaoke için; en iyi stüdyo kayıtlarında çalışır.</string>
     <string name="settings_stereo_balance">Denge: %1$d</string>
     <string name="settings_offload_blocked_stereo">Bir stereo aracı açıkken kullanılmaz: sesi uygulama işler.</string>
-    <string name="settings_offload_blocked_drift">Rustify yeniden başlayana kadar kapalı: bu telefonda, yonga çalarken oynatıcı şarkının neresinde olduğunu şaşırdı (ilerleme çubuğu öne geçti veya döngüye girdi). Şarkılar erken bitmesin diye kapatıldı.</string>
+    <string name="settings_offload_blocked_drift">mjtify yeniden başlayana kadar kapalı: bu telefonda, yonga çalarken oynatıcı şarkının neresinde olduğunu şaşırdı (ilerleme çubuğu öne geçti veya döngüye girdi). Şarkılar erken bitmesin diye kapatıldı.</string>
     <string name="settings_disconnect">Kulaklık bağlantısı kesilince</string>
     <string name="settings_disconnect_desc">Müzik hemen durur, böylece asla hoparlörden çalmaz. Kulaklık, araba veya kablo bu süre içinde geri gelirse kendiliğinden devam eder.</string>
     <string name="settings_disconnect_seconds">%1$d sn</string>
@@ -985,7 +985,7 @@
     <string name="library_order_added">Eklenme</string>
     <string name="library_order_alpha">A–Z</string>
     <string name="settings_keepup_title">Spotify’ı güncel tut</string>
-    <string name="settings_keepup_desc">Günde bir kez, Rustify’da en çok çaldıkların Spotify hesabına özel bir çalma listesi («%1$s») olarak yazılır; böylece önerileri dinlediklerini izler. Bu, Spotify’ın geçmişine veya Wrapped’e sayılmaz: yalnızca Spotify web oynatıcı kipinde çalan sayılır.</string>
+    <string name="settings_keepup_desc">Günde bir kez, mjtify’da en çok çaldıkların Spotify hesabına özel bir çalma listesi («%1$s») olarak yazılır; böylece önerileri dinlediklerini izler. Bu, Spotify’ın geçmişine veya Wrapped’e sayılmaz: yalnızca Spotify web oynatıcı kipinde çalan sayılır.</string>
     <string name="settings_keepup_like">30 günde %1$d kez sonuna kadar çalınan şarkıları da beğen</string>
     <string name="settings_keepup_follow">30 günde %1$d kez çalınan sanatçıları da takip et</string>
     <string name="settings_keepup_undo">Otomatik beğenileri (%1$d) ve takipleri (%2$d) geri al</string>
@@ -1011,7 +1011,7 @@
     <string name="recap_yours">Senin %1$d yılın</string>
     <string name="recap_clock">Ne zaman dinliyorsun</string>
     <string name="spotify_plays_title">Spotify’da çaldıkların</string>
-    <string name="spotify_plays_desc">Spotify’ın kendi uygulamalarında, herhangi bir cihazda dinlediklerini bu istatistiklere ekler. Spotify yalnızca son 50 şarkıyı hatırlar, bu yüzden ara ara sorulur; Android’de Rustify kapalıyken de. Her biri tam süresiyle sayılır.</string>
+    <string name="spotify_plays_desc">Spotify’ın kendi uygulamalarında, herhangi bir cihazda dinlediklerini bu istatistiklere ekler. Spotify yalnızca son 50 şarkıyı hatırlar, bu yüzden ara ara sorulur; Android’de mjtify kapalıyken de. Her biri tam süresiyle sayılır.</string>
     <string name="spotify_plays_done">Spotify’dan %1$d yeni çalma</string>
     <string name="spotify_plays_failed">Spotify çalmaları okunamadı: %1$s</string>
     <string name="metrics_genres">Türler</string>
@@ -1021,7 +1021,7 @@
     <string name="metrics_genres_failed">MusicBrainz yanıt vermedi. Kalanlara bir dahaki sefere bakılacak.</string>
     <string name="spotify_plays_last">Son denetim: %1$s</string>
     <string name="spotify_plays_now">Şimdi denetle</string>
-    <string name="support_rustify">Rustify’ı destekle</string>
+    <string name="support_rustify">mjtify’ı destekle</string>
 
     <string name="provider_spotify">Spotify</string>
     <string name="onboarding_title">Müziğini bağla</string>
@@ -1048,10 +1048,10 @@
     <string name="update_later">Sonra</string>
     <string name="update_verifying">İndirilen dosya denetleniyor…</string>
     <string name="update_installing">Güncelleme yükleniyor ve yeniden başlatılıyor…</string>
-    <string name="update_succeeded_toast">Rustify %1$s sürümüne güncellendi.</string>
+    <string name="update_succeeded_toast">mjtify %1$s sürümüne güncellendi.</string>
     <string name="update_failed_toast">%1$s güncellemesi tamamlanamadı. Önceki sürüm korundu.</string>
     <string name="ytm_plays_title">YouTube Music’te çaldıkların</string>
-    <string name="ytm_plays_desc">YouTube Music’in kendi uygulamalarında, herhangi bir cihazda dinlediklerini bu istatistiklere ekler. Yalnızca bugün ve dün çaldıklarının gününü söyler; bu yüzden Rustify açıkken birkaç saatte bir sorulur ve bu çalmalar günün saatlerine sayılmaz. Her biri tam süresiyle sayılır.</string>
+    <string name="ytm_plays_desc">YouTube Music’in kendi uygulamalarında, herhangi bir cihazda dinlediklerini bu istatistiklere ekler. Yalnızca bugün ve dün çaldıklarının gününü söyler; bu yüzden mjtify açıkken birkaç saatte bir sorulur ve bu çalmalar günün saatlerine sayılmaz. Her biri tam süresiyle sayılır.</string>
     <string name="ytm_plays_done">YouTube Music’ten %1$d yeni çalma</string>
     <string name="ytm_plays_failed">YouTube Music çalmaları okunamadı: %1$s</string>
     <string name="tui_accounts">Hesaplar</string>

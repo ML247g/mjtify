@@ -73,7 +73,7 @@ class McpServer(
             put("capabilities", buildJsonObject { put("tools", buildJsonObject { put("listChanged", false) }) })
             put("serverInfo", buildJsonObject {
                 put("name", name)
-                put("title", "Rustify")
+                put("title", "mjtify")
                 put("version", version)
             })
             instructions?.let { put("instructions", it) }

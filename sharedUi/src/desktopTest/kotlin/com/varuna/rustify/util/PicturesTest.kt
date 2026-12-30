@@ -8,7 +8,7 @@ class PicturesTest {
     fun aNameIsOneEverySystemTakes() {
         assertEquals("AC_DC - What_ _live_.jpg", Pictures.fileName("AC/DC", "What? \"live\".", "jpg"))
         assertEquals("a_b.mp4", Pictures.fileName("", "a\\b", "mp4"))
-        assertEquals("Rustify.jpg", Pictures.fileName("", " ", "jpg"))
+        assertEquals("mjtify.jpg", Pictures.fileName("", " ", "jpg"))
     }
 
     @Test

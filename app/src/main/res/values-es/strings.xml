@@ -89,15 +89,15 @@
     <string name="web_player_adblock_desc">Filtra anuncios y rastreadores de terceros en el reproductor web con las listas de uBlock Origin. Los servidores de Spotify nunca se filtran. Desactívalo si alguna página se comporta de forma rara.</string>
     <!-- E120 — Exención de Doze -->
     <string name="settings_battery_title">Reproducción en segundo plano</string>
-    <string name="settings_battery_exempt">La optimización de batería está desactivada para Rustify</string>
-    <string name="settings_battery_restricted">La optimización de batería está limitando a Rustify</string>
+    <string name="settings_battery_exempt">La optimización de batería está desactivada para mjtify</string>
+    <string name="settings_battery_restricted">La optimización de batería está limitando a mjtify</string>
     <string name="settings_battery_desc">Con la pantalla apagada un rato, Android suspende el acceso a la red e ignora los bloqueos de activación, así que no puede cargarse la siguiente canción y la reproducción se para hasta que enciendes el móvil. Permitir el uso en segundo plano es la única forma de evitarlo. Reinstalar la app lo restablece.</string>
     <string name="settings_battery_allow">Permitir uso en segundo plano</string>
     <string name="settings_battery_vendor_hint">Tu fabricante añade su propia gestión de batería por encima de la de Android, y aquí solo puede leerse la de Android: por eso esto puede seguir en rojo aunque lo hayas configurado bien. Pon también la batería de la app en «Sin restricciones» y activa el Inicio automático; luego comprueba si la reproducción sigue parándose.</string>
     <!-- E117 — Reproductor web como motor de reproducción, con reserva y prueba -->
     <string name="settings_playback_engine">Motor de reproducción</string>
     <string name="web_player_backend">Preferir el reproductor web de Spotify (experimental)</string>
-    <string name="web_player_backend_desc">Las canciones las reproduce el propio reproductor web de Spotify mientras los controles de Rustify lo manejan. Lo que no pueda reproducir —archivos locales, YouTube Music o una canción que la página no arranque— pasa a los backends de arriba.</string>
+    <string name="web_player_backend_desc">Las canciones las reproduce el propio reproductor web de Spotify mientras los controles de mjtify lo manejan. Lo que no pueda reproducir —archivos locales, YouTube Music o una canción que la página no arranque— pasa a los backends de arriba.</string>
     <string name="wp_test_run">Probar el reproductor web</string>
     <string name="wp_test_hint">Comprueba cada requisito en orden y arranca una canción de verdad. Usa la que estés escuchando o tus Me gusta.</string>
     <string name="notif_save">Guardar en tu biblioteca</string>
@@ -180,7 +180,7 @@
     <string name="jam_hosting">Eres el anfitrión. Comparte este código:</string>
     <string name="jam_joined">Estás en la Jam</string>
     <string name="jam_reconnecting">Reconectando…</string>
-    <string name="jam_invite">Únete a mi Jam de Rustify con el código %1$s</string>
+    <string name="jam_invite">Únete a mi Jam de mjtify con el código %1$s</string>
     <string name="jam_share">Compartir el código</string>
     <string name="jam_people">En la sala: %1$d</string>
     <string name="jam_host">anfitrión</string>
@@ -195,7 +195,7 @@
     <string name="settings_jam_default">Por defecto</string>
     <string name="settings_stereo">Herramientas estéreo</string>
     <string name="settings_offload_blocked_stereo">No se usa con una herramienta estéreo activa: procesa el audio en la app.</string>
-    <string name="settings_offload_blocked_drift">Desactivado hasta que reinicies Rustify: en este móvil el reproductor perdió la cuenta de por dónde iba la canción mientras la tocaba el chip (la barra se adelantaba o volvía al principio). Se apaga para que las canciones no se corten antes de tiempo.</string>
+    <string name="settings_offload_blocked_drift">Desactivado hasta que reinicies mjtify: en este móvil el reproductor perdió la cuenta de por dónde iba la canción mientras la tocaba el chip (la barra se adelantaba o volvía al principio). Se apaga para que las canciones no se corten antes de tiempo.</string>
     <string name="settings_disconnect">Al desconectarse los auriculares</string>
     <string name="settings_disconnect_desc">La música se pausa al momento, para que nunca suene por el altavoz. Si los auriculares, el coche o el cable vuelven antes de este tiempo, sigue sola.</string>
     <string name="settings_disconnect_seconds">%1$d s</string>
@@ -215,7 +215,7 @@
     <string name="notif_mode_in_order">En orden</string>
     <string name="notif_mode_shuffle">Aleatorio</string>
     <string name="notif_channel">Reproducción</string>
-    <string name="notif_channel_desc">Controles de reproducción de Rustify</string>
+    <string name="notif_channel_desc">Controles de reproducción de mjtify</string>
     <string name="notif_mode_repeat">Repetir</string>
     <string name="settings_headphones">Auriculares y coche</string>
     <string name="settings_video">Vídeo</string>
@@ -224,19 +224,19 @@
     <string name="settings_silent_pause">Pausar con el volumen a cero</string>
     <string name="settings_silent_pause_desc">Sigue cuando lo vuelves a subir.</string>
     <string name="settings_home_icon">Icono en la pantalla de inicio</string>
-    <string name="settings_home_icon_desc">Toca un color para añadir Rustify con él. El icono de siempre sigue en la lista de aplicaciones.</string>
+    <string name="settings_home_icon_desc">Toca un color para añadir mjtify con él. El icono de siempre sigue en la lista de aplicaciones.</string>
     <string name="playback_retrying">Reintentando (%1$d/2)…</string>
     <string name="travel_no_maps_app">Ninguna aplicación pudo abrir la ruta</string>
     <string name="settings_offload_blocked_karaoke">No se usa mientras cantas: la voz se vuelve a mezclar en la app.</string>
     <string name="settings_offload_blocked_metronome">No se usa con el metrónomo puesto: sus golpes se añaden en la app.</string>
     <string name="settings_karaoke">Karaoke</string>
     <string name="settings_watch">Reloj</string>
-    <string name="settings_watch_hint">Rustify para Wear OS muestra lo que suena aquí con su letra y guarda canciones en el reloj para salir sin el móvil.</string>
+    <string name="settings_watch_hint">mjtify para Wear OS muestra lo que suena aquí con su letra y guarda canciones en el reloj para salir sin el móvil.</string>
     <string name="settings_watch_none">No hay ningún reloj conectado a este móvil.</string>
-    <string name="settings_watch_ready">Tiene Rustify</string>
-    <string name="settings_watch_without">Sin Rustify</string>
+    <string name="settings_watch_ready">Tiene mjtify</string>
+    <string name="settings_watch_without">Sin mjtify</string>
     <string name="settings_watch_how">Cómo instalarlo en un reloj</string>
-    <string name="update_available_subtitle">Hay una nueva versión de Rustify lista para descargar e instalar.</string>
+    <string name="update_available_subtitle">Hay una nueva versión de mjtify lista para descargar e instalar.</string>
     <string name="update_version_transition">Instalada: %1$s → Nueva: %2$s</string>
     <string name="update_later">Más tarde</string>
 </resources>

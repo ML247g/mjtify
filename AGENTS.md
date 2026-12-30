@@ -9,39 +9,36 @@ Este proyecto (**mjtify**) es una versión personalizada basada en **Rustify**, 
 El objetivo de desarrollo es **reutilizar el núcleo Rust (`core_engine/`), la lógica compartida (`shared/`), la interfaz Compose Multiplatform (`sharedUi/`) y la integración nativa Android (`app/`)** existentes, evolucionando el proyecto de forma controlada sin reconstruir la aplicación ni inventar arquitecturas paralelas.
 
 Documentos complementarios obligatorios en este repositorio:
+- [`GEMINI.md`](GEMINI.md): reglas innegociables de proyecto, cero regresiones y cero identidad de Rustify.
+- [docs/PRODUCT_SPEC.md](docs/PRODUCT_SPEC.md): especificación de producto para la transformación integral de `mjtify`.
+- [docs/FUNCTIONAL_INVENTORY.md](docs/FUNCTIONAL_INVENTORY.md): inventario funcional y checklist obligatorio de no-regresión.
+- [docs/IMPLEMENTATION_PLAN.md](docs/IMPLEMENTATION_PLAN.md): auditoría real, rastros de Rustify, línea base y plan por fases (Fases 1–6).
 - [`CLAUDE.md`](CLAUDE.md): flujo operativo específico para Claude Code.
-- [`SPEC.md`](SPEC.md): especificación técnica y funcional completa (distingue lo implementado de lo propuesto).
-- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): arquitectura real, contratos y diagramas Mermaid.
-- [docs/BUILD.md](docs/BUILD.md): requisitos, entorno y comandos reales de compilación y pruebas.
-- [docs/ROADMAP.md](docs/ROADMAP.md): plan de trabajo por fases con criterios de avance.
-- [docs/LICENSING.md](docs/LICENSING.md): condiciones de licencia GPL-3.0, dependencias de terceros y servicios externos.
+- [`SPEC.md`](SPEC.md): especificación técnica histórica del repositorio base.
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): arquitectura real, contratos y diagramas Mermaid (local).
+- [docs/BUILD.md](docs/BUILD.md): requisitos, entorno y comandos reales de compilación y pruebas (local).
+- [docs/ROADMAP.md](docs/ROADMAP.md): hoja de ruta histórica del repositorio base (local).
+- [docs/LICENSING.md](docs/LICENSING.md): condiciones de licencia GPL-3.0, dependencias de terceros y servicios externos (local).
 
 ---
 
 ### Identidad del Producto (`mjtify`)
 
 - **Nombre de la aplicación**: `mjtify`.
-- **Logotipo e icono de lanzador**: diseño original **minimalista en tonos morado pastel** (sustituyendo el icono original del repositorio base; pendiente de integrar en los recursos de `app/` en Fase 2).
-- **Alcance del branding**: se limita al nombre de la app, icono/logotipo e identidad técnica (`applicationId`, firma, actualizador), **sin rediseñar la interfaz interna de Rustify**.
+- **Logotipo e icono de lanzador**: `logo/Gemini_Generated_Image_f5bd75da33dbbfd9.jpeg` (diseño original minimalista en tonos morado pastel sobre `#1D1A25`; iconos ya generados en `app/` y `wear/`).
+- **Alcance del branding**: **identidad propia completa de `mjtify`**, eliminando todo rastro visual de Rustify en la UI (nombres visibles, logos, iconos, colores, pantallas, diálogos y strings) y evolucionando la experiencia con tres sistemas visuales seleccionables (`Material You`, `Liquid Glass` y `Material Glass`), conservando el 100 % de las funcionalidades existentes.
 
-## 2. Regla Suprema: Conservación de la Interfaz Original
+## 2. Regla Suprema: Cero Regresiones Funcionales e Identidad Propia (`mjtify`)
 
-**La interfaz original de Rustify es una parte fundamental e innegociable del producto.** Toda tarea de desarrollo debe preservar el diseño visual y la experiencia de usuario existentes en `sharedUi/` y `app/`.
+La transformación de la interfaz es profunda y dirigida por [`GEMINI.md`](GEMINI.md) y [docs/PRODUCT_SPEC.md](docs/PRODUCT_SPEC.md), pero la conservación funcional es **innegociable**.
 
-### Elementos que DEBEN conservarse intactos
-- **Pantallas y flujo**: Pantalla principal (`HomeScreen.kt`), navegación (`Navigation.kt`, `RustifyApp.kt`), búsqueda (`SearchScreen.kt`), biblioteca musical (`LibraryScreen.kt`), playlists (`PlaylistScreen.kt`), álbumes (`AlbumScreen.kt`), artistas (`ArtistScreen.kt`, `ArtistAllSongsScreen.kt`), pantalla de reproducción (`TrackScreen.kt`, `TrackControls.kt`, `TrackButtons.kt`, `TrackSeekBar.kt`), cola de reproducción (`TrackQueueSheet.kt`), letras (`TrackLyrics.kt`, `LyricsCard.kt`), mini reproductor (`MiniPlayer.kt`, `MiniSeekBar.kt`) y pantallas de YouTube Music (`YtMusicScreen.kt`, `YtMusicHome.kt`, `YtMusicScreens.kt`).
-- **Sistema visual**: Tema Material 3 oscuro (`Theme.kt`), paleta base (`Color.kt`: `OnAccent = 0xFF121212`, `DarkSurface = 0xFF282828`, `DarkSurfaceVariant = 0xFF3E3E3E`, `LightText = 0xFFFFFFFF`, `SecondaryText = 0xFFB3B3B3`), personalización de color de acento y fondo negro puro (`Look.kt`, acento por defecto `0xFF1DB954`, modo portada y modo sistema), formas (`SHAPES` en `Theme.kt`) y tipografía (`Type.kt`).
-- **Componentes y microinteracciones**: Animaciones, transiciones, `BouncingMarquee.kt`, `PlayingBars.kt`, `TrackRowItem.kt`, `PlaylistItemCard.kt`, reordenamiento arrastrando en cola (`sh.calvin.reorderable`), gestos y distribución adaptativa (barra inferior en móvil / `NavigationRail` en pantallas anchas y Android TV).
-
-### Prohibiciones absolutas sobre la interfaz
-- **PROHIBIDO** rediseñar la aplicación o proponer un nuevo sistema de diseño.
-- **PROHIBIDO** reemplazar Compose Multiplatform / Jetpack Compose por XML Views, Flutter, React Native u otra tecnología.
-- **PROHIBIDO** cambiar el árbol o la lógica de navegación (`Navigation.kt`) sin una necesidad funcional aprobada.
-- **PROHIBIDO** eliminar componentes visuales existentes o simplificar pantallas retirando funciones.
-- **PROHIBIDO** alterar colores, formas o tipografía arbitrariamente.
-- **PROHIBIDO** sustituir la experiencia visual actual por una interfaz genérica.
-
-Cualquier ajuste visual futuro debe responder a una necesidad funcional concreta, respetar `RustifyTheme` y los componentes de `sharedUi/src/commonMain/kotlin/com/varuna/rustify/ui/components/`, y ser totalmente compatible con el diseño existente.
+### Reglas obligatorias de interfaz y arquitectura visual
+1. **Cero regresiones funcionales**: Prohibido eliminar, ocultar o desactivar funcionalidades, ajustes, controles o integraciones existentes. Todo cambio visual debe validarse contra [docs/FUNCTIONAL_INVENTORY.md](docs/FUNCTIONAL_INVENTORY.md).
+2. **Cero identidad de Rustify**: No reutilices nombres visibles, logos, iconos, colores ni componentes visuales heredados de Rustify (manteniendo intactos únicamente identificadores técnicos críticos como `namespace = com.varuna.rustify`, JNI, nombres de archivos de preferencias/secretos, esquema `rustify-backup` y esquema URI `rustify://`).
+3. **Lógica desacoplada de la UI**: Los tres sistemas visuales (**Material You**, **Liquid Glass** y **Material Glass**) deben compartir exactamente los mismos ViewModels, estados, acciones y contratos de navegación. El cambio de tema debe ser inmediato, persistente y sin interrumpir Media3 ni la reproducción.
+4. **Rendimiento y accesibilidad Android**: Áreas táctiles ≥ `48.dp`, contraste WCAG ≥ 4.5:1, soporte edge-to-edge y fallback translúcido eficiente para `Liquid Glass` en Android < 12 (API < 31).
+5. **Honestidad técnica**: Prohibido simular sincronización de letras, inventar endpoints, crear controles decorativos sin acción real o afirmar que algo funciona sin compilar y verificar.
+6. **Stack UI y motor preservados**: Mantener **Compose Multiplatform / Jetpack Compose** (no reescribir en XML Views, Flutter ni React Native), **Media3 / ExoPlayer**, `RustifyForegroundService` y el núcleo Rust (`core_engine/`).
 
 ---
 
@@ -138,7 +135,7 @@ En Windows/PowerShell también existen los scripts del repositorio:
 ### Flujo obligatorio antes de modificar código
 1. Inspeccionar los archivos reales implicados en `core_engine/`, `shared/`, `sharedUi/` y `app/`. No asumir nombres de archivos o funciones desde la memoria.
 2. Verificar si la lógica pertenece a Rust (`core_engine/`), a lógica compartida (`shared/`), a UI compartida (`sharedUi/`) o exclusivamente a Android (`app/`).
-3. Aplicar cambios mínimos y focalizados, preservando la interfaz, los contratos bilingües y la compatibilidad multiplataforma.
+3. Aplicar cambios focalizados respetando los contratos bilingües, el desacoplamiento UI/lógica, la compatibilidad multiplataforma y [docs/FUNCTIONAL_INVENTORY.md](docs/FUNCTIONAL_INVENTORY.md).
 4. Ejecutar las pruebas correspondientes y `cargo clippy` / R8 check antes de concluir.
 
 ### Prohibiciones generales
@@ -153,7 +150,7 @@ En Windows/PowerShell también existen los scripts del repositorio:
 ## 8. Criterios de Aceptación Globales
 
 Una tarea solo puede considerarse completada cuando:
-1. La interfaz original de Rustify se conserva fielmente (sin rediseños ni regresiones visuales o funcionales).
+1. Se cumplen las reglas de [`GEMINI.md`](GEMINI.md) y no existen regresiones funcionales contra [docs/FUNCTIONAL_INVENTORY.md](docs/FUNCTIONAL_INVENTORY.md) ni identidad visual heredada de Rustify en los flujos completados.
 2. El código compila sin errores en los targets afectados (`:app`, `:shared`, `:sharedUi`, `core_engine`).
 3. `cargo test --all-targets --features mock-env` y `cargo clippy --all-targets --features mock-env -- -D warnings` pasan en verde.
 4. `./gradlew :app:testDebugUnitTest --no-daemon` pasa en verde (incluyendo `SpotifyModelsContractTest` y pruebas de `AudioSourceChain`/`Lyrics`).

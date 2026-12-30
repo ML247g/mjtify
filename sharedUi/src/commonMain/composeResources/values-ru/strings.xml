@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Rustify</string>
+    <string name="app_name">mjtify</string>
 
     <!-- Bottom Nav -->
     <string name="nav_home">Главная</string>
@@ -182,7 +182,7 @@
     <string name="radio_empty">Похожих треков не найдено</string>
     <string name="new_releases_title">Новинки</string>
     <string name="track_menu_share">Поделиться</string>
-    <string name="track_menu_share_rustify">Поделиться ссылкой Rustify</string>
+    <string name="track_menu_share_rustify">Поделиться ссылкой mjtify</string>
     <string name="share_track">Поделиться треком</string>
     <string name="share_no_link">Для этого трека нет ссылки</string>
     <string name="error_session_expired">Сессия Spotify истекла. Войдите снова в Настройках и откройте ссылку ещё раз.</string>
@@ -602,8 +602,8 @@
     <string name="error_playlist_not_writable">В этот плейлист нельзя добавлять треки: он не ваш.</string>
     <!-- E120 — Doze exemption -->
     <string name="settings_battery_title">Воспроизведение в фоне</string>
-    <string name="settings_battery_exempt">Оптимизация батареи для Rustify выключена</string>
-    <string name="settings_battery_restricted">Оптимизация батареи ограничивает Rustify</string>
+    <string name="settings_battery_exempt">Оптимизация батареи для mjtify выключена</string>
+    <string name="settings_battery_restricted">Оптимизация батареи ограничивает mjtify</string>
     <string name="settings_battery_desc">Когда экран давно выключен, Android отключает доступ к сети и игнорирует блокировки сна: следующий трек не загружается, и музыка останавливается, пока вы не разбудите телефон. Помогает только разрешение на работу в фоне. После переустановки приложения его нужно дать снова.</string>
     <string name="settings_battery_allow">Разрешить работу в фоне</string>
     <string name="track_video_unavailable">Видео для этого трека не найдено</string>
@@ -611,7 +611,7 @@
     <!-- E117 — Web player as a playback engine, with fallback and a self-test -->
     <string name="settings_playback_engine">Движок воспроизведения</string>
     <string name="web_player_backend">Предпочитать веб-плеер Spotify (эксперимент)</string>
-    <string name="web_player_backend_desc">Треки играет веб-плеер самого Spotify, а управляет им Rustify. То, что он не может сыграть (локальные файлы, YouTube Music или трек, который страница не запускает), берут источники выше.</string>
+    <string name="web_player_backend_desc">Треки играет веб-плеер самого Spotify, а управляет им mjtify. То, что он не может сыграть (локальные файлы, YouTube Music или трек, который страница не запускает), берут источники выше.</string>
     <string name="web_player_open">Открыть окно плеера</string>
     <string name="web_player_windows_only">Нужна Windows: во встроенном браузере этой системы нет DRM, который принимает страница Spotify.</string>
     <string name="wp_test_run">Проверить веб-плеер</string>
@@ -654,7 +654,7 @@
     <string name="track_already_listened">Уже слушали</string>
     <!-- Data export (point L) -->
     <string name="settings_data_export">Ваши данные</string>
-    <string name="settings_data_export_desc">Сохраните всё, что хранит Rustify (выбранные соответствия YouTube, то, что вы слушали, что уже прослушано и установленные дополнения), в один файл, который можно прочитать, оставить себе или перенести на другой телефон. В нём никогда нет вашей сессии Spotify и паролей. Восстановление заменяет то, что здесь, содержимым файла.</string>
+    <string name="settings_data_export_desc">Сохраните всё, что хранит mjtify (выбранные соответствия YouTube, то, что вы слушали, что уже прослушано и установленные дополнения), в один файл, который можно прочитать, оставить себе или перенести на другой телефон. В нём никогда нет вашей сессии Spotify и паролей. Восстановление заменяет то, что здесь, содержимым файла.</string>
     <string name="settings_data_export_button">Экспорт</string>
     <string name="settings_data_restore_button">Восстановить</string>
     <string name="settings_data_export_ok">Экспортировано</string>
@@ -672,21 +672,21 @@
     <!-- Casting (E16) -->
     <string name="settings_casting">Играть на другом устройстве</string>
     <string name="settings_casting_enabled">Разрешить трансляцию</string>
-    <string name="settings_casting_desc">Отправляйте музыку на колонку, телевизор или ресивер в вашей сети Wi-Fi. Во время трансляции это устройство берёт звук с телефона: Rustify открывает в вашей сети доступ только ему и никому больше и закрывает его, когда вы останавливаете. Поиск ничего не открывает. Выключено, пока вы не включите. Телефон должен оставаться включённым и в той же сети: это не Spotify Connect, и без телефона музыка остановится.</string>
+    <string name="settings_casting_desc">Отправляйте музыку на колонку, телевизор или ресивер в вашей сети Wi-Fi. Во время трансляции это устройство берёт звук с телефона: mjtify открывает в вашей сети доступ только ему и никому больше и закрывает его, когда вы останавливаете. Поиск ничего не открывает. Выключено, пока вы не включите. Телефон должен оставаться включённым и в той же сети: это не Spotify Connect, и без телефона музыка остановится.</string>
     <string name="settings_casting_search">Поиск</string>
     <string name="settings_casting_searching">Поиск…</string>
     <string name="settings_casting_none">Ничего не найдено. Некоторые сети Wi-Fi (отели, кафе) не дают устройствам общаться друг с другом, и трансляция в них не работает.</string>
     <string name="settings_casting_idle">Трансляции нет</string>
     <string name="settings_casting_to">Играет на %1$s</string>
     <string name="settings_casting_stop">Остановить</string>
-    <string name="settings_local_network_permission_denied">Без разрешения на устройства поблизости Rustify не видит вашу локальную сеть.</string>
+    <string name="settings_local_network_permission_denied">Без разрешения на устройства поблизости mjtify не видит вашу локальную сеть.</string>
     <string name="settings_open_app_settings">Открыть настройки приложения</string>
     <string name="cast_track_not_on_device">Трека «%1$s» ещё нет на этом устройстве, отправлять нечего</string>
 
     <!-- Autoplay radio at the end of a queue -->
     <string name="settings_autoplay_radio">Когда очередь заканчивается</string>
     <string name="settings_autoplay_radio_enabled">Продолжать похожей музыкой</string>
-    <string name="settings_autoplay_radio_desc">Когда заканчивается последний трек альбома, плейлиста или очереди, Rustify продолжает радио на их основе. Выключите, если хотите, чтобы музыка просто остановилась.</string>
+    <string name="settings_autoplay_radio_desc">Когда заканчивается последний трек альбома, плейлиста или очереди, mjtify продолжает радио на их основе. Выключите, если хотите, чтобы музыка просто остановилась.</string>
     <!-- 4.0: the app works without a Spotify account -->
     <string name="spotify_sign_in">Подключить Spotify</string>
     <string name="spotify_sign_in_title">Медиатека Spotify не подключена</string>
@@ -812,7 +812,7 @@
     <string name="settings_blocklist_empty">Ничего не заблокировано.</string>
     <string name="settings_blocklist_artist">Исполнитель: %1$s</string>
     <string name="settings_blocklist_unblock">Разрешить</string>
-    <string name="settings_lastfm_desc">Отправляет прослушивания в профиль Last.fm по тому же правилу, что и ListenBrainz (4 минуты или половина трека), с очередью без сети. У Rustify нет своего ключа Last.fm: создайте его на last.fm/api/account/create и введите ключ API и общий секрет. Пароль нужен один раз для входа и не сохраняется.</string>
+    <string name="settings_lastfm_desc">Отправляет прослушивания в профиль Last.fm по тому же правилу, что и ListenBrainz (4 минуты или половина трека), с очередью без сети. У mjtify нет своего ключа Last.fm: создайте его на last.fm/api/account/create и введите ключ API и общий секрет. Пароль нужен один раз для входа и не сохраняется.</string>
     <string name="settings_lastfm_api_key">Ключ API</string>
     <string name="settings_lastfm_secret">Общий секрет</string>
     <string name="settings_lastfm_user">Пользователь Last.fm</string>
@@ -826,7 +826,7 @@
     <string name="jam_hosting">Вы хозяин. Поделитесь этим кодом:</string>
     <string name="jam_joined">Вы в Jam</string>
     <string name="jam_reconnecting">Переподключение…</string>
-    <string name="jam_invite">Заходи в мой Jam в Rustify, код: %1$s</string>
+    <string name="jam_invite">Заходи в мой Jam в mjtify, код: %1$s</string>
     <string name="jam_share">Поделиться кодом</string>
     <string name="jam_people">В комнате: %1$d</string>
     <string name="jam_host">хозяин</string>
@@ -849,7 +849,7 @@
     <string name="settings_stereo_voice_desc">Убирает то, что в центре (обычно голос), и сохраняет бас. Для караоке; лучше всего работает со студийными записями.</string>
     <string name="settings_stereo_balance">Баланс: %1$d</string>
     <string name="settings_offload_blocked_stereo">Не используется, пока включён инструмент стерео: он обрабатывает звук в приложении.</string>
-    <string name="settings_offload_blocked_drift">Выключено до перезапуска Rustify: на этом телефоне плеер терял позицию трека, пока его играл чип (полоса убегала вперёд или зацикливалась). Выключено, чтобы треки не обрывались раньше времени.</string>
+    <string name="settings_offload_blocked_drift">Выключено до перезапуска mjtify: на этом телефоне плеер терял позицию трека, пока его играл чип (полоса убегала вперёд или зацикливалась). Выключено, чтобы треки не обрывались раньше времени.</string>
     <string name="settings_disconnect">Когда наушники отключаются</string>
     <string name="settings_disconnect_desc">Музыка сразу встаёт на паузу и никогда не играет через динамик. Если наушники, машина или кабель вернутся за это время, она продолжится сама.</string>
     <string name="settings_disconnect_seconds">%1$d с</string>
@@ -1026,7 +1026,7 @@
     <string name="library_order_added">По добавлению</string>
     <string name="library_order_alpha">А–Я</string>
     <string name="settings_keepup_title">Держать Spotify в курсе</string>
-    <string name="settings_keepup_desc">Раз в день то, что вы чаще всего слушаете в Rustify, записывается в аккаунт Spotify как закрытый плейлист («%1$s»), чтобы его рекомендации следовали за вашим вкусом. В историю Spotify и Wrapped это не идёт: засчитывается только то, что играет в режиме веб-плеера Spotify.</string>
+    <string name="settings_keepup_desc">Раз в день то, что вы чаще всего слушаете в mjtify, записывается в аккаунт Spotify как закрытый плейлист («%1$s»), чтобы его рекомендации следовали за вашим вкусом. В историю Spotify и Wrapped это не идёт: засчитывается только то, что играет в режиме веб-плеера Spotify.</string>
     <string name="settings_keepup_like">Также ставить лайк трекам, дослушанным за 30 дней (раз): %1$d</string>
     <string name="settings_keepup_follow">Также подписываться на исполнителей, сыгравших за 30 дней (раз): %1$d</string>
     <string name="settings_keepup_undo">Отменить автоматические лайки (%1$d) и подписки (%2$d)</string>
@@ -1052,7 +1052,7 @@
     <string name="recap_yours">Ваш %1$d</string>
     <string name="recap_clock">Когда вы слушаете</string>
     <string name="spotify_plays_title">Что вы слушаете в Spotify</string>
-    <string name="spotify_plays_desc">Добавляет в эту статистику то, что вы слушаете в приложениях самого Spotify на любом устройстве. Spotify помнит только последние 50 треков, поэтому его спрашивают время от времени, на Android — и при закрытом Rustify. Каждый трек считается за полную длительность.</string>
+    <string name="spotify_plays_desc">Добавляет в эту статистику то, что вы слушаете в приложениях самого Spotify на любом устройстве. Spotify помнит только последние 50 треков, поэтому его спрашивают время от времени, на Android — и при закрытом mjtify. Каждый трек считается за полную длительность.</string>
     <string name="spotify_plays_done">Новых прослушиваний из Spotify: %1$d</string>
     <string name="spotify_plays_failed">Не удалось получить прослушивания Spotify: %1$s</string>
     <string name="metrics_genres">Жанры</string>
@@ -1062,7 +1062,7 @@
     <string name="metrics_genres_failed">MusicBrainz не ответил. Остальное поищем в следующий раз.</string>
     <string name="spotify_plays_last">Последняя проверка: %1$s</string>
     <string name="spotify_plays_now">Проверить сейчас</string>
-    <string name="support_rustify">Поддержать Rustify</string>
+    <string name="support_rustify">Поддержать mjtify</string>
     <string name="provider_spotify">Spotify</string>
     <string name="onboarding_title">Подключите музыку</string>
     <string name="onboarding_subtitle">Один, оба или ни одного. Локальная музыка, радио, загрузки и статистика работают без аккаунта, а подключить его можно позже в настройках.</string>
@@ -1088,10 +1088,10 @@
     <string name="update_later">Позже</string>
     <string name="update_verifying">Проверка загрузки…</string>
     <string name="update_installing">Установка обновления и перезапуск…</string>
-    <string name="update_succeeded_toast">Rustify обновлён до версии %1$s.</string>
+    <string name="update_succeeded_toast">mjtify обновлён до версии %1$s.</string>
     <string name="update_failed_toast">Не удалось завершить обновление до %1$s. Предыдущая версия сохранена.</string>
     <string name="ytm_plays_title">Что вы слушаете в YouTube Music</string>
-    <string name="ytm_plays_desc">Добавляет в эту статистику то, что вы слушаете в приложениях YouTube Music на любом устройстве. Сервис сообщает только день, и только за сегодня и вчера, поэтому запрос идёт каждые несколько часов, пока Rustify открыт, а в распределении по часам эти прослушивания не учитываются. Каждое засчитывается целиком.</string>
+    <string name="ytm_plays_desc">Добавляет в эту статистику то, что вы слушаете в приложениях YouTube Music на любом устройстве. Сервис сообщает только день, и только за сегодня и вчера, поэтому запрос идёт каждые несколько часов, пока mjtify открыт, а в распределении по часам эти прослушивания не учитываются. Каждое засчитывается целиком.</string>
     <string name="ytm_plays_done">Новых прослушиваний из YouTube Music: %1$d</string>
     <string name="ytm_plays_failed">Не удалось прочитать прослушивания YouTube Music: %1$s</string>
     <string name="tui_accounts">Аккаунты</string>

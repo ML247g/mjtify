@@ -9,7 +9,7 @@
     <!-- A feature this platform does not have yet (docs serie-4.x/27), said rather than hidden. -->
     <string name="feature_not_on_platform">Not available in this version yet</string>
     <!-- The desktop's shell (AppShell): sign-in and the screens it does not have yet. -->
-    <string name="desktop_sign_in_help">Rustify signs in with your browser session, as on the phone: open open.spotify.com signed in, copy the value of the sp_dc cookie and paste it here. It stays on this computer.</string>
+    <string name="desktop_sign_in_help">mjtify signs in with your browser session, as on the phone: open open.spotify.com signed in, copy the value of the sp_dc cookie and paste it here. It stays on this computer.</string>
     <string name="desktop_sign_in_cookie">sp_dc cookie</string>
     <!-- The sign-in window (desktopApp/login), and the pasted cookie as its fallback. -->
     <string name="desktop_sign_in_waiting">Signing in in the Spotify window…</string>
@@ -22,14 +22,14 @@
     <!-- The desktop's window, tray, links and update check (DesktopSettingsSections, DesktopTray, DesktopLinks). -->
     <string name="desktop_window_section">Window</string>
     <string name="desktop_close_to_tray">Keep playing when the window is closed</string>
-    <string name="desktop_close_to_tray_desc">Rustify stays in the system tray; Quit in its menu closes it.</string>
-    <string name="desktop_close_to_tray_unavailable">This desktop has no system tray, so closing the window quits Rustify.</string>
-    <string name="desktop_logs_desc">What Rustify has written since it started, kept in memory until it closes.</string>
+    <string name="desktop_close_to_tray_desc">mjtify stays in the system tray; Quit in its menu closes it.</string>
+    <string name="desktop_close_to_tray_unavailable">This desktop has no system tray, so closing the window quits mjtify.</string>
+    <string name="desktop_logs_desc">What mjtify has written since it started, kept in memory until it closes.</string>
     <string name="desktop_update_package">For this computer: %1$s</string>
     <string name="desktop_update_ready">Saved and checked: %1$s</string>
     <string name="desktop_update_open_folder">Open its folder</string>
-    <string name="desktop_link_not_understood">Rustify cannot open that link</string>
-    <string name="tray_show">Show Rustify</string>
+    <string name="desktop_link_not_understood">mjtify cannot open that link</string>
+    <string name="tray_show">Show mjtify</string>
     <string name="tray_quit">Quit</string>
     <!-- The DJ's voice on a computer with no speech command (desktop). -->
     <string name="settings_dj_voice_none">No speech engine was found on this computer, so the DJ stays silent. On Linux, install speech-dispatcher (spd-say) or espeak-ng.</string>
@@ -47,8 +47,8 @@
     <string name="settings_dj_local_no_models">This server has no model yet: pull or load one in it first.</string>
     <string name="settings_dj_local_rescan">Look again</string>
     <!-- The DJ's local mode on the desktop: the model server Rustify downloads and runs itself. -->
-    <string name="settings_dj_local_managed">Rustify's own: llama.cpp with a model downloaded here</string>
-    <string name="settings_dj_local_managed_desc">Without Ollama or LM Studio, Rustify can download llama.cpp's server for this computer (with CUDA, Vulkan or Metal where it can, else for the CPU) and one small model, and run it only on 127.0.0.1 while the app is open.</string>
+    <string name="settings_dj_local_managed">mjtify's own: llama.cpp with a model downloaded here</string>
+    <string name="settings_dj_local_managed_desc">Without Ollama or LM Studio, mjtify can download llama.cpp's server for this computer (with CUDA, Vulkan or Metal where it can, else for the CPU) and one small model, and run it only on 127.0.0.1 while the app is open.</string>
     <string name="settings_dj_local_model_size">%1$s · about %2$s</string>
     <string name="settings_dj_local_on_disk">downloaded</string>
     <string name="settings_dj_local_downloading_what">Downloading %1$s… %2$s</string>
@@ -63,8 +63,8 @@
     <string name="settings_dj_local_delete">Delete the model</string>
     <!-- The chat with the DJ's model on the desktop (NanoChatScreen over DesktopChatModel). -->
     <string name="chat_title_desktop">Chat with the DJ's model</string>
-    <string name="chat_empty_desktop">Ask anything, or ask it to play, queue or find music, start a mix, pause or skip. It is the model the DJ asks: a model server on this computer (Ollama, LM Studio, llama.cpp or Rustify's own), or the external AI chosen for the DJ in Settings when it uses one. With a local model the conversation stays on this computer; when it plays or finds something, only that search goes out, like any search in the app.</string>
-    <string name="chat_no_model">No model to chat with: none is running on this computer. Start Ollama, LM Studio or llama-server, or get Rustify's own below; or choose External AI for the DJ in Settings.</string>
+    <string name="chat_empty_desktop">Ask anything, or ask it to play, queue or find music, start a mix, pause or skip. It is the model the DJ asks: a model server on this computer (Ollama, LM Studio, llama.cpp or mjtify's own), or the external AI chosen for the DJ in Settings when it uses one. With a local model the conversation stays on this computer; when it plays or finds something, only that search goes out, like any search in the app.</string>
+    <string name="chat_no_model">No model to chat with: none is running on this computer. Start Ollama, LM Studio or llama-server, or get mjtify's own below; or choose External AI for the DJ in Settings.</string>
     <string name="chat_no_service">Asks the service set for the DJ. Choose “External AI (API)” in the DJ’s settings.</string>
     <string name="chat_no_model_short">no model running</string>
     <string name="chat_no_images">No photos here: the model is asked in text only, since a model server reads images only with a vision model, and the one running may not be.</string>
@@ -87,7 +87,7 @@
     <string name="drive_kind_places">Where you left off</string>
     <string name="web_downloads_on_server">Downloads are saved on the server, in its downloads folder, and join its music for every browser that opens it.</string>
     <string name="web_downloads_no_folder">The server has no folder for downloads. Start it with --download-dir to download from the browser.</string>
-    <string name="server_link_title">Your Rustify server</string>
+    <string name="server_link_title">Your mjtify server</string>
     <string name="server_link_address">Server address (https://…, or http:// on your network)</string>
     <string name="server_link_ok">Linked: the server's web interface now has your Spotify account.</string>
     <string name="server_link_insecure">Not over plain http to an address outside your network: the session would travel in clear. Use https.</string>
@@ -95,7 +95,7 @@
     <string name="server_link_wrong_token">The server did not take that name and password.</string>
     <string name="server_link_refused">The server could not sign in to Spotify: %1$s</string>
     <string name="server_link_failed">Could not reach the server: %1$s</string>
-    <string name="web_sign_in_from_app">Or from the app: in Rustify on your phone or computer, open Settings → Integrations → Your Rustify server, and enter this address (%1$s) with this server's name and password. Your Spotify session comes here without copying anything.</string>
+    <string name="web_sign_in_from_app">Or from the app: in mjtify on your phone or computer, open Settings → Integrations → Your mjtify server, and enter this address (%1$s) with this server's name and password. Your Spotify session comes here without copying anything.</string>
     <string name="web_sign_in_check_again">I linked it: check again</string>
     <string name="web_sign_in_or_paste">Or paste the cookie by hand:</string>
     <string name="web_sign_in_window">Sign in with Spotify</string>
@@ -107,7 +107,7 @@
     <string name="server_link_password">Its password</string>
     <!-- AI agents over MCP (DesktopMcp, docs serie-4.x/34). -->
     <string name="desktop_mcp_section">AI agents (MCP)</string>
-    <string name="desktop_mcp_enable">Let AI agents control Rustify</string>
+    <string name="desktop_mcp_enable">Let AI agents control mjtify</string>
     <string name="desktop_mcp_enable_desc">Opens an MCP endpoint on this computer only (127.0.0.1), guarded by a token only your user can read. Agents can see what plays, search, queue and control playback.</string>
     <string name="desktop_mcp_listening">Listening at %1$s</string>
     <string name="desktop_mcp_copy_config">Copy agent configuration</string>
@@ -125,7 +125,7 @@
     <string name="drive_passphrase_forgotten">I forgot it</string>
     <string name="drive_start_over_desc">The encrypted copy in Drive will be deleted and a new one made, not encrypted, from what is on this device. What was only in that copy is lost.</string>
     <string name="drive_start_over">Delete and start again</string>
-    <string name="web_mcp_enable_desc">AI agents can see what plays, search, queue and control playback in the Rustify page you have open, through this server's /mcp. They need the token in the configuration, which opens nothing else.</string>
+    <string name="web_mcp_enable_desc">AI agents can see what plays, search, queue and control playback in the mjtify page you have open, through this server's /mcp. They need the token in the configuration, which opens nothing else.</string>
     <string name="web_mcp_failed">The server did not answer</string>
     <string name="smart_downloads">Smart downloads</string>
     <string name="smart_downloads_enable">Keep music for when there is no network</string>
@@ -141,7 +141,7 @@
     <string name="home_mix_discoveries">Discoveries</string>
     <string name="home_local_music">Local music</string>
     <string name="my_devices">My devices</string>
-    <string name="my_devices_desc">See what your other devices are playing, control them, move the music from one to another or play on all at once. They find each other through a key kept in your Google Drive copy, and only while Rustify is open or playing on them.</string>
+    <string name="my_devices_desc">See what your other devices are playing, control them, move the music from one to another or play on all at once. They find each other through a key kept in your Google Drive copy, and only while mjtify is open or playing on them.</string>
     <string name="my_devices_enable">Connect my devices</string>
     <string name="my_devices_needs_drive">Link Google Drive first, here and on each of your devices.</string>
     <string name="my_devices_next">Sync Google Drive on your other devices and they will appear here.</string>
@@ -166,7 +166,7 @@
     <string name="ytm_account_desc">Optional. Shows your account's library next to the one on this device, and saves your likes and additions to playlists there too. Songs are still played without your account.</string>
     <string name="ytm_account_connect">Connect account</string>
     <string name="ytm_account_disconnect">Disconnect</string>
-    <string name="ytm_account_risk">YouTube Music has no official way for other apps to do this. Rustify keeps the session of your Google account, encrypted on this device only: never in Google Drive or in a backup. Google could ask you to verify the account or limit it; if that worries you, use a secondary one.</string>
+    <string name="ytm_account_risk">YouTube Music has no official way for other apps to do this. mjtify keeps the session of your Google account, encrypted on this device only: never in Google Drive or in a backup. Google could ask you to verify the account or limit it; if that worries you, use a secondary one.</string>
     <string name="ytm_account_sign_in">Sign in with Google</string>
     <string name="ytm_account_paste">Advanced: paste the cookie</string>
     <string name="ytm_account_paste_help">In a browser signed in to music.youtube.com, open the developer tools, Network, pick any request to music.youtube.com and copy the whole value of its Cookie header.</string>
@@ -214,7 +214,7 @@ Ctrl + ↑ ↓: volume</string>
     <string name="report_send">Send</string>
     <string name="report_sent">Sent. Thank you!</string>
     <string name="report_not_sent">Could not be sent</string>
-    <string name="report_crash_title">Rustify closed unexpectedly</string>
+    <string name="report_crash_title">mjtify closed unexpectedly</string>
     <string name="report_crash_text">Do you want to report it? You will see everything before it is sent.</string>
     <string name="smart_playlists">Smart playlists</string>
     <string name="smart_playlists_desc">They make themselves from what you play, and are up to date each time you open them.</string>
@@ -293,11 +293,11 @@ Ctrl + ↑ ↓: volume</string>
     <string name="what_song">What song is this?</string>
     <string name="what_song_listening">Listening… Only a fingerprint of the sound is sent, never the recording.</string>
     <string name="what_song_unknown">Not recognised. Try closer to the speaker.</string>
-    <string name="what_song_no_mic">Rustify cannot use the microphone.</string>
+    <string name="what_song_no_mic">mjtify cannot use the microphone.</string>
     <string name="backend_audius">Audius (artists’ uploads)</string>
     <string name="backend_archive">Internet Archive (free collections)</string>
     <string name="backend_commons">Wikimedia Commons</string>
-    <string name="what_song_waiting">No connection. Its fingerprint is kept and Rustify will ask when there is one.</string>
+    <string name="what_song_waiting">No connection. Its fingerprint is kept and mjtify will ask when there is one.</string>
     <string name="what_song_pending">Waiting for a connection: %1$d</string>
     <string name="what_song_non_stop">Keep listening (parties, films, the radio)</string>
     <string name="what_song_history">Recognised</string>
@@ -324,7 +324,7 @@ Ctrl + ↑ ↓: volume</string>
     <string name="alarm_time">Change the time</string>
     <string name="alarm_next">Next: %1$s</string>
     <string name="alarm_note">Wakes with music. If nothing can be played, the phone’s alarm sound rings.</string>
-    <string name="alarm_note_desktop">Rings while Rustify is open and the computer awake.</string>
+    <string name="alarm_note_desktop">Rings while mjtify is open and the computer awake.</string>
     <string name="alarm_wakes_with">Wakes with</string>
     <string name="alarm_last">What was playing last</string>
     <string name="alarm_volume">Up to %1$d% volume, little by little</string>
@@ -474,7 +474,7 @@ Ctrl + ↑ ↓: volume</string>
     <string name="cd_lyrics">Lyrics</string>
     <string name="cd_reorder">Drag to reorder</string>
     <string name="login_failed_fmt">Could not sign in: %1$s</string>
-    <string name="keepup_playlist_about">The most played in Rustify in the last four weeks. It renews itself.</string>
+    <string name="keepup_playlist_about">The most played in mjtify in the last four weeks. It renews itself.</string>
     <string name="dz_tp_no_arl">no working ARL: test one first</string>
     <string name="dz_tp_arl_expired">the ARL is not valid or has expired</string>
     <string name="dz_tp_not_there">the song was not found on Deezer</string>
@@ -543,7 +543,7 @@ Ctrl + ↑ ↓: volume</string>
     <string name="sounds_understood">Understood: %1$s</string>
     <string name="sounds_not_understood">None of that said how it should sound. Try a mood, a style, an instrument, a decade or an artist of yours.</string>
     <string name="sounds_unknown_artist">%1$s is not among your music, so there is nothing to compare with.</string>
-    <string name="sounds_none">Nothing to choose from yet. Rustify learns how each song sounds as you play it, or all at once if they are on this device.</string>
+    <string name="sounds_none">Nothing to choose from yet. mjtify learns how each song sounds as you play it, or all at once if they are on this device.</string>
     <string name="sounds_unheard">Songs on this device not listened to yet: %1$d</string>
     <string name="sounds_listening">Listening to your music: %1$d of %2$d</string>
     <string name="sounds_listen_now">Listen now</string>
@@ -569,7 +569,7 @@ Ctrl + ↑ ↓: volume</string>
     <string name="sounds_map_drawing">Draw a line over the map: the songs beside it play in that order.</string>
     <string name="sounds_map_draw">Draw a line to play</string>
     <string name="sounds_map_whole">See the whole map</string>
-    <string name="sounds_map_few">The map needs at least %1$d songs you have listened to with Rustify.</string>
+    <string name="sounds_map_few">The map needs at least %1$d songs you have listened to with mjtify.</string>
     <string name="sounds_map_playing">Playing songs from the map: %1$d</string>
     <string name="sounds_map_nothing">There are no songs beside that line.</string>
     <string name="sounds_map_told">Map of %1$d songs. Areas: %2$s</string>

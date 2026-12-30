@@ -5,7 +5,7 @@
     <string name="share_copied">Panoya kopyalandı</string>
     <string name="share_image_copied">Görsel panoya kopyalandı</string>
     <string name="feature_not_on_platform">Bu sürümde henüz yok</string>
-    <string name="desktop_sign_in_help">Rustify, telefondaki gibi tarayıcı oturumunla giriş yapar: giriş yapılmış hâlde open.spotify.com’u aç, sp_dc çerezinin değerini kopyala ve buraya yapıştır. Bu bilgisayarda kalır.</string>
+    <string name="desktop_sign_in_help">mjtify, telefondaki gibi tarayıcı oturumunla giriş yapar: giriş yapılmış hâlde open.spotify.com’u aç, sp_dc çerezinin değerini kopyala ve buraya yapıştır. Bu bilgisayarda kalır.</string>
     <string name="desktop_sign_in_cookie">sp_dc çerezi</string>
     <string name="desktop_sign_in_waiting">Spotify penceresinde giriş yapılıyor…</string>
     <string name="desktop_sign_in_waiting_help">Orada telefondaki gibi giriş yap. Spotify seni içeri alınca pencere kendiliğinden kapanır.</string>
@@ -16,14 +16,14 @@
     <string name="desktop_settings_not_here">Bu kategorinin kalanı henüz masaüstünde yok: ayarladığı özelliklerle birlikte gelecek.</string>
     <string name="desktop_window_section">Pencere</string>
     <string name="desktop_close_to_tray">Pencere kapanınca çalmaya devam et</string>
-    <string name="desktop_close_to_tray_desc">Rustify sistem tepsisinde kalır; menüsündeki Çık onu kapatır.</string>
-    <string name="desktop_close_to_tray_unavailable">Bu masaüstünde sistem tepsisi yok, bu yüzden pencereyi kapatmak Rustify’dan çıkar.</string>
-    <string name="desktop_logs_desc">Rustify’ın başladığından beri yazdıkları; kapanana kadar bellekte tutulur.</string>
+    <string name="desktop_close_to_tray_desc">mjtify sistem tepsisinde kalır; menüsündeki Çık onu kapatır.</string>
+    <string name="desktop_close_to_tray_unavailable">Bu masaüstünde sistem tepsisi yok, bu yüzden pencereyi kapatmak mjtify’dan çıkar.</string>
+    <string name="desktop_logs_desc">mjtify’ın başladığından beri yazdıkları; kapanana kadar bellekte tutulur.</string>
     <string name="desktop_update_package">Bu bilgisayar için: %1$s</string>
     <string name="desktop_update_ready">Kaydedildi ve denetlendi: %1$s</string>
     <string name="desktop_update_open_folder">Klasörünü aç</string>
-    <string name="desktop_link_not_understood">Rustify bu bağlantıyı açamıyor</string>
-    <string name="tray_show">Rustify’ı göster</string>
+    <string name="desktop_link_not_understood">mjtify bu bağlantıyı açamıyor</string>
+    <string name="tray_show">mjtify’ı göster</string>
     <string name="tray_quit">Çık</string>
     <string name="settings_dj_voice_none">Bu bilgisayarda konuşma motoru bulunamadı, DJ sessiz kalıyor. Linux’ta speech-dispatcher (spd-say) veya espeak-ng yükle.</string>
     <string name="dj_mode_local_desktop">Yerel model (bu bilgisayar)</string>
@@ -38,8 +38,8 @@
     <string name="settings_dj_local_model">Model</string>
     <string name="settings_dj_local_no_models">Bu sunucuda henüz model yok: önce ona bir tane indir veya yükle.</string>
     <string name="settings_dj_local_rescan">Yeniden ara</string>
-    <string name="settings_dj_local_managed">Rustify’ın kendisininki: buraya indirilen modelle llama.cpp</string>
-    <string name="settings_dj_local_managed_desc">Ollama veya LM Studio yoksa Rustify bu bilgisayar için llama.cpp sunucusunu (olabiliyorsa CUDA, Vulkan veya Metal ile, yoksa işlemci için) ve küçük bir model indirip yalnızca 127.0.0.1 üzerinde, uygulama açıkken çalıştırabilir.</string>
+    <string name="settings_dj_local_managed">mjtify’ın kendisininki: buraya indirilen modelle llama.cpp</string>
+    <string name="settings_dj_local_managed_desc">Ollama veya LM Studio yoksa mjtify bu bilgisayar için llama.cpp sunucusunu (olabiliyorsa CUDA, Vulkan veya Metal ile, yoksa işlemci için) ve küçük bir model indirip yalnızca 127.0.0.1 üzerinde, uygulama açıkken çalıştırabilir.</string>
     <string name="settings_dj_local_model_size">%1$s · yaklaşık %2$s</string>
     <string name="settings_dj_local_on_disk">indirildi</string>
     <string name="settings_dj_local_downloading_what">%1$s indiriliyor… %2$s</string>
@@ -53,8 +53,8 @@
     <string name="settings_dj_local_stop">Durdur</string>
     <string name="settings_dj_local_delete">Modeli sil</string>
     <string name="chat_title_desktop">DJ’in modeliyle sohbet</string>
-    <string name="chat_empty_desktop">İstediğini sor ya da müzik çalmasını, sıraya eklemesini, bulmasını, miks başlatmasını, duraklatmasını veya atlamasını iste. DJ’in sorduğu model budur: bu bilgisayardaki bir model sunucusu (Ollama, LM Studio, llama.cpp veya Rustify’ınki) ya da kullanıyorsa Ayarlar’da DJ için seçilen harici yapay zekâ. Yerel modelle konuşma bu bilgisayarda kalır; bir şey çaldığında veya bulduğunda, uygulamadaki her arama gibi yalnızca o arama gönderilir.</string>
-    <string name="chat_no_model">Sohbet edecek model yok: bu bilgisayarda çalışan bulunmuyor. Ollama, LM Studio veya llama-server’ı başlat, aşağıdan Rustify’ınkini al ya da Ayarlar’da DJ için Harici yapay zekâ seç.</string>
+    <string name="chat_empty_desktop">İstediğini sor ya da müzik çalmasını, sıraya eklemesini, bulmasını, miks başlatmasını, duraklatmasını veya atlamasını iste. DJ’in sorduğu model budur: bu bilgisayardaki bir model sunucusu (Ollama, LM Studio, llama.cpp veya mjtify’ınki) ya da kullanıyorsa Ayarlar’da DJ için seçilen harici yapay zekâ. Yerel modelle konuşma bu bilgisayarda kalır; bir şey çaldığında veya bulduğunda, uygulamadaki her arama gibi yalnızca o arama gönderilir.</string>
+    <string name="chat_no_model">Sohbet edecek model yok: bu bilgisayarda çalışan bulunmuyor. Ollama, LM Studio veya llama-server’ı başlat, aşağıdan mjtify’ınkini al ya da Ayarlar’da DJ için Harici yapay zekâ seç.</string>
     <string name="chat_no_service">DJ için ayarlanan hizmete sorar. DJ ayarlarında “Harici yapay zekâ (API)” seç.</string>
     <string name="chat_no_model_short">çalışan model yok</string>
     <string name="chat_no_images">Burada fotoğraf yok: modele yalnızca metinle sorulur; model sunucusu görüntüleri ancak görme modeliyle okur ve çalışan öyle olmayabilir.</string>
@@ -76,7 +76,7 @@
     <string name="drive_kind_places">Kaldığın yer</string>
     <string name="web_downloads_on_server">İndirilenler sunucudaki indirme klasörüne kaydedilir ve onu açan her tarayıcı için müziğine katılır.</string>
     <string name="web_downloads_no_folder">Sunucunun indirme klasörü yok. Tarayıcıdan indirmek için --download-dir ile başlat.</string>
-    <string name="server_link_title">Rustify sunucun</string>
+    <string name="server_link_title">mjtify sunucun</string>
     <string name="server_link_address">Sunucu adresi (https://… veya kendi ağında http://)</string>
     <string name="server_link_ok">Bağlandı: sunucunun web arayüzünde artık Spotify hesabın var.</string>
     <string name="server_link_insecure">Ağının dışındaki bir adrese düz http ile olmaz: oturum açıkta giderdi. https kullan.</string>
@@ -84,7 +84,7 @@
     <string name="server_link_wrong_token">Sunucu bu ad ve parolayı kabul etmedi.</string>
     <string name="server_link_refused">Sunucu Spotify’a giriş yapamadı: %1$s</string>
     <string name="server_link_failed">Sunucuya ulaşılamadı: %1$s</string>
-    <string name="web_sign_in_from_app">Ya da uygulamadan: telefonundaki veya bilgisayarındaki Rustify’da Ayarlar → Entegrasyonlar → Rustify sunucun bölümünü aç ve bu adresi (%1$s) bu sunucunun adı ve parolasıyla gir. Spotify oturumun hiçbir şey kopyalamadan buraya gelir.</string>
+    <string name="web_sign_in_from_app">Ya da uygulamadan: telefonundaki veya bilgisayarındaki mjtify’da Ayarlar → Entegrasyonlar → mjtify sunucun bölümünü aç ve bu adresi (%1$s) bu sunucunun adı ve parolasıyla gir. Spotify oturumun hiçbir şey kopyalamadan buraya gelir.</string>
     <string name="web_sign_in_check_again">Bağladım: yeniden denetle</string>
     <string name="web_sign_in_or_paste">Ya da çerezi elle yapıştır:</string>
     <string name="web_sign_in_window">Spotify ile giriş yap</string>
@@ -95,7 +95,7 @@
     <string name="server_link_user">Sunucunun hesap adı</string>
     <string name="server_link_password">Parolası</string>
     <string name="desktop_mcp_section">Yapay zekâ aracıları (MCP)</string>
-    <string name="desktop_mcp_enable">Yapay zekâ aracıları Rustify’ı yönetebilsin</string>
+    <string name="desktop_mcp_enable">Yapay zekâ aracıları mjtify’ı yönetebilsin</string>
     <string name="desktop_mcp_enable_desc">Yalnızca bu bilgisayarda (127.0.0.1), sadece senin kullanıcının okuyabildiği bir anahtarla korunan bir MCP uç noktası açar. Aracılar ne çaldığını görebilir, arayabilir, sıraya ekleyebilir ve oynatmayı yönetebilir.</string>
     <string name="desktop_mcp_listening">%1$s adresinde dinliyor</string>
     <string name="desktop_mcp_copy_config">Aracı yapılandırmasını kopyala</string>
@@ -113,7 +113,7 @@
     <string name="drive_passphrase_forgotten">Unuttum</string>
     <string name="drive_start_over_desc">Drive’daki şifreli yedek silinir ve bu cihazdakilerden şifresiz yeni bir yedek oluşturulur. Yalnızca o yedekte olanlar kaybolur.</string>
     <string name="drive_start_over">Sil ve yeniden başla</string>
-    <string name="web_mcp_enable_desc">Yapay zekâ aracıları, bu sunucunun /mcp adresinden, açık olan Rustify sayfanda ne çaldığını görebilir, arayabilir, sıraya ekleyebilir ve oynatmayı yönetebilir. Yapılandırmadaki anahtara ihtiyaçları vardır; o başka hiçbir şeyi açmaz.</string>
+    <string name="web_mcp_enable_desc">Yapay zekâ aracıları, bu sunucunun /mcp adresinden, açık olan mjtify sayfanda ne çaldığını görebilir, arayabilir, sıraya ekleyebilir ve oynatmayı yönetebilir. Yapılandırmadaki anahtara ihtiyaçları vardır; o başka hiçbir şeyi açmaz.</string>
     <string name="web_mcp_failed">Sunucu yanıt vermedi</string>
     <string name="smart_downloads">Akıllı indirmeler</string>
     <string name="smart_downloads_enable">Ağ olmadığı zamanlar için müzik sakla</string>
@@ -129,7 +129,7 @@
     <string name="home_mix_discoveries">Keşifler</string>
     <string name="home_local_music">Yerel müzik</string>
     <string name="my_devices">Cihazlarım</string>
-    <string name="my_devices_desc">Diğer cihazlarında ne çaldığını gör, onları yönet, müziği birinden ötekine taşı veya hepsinde birden çal. Birbirlerini Google Drive yedeğindeki bir anahtarla, yalnızca Rustify açık veya çalarken bulurlar.</string>
+    <string name="my_devices_desc">Diğer cihazlarında ne çaldığını gör, onları yönet, müziği birinden ötekine taşı veya hepsinde birden çal. Birbirlerini Google Drive yedeğindeki bir anahtarla, yalnızca mjtify açık veya çalarken bulurlar.</string>
     <string name="my_devices_enable">Cihazlarımı bağla</string>
     <string name="my_devices_needs_drive">Önce burada ve cihazlarının her birinde Google Drive’ı bağla.</string>
     <string name="my_devices_next">Diğer cihazlarında Google Drive’ı eşitle, burada görünürler.</string>
@@ -154,7 +154,7 @@
     <string name="ytm_account_desc">İsteğe bağlı. Hesabının kitaplığını bu cihazdakinin yanında gösterir; beğenilerini ve listelere eklediklerini oraya da kaydeder. Şarkılar yine hesabın olmadan çalınır.</string>
     <string name="ytm_account_connect">Hesap bağla</string>
     <string name="ytm_account_disconnect">Bağlantıyı kes</string>
-    <string name="ytm_account_risk">YouTube Music’in başka uygulamalar için resmî bir yolu yok. Rustify, Google hesabının oturumunu şifreli olarak yalnızca bu cihazda tutar: asla Google Drive’da veya yedekte değil. Google hesabı doğrulamanı isteyebilir veya kısıtlayabilir; bu seni kaygılandırıyorsa ikincil bir hesap kullan.</string>
+    <string name="ytm_account_risk">YouTube Music’in başka uygulamalar için resmî bir yolu yok. mjtify, Google hesabının oturumunu şifreli olarak yalnızca bu cihazda tutar: asla Google Drive’da veya yedekte değil. Google hesabı doğrulamanı isteyebilir veya kısıtlayabilir; bu seni kaygılandırıyorsa ikincil bir hesap kullan.</string>
     <string name="ytm_account_sign_in">Google ile giriş yap</string>
     <string name="ytm_account_paste">Gelişmiş: çerezi yapıştır</string>
     <string name="ytm_account_paste_help">music.youtube.com’a giriş yapılmış bir tarayıcıda geliştirici araçlarını, Ağ sekmesini aç, music.youtube.com’a giden herhangi bir isteği seç ve Cookie başlığının tüm değerini kopyala.</string>
@@ -202,7 +202,7 @@ Ctrl + ↑ ↓: ses düzeyi</string>
     <string name="report_send">Gönder</string>
     <string name="report_sent">Gönderildi. Teşekkürler!</string>
     <string name="report_not_sent">Gönderilemedi</string>
-    <string name="report_crash_title">Rustify beklenmedik şekilde kapandı</string>
+    <string name="report_crash_title">mjtify beklenmedik şekilde kapandı</string>
     <string name="report_crash_text">Bildirmek ister misin? Gönderilmeden önce her şeyi göreceksin.</string>
     <string name="smart_playlists">Akıllı çalma listeleri</string>
     <string name="smart_playlists_desc">Çaldıklarından kendiliğinden oluşurlar ve her açışında günceldirler.</string>
@@ -281,11 +281,11 @@ Ctrl + ↑ ↓: ses düzeyi</string>
     <string name="what_song">Bu şarkı ne?</string>
     <string name="what_song_listening">Dinleniyor… Yalnızca sesin parmak izi gönderilir, asla kayıt değil.</string>
     <string name="what_song_unknown">Tanınmadı. Hoparlöre daha yakın dene.</string>
-    <string name="what_song_no_mic">Rustify mikrofonu kullanamıyor.</string>
+    <string name="what_song_no_mic">mjtify mikrofonu kullanamıyor.</string>
     <string name="backend_audius">Audius (sanatçıların yükledikleri)</string>
     <string name="backend_archive">Internet Archive (özgür koleksiyonlar)</string>
     <string name="backend_commons">Wikimedia Commons</string>
-    <string name="what_song_waiting">Bağlantı yok. Parmak izi saklandı, bağlantı gelince Rustify soracak.</string>
+    <string name="what_song_waiting">Bağlantı yok. Parmak izi saklandı, bağlantı gelince mjtify soracak.</string>
     <string name="what_song_pending">Bağlantı bekleyen: %1$d</string>
     <string name="what_song_non_stop">Dinlemeyi sürdür (partiler, filmler, radyo)</string>
     <string name="what_song_history">Tanınanlar</string>
@@ -311,7 +311,7 @@ Ctrl + ↑ ↓: ses düzeyi</string>
     <string name="alarm_time">Saati değiştir</string>
     <string name="alarm_next">Sonraki: %1$s</string>
     <string name="alarm_note">Müzikle uyandırır. Hiçbir şey çalınamazsa telefonun alarm sesi çalar.</string>
-    <string name="alarm_note_desktop">Rustify açık ve bilgisayar uyanıkken çalar.</string>
+    <string name="alarm_note_desktop">mjtify açık ve bilgisayar uyanıkken çalar.</string>
     <string name="alarm_wakes_with">Uyandıran</string>
     <string name="alarm_last">Son çalan şey</string>
     <string name="alarm_volume">Yavaş yavaş %1$d% ses düzeyine</string>
@@ -461,7 +461,7 @@ Ctrl + ↑ ↓: ses düzeyi</string>
     <string name="cd_lyrics">Sözler</string>
     <string name="cd_reorder">Sıralamak için sürükle</string>
     <string name="login_failed_fmt">Giriş yapılamadı: %1$s</string>
-    <string name="keepup_playlist_about">Son dört haftada Rustify’da en çok çalınanlar. Kendini yeniler.</string>
+    <string name="keepup_playlist_about">Son dört haftada mjtify’da en çok çalınanlar. Kendini yeniler.</string>
     <string name="dz_tp_no_arl">çalışan ARL yok: önce birini dene</string>
     <string name="dz_tp_arl_expired">ARL geçersiz veya süresi dolmuş</string>
     <string name="dz_tp_not_there">şarkı Deezer’da bulunamadı</string>
@@ -530,7 +530,7 @@ Ctrl + ↑ ↓: ses düzeyi</string>
     <string name="sounds_understood">Anlaşılan: %1$s</string>
     <string name="sounds_not_understood">Bunların hiçbiri nasıl duyulması gerektiğini söylemedi. Bir ruh hâli, tarz, çalgı, on yıl veya kendi sanatçılarından birini dene.</string>
     <string name="sounds_unknown_artist">%1$s müziğinin arasında yok, karşılaştıracak bir şey yok.</string>
-    <string name="sounds_none">Henüz seçilecek bir şey yok. Rustify her şarkının nasıl duyulduğunu sen çaldıkça ya da bu cihazdaysalar hepsini birden öğrenir.</string>
+    <string name="sounds_none">Henüz seçilecek bir şey yok. mjtify her şarkının nasıl duyulduğunu sen çaldıkça ya da bu cihazdaysalar hepsini birden öğrenir.</string>
     <string name="sounds_unheard">Bu cihazda henüz analiz edilmemiş şarkı: %1$d</string>
     <string name="sounds_listening">Müziğin analiz ediliyor: %1$d / %2$d</string>
     <string name="sounds_listen_now">Şimdi analiz et</string>
@@ -556,7 +556,7 @@ Ctrl + ↑ ↓: ses düzeyi</string>
     <string name="sounds_map_drawing">Haritanın üstüne bir çizgi çiz: yanındaki şarkılar o sırayla çalar.</string>
     <string name="sounds_map_draw">Çalmak için çizgi çiz</string>
     <string name="sounds_map_whole">Tüm haritayı gör</string>
-    <string name="sounds_map_few">Harita için Rustify ile dinlediğin en az %1$d şarkı gerekir.</string>
+    <string name="sounds_map_few">Harita için mjtify ile dinlediğin en az %1$d şarkı gerekir.</string>
     <string name="sounds_map_playing">Haritadan çalan şarkı: %1$d</string>
     <string name="sounds_map_nothing">O çizginin yanında şarkı yok.</string>
     <string name="sounds_map_told">%1$d şarkılık harita. Bölgeler: %2$s</string>

@@ -35,7 +35,10 @@ app/release/*.apk
 rustify.github.io/
 rustify-music.github.io/
 
-docs/
+docs/*
+!docs/PRODUCT_SPEC.md
+!docs/FUNCTIONAL_INVENTORY.md
+!docs/IMPLEMENTATION_PLAN.md
 
 # Kotlin compiler IDE session artifacts
 .kotlin/

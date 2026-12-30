@@ -9,7 +9,7 @@
     <!-- A feature this platform does not have yet (docs serie-4.x/27), said rather than hidden. -->
     <string name="feature_not_on_platform">此版本暂不支持</string>
     <!-- The desktop's shell (AppShell): sign-in and the screens it does not have yet. -->
-    <string name="desktop_sign_in_help">与手机上一样，Rustify 使用你的浏览器会话登录：打开已登录的 open.spotify.com，复制 sp_dc Cookie 的值并粘贴到这里。它只保留在这台电脑上。</string>
+    <string name="desktop_sign_in_help">与手机上一样，mjtify 使用你的浏览器会话登录：打开已登录的 open.spotify.com，复制 sp_dc Cookie 的值并粘贴到这里。它只保留在这台电脑上。</string>
     <string name="desktop_sign_in_cookie">sp_dc Cookie</string>
     <!-- The sign-in window (desktopApp/login), and the pasted cookie as its fallback. -->
     <string name="desktop_sign_in_waiting">正在 Spotify 窗口中登录……</string>
@@ -22,14 +22,14 @@
     <!-- The desktop's window, tray, links and update check (DesktopSettingsSections, DesktopTray, DesktopLinks). -->
     <string name="desktop_window_section">窗口</string>
     <string name="desktop_close_to_tray">关闭窗口后继续播放</string>
-    <string name="desktop_close_to_tray_desc">Rustify 会留在系统托盘中；在其菜单中选择“退出”即可关闭。</string>
-    <string name="desktop_close_to_tray_unavailable">此桌面没有系统托盘，因此关闭窗口会退出 Rustify。</string>
-    <string name="desktop_logs_desc">Rustify 启动以来写入的内容，关闭前保留在内存中。</string>
+    <string name="desktop_close_to_tray_desc">mjtify 会留在系统托盘中；在其菜单中选择“退出”即可关闭。</string>
+    <string name="desktop_close_to_tray_unavailable">此桌面没有系统托盘，因此关闭窗口会退出 mjtify。</string>
+    <string name="desktop_logs_desc">mjtify 启动以来写入的内容，关闭前保留在内存中。</string>
     <string name="desktop_update_package">适用于这台电脑：%1$s</string>
     <string name="desktop_update_ready">已保存并校验：%1$s</string>
     <string name="desktop_update_open_folder">打开所在文件夹</string>
-    <string name="desktop_link_not_understood">Rustify 无法打开该链接</string>
-    <string name="tray_show">显示 Rustify</string>
+    <string name="desktop_link_not_understood">mjtify 无法打开该链接</string>
+    <string name="tray_show">显示 mjtify</string>
     <string name="tray_quit">退出</string>
     <!-- The DJ's voice on a computer with no speech command (desktop). -->
     <string name="settings_dj_voice_none">这台电脑上没有找到语音引擎，因此 DJ 不会说话。在 Linux 上请安装 speech-dispatcher（spd-say）或 espeak-ng。</string>
@@ -47,8 +47,8 @@
     <string name="settings_dj_local_no_models">此服务器还没有模型：请先在其中下载或加载一个。</string>
     <string name="settings_dj_local_rescan">重新查找</string>
     <!-- The DJ's local mode on the desktop: the model server Rustify downloads and runs itself. -->
-    <string name="settings_dj_local_managed">Rustify 自带：llama.cpp 和在此下载的模型</string>
-    <string name="settings_dj_local_managed_desc">没有 Ollama 或 LM Studio 时，Rustify 可以为这台电脑下载 llama.cpp 服务器（可用时支持 CUDA、Vulkan 或 Metal，否则使用 CPU）和一个小模型，并且只在应用打开时于 127.0.0.1 上运行。</string>
+    <string name="settings_dj_local_managed">mjtify 自带：llama.cpp 和在此下载的模型</string>
+    <string name="settings_dj_local_managed_desc">没有 Ollama 或 LM Studio 时，mjtify 可以为这台电脑下载 llama.cpp 服务器（可用时支持 CUDA、Vulkan 或 Metal，否则使用 CPU）和一个小模型，并且只在应用打开时于 127.0.0.1 上运行。</string>
     <string name="settings_dj_local_model_size">%1$s · 约 %2$s</string>
     <string name="settings_dj_local_on_disk">已下载</string>
     <string name="settings_dj_local_downloading_what">正在下载 %1$s…… %2$s</string>
@@ -63,8 +63,8 @@
     <string name="settings_dj_local_delete">删除模型</string>
     <!-- The chat with the DJ's model on the desktop (NanoChatScreen over DesktopChatModel). -->
     <string name="chat_title_desktop">与 DJ 的模型聊天</string>
-    <string name="chat_empty_desktop">你可以随意提问，或让它播放、加入队列、查找音乐、开始混音、暂停或切歌。它就是 DJ 使用的模型：这台电脑上的模型服务器（Ollama、LM Studio、llama.cpp 或 Rustify 自带的），或在设置中为 DJ 选择的外部 AI。使用本地模型时，对话只留在这台电脑上；播放或查找内容时，只有该次搜索会发出，与应用内的其他搜索一样。</string>
-    <string name="chat_no_model">没有可聊天的模型：这台电脑上没有正在运行的模型。请启动 Ollama、LM Studio 或 llama-server，或在下面获取 Rustify 自带的；也可以在设置中为 DJ 选择外部 AI。</string>
+    <string name="chat_empty_desktop">你可以随意提问，或让它播放、加入队列、查找音乐、开始混音、暂停或切歌。它就是 DJ 使用的模型：这台电脑上的模型服务器（Ollama、LM Studio、llama.cpp 或 mjtify 自带的），或在设置中为 DJ 选择的外部 AI。使用本地模型时，对话只留在这台电脑上；播放或查找内容时，只有该次搜索会发出，与应用内的其他搜索一样。</string>
+    <string name="chat_no_model">没有可聊天的模型：这台电脑上没有正在运行的模型。请启动 Ollama、LM Studio 或 llama-server，或在下面获取 mjtify 自带的；也可以在设置中为 DJ 选择外部 AI。</string>
     <string name="chat_no_service">使用为 DJ 设置的服务。请在 DJ 设置中选择“外部 AI（API）”。</string>
     <string name="chat_no_model_short">没有运行中的模型</string>
     <string name="chat_no_images">这里不支持照片：只会向模型发送文字，因为模型服务器只有使用视觉模型才能读图，而正在运行的可能不是。</string>
@@ -87,7 +87,7 @@
     <string name="drive_kind_places">上次听到的位置</string>
     <string name="web_downloads_on_server">下载内容保存在服务器的下载文件夹中，并加入其音乐库，任何打开它的浏览器都能使用。</string>
     <string name="web_downloads_no_folder">服务器没有下载文件夹。请使用 --download-dir 启动，以便从浏览器下载。</string>
-    <string name="server_link_title">你的 Rustify 服务器</string>
+    <string name="server_link_title">你的 mjtify 服务器</string>
     <string name="server_link_address">服务器地址（https://…，或在你的网络中使用 http://）</string>
     <string name="server_link_ok">已关联：服务器的网页界面现在使用你的 Spotify 账号。</string>
     <string name="server_link_insecure">不能通过普通 http 发送到你网络之外的地址：会话会以明文传输。请使用 https。</string>
@@ -95,7 +95,7 @@
     <string name="server_link_wrong_token">服务器未接受该名称和密码。</string>
     <string name="server_link_refused">服务器无法登录 Spotify：%1$s</string>
     <string name="server_link_failed">无法连接服务器：%1$s</string>
-    <string name="web_sign_in_from_app">或通过应用：在手机或电脑上的 Rustify 中打开 设置 → 集成 → 你的 Rustify 服务器，输入此地址（%1$s）以及此服务器的名称和密码。无需复制任何内容，你的 Spotify 会话就会传到这里。</string>
+    <string name="web_sign_in_from_app">或通过应用：在手机或电脑上的 mjtify 中打开 设置 → 集成 → 你的 mjtify 服务器，输入此地址（%1$s）以及此服务器的名称和密码。无需复制任何内容，你的 Spotify 会话就会传到这里。</string>
     <string name="web_sign_in_check_again">已关联：重新检查</string>
     <string name="web_sign_in_or_paste">或手动粘贴 Cookie：</string>
     <string name="web_sign_in_window">使用 Spotify 登录</string>
@@ -107,7 +107,7 @@
     <string name="server_link_password">其密码</string>
     <!-- AI agents over MCP (DesktopMcp, docs serie-4.x/34). -->
     <string name="desktop_mcp_section">AI 代理（MCP）</string>
-    <string name="desktop_mcp_enable">允许 AI 代理控制 Rustify</string>
+    <string name="desktop_mcp_enable">允许 AI 代理控制 mjtify</string>
     <string name="desktop_mcp_enable_desc">仅在这台电脑上（127.0.0.1）打开一个 MCP 接口，由只有你的用户能读取的令牌保护。代理可以查看正在播放的内容、搜索、加入队列和控制播放。</string>
     <string name="desktop_mcp_listening">正在监听 %1$s</string>
     <string name="desktop_mcp_copy_config">复制代理配置</string>
@@ -125,7 +125,7 @@
     <string name="drive_passphrase_forgotten">我忘记了</string>
     <string name="drive_start_over_desc">云端硬盘中的加密备份将被删除，并根据此设备上的内容创建一个未加密的新备份。仅存在于旧备份中的内容将丢失。</string>
     <string name="drive_start_over">删除并重新开始</string>
-    <string name="web_mcp_enable_desc">AI 代理可以通过此服务器的 /mcp 查看你打开的 Rustify 页面中正在播放的内容、搜索、加入队列和控制播放。它们需要配置中的令牌，该令牌不能打开其他任何内容。</string>
+    <string name="web_mcp_enable_desc">AI 代理可以通过此服务器的 /mcp 查看你打开的 mjtify 页面中正在播放的内容、搜索、加入队列和控制播放。它们需要配置中的令牌，该令牌不能打开其他任何内容。</string>
     <string name="web_mcp_failed">服务器没有响应</string>
     <string name="smart_downloads">智能下载</string>
     <string name="smart_downloads_enable">为没有网络时保留音乐</string>
@@ -141,7 +141,7 @@
     <string name="home_mix_discoveries">新发现</string>
     <string name="home_local_music">本地音乐</string>
     <string name="my_devices">我的设备</string>
-    <string name="my_devices_desc">查看其他设备正在播放的内容、控制它们、在设备之间转移音乐，或在所有设备上同时播放。它们通过保存在你 Google 云端硬盘备份中的密钥找到彼此，并且仅在 Rustify 于这些设备上打开或播放时有效。</string>
+    <string name="my_devices_desc">查看其他设备正在播放的内容、控制它们、在设备之间转移音乐，或在所有设备上同时播放。它们通过保存在你 Google 云端硬盘备份中的密钥找到彼此，并且仅在 mjtify 于这些设备上打开或播放时有效。</string>
     <string name="my_devices_enable">连接我的设备</string>
     <string name="my_devices_needs_drive">请先在这里和你的每台设备上关联 Google 云端硬盘。</string>
     <string name="my_devices_next">在其他设备上同步 Google 云端硬盘后，它们就会出现在这里。</string>
@@ -166,7 +166,7 @@
     <string name="ytm_account_desc">可选。在此设备的音乐库旁显示你账号的音乐库，并将你的喜欢和歌单添加也保存到账号中。播放歌曲仍不使用你的账号。</string>
     <string name="ytm_account_connect">连接账号</string>
     <string name="ytm_account_disconnect">断开连接</string>
-    <string name="ytm_account_risk">YouTube Music 没有为其他应用提供官方途径。Rustify 会保存你的 Google 账号会话，仅加密保存在此设备上，绝不会存入 Google 云端硬盘或备份。Google 可能会要求你验证账号或加以限制；如果担心，请使用备用账号。</string>
+    <string name="ytm_account_risk">YouTube Music 没有为其他应用提供官方途径。mjtify 会保存你的 Google 账号会话，仅加密保存在此设备上，绝不会存入 Google 云端硬盘或备份。Google 可能会要求你验证账号或加以限制；如果担心，请使用备用账号。</string>
     <string name="ytm_account_sign_in">使用 Google 登录</string>
     <string name="ytm_account_paste">高级：粘贴 Cookie</string>
     <string name="ytm_account_paste_help">在已登录 music.youtube.com 的浏览器中，打开开发者工具的“网络”，选择任意一个对 music.youtube.com 的请求，并复制其 Cookie 标头的完整值。</string>
@@ -214,7 +214,7 @@ Ctrl + ↑ ↓：音量</string>
     <string name="report_send">发送</string>
     <string name="report_sent">已发送，谢谢！</string>
     <string name="report_not_sent">发送失败</string>
-    <string name="report_crash_title">Rustify 意外关闭</string>
+    <string name="report_crash_title">mjtify 意外关闭</string>
     <string name="report_crash_text">要报告吗？发送前你会看到全部内容。</string>
     <string name="smart_playlists">智能播放列表</string>
     <string name="smart_playlists_desc">根据你的播放自动生成，每次打开都是最新的。</string>
@@ -293,7 +293,7 @@ Ctrl + ↑ ↓：音量</string>
     <string name="what_song">这是什么歌？</string>
     <string name="what_song_listening">正在聆听… 只会发送声音指纹，绝不发送录音。</string>
     <string name="what_song_unknown">未能识别。请靠近扬声器再试。</string>
-    <string name="what_song_no_mic">Rustify 无法使用麦克风。</string>
+    <string name="what_song_no_mic">mjtify 无法使用麦克风。</string>
     <string name="backend_audius">Audius（音乐人上传）</string>
     <string name="backend_archive">Internet Archive（自由收藏）</string>
     <string name="backend_commons">Wikimedia Commons</string>
@@ -323,7 +323,7 @@ Ctrl + ↑ ↓：音量</string>
     <string name="alarm_time">更改时间</string>
     <string name="alarm_next">下次：%1$s</string>
     <string name="alarm_note">用音乐唤醒。如果无法播放，将响起手机的闹钟铃声。</string>
-    <string name="alarm_note_desktop">仅在 Rustify 打开且电脑未休眠时响起。</string>
+    <string name="alarm_note_desktop">仅在 mjtify 打开且电脑未休眠时响起。</string>
     <string name="alarm_wakes_with">唤醒内容</string>
     <string name="alarm_last">上次播放的内容</string>
     <string name="alarm_volume">音量逐渐升至 %1$d%</string>
@@ -473,7 +473,7 @@ Ctrl + ↑ ↓：音量</string>
     <string name="cd_lyrics">歌词</string>
     <string name="cd_reorder">拖动以重新排序</string>
     <string name="login_failed_fmt">无法登录：%1$s</string>
-    <string name="keepup_playlist_about">过去四周在 Rustify 中播放最多的歌曲。自动更新。</string>
+    <string name="keepup_playlist_about">过去四周在 mjtify 中播放最多的歌曲。自动更新。</string>
     <string name="dz_tp_no_arl">没有可用的 ARL：请先测试一个</string>
     <string name="dz_tp_arl_expired">ARL 无效或已过期</string>
     <string name="dz_tp_not_there">在 Deezer 上找不到这首歌</string>
@@ -542,7 +542,7 @@ Ctrl + ↑ ↓：音量</string>
     <string name="sounds_understood">已理解：%1$s</string>
     <string name="sounds_not_understood">没能听懂想要的声音。试试心情、风格、乐器、年代，或你常听的歌手。</string>
     <string name="sounds_unknown_artist">你的音乐中没有 %1$s，无法比较。</string>
-    <string name="sounds_none">暂无可选歌曲。Rustify 会在播放时了解每首歌的声音，本机上的歌曲可以一次全部了解。</string>
+    <string name="sounds_none">暂无可选歌曲。mjtify 会在播放时了解每首歌的声音，本机上的歌曲可以一次全部了解。</string>
     <string name="sounds_unheard">本机尚未分析的歌曲：%1$d</string>
     <string name="sounds_listening">正在分析你的音乐：%1$d / %2$d</string>
     <string name="sounds_listen_now">立即分析</string>
@@ -568,7 +568,7 @@ Ctrl + ↑ ↓：音量</string>
     <string name="sounds_map_drawing">在地图上画一条线：沿线的歌曲会按顺序播放。</string>
     <string name="sounds_map_draw">画线播放</string>
     <string name="sounds_map_whole">查看整张地图</string>
-    <string name="sounds_map_few">地图至少需要 %1$d 首用 Rustify 听过的歌曲。</string>
+    <string name="sounds_map_few">地图至少需要 %1$d 首用 mjtify 听过的歌曲。</string>
     <string name="sounds_map_playing">正在播放地图中的歌曲：%1$d</string>
     <string name="sounds_map_nothing">这条线附近没有歌曲。</string>
     <string name="sounds_map_told">%1$d 首歌曲的地图。区域：%2$s</string>

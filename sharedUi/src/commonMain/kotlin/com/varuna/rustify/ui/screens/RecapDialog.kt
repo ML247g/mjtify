@@ -408,7 +408,7 @@ private fun RecapCard(card: RecapMusic.Card, r: Recap, active: Boolean) {
                     Entering(active, 6) { Sounding(song) }
                 }
                 Spacer(Modifier.height(18.dp))
-                Text("Rustify", color = Color.White.copy(alpha = 0.65f), fontSize = 13.sp, fontWeight = FontWeight.Bold)
+                Text(com.varuna.rustify.ui.theme.BrandIdentity.APP_NAME, color = Color.White.copy(alpha = 0.65f), fontSize = 13.sp, fontWeight = FontWeight.Bold)
             }
         }
     }

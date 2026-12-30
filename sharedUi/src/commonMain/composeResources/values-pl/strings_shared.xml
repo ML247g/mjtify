@@ -5,7 +5,7 @@
     <string name="share_copied">Skopiowano do schowka</string>
     <string name="share_image_copied">Skopiowano obraz do schowka</string>
     <string name="feature_not_on_platform">Jeszcze niedostępne w tej wersji</string>
-    <string name="desktop_sign_in_help">Rustify loguje się twoją sesją z przeglądarki, jak na telefonie: otwórz open.spotify.com po zalogowaniu, skopiuj wartość ciasteczka sp_dc i wklej ją tutaj. Zostaje na tym komputerze.</string>
+    <string name="desktop_sign_in_help">mjtify loguje się twoją sesją z przeglądarki, jak na telefonie: otwórz open.spotify.com po zalogowaniu, skopiuj wartość ciasteczka sp_dc i wklej ją tutaj. Zostaje na tym komputerze.</string>
     <string name="desktop_sign_in_cookie">Ciasteczko sp_dc</string>
     <string name="desktop_sign_in_waiting">Logowanie w oknie Spotify…</string>
     <string name="desktop_sign_in_waiting_help">Zaloguj się tam jak na telefonie. Okno zamknie się samo, gdy Spotify cię wpuści.</string>
@@ -16,14 +16,14 @@
     <string name="desktop_settings_not_here">Reszty tej kategorii nie ma jeszcze na komputerze: pojawi się razem z funkcjami, które ustawia.</string>
     <string name="desktop_window_section">Okno</string>
     <string name="desktop_close_to_tray">Graj dalej po zamknięciu okna</string>
-    <string name="desktop_close_to_tray_desc">Rustify zostaje w zasobniku systemowym; zamyka je polecenie Zakończ w jego menu.</string>
-    <string name="desktop_close_to_tray_unavailable">Ten pulpit nie ma zasobnika systemowego, więc zamknięcie okna kończy Rustify.</string>
-    <string name="desktop_logs_desc">To, co Rustify zapisało od uruchomienia, trzymane w pamięci do zamknięcia.</string>
+    <string name="desktop_close_to_tray_desc">mjtify zostaje w zasobniku systemowym; zamyka je polecenie Zakończ w jego menu.</string>
+    <string name="desktop_close_to_tray_unavailable">Ten pulpit nie ma zasobnika systemowego, więc zamknięcie okna kończy mjtify.</string>
+    <string name="desktop_logs_desc">To, co mjtify zapisało od uruchomienia, trzymane w pamięci do zamknięcia.</string>
     <string name="desktop_update_package">Dla tego komputera: %1$s</string>
     <string name="desktop_update_ready">Zapisano i sprawdzono: %1$s</string>
     <string name="desktop_update_open_folder">Otwórz jego folder</string>
-    <string name="desktop_link_not_understood">Rustify nie może otworzyć tego linku</string>
-    <string name="tray_show">Pokaż Rustify</string>
+    <string name="desktop_link_not_understood">mjtify nie może otworzyć tego linku</string>
+    <string name="tray_show">Pokaż mjtify</string>
     <string name="tray_quit">Zakończ</string>
     <string name="settings_dj_voice_none">Na tym komputerze nie znaleziono silnika mowy, więc DJ milczy. W Linuksie zainstaluj speech-dispatcher (spd-say) lub espeak-ng.</string>
     <string name="dj_mode_local_desktop">Model lokalny (ten komputer)</string>
@@ -38,8 +38,8 @@
     <string name="settings_dj_local_model">Model</string>
     <string name="settings_dj_local_no_models">Ten serwer nie ma jeszcze modelu: najpierw pobierz lub wczytaj w nim jakiś.</string>
     <string name="settings_dj_local_rescan">Szukaj ponownie</string>
-    <string name="settings_dj_local_managed">Własny Rustify: llama.cpp z modelem pobranym tutaj</string>
-    <string name="settings_dj_local_managed_desc">Bez Ollamy i LM Studio Rustify może pobrać serwer llama.cpp dla tego komputera (z CUDA, Vulkanem lub Metalem, gdy się da, inaczej na procesor) i jeden mały model, i uruchamiać go tylko na 127.0.0.1, gdy aplikacja jest otwarta.</string>
+    <string name="settings_dj_local_managed">Własny mjtify: llama.cpp z modelem pobranym tutaj</string>
+    <string name="settings_dj_local_managed_desc">Bez Ollamy i LM Studio mjtify może pobrać serwer llama.cpp dla tego komputera (z CUDA, Vulkanem lub Metalem, gdy się da, inaczej na procesor) i jeden mały model, i uruchamiać go tylko na 127.0.0.1, gdy aplikacja jest otwarta.</string>
     <string name="settings_dj_local_model_size">%1$s · około %2$s</string>
     <string name="settings_dj_local_on_disk">pobrany</string>
     <string name="settings_dj_local_downloading_what">Pobieranie %1$s… %2$s</string>
@@ -53,8 +53,8 @@
     <string name="settings_dj_local_stop">Zatrzymaj</string>
     <string name="settings_dj_local_delete">Usuń model</string>
     <string name="chat_title_desktop">Czat z modelem DJ-a</string>
-    <string name="chat_empty_desktop">Pytaj o cokolwiek albo poproś o odtworzenie, dodanie do kolejki, znalezienie muzyki, miks, pauzę czy przeskok. To ten sam model, którego pyta DJ: serwer modeli na tym komputerze (Ollama, LM Studio, llama.cpp lub własny Rustify) albo zewnętrzne AI wybrane dla DJ-a w Ustawieniach. Z modelem lokalnym rozmowa zostaje na tym komputerze; gdy coś odtwarza lub szuka, wychodzi tylko to wyszukiwanie, jak każde inne w aplikacji.</string>
-    <string name="chat_no_model">Brak modelu do rozmowy: żaden nie działa na tym komputerze. Uruchom Ollamę, LM Studio lub llama-server, pobierz poniżej własny Rustify albo wybierz Zewnętrzne AI dla DJ-a w Ustawieniach.</string>
+    <string name="chat_empty_desktop">Pytaj o cokolwiek albo poproś o odtworzenie, dodanie do kolejki, znalezienie muzyki, miks, pauzę czy przeskok. To ten sam model, którego pyta DJ: serwer modeli na tym komputerze (Ollama, LM Studio, llama.cpp lub własny mjtify) albo zewnętrzne AI wybrane dla DJ-a w Ustawieniach. Z modelem lokalnym rozmowa zostaje na tym komputerze; gdy coś odtwarza lub szuka, wychodzi tylko to wyszukiwanie, jak każde inne w aplikacji.</string>
+    <string name="chat_no_model">Brak modelu do rozmowy: żaden nie działa na tym komputerze. Uruchom Ollamę, LM Studio lub llama-server, pobierz poniżej własny mjtify albo wybierz Zewnętrzne AI dla DJ-a w Ustawieniach.</string>
     <string name="chat_no_service">Pyta usługę ustawioną dla DJ-a. Wybierz „Zewnętrzne AI (API)” w ustawieniach DJ-a.</string>
     <string name="chat_no_model_short">żaden model nie działa</string>
     <string name="chat_no_images">Tu bez zdjęć: model jest pytany tylko tekstem, bo serwer modeli czyta obrazy jedynie z modelem wizyjnym, a działający może nim nie być.</string>
@@ -76,7 +76,7 @@
     <string name="drive_kind_places">Miejsce, w którym słuchanie się przerwało</string>
     <string name="web_downloads_on_server">Pobrane pliki trafiają na serwer, do jego folderu pobierania, i dołączają do muzyki dla każdej przeglądarki, która go otwiera.</string>
     <string name="web_downloads_no_folder">Serwer nie ma folderu pobierania. Uruchom go z --download-dir, aby pobierać z przeglądarki.</string>
-    <string name="server_link_title">Twój serwer Rustify</string>
+    <string name="server_link_title">Twój serwer mjtify</string>
     <string name="server_link_address">Adres serwera (https://… lub http:// w twojej sieci)</string>
     <string name="server_link_ok">Połączono: interfejs web serwera ma teraz twoje konto Spotify.</string>
     <string name="server_link_insecure">Nie przez zwykłe http do adresu spoza twojej sieci: sesja szłaby bez szyfrowania. Użyj https.</string>
@@ -84,7 +84,7 @@
     <string name="server_link_wrong_token">Serwer nie przyjął tej nazwy i hasła.</string>
     <string name="server_link_refused">Serwer nie mógł zalogować się w Spotify: %1$s</string>
     <string name="server_link_failed">Serwer nieosiągalny: %1$s</string>
-    <string name="web_sign_in_from_app">Albo z aplikacji: w Rustify na telefonie lub komputerze otwórz Ustawienia → Integracje → Twój serwer Rustify i wpisz ten adres (%1$s) z nazwą i hasłem tego serwera. Twoja sesja Spotify trafi tu bez kopiowania czegokolwiek.</string>
+    <string name="web_sign_in_from_app">Albo z aplikacji: w mjtify na telefonie lub komputerze otwórz Ustawienia → Integracje → Twój serwer mjtify i wpisz ten adres (%1$s) z nazwą i hasłem tego serwera. Twoja sesja Spotify trafi tu bez kopiowania czegokolwiek.</string>
     <string name="web_sign_in_check_again">Połączono: sprawdź ponownie</string>
     <string name="web_sign_in_or_paste">Albo wklej ciasteczko ręcznie:</string>
     <string name="web_sign_in_window">Zaloguj się przez Spotify</string>
@@ -95,7 +95,7 @@
     <string name="server_link_user">Nazwa konta serwera</string>
     <string name="server_link_password">Jego hasło</string>
     <string name="desktop_mcp_section">Agenci AI (MCP)</string>
-    <string name="desktop_mcp_enable">Pozwól agentom AI sterować Rustify</string>
+    <string name="desktop_mcp_enable">Pozwól agentom AI sterować mjtify</string>
     <string name="desktop_mcp_enable_desc">Otwiera punkt MCP tylko na tym komputerze (127.0.0.1), chroniony tokenem, który może odczytać tylko twój użytkownik. Agenci widzą, co gra, mogą szukać, dodawać do kolejki i sterować odtwarzaniem.</string>
     <string name="desktop_mcp_listening">Nasłuchuje pod %1$s</string>
     <string name="desktop_mcp_copy_config">Kopiuj konfigurację agenta</string>
@@ -113,7 +113,7 @@
     <string name="drive_passphrase_forgotten">Nie pamiętam</string>
     <string name="drive_start_over_desc">Zaszyfrowana kopia na Dysku zostanie usunięta i powstanie nowa, niezaszyfrowana, z tego, co jest na tym urządzeniu. To, co było tylko w tamtej kopii, przepada.</string>
     <string name="drive_start_over">Usuń i zacznij od nowa</string>
-    <string name="web_mcp_enable_desc">Agenci AI widzą, co gra, mogą szukać, dodawać do kolejki i sterować odtwarzaniem na otwartej stronie Rustify, przez /mcp tego serwera. Potrzebują tokena z konfiguracji, który nie otwiera niczego więcej.</string>
+    <string name="web_mcp_enable_desc">Agenci AI widzą, co gra, mogą szukać, dodawać do kolejki i sterować odtwarzaniem na otwartej stronie mjtify, przez /mcp tego serwera. Potrzebują tokena z konfiguracji, który nie otwiera niczego więcej.</string>
     <string name="web_mcp_failed">Serwer nie odpowiedział</string>
     <string name="smart_downloads">Inteligentne pobieranie</string>
     <string name="smart_downloads_enable">Miej muzykę na czas bez sieci</string>
@@ -129,7 +129,7 @@
     <string name="home_mix_discoveries">Odkrycia</string>
     <string name="home_local_music">Muzyka lokalna</string>
     <string name="my_devices">Moje urządzenia</string>
-    <string name="my_devices_desc">Zobacz, co gra na twoich innych urządzeniach, steruj nimi, przenoś muzykę z jednego na drugie albo graj na wszystkich naraz. Znajdują się dzięki kluczowi w twojej kopii na Dysku Google, i tylko gdy Rustify jest na nich otwarte lub gra.</string>
+    <string name="my_devices_desc">Zobacz, co gra na twoich innych urządzeniach, steruj nimi, przenoś muzykę z jednego na drugie albo graj na wszystkich naraz. Znajdują się dzięki kluczowi w twojej kopii na Dysku Google, i tylko gdy mjtify jest na nich otwarte lub gra.</string>
     <string name="my_devices_enable">Połącz moje urządzenia</string>
     <string name="my_devices_needs_drive">Najpierw połącz Dysk Google, tutaj i na każdym ze swoich urządzeń.</string>
     <string name="my_devices_next">Zsynchronizuj Dysk Google na innych urządzeniach, a pojawią się tutaj.</string>
@@ -154,7 +154,7 @@
     <string name="ytm_account_desc">Opcjonalne. Pokazuje bibliotekę twojego konta obok tej z urządzenia i zapisuje tam też polubienia i dodania do playlist. Utwory nadal grają bez twojego konta.</string>
     <string name="ytm_account_connect">Połącz konto</string>
     <string name="ytm_account_disconnect">Rozłącz</string>
-    <string name="ytm_account_risk">YouTube Music nie daje innym aplikacjom oficjalnego sposobu. Rustify przechowuje sesję twojego konta Google zaszyfrowaną, tylko na tym urządzeniu: nigdy na Dysku Google ani w kopii. Google może poprosić o weryfikację konta lub je ograniczyć; jeśli cię to martwi, użyj dodatkowego.</string>
+    <string name="ytm_account_risk">YouTube Music nie daje innym aplikacjom oficjalnego sposobu. mjtify przechowuje sesję twojego konta Google zaszyfrowaną, tylko na tym urządzeniu: nigdy na Dysku Google ani w kopii. Google może poprosić o weryfikację konta lub je ograniczyć; jeśli cię to martwi, użyj dodatkowego.</string>
     <string name="ytm_account_sign_in">Zaloguj się przez Google</string>
     <string name="ytm_account_paste">Zaawansowane: wklej ciasteczko</string>
     <string name="ytm_account_paste_help">W przeglądarce zalogowanej w music.youtube.com otwórz narzędzia deweloperskie, Sieć, wybierz dowolne żądanie do music.youtube.com i skopiuj całą wartość nagłówka Cookie.</string>
@@ -202,7 +202,7 @@ Ctrl + ↑ ↓: głośność</string>
     <string name="report_send">Wyślij</string>
     <string name="report_sent">Wysłano. Dziękujemy!</string>
     <string name="report_not_sent">Nie udało się wysłać</string>
-    <string name="report_crash_title">Rustify niespodziewanie się zamknęło</string>
+    <string name="report_crash_title">mjtify niespodziewanie się zamknęło</string>
     <string name="report_crash_text">Chcesz to zgłosić? Zobaczysz wszystko przed wysłaniem.</string>
     <string name="smart_playlists">Inteligentne playlisty</string>
     <string name="smart_playlists_desc">Tworzą się same z tego, co odtwarzasz, i są aktualne przy każdym otwarciu.</string>
@@ -281,11 +281,11 @@ Ctrl + ↑ ↓: głośność</string>
     <string name="what_song">Co to za utwór?</string>
     <string name="what_song_listening">Słucham… Wysyłany jest tylko odcisk dźwięku, nigdy nagranie.</string>
     <string name="what_song_unknown">Nie rozpoznano. Spróbuj bliżej głośnika.</string>
-    <string name="what_song_no_mic">Rustify nie może używać mikrofonu.</string>
+    <string name="what_song_no_mic">mjtify nie może używać mikrofonu.</string>
     <string name="backend_audius">Audius (utwory od wykonawców)</string>
     <string name="backend_archive">Internet Archive (wolne kolekcje)</string>
     <string name="backend_commons">Wikimedia Commons</string>
-    <string name="what_song_waiting">Brak połączenia. Odcisk zostaje zapisany i Rustify zapyta, gdy będzie sieć.</string>
+    <string name="what_song_waiting">Brak połączenia. Odcisk zostaje zapisany i mjtify zapyta, gdy będzie sieć.</string>
     <string name="what_song_pending">Czekają na połączenie: %1$d</string>
     <string name="what_song_non_stop">Słuchaj dalej (imprezy, filmy, radio)</string>
     <string name="what_song_history">Rozpoznane</string>
@@ -311,7 +311,7 @@ Ctrl + ↑ ↓: głośność</string>
     <string name="alarm_time">Zmień godzinę</string>
     <string name="alarm_next">Następny: %1$s</string>
     <string name="alarm_note">Budzi muzyką. Jeśli nic nie da się odtworzyć, zadzwoni dźwięk alarmu telefonu.</string>
-    <string name="alarm_note_desktop">Dzwoni, gdy Rustify jest otwarte, a komputer nie śpi.</string>
+    <string name="alarm_note_desktop">Dzwoni, gdy mjtify jest otwarte, a komputer nie śpi.</string>
     <string name="alarm_wakes_with">Budzi przy</string>
     <string name="alarm_last">To, co ostatnio grało</string>
     <string name="alarm_volume">Do %1$d% głośności, stopniowo</string>
@@ -461,7 +461,7 @@ Ctrl + ↑ ↓: głośność</string>
     <string name="cd_lyrics">Tekst</string>
     <string name="cd_reorder">Przeciągnij, aby zmienić kolejność</string>
     <string name="login_failed_fmt">Nie udało się zalogować: %1$s</string>
-    <string name="keepup_playlist_about">Najczęściej odtwarzane w Rustify w ostatnich czterech tygodniach. Odnawia się samo.</string>
+    <string name="keepup_playlist_about">Najczęściej odtwarzane w mjtify w ostatnich czterech tygodniach. Odnawia się samo.</string>
     <string name="dz_tp_no_arl">brak działającego ARL: najpierw sprawdź któryś</string>
     <string name="dz_tp_arl_expired">ARL jest nieprawidłowy lub wygasł</string>
     <string name="dz_tp_not_there">nie znaleziono utworu w Deezerze</string>
@@ -530,7 +530,7 @@ Ctrl + ↑ ↓: głośność</string>
     <string name="sounds_understood">Zrozumiano: %1$s</string>
     <string name="sounds_not_understood">Nic z tego nie mówi, jak ma brzmieć. Podaj nastrój, styl, instrument, dekadę lub swojego wykonawcę.</string>
     <string name="sounds_unknown_artist">Nie ma tego w twojej muzyce: %1$s, więc nie ma z czym porównać.</string>
-    <string name="sounds_none">Jeszcze nie ma z czego wybierać. Rustify poznaje brzmienie utworu, gdy go odtwarzasz, albo wszystkich naraz, jeśli są na tym urządzeniu.</string>
+    <string name="sounds_none">Jeszcze nie ma z czego wybierać. mjtify poznaje brzmienie utworu, gdy go odtwarzasz, albo wszystkich naraz, jeśli są na tym urządzeniu.</string>
     <string name="sounds_unheard">Utwory z tego urządzenia jeszcze nieprzeanalizowane: %1$d</string>
     <string name="sounds_listening">Analizowanie twojej muzyki: %1$d z %2$d</string>
     <string name="sounds_listen_now">Analizuj teraz</string>
@@ -556,7 +556,7 @@ Ctrl + ↑ ↓: głośność</string>
     <string name="sounds_map_drawing">Narysuj linię na mapie: utwory przy niej zagrają w tej kolejności.</string>
     <string name="sounds_map_draw">Narysuj linię, aby odtworzyć</string>
     <string name="sounds_map_whole">Zobacz całą mapę</string>
-    <string name="sounds_map_few">Mapa potrzebuje co najmniej tylu utworów słuchanych w Rustify: %1$d.</string>
+    <string name="sounds_map_few">Mapa potrzebuje co najmniej tylu utworów słuchanych w mjtify: %1$d.</string>
     <string name="sounds_map_playing">Odtwarzane utwory z mapy: %1$d</string>
     <string name="sounds_map_nothing">Przy tej linii nie ma utworów.</string>
     <string name="sounds_map_told">Mapa utworów: %1$d. Obszary: %2$s</string>

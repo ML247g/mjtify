@@ -188,7 +188,7 @@ internal fun WebMcpSection() {
             Spacer(Modifier.height(8.dp))
             Button(
                 onClick = {
-                    platform.copyToClipboard("Rustify MCP", WebMcp.clientConfig(url, token))
+                    platform.copyToClipboard("mjtify MCP", WebMcp.clientConfig(url, token))
                     platform.toast(copied)
                 },
                 colors = ButtonDefaults.buttonColors(containerColor = AccentColor),

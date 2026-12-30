@@ -5,11 +5,11 @@
     <string name="settings_capture_logs_desc">Sorunları ADB olmadan bulmak için bu uygulamanın logcat’ini kaydeder.</string>
     <string name="settings_view_logs">Günlükleri gör</string>
 
-    <string name="settings_rustify_link">Rustify bağlantısı</string>
+    <string name="settings_rustify_link">mjtify bağlantısı</string>
     <string name="settings_wrapper_host">Kendi sunucun (ör. user.github.io)</string>
     <string name="settings_wrapper_host_desc">assetlinks.json barındıran, senin yönettiğin bir alan adı. rustify:// kullanılsın istersen boş bırak (güçlü doğrulama olmaz). Doğrulanan sunucu derleme sırasında sabitlenir.</string>
-    <string name="settings_share_as_rustify">Rustify bağlantısı olarak paylaş</string>
-    <string name="settings_share_as_rustify_desc">Paylaşılan Spotify bağlantılarını Rustify’da açılacak şekilde sarar.</string>
+    <string name="settings_share_as_rustify">mjtify bağlantısı olarak paylaş</string>
+    <string name="settings_share_as_rustify_desc">Paylaşılan Spotify bağlantılarını mjtify’da açılacak şekilde sarar.</string>
 
     <string name="log_viewer_title">Günlükler</string>
     <string name="log_filter_tag">Etikete göre süz</string>

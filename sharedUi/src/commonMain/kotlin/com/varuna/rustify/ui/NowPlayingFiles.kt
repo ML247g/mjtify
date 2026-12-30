@@ -66,7 +66,7 @@ object NowPlayingFiles {
     private data class Song(val title: String, val artist: String, val album: String, val cover: String, val playing: Boolean)
 
     private val OVERLAY = """
-        <!doctype html><meta charset="utf-8"><title>Rustify</title>
+        <!doctype html><meta charset="utf-8"><title>mjtify</title>
         <style>
         body { margin: 0; font: 600 26px system-ui, sans-serif; color: #fff; text-shadow: 0 1px 6px #000a; }
         #card { display: inline-flex; align-items: center; gap: 18px; padding: 14px 26px 14px 14px; border-radius: 20px; background: #000b; transition: opacity .6s; opacity: 0; }

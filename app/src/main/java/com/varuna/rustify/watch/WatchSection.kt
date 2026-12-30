@@ -28,9 +28,9 @@ import com.varuna.rustify.ui.screens.SettingsCard
 import com.varuna.rustify.ui.screens.SettingsTitle
 import com.varuna.rustify.ui.theme.AccentColor
 
-private const val HOW = "https://github.com/PabloSoage/Rustify#on-a-wear-os-watch"
+private const val HOW = "https://github.com/ML247g/mjtify"
 
-/** Which watches are joined to this phone, which of them have Rustify, and how it is put on one. */
+/** Which watches are joined to this phone, which of them have mjtify, and how it is put on one. */
 @Composable
 internal fun WatchSection() {
     val context = LocalContext.current

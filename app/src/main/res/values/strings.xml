@@ -88,15 +88,15 @@
     <string name="web_player_adblock_desc">Filters third-party ads and trackers in the web player with uBlock Origin\'s lists. Spotify\'s own servers are never filtered. Turn it off if a page misbehaves.</string>
     <!-- E120 — Doze exemption -->
     <string name="settings_battery_title">Background playback</string>
-    <string name="settings_battery_exempt">Battery optimisation is off for Rustify</string>
-    <string name="settings_battery_restricted">Battery optimisation is restricting Rustify</string>
+    <string name="settings_battery_exempt">Battery optimisation is off for mjtify</string>
+    <string name="settings_battery_restricted">Battery optimisation is restricting mjtify</string>
     <string name="settings_battery_desc">With the screen off for a while Android suspends network access and ignores wake locks, so the next track can\'t be loaded and playback stops until you wake the phone. Allowing background use is the only way around it. Reinstalling the app resets this.</string>
     <string name="settings_battery_allow">Allow background use</string>
     <string name="settings_battery_vendor_hint">Your manufacturer adds its own battery management on top of Android\'s, and only Android\'s can be read here — so this may stay red even once you\'ve set things correctly. Also set the app\'s battery setting to “No restrictions” and enable Autostart, then check whether playback still stops.</string>
     <!-- E117 — Web player as a playback engine, with fallback and a self-test -->
     <string name="settings_playback_engine">Playback engine</string>
     <string name="web_player_backend">Prefer Spotify\'s web player (experimental)</string>
-    <string name="web_player_backend_desc">Tracks are played by Spotify\'s own web player while Rustify\'s controls drive it. Anything it can\'t play — local files, YouTube Music, or a track the page refuses to start — falls back to the backends above.</string>
+    <string name="web_player_backend_desc">Tracks are played by Spotify\'s own web player while mjtify\'s controls drive it. Anything it can\'t play — local files, YouTube Music, or a track the page refuses to start — falls back to the backends above.</string>
     <string name="wp_test_run">Test the web player</string>
     <string name="wp_test_hint">Checks every requirement in order and really starts a track. It uses whatever is playing, or your Liked Songs.</string>
     <string name="notif_save">Save to your library</string>
@@ -179,7 +179,7 @@
     <string name="jam_hosting">You are hosting. Share this code:</string>
     <string name="jam_joined">You are in the Jam</string>
     <string name="jam_reconnecting">Reconnecting…</string>
-    <string name="jam_invite">Join my Rustify Jam with the code %1$s</string>
+    <string name="jam_invite">Join my mjtify Jam with the code %1$s</string>
     <string name="jam_share">Share the code</string>
     <string name="jam_people">In the room: %1$d</string>
     <string name="jam_host">host</string>
@@ -194,7 +194,7 @@
     <string name="settings_jam_default">Default</string>
     <string name="settings_stereo">Stereo tools</string>
     <string name="settings_offload_blocked_stereo">Not in use while a stereo tool is on: it processes the audio in the app.</string>
-    <string name="settings_offload_blocked_drift">Off until Rustify restarts: on this phone the player lost track of where the song was while the chip played it (the progress bar ran ahead or looped). Turned off to keep songs from ending early.</string>
+    <string name="settings_offload_blocked_drift">Off until mjtify restarts: on this phone the player lost track of where the song was while the chip played it (the progress bar ran ahead or looped). Turned off to keep songs from ending early.</string>
     <string name="settings_disconnect">When the headphones disconnect</string>
     <string name="settings_disconnect_desc">The music pauses at once, so it never plays through the speaker. If the headphones, the car or the cable come back within this time, it carries on by itself.</string>
     <string name="settings_disconnect_seconds">%1$d s</string>
@@ -214,7 +214,7 @@
     <string name="notif_mode_in_order">In order</string>
     <string name="notif_mode_shuffle">Shuffle</string>
     <string name="notif_channel">Playback</string>
-    <string name="notif_channel_desc">Rustify\'s playback controls</string>
+    <string name="notif_channel_desc">mjtify\'s playback controls</string>
     <string name="notif_mode_repeat">Repeat</string>
     <string name="settings_headphones">Headphones and car</string>
     <string name="settings_video">Video</string>
@@ -223,19 +223,19 @@
     <string name="settings_silent_pause">Pause when the volume is at zero</string>
     <string name="settings_silent_pause_desc">It carries on when you turn it up again.</string>
     <string name="settings_home_icon">Icon on the home screen</string>
-    <string name="settings_home_icon_desc">Tap a colour to add Rustify in it. The usual icon stays in the app list.</string>
+    <string name="settings_home_icon_desc">Tap a colour to add mjtify in it. The usual icon stays in the app list.</string>
     <string name="playback_retrying">Trying again (%1$d/2)…</string>
     <string name="travel_no_maps_app">No app could open the directions</string>
     <string name="settings_offload_blocked_karaoke">Not used while singing along: the voice is mixed back in the app.</string>
     <string name="settings_offload_blocked_metronome">Not used with the metronome on: its clicks are added in the app.</string>
     <string name="settings_karaoke">Singing along</string>
     <string name="settings_watch">Watch</string>
-    <string name="settings_watch_hint">Rustify for Wear OS shows what plays here with its lyrics, and keeps songs on the watch to go out without the phone.</string>
+    <string name="settings_watch_hint">mjtify for Wear OS shows what plays here with its lyrics, and keeps songs on the watch to go out without the phone.</string>
     <string name="settings_watch_none">No watch is connected to this phone.</string>
-    <string name="settings_watch_ready">Rustify is on it</string>
-    <string name="settings_watch_without">Without Rustify</string>
+    <string name="settings_watch_ready">mjtify is on it</string>
+    <string name="settings_watch_without">Without mjtify</string>
     <string name="settings_watch_how">How to install it on a watch</string>
-    <string name="update_available_subtitle">A new version of Rustify is ready to download and install.</string>
+    <string name="update_available_subtitle">A new version of mjtify is ready to download and install.</string>
     <string name="update_version_transition">Installed: %1$s → New: %2$s</string>
     <string name="update_later">Later</string>
 </resources>

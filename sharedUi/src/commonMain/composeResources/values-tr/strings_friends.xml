@@ -2,7 +2,7 @@
 <resources>
     <string name="friends">Arkadaşlar</string>
     <string name="friends_desc">Seçtiğin kişilerle konuş, birbirinize şarkı gönderin ve isterlerse ne çaldıklarını gör. Hesap yok: sen bu cihazda saklanan bir anahtarsın ve mesajlar herkese açık Nostr aktarıcılarından şifreli geçer.</string>
-    <string name="friends_limits">Yalnızca Rustify kullanan başka kişilerle. Uygulama kapalıyken bildirim yoktur: sana gönderilenler açtığında gelir.</string>
+    <string name="friends_limits">Yalnızca mjtify kullanan başka kişilerle. Uygulama kapalıyken bildirim yoktur: sana gönderilenler açtığında gelir.</string>
     <string name="friends_web">Burada anahtar bu tarayıcıda değil, sunucunda saklanır.</string>
     <string name="friends_name">Gördükleri ad</string>
     <string name="friends_enable">Arkadaşlar ve sohbet</string>
@@ -34,7 +34,7 @@
     <string name="friends_write">Mesaj</string>
     <string name="friends_reply">Yanıtla</string>
     <string name="friends_not_sent">Henüz gönderilmedi</string>
-    <string name="friends_open_link">Rustify’da aç</string>
+    <string name="friends_open_link">mjtify’da aç</string>
     <string name="friends_jam">seni bir Jam’e davet ediyor</string>
     <string name="friends_jam_join">Jam’e katıl</string>
     <string name="friends_plays_now">Çalıyor</string>

@@ -7,11 +7,11 @@
     <string name="settings_view_logs">Protokolle ansehen</string>
 
     <!-- Settings: Rustify link (wrapper) -->
-    <string name="settings_rustify_link">Rustify-Link</string>
+    <string name="settings_rustify_link">mjtify-Link</string>
     <string name="settings_wrapper_host">Eigener Host (z. B. user.github.io)</string>
     <string name="settings_wrapper_host_desc">Eine eigene Domain mit assetlinks.json. Leer lassen, um rustify:// zu benutzen (ohne starke Prüfung). Der geprüfte Host wird beim Bauen festgelegt.</string>
-    <string name="settings_share_as_rustify">Als Rustify-Link teilen</string>
-    <string name="settings_share_as_rustify_desc">Verpackt geteilte Spotify-Links so, dass sie in Rustify aufgehen.</string>
+    <string name="settings_share_as_rustify">Als mjtify-Link teilen</string>
+    <string name="settings_share_as_rustify_desc">Verpackt geteilte Spotify-Links so, dass sie in mjtify aufgehen.</string>
 
     <!-- Log viewer -->
     <string name="log_viewer_title">Protokolle</string>

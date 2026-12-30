@@ -195,7 +195,7 @@ private fun Players(door: MyServer.Door) {
     if (now.folders == 0) Text(stringResource(Res.string.my_server_no_folders), color = Color(0xFFFFB74D), fontSize = 12.sp)
     OnlyHere(now.address)
     listOfNotNull(now.address, now.user, now.password).forEach { value ->
-        TextButton({ platform.copyToClipboard("Rustify", value); platform.toast(Res.string.party_copied) }, contentPadding = PaddingValues(0.dp)) {
+        TextButton({ platform.copyToClipboard("mjtify", value); platform.toast(Res.string.party_copied) }, contentPadding = PaddingValues(0.dp)) {
             Text(value, color = AccentColor, fontFamily = FontFamily.Monospace, fontSize = 13.sp)
         }
     }

@@ -2,7 +2,7 @@
 <resources>
     <string name="friends">フレンド</string>
     <string name="friends_desc">選んだ相手と話し、曲を送り合い、相手が許可すれば再生中の曲も見られます。アカウントは不要です。あなたはこの端末に保存された鍵であり、メッセージは暗号化されて公開Nostrリレーを通ります。</string>
-    <string name="friends_limits">Rustifyを使っている人とだけ利用できます。アプリを閉じている間は通知されず、届いたものは開いたときに表示されます。</string>
+    <string name="friends_limits">mjtifyを使っている人とだけ利用できます。アプリを閉じている間は通知されず、届いたものは開いたときに表示されます。</string>
     <string name="friends_web">ここでは鍵はこのブラウザではなく、あなたのサーバーに保存されます。</string>
     <string name="friends_name">相手に表示される名前</string>
     <string name="friends_enable">フレンドとチャット</string>
@@ -34,7 +34,7 @@
     <string name="friends_write">メッセージ</string>
     <string name="friends_reply">返信</string>
     <string name="friends_not_sent">未送信</string>
-    <string name="friends_open_link">Rustifyで開く</string>
+    <string name="friends_open_link">mjtifyで開く</string>
     <string name="friends_jam">Jamに招待しています</string>
     <string name="friends_jam_join">Jamに参加</string>
     <string name="friends_plays_now">再生中</string>

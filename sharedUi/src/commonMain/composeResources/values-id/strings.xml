@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Rustify</string>
+    <string name="app_name">mjtify</string>
 
     <string name="nav_home">Beranda</string>
     <string name="nav_search">Cari</string>
@@ -174,7 +174,7 @@
     <string name="radio_empty">Tidak ada lagu terkait</string>
     <string name="new_releases_title">Rilis baru</string>
     <string name="track_menu_share">Bagikan</string>
-    <string name="track_menu_share_rustify">Bagikan sebagai tautan Rustify</string>
+    <string name="track_menu_share_rustify">Bagikan sebagai tautan mjtify</string>
     <string name="share_track">Bagikan lagu</string>
     <string name="share_no_link">Tidak ada tautan untuk lagu ini</string>
     <string name="error_session_expired">Sesi Spotify-mu sudah berakhir. Masuk lagi dari Setelan lalu buka kembali tautannya.</string>
@@ -576,15 +576,15 @@
     <string name="error_rate_limited">Spotify membatasi permintaan aplikasi. Tunggu sebentar lalu coba lagi.</string>
     <string name="error_playlist_not_writable">Kamu tidak bisa menambahkan lagu ke playlist ini — ini bukan milikmu.</string>
     <string name="settings_battery_title">Pemutaran di latar belakang</string>
-    <string name="settings_battery_exempt">Pengoptimalan baterai nonaktif untuk Rustify</string>
-    <string name="settings_battery_restricted">Pengoptimalan baterai membatasi Rustify</string>
+    <string name="settings_battery_exempt">Pengoptimalan baterai nonaktif untuk mjtify</string>
+    <string name="settings_battery_restricted">Pengoptimalan baterai membatasi mjtify</string>
     <string name="settings_battery_desc">Saat layar mati cukup lama, Android memutus jaringan dan mengabaikan wake lock, sehingga lagu berikutnya tidak bisa dimuat dan pemutaran berhenti sampai ponsel dibangunkan. Satu-satunya cara adalah mengizinkan penggunaan di latar belakang. Memasang ulang aplikasi mengatur ulang ini.</string>
     <string name="settings_battery_allow">Izinkan penggunaan di latar belakang</string>
     <string name="track_video_unavailable">Tidak ada video untuk lagu ini</string>
     <string name="settings_battery_vendor_hint">Pabrikan ponselmu menambahkan pengelolaan baterainya sendiri di atas milik Android, dan di sini hanya milik Android yang bisa dibaca — jadi ini bisa tetap merah walau sudah benar. Atur juga baterai aplikasi ke “Tanpa batasan” dan aktifkan Mulai otomatis, lalu cek apakah pemutaran masih berhenti.</string>
     <string name="settings_playback_engine">Mesin pemutaran</string>
     <string name="web_player_backend">Utamakan pemutar web Spotify (eksperimental)</string>
-    <string name="web_player_backend_desc">Lagu diputar oleh pemutar web Spotify sendiri dan dikendalikan lewat tombol Rustify. Yang tidak bisa diputar — berkas lokal, YouTube Music, atau lagu yang ditolak halaman — kembali ke sumber di atas.</string>
+    <string name="web_player_backend_desc">Lagu diputar oleh pemutar web Spotify sendiri dan dikendalikan lewat tombol mjtify. Yang tidak bisa diputar — berkas lokal, YouTube Music, atau lagu yang ditolak halaman — kembali ke sumber di atas.</string>
     <string name="web_player_open">Buka jendela pemutar</string>
     <string name="web_player_windows_only">Perlu Windows: webview sistem ini tidak punya DRM yang diterima halaman Spotify.</string>
     <string name="wp_test_run">Uji pemutar web</string>
@@ -625,7 +625,7 @@
     <string name="settings_drive_not_configured">Cadangan Google Drive perlu penyiapan Google Cloud sekali: buat klien OAuth sendiri dan atur default_web_client_id (lihat panduan di README).</string>
     <string name="track_already_listened">Sudah didengarkan</string>
     <string name="settings_data_export">Datamu</string>
-    <string name="settings_data_export_desc">Simpan semua yang disimpan Rustify — pencocokan YouTube pilihanmu, yang sedang berjalan, yang sudah didengarkan, dan add-on terpasang — sebagai satu berkas yang bisa dibaca, disimpan, atau dipindahkan ke ponsel lain. Isinya tidak pernah memuat sesi Spotify atau kata sandi. Memulihkan akan mengganti yang ada di sini dengan isi berkas.</string>
+    <string name="settings_data_export_desc">Simpan semua yang disimpan mjtify — pencocokan YouTube pilihanmu, yang sedang berjalan, yang sudah didengarkan, dan add-on terpasang — sebagai satu berkas yang bisa dibaca, disimpan, atau dipindahkan ke ponsel lain. Isinya tidak pernah memuat sesi Spotify atau kata sandi. Memulihkan akan mengganti yang ada di sini dengan isi berkas.</string>
     <string name="settings_data_export_button">Ekspor</string>
     <string name="settings_data_restore_button">Pulihkan</string>
     <string name="settings_data_export_ok">Diekspor</string>
@@ -641,20 +641,20 @@
 
     <string name="settings_casting">Putar di perangkat lain</string>
     <string name="settings_casting_enabled">Izinkan transmisi</string>
-    <string name="settings_casting_desc">Kirim musik ke speaker, TV, atau receiver di wifimu. Selama transmisi, perangkat itu mengambil audio dari ponsel ini — jadi Rustify membuka pintu di jaringanmu hanya untuk satu perangkat itu, dan menutupnya saat berhenti. Mencari perangkat tidak membuka apa pun. Mati kecuali kamu nyalakan. Ponsel harus tetap menyala dan di wifi yang sama: ini bukan Spotify Connect, dan jika ponsel pergi, musik berhenti.</string>
+    <string name="settings_casting_desc">Kirim musik ke speaker, TV, atau receiver di wifimu. Selama transmisi, perangkat itu mengambil audio dari ponsel ini — jadi mjtify membuka pintu di jaringanmu hanya untuk satu perangkat itu, dan menutupnya saat berhenti. Mencari perangkat tidak membuka apa pun. Mati kecuali kamu nyalakan. Ponsel harus tetap menyala dan di wifi yang sama: ini bukan Spotify Connect, dan jika ponsel pergi, musik berhenti.</string>
     <string name="settings_casting_search">Cari</string>
     <string name="settings_casting_searching">Mencari…</string>
     <string name="settings_casting_none">Tidak ada yang ditemukan. Beberapa jaringan wifi — hotel, kafe — mencegah perangkat saling berkomunikasi, dan transmisi tidak bisa berjalan di sana.</string>
     <string name="settings_casting_idle">Tidak mentransmisikan</string>
     <string name="settings_casting_to">Diputar di %1$s</string>
     <string name="settings_casting_stop">Hentikan</string>
-    <string name="settings_local_network_permission_denied">Tanpa izin perangkat di sekitar, Rustify tidak bisa menjangkau jaringan lokalmu.</string>
+    <string name="settings_local_network_permission_denied">Tanpa izin perangkat di sekitar, mjtify tidak bisa menjangkau jaringan lokalmu.</string>
     <string name="settings_open_app_settings">Buka setelan aplikasi</string>
     <string name="cast_track_not_on_device">"%1$s" belum ada di perangkat ini, jadi tidak ada yang dikirim</string>
 
     <string name="settings_autoplay_radio">Saat antrean habis</string>
     <string name="settings_autoplay_radio_enabled">Terus putar musik serupa</string>
-    <string name="settings_autoplay_radio_desc">Saat lagu terakhir album, playlist, atau antrean selesai, Rustify lanjut dengan radio yang dibuat darinya. Matikan jika kamu ingin musik berhenti saja di situ.</string>
+    <string name="settings_autoplay_radio_desc">Saat lagu terakhir album, playlist, atau antrean selesai, mjtify lanjut dengan radio yang dibuat darinya. Matikan jika kamu ingin musik berhenti saja di situ.</string>
     <string name="spotify_sign_in">Hubungkan Spotify</string>
     <string name="spotify_sign_in_title">Koleksi Spotify-mu belum terhubung</string>
     <string name="spotify_session_expired">Sesi Spotify-mu sudah berakhir</string>
@@ -779,7 +779,7 @@
     <string name="settings_blocklist_empty">Tidak ada yang diblokir.</string>
     <string name="settings_blocklist_artist">Artis: %1$s</string>
     <string name="settings_blocklist_unblock">Izinkan</string>
-    <string name="settings_lastfm_desc">Mengirim yang kamu dengarkan ke profil Last.fm-mu, dengan aturan yang sama seperti ListenBrainz (4 menit atau setengah lagu) dan antrean offline. Rustify tidak punya kunci Last.fm sendiri: buat di last.fm/api/account/create lalu masukkan kunci API dan shared secret-nya. Kata sandi dipakai sekali untuk masuk dan tidak disimpan.</string>
+    <string name="settings_lastfm_desc">Mengirim yang kamu dengarkan ke profil Last.fm-mu, dengan aturan yang sama seperti ListenBrainz (4 menit atau setengah lagu) dan antrean offline. mjtify tidak punya kunci Last.fm sendiri: buat di last.fm/api/account/create lalu masukkan kunci API dan shared secret-nya. Kata sandi dipakai sekali untuk masuk dan tidak disimpan.</string>
     <string name="settings_lastfm_api_key">Kunci API</string>
     <string name="settings_lastfm_secret">Shared secret</string>
     <string name="settings_lastfm_user">Pengguna Last.fm</string>
@@ -793,7 +793,7 @@
     <string name="jam_hosting">Kamu tuan rumahnya. Bagikan kode ini:</string>
     <string name="jam_joined">Kamu ada di dalam Jam</string>
     <string name="jam_reconnecting">Menghubungkan ulang…</string>
-    <string name="jam_invite">Gabung ke Jam Rustify-ku dengan kode %1$s</string>
+    <string name="jam_invite">Gabung ke Jam mjtify-ku dengan kode %1$s</string>
     <string name="jam_share">Bagikan kode</string>
     <string name="jam_people">Di ruangan: %1$d</string>
     <string name="jam_host">tuan rumah</string>
@@ -816,7 +816,7 @@
     <string name="settings_stereo_voice_desc">Menghilangkan yang ada di tengah (biasanya vokal) dan menjaga bas. Untuk karaoke; paling baik pada mix studio.</string>
     <string name="settings_stereo_balance">Balans: %1$d</string>
     <string name="settings_offload_blocked_stereo">Tidak dipakai saat alat stereo aktif: audio diproses di aplikasi.</string>
-    <string name="settings_offload_blocked_drift">Mati sampai Rustify dimulai ulang: di ponsel ini pemutar kehilangan posisi lagu saat chip memutarnya (bilah progres mendahului atau berulang). Dimatikan agar lagu tidak berakhir terlalu cepat.</string>
+    <string name="settings_offload_blocked_drift">Mati sampai mjtify dimulai ulang: di ponsel ini pemutar kehilangan posisi lagu saat chip memutarnya (bilah progres mendahului atau berulang). Dimatikan agar lagu tidak berakhir terlalu cepat.</string>
     <string name="settings_disconnect">Saat headphone terputus</string>
     <string name="settings_disconnect_desc">Musik langsung dijeda, jadi tidak pernah keluar dari speaker. Jika headphone, mobil, atau kabel kembali dalam waktu ini, musik lanjut sendiri.</string>
     <string name="settings_disconnect_seconds">%1$d dtk</string>
@@ -981,7 +981,7 @@
     <string name="library_order_added">Ditambahkan</string>
     <string name="library_order_alpha">A–Z</string>
     <string name="settings_keepup_title">Jaga Spotify tetap terbaru</string>
-    <string name="settings_keepup_desc">Sekali sehari, yang paling sering kamu putar di Rustify ditulis ke akun Spotify-mu sebagai playlist privat («%1$s»), sehingga rekomendasinya mengikuti yang kamu dengarkan. Ini tidak dihitung dalam riwayat Spotify atau Wrapped: hanya yang diputar dalam mode pemutar web Spotify yang dihitung.</string>
+    <string name="settings_keepup_desc">Sekali sehari, yang paling sering kamu putar di mjtify ditulis ke akun Spotify-mu sebagai playlist privat («%1$s»), sehingga rekomendasinya mengikuti yang kamu dengarkan. Ini tidak dihitung dalam riwayat Spotify atau Wrapped: hanya yang diputar dalam mode pemutar web Spotify yang dihitung.</string>
     <string name="settings_keepup_like">Sukai juga lagu yang diputar sampai habis %1$d kali dalam 30 hari</string>
     <string name="settings_keepup_follow">Ikuti juga artis yang diputar %1$d kali dalam 30 hari</string>
     <string name="settings_keepup_undo">Batalkan suka otomatis (%1$d) dan ikuti otomatis (%2$d)</string>
@@ -1007,7 +1007,7 @@
     <string name="recap_yours">%1$d-mu</string>
     <string name="recap_clock">Kapan kamu mendengarkan</string>
     <string name="spotify_plays_title">Yang kamu putar di Spotify</string>
-    <string name="spotify_plays_desc">Menambahkan yang kamu dengarkan di aplikasi Spotify sendiri, di perangkat apa pun, ke statistik ini. Spotify hanya mengingat 50 lagu terakhir, jadi ditanya sesekali, di Android juga saat Rustify tertutup. Tiap pemutaran dihitung penuh.</string>
+    <string name="spotify_plays_desc">Menambahkan yang kamu dengarkan di aplikasi Spotify sendiri, di perangkat apa pun, ke statistik ini. Spotify hanya mengingat 50 lagu terakhir, jadi ditanya sesekali, di Android juga saat mjtify tertutup. Tiap pemutaran dihitung penuh.</string>
     <string name="spotify_plays_done">%1$d pemutaran baru dari Spotify</string>
     <string name="spotify_plays_failed">Pemutaran Spotify tidak bisa dibaca: %1$s</string>
     <string name="metrics_genres">Genre</string>
@@ -1017,7 +1017,7 @@
     <string name="metrics_genres_failed">MusicBrainz tidak menjawab. Sisanya akan dicari lain kali.</string>
     <string name="spotify_plays_last">Terakhir diperiksa: %1$s</string>
     <string name="spotify_plays_now">Periksa sekarang</string>
-    <string name="support_rustify">Dukung Rustify</string>
+    <string name="support_rustify">Dukung mjtify</string>
 
     <string name="provider_spotify">Spotify</string>
     <string name="onboarding_title">Hubungkan musikmu</string>
@@ -1044,10 +1044,10 @@
     <string name="update_later">Nanti</string>
     <string name="update_verifying">Memeriksa unduhan…</string>
     <string name="update_installing">Memasang pembaruan dan memulai ulang…</string>
-    <string name="update_succeeded_toast">Rustify diperbarui ke versi %1$s.</string>
+    <string name="update_succeeded_toast">mjtify diperbarui ke versi %1$s.</string>
     <string name="update_failed_toast">Pembaruan ke %1$s tidak bisa diselesaikan. Versi sebelumnya dipertahankan.</string>
     <string name="ytm_plays_title">Yang kamu putar di YouTube Music</string>
-    <string name="ytm_plays_desc">Menambahkan yang kamu dengarkan di aplikasi YouTube Music sendiri, di perangkat apa pun, ke statistik ini. Ia hanya memberi tahu harinya untuk hari ini dan kemarin, jadi ditanya tiap beberapa jam selama Rustify terbuka, dan pemutaran ini tidak masuk hitungan jam. Tiap pemutaran dihitung penuh.</string>
+    <string name="ytm_plays_desc">Menambahkan yang kamu dengarkan di aplikasi YouTube Music sendiri, di perangkat apa pun, ke statistik ini. Ia hanya memberi tahu harinya untuk hari ini dan kemarin, jadi ditanya tiap beberapa jam selama mjtify terbuka, dan pemutaran ini tidak masuk hitungan jam. Tiap pemutaran dihitung penuh.</string>
     <string name="ytm_plays_done">%1$d pemutaran baru dari YouTube Music</string>
     <string name="ytm_plays_failed">Pemutaran YouTube Music tidak bisa dibaca: %1$s</string>
     <string name="tui_accounts">Akun</string>

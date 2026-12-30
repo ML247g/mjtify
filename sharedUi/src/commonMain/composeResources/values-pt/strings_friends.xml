@@ -2,7 +2,7 @@
 <resources>
     <string name="friends">Amigos</string>
     <string name="friends_desc">Fala com quem escolheres, troquem músicas e vê o que ouvem, se quiserem. Não há conta: és uma chave guardada neste dispositivo e as mensagens viajam cifradas por relés públicos Nostr.</string>
-    <string name="friends_limits">Só com outras pessoas que usem o Rustify. Não há notificações com a aplicação fechada: o que te enviarem chega quando a abrires.</string>
+    <string name="friends_limits">Só com outras pessoas que usem o mjtify. Não há notificações com a aplicação fechada: o que te enviarem chega quando a abrires.</string>
     <string name="friends_web">Aqui a chave fica no teu servidor, não neste navegador.</string>
     <string name="friends_name">O nome que veem</string>
     <string name="friends_enable">Amigos e conversa</string>
@@ -34,7 +34,7 @@
     <string name="friends_write">Mensagem</string>
     <string name="friends_reply">Responder</string>
     <string name="friends_not_sent">Ainda por enviar</string>
-    <string name="friends_open_link">Abrir no Rustify</string>
+    <string name="friends_open_link">Abrir no mjtify</string>
     <string name="friends_jam">convida-te para uma Jam</string>
     <string name="friends_jam_join">Entrar na Jam</string>
     <string name="friends_plays_now">A tocar</string>
