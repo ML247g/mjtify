@@ -97,7 +97,10 @@ internal fun SleepTimerButton(audioPlayerService: PlayerController) {
         )
     }
     Box {
-        Row(verticalAlignment = Alignment.CenterVertically) {
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(4.dp),
+        ) {
             val active = endsAt != null
             val left = endsAt?.takeIf { it > 0 }?.let { ((it - now) / 60_000 + 1).coerceAtLeast(1) }
             if (left != null) Text("${left}m", color = colors.primary, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
@@ -105,12 +108,14 @@ internal fun SleepTimerButton(audioPlayerService: PlayerController) {
             MjtGlassIconButton(
                 onClick = { open = true },
                 active = active,
-                modifier = Modifier.size(48.dp),
+                visualSize = 40.dp,
+                modifier = Modifier.size(width = 40.dp, height = 48.dp),
             ) {
                 Icon(
                     Icons.Default.Bedtime,
                     contentDescription = stringResource(Res.string.sleep_timer),
                     tint = if (active) colors.primary else colors.textPrimary,
+                    modifier = Modifier.size(20.dp),
                 )
             }
         }
@@ -187,8 +192,9 @@ internal fun AbRepeatButton(audioPlayerService: PlayerController) {
             platform.toast(text)
         },
         active = ab.a != null,
+        visualSize = 40.dp,
         modifier = Modifier
-            .size(48.dp)
+            .size(width = 40.dp, height = 48.dp)
             .semantics { contentDescription = description },
     ) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
@@ -196,7 +202,7 @@ internal fun AbRepeatButton(audioPlayerService: PlayerController) {
                 Icons.Default.Repeat,
                 contentDescription = null,
                 tint = if (ab.a != null) colors.primary else colors.textPrimary,
-                modifier = Modifier.size(18.dp),
+                modifier = Modifier.size(if (badge != null) 18.dp else 20.dp),
             )
             if (badge != null) {
                 Text(badge, color = colors.primary, fontSize = 8.sp, fontWeight = FontWeight.Bold)
@@ -226,14 +232,18 @@ internal fun SpeedButton(audioPlayerService: PlayerController) {
     val changed = !ps.isDefault(speed, semitones) || reverb > 0
     val supported = audioPlayerService.can(com.varuna.rustify.player.PlayerFeature.SPEED)
     val notHere = stringResource(Res.string.feature_not_on_platform)
-    Row(verticalAlignment = Alignment.CenterVertically) {
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(4.dp),
+    ) {
         if (supported && ps.snap(speed) != 1f) {
             Text("${formatSpeed(ps.snap(speed))}×", color = colors.primary, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
         }
         MjtGlassIconButton(
             onClick = { if (supported) open = true else platform.toast(notHere) },
             active = supported && changed,
-            modifier = Modifier.size(48.dp),
+            visualSize = 40.dp,
+            modifier = Modifier.size(width = 40.dp, height = 48.dp),
         ) {
             Icon(
                 Icons.Default.Speed,
@@ -243,6 +253,7 @@ internal fun SpeedButton(audioPlayerService: PlayerController) {
                     changed -> colors.primary
                     else -> colors.textPrimary
                 },
+                modifier = Modifier.size(20.dp),
             )
         }
     }

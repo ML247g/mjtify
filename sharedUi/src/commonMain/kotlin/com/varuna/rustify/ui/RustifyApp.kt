@@ -29,7 +29,6 @@ import com.varuna.rustify.ui.theme.LocalLiquidHazeState
 import com.varuna.rustify.ui.theme.Look
 import com.varuna.rustify.ui.theme.liquidGlass
 import dev.chrisbanes.haze.glass.ContinuousRoundedCornerShape
-import dev.chrisbanes.haze.glass.hazeGlassContainer
 import dev.chrisbanes.haze.hazeSource
 import dev.chrisbanes.haze.rememberHazeState
 import com.varuna.rustify.bridge.effectiveCoverUrl
@@ -1292,13 +1291,13 @@ fun RustifyApp(
                     .fillMaxWidth()
                     .onSizeChanged { floatingBottomPx = it.height }
                     .then(if (tabs) Modifier else Modifier.navigationBarsPadding())
-                    .then(if (designTokens.surfaces.useGlassRefraction) Modifier.hazeGlassContainer(mergeDistance = 12.dp) else Modifier)
             ) {
                 OfflineBanner(platform)
                 com.varuna.rustify.ui.screens.PlayingElsewhereNotice()
                 ResumedNotice(audioPlayerService)
                 com.varuna.rustify.ui.components.SelectionBar(spotifyRepo, audioPlayerService)
-                if (currentTrack != null && currentScreen !is Screen.TrackDetail) {
+                val showMiniPlayer = currentTrack != null && currentScreen !is Screen.TrackDetail
+                if (showMiniPlayer) {
                     val queueIndex = playerState.queue.indexOfFirst { it.id == currentTrack!!.id }
                     val hasPrevious = queueIndex >= 0
                     val hasNext = queueIndex != -1 && queueIndex < playerState.queue.lastIndex
@@ -1321,16 +1320,16 @@ fun RustifyApp(
                             }
                         }
                     )
+                    if (tabs) {
+                        Spacer(Modifier.height(8.dp))
+                    } else {
+                        Spacer(Modifier.height(6.dp))
+                    }
                 }
                 if (tabs) {
                     val navBarStyle by ThemeEngine.navBarStyleFlow.collectAsState()
                     val activeDownloads by services.activeDownloadCount.collectAsState()
-                    val hPad = when (navBarStyle) {
-                        NavBarStyle.COMPACT_CAPSULE -> 26.dp
-                        NavBarStyle.ULTRA_COMPACT -> 44.dp
-                        NavBarStyle.STANDARD -> 10.dp
-                    }
-                    val topPad = if (navBarStyle == NavBarStyle.STANDARD) 4.dp else 2.dp
+                    val hPad = 16.dp
                     val barHeight = when (navBarStyle) {
                         NavBarStyle.COMPACT_CAPSULE -> 58.dp
                         NavBarStyle.ULTRA_COMPACT -> 52.dp
@@ -1345,7 +1344,7 @@ fun RustifyApp(
                         modifier = Modifier
                             .fillMaxWidth()
                             .navigationBarsPadding()
-                            .padding(start = hPad, end = hPad, top = topPad, bottom = 6.dp)
+                            .padding(start = hPad, end = hPad, top = 0.dp, bottom = 6.dp)
                     ) {
                         LiquidBackdropSurface(
                             modifier = Modifier.fillMaxWidth().height(barHeight),
@@ -1414,6 +1413,7 @@ private fun MjtBottomNavBar(
         selected: Boolean,
         label: String,
         onClick: () -> Unit,
+        modifier: Modifier = Modifier,
         onLongClick: (() -> Unit)? = null,
         icon: @Composable () -> Unit,
     ) {
@@ -1424,11 +1424,11 @@ private fun MjtBottomNavBar(
             Modifier.clickable(role = Role.Tab, onClick = onClick)
         }
         Box(
-            modifier = Modifier
+            modifier = modifier
                 .fillMaxHeight()
                 .heightIn(min = 48.dp)
-                .padding(horizontal = 4.dp)
-                .clip(CircleShape)
+                .padding(horizontal = 2.dp)
+                .clip(RoundedCornerShape(16.dp))
                 .then(tapModifier),
             contentAlignment = Alignment.Center,
         ) {
@@ -1456,8 +1456,10 @@ private fun MjtBottomNavBar(
                         text = label,
                         color = tint,
                         fontSize = labelSize,
+                        lineHeight = 14.sp,
                         fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Medium,
                         maxLines = 1,
+                        softWrap = false,
                         overflow = TextOverflow.Ellipsis,
                     )
                 }
@@ -1468,57 +1470,54 @@ private fun MjtBottomNavBar(
     Row(
         modifier = Modifier
             .fillMaxSize()
-            .padding(horizontal = if (style == NavBarStyle.STANDARD) 8.dp else 6.dp),
+            .padding(horizontal = 4.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         val homeLabel = stringResource(Res.string.nav_home)
         val searchLabel = stringResource(Res.string.nav_search)
         val libraryLabel = stringResource(Res.string.nav_library)
 
-        Box(modifier = Modifier.weight(1f).fillMaxHeight(), contentAlignment = Alignment.Center) {
-            NavTabItem(
-                selected = currentScreen == Screen.Home,
-                label = homeLabel,
-                onClick = { onSelect(Screen.Home) },
-            ) {
-                if (activeDownloads > 0 && currentScreen != Screen.Home) {
-                    androidx.compose.material3.BadgedBox(
-                        badge = {
-                            androidx.compose.material3.Badge(
-                                containerColor = colors.error,
-                                contentColor = colors.onError,
-                            ) {
-                                Text(activeDownloads.toString())
-                            }
+        NavTabItem(
+            selected = currentScreen == Screen.Home,
+            label = homeLabel,
+            onClick = { onSelect(Screen.Home) },
+            modifier = Modifier.weight(1f),
+        ) {
+            if (activeDownloads > 0 && currentScreen != Screen.Home) {
+                androidx.compose.material3.BadgedBox(
+                    badge = {
+                        androidx.compose.material3.Badge(
+                            containerColor = colors.error,
+                            contentColor = colors.onError,
+                        ) {
+                            Text(activeDownloads.toString())
                         }
-                    ) {
-                        Icon(Icons.Default.Home, contentDescription = homeLabel, modifier = Modifier.size(iconSize))
                     }
-                } else {
+                ) {
                     Icon(Icons.Default.Home, contentDescription = homeLabel, modifier = Modifier.size(iconSize))
                 }
+            } else {
+                Icon(Icons.Default.Home, contentDescription = homeLabel, modifier = Modifier.size(iconSize))
             }
         }
 
-        Box(modifier = Modifier.weight(1f).fillMaxHeight(), contentAlignment = Alignment.Center) {
-            NavTabItem(
-                selected = currentScreen == Screen.Search,
-                label = searchLabel,
-                onClick = { onSelect(Screen.Search) },
-                onLongClick = onSearchLongPress,
-            ) {
-                Icon(Icons.Default.Search, contentDescription = searchLabel, modifier = Modifier.size(iconSize))
-            }
+        NavTabItem(
+            selected = currentScreen == Screen.Search,
+            label = searchLabel,
+            onClick = { onSelect(Screen.Search) },
+            modifier = Modifier.weight(1f),
+            onLongClick = onSearchLongPress,
+        ) {
+            Icon(Icons.Default.Search, contentDescription = searchLabel, modifier = Modifier.size(iconSize))
         }
 
-        Box(modifier = Modifier.weight(1f).fillMaxHeight(), contentAlignment = Alignment.Center) {
-            NavTabItem(
-                selected = currentScreen == Screen.Library,
-                label = libraryLabel,
-                onClick = { onSelect(Screen.Library) },
-            ) {
-                Icon(Icons.Default.LibraryMusic, contentDescription = libraryLabel, modifier = Modifier.size(iconSize))
-            }
+        NavTabItem(
+            selected = currentScreen == Screen.Library,
+            label = libraryLabel,
+            onClick = { onSelect(Screen.Library) },
+            modifier = Modifier.weight(1f),
+        ) {
+            Icon(Icons.Default.LibraryMusic, contentDescription = libraryLabel, modifier = Modifier.size(iconSize))
         }
     }
 }

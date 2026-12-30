@@ -691,14 +691,20 @@ fun TrackScreen(
                                     ) {
                                         Row(
                                             modifier = Modifier.fillMaxWidth(),
-                                            horizontalArrangement = Arrangement.spacedBy(6.dp),
+                                            horizontalArrangement = Arrangement.spacedBy(8.dp),
                                             verticalAlignment = Alignment.CenterVertically,
                                         ) {
                                             MjtGlassIconButton(
                                                 onClick = onBackClick,
-                                                modifier = Modifier.size(48.dp),
+                                                visualSize = 40.dp,
+                                                modifier = Modifier.size(width = 40.dp, height = 48.dp),
                                             ) {
-                                                Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(Res.string.settings_back), tint = colors.textPrimary)
+                                                Icon(
+                                                    Icons.AutoMirrored.Filled.ArrowBack,
+                                                    contentDescription = stringResource(Res.string.settings_back),
+                                                    tint = colors.textPrimary,
+                                                    modifier = Modifier.size(20.dp),
+                                                )
                                             }
                                             Spacer(Modifier.weight(1f))
                                             tabSelector()
@@ -708,9 +714,15 @@ fun TrackScreen(
                                             SleepTimerButton(audioPlayerService)
                                             MjtGlassIconButton(
                                                 onClick = { showOptionsMenu = true },
-                                                modifier = Modifier.size(48.dp),
+                                                visualSize = 40.dp,
+                                                modifier = Modifier.size(width = 40.dp, height = 48.dp),
                                             ) {
-                                                Icon(Icons.Default.MoreVert, contentDescription = stringResource(Res.string.cd_more_options), tint = colors.textPrimary)
+                                                Icon(
+                                                    Icons.Default.MoreVert,
+                                                    contentDescription = stringResource(Res.string.cd_more_options),
+                                                    tint = colors.textPrimary,
+                                                    modifier = Modifier.size(20.dp),
+                                                )
                                             }
                                         }
                                         Row(
@@ -786,17 +798,19 @@ fun TrackScreen(
                                         // 1. Top Bar (directly in flow — zero wasted top inset gap).
                                         Row(
                                             modifier = Modifier.fillMaxWidth().padding(top = 4.dp),
-                                            horizontalArrangement = Arrangement.spacedBy(6.dp),
+                                            horizontalArrangement = Arrangement.spacedBy(8.dp),
                                             verticalAlignment = Alignment.CenterVertically,
                                         ) {
                                             MjtGlassIconButton(
                                                 onClick = onBackClick,
-                                                modifier = Modifier.size(48.dp),
+                                                visualSize = 40.dp,
+                                                modifier = Modifier.size(width = 40.dp, height = 48.dp),
                                             ) {
                                                 Icon(
                                                     Icons.AutoMirrored.Filled.ArrowBack,
                                                     contentDescription = stringResource(Res.string.settings_back),
                                                     tint = colors.textPrimary,
+                                                    modifier = Modifier.size(20.dp),
                                                 )
                                             }
                                             Spacer(Modifier.weight(1f))
@@ -805,25 +819,27 @@ fun TrackScreen(
                                             SleepTimerButton(audioPlayerService)
                                             MjtGlassIconButton(
                                                 onClick = { showOptionsMenu = true },
-                                                modifier = Modifier.size(48.dp),
+                                                visualSize = 40.dp,
+                                                modifier = Modifier.size(width = 40.dp, height = 48.dp),
                                             ) {
                                                 Icon(
                                                     Icons.Default.MoreVert,
                                                     contentDescription = stringResource(Res.string.cd_more_options),
                                                     tint = colors.textPrimary,
+                                                    modifier = Modifier.size(20.dp),
                                                 )
                                             }
                                         }
 
                                         // 2. Optional Image / Video / Canvas selector (hidden when audio-only).
                                         if (mediaTabs.size > 1) {
-                                            Spacer(Modifier.height(4.dp))
+                                            Spacer(Modifier.height(12.dp))
                                             tabSelector()
                                         }
 
                                         // 3. Optional compact 1-line synced lyric strip (tap opens full-screen Apple Music lyrics).
                                         if (lyricsStripEnabled && !showVideo && !lyricsResult?.synced.isNullOrEmpty()) {
-                                            Spacer(Modifier.height(6.dp))
+                                            Spacer(Modifier.height(10.dp))
                                             LiveLyricStrip(
                                                 trackId = track.id,
                                                 lyricsResult = lyricsResult,
@@ -836,15 +852,15 @@ fun TrackScreen(
 
                                         // 4. Adaptive Cover Art / Centered Video showcase slot.
                                         if (needsScroll) {
-                                            Spacer(Modifier.height(10.dp))
+                                            Spacer(Modifier.height(6.dp))
                                             mediaShowcase(minOf(screenWidthDp - 64, 240).coerceAtLeast(160).dp)
-                                            Spacer(Modifier.height(10.dp))
+                                            Spacer(Modifier.height(6.dp))
                                         } else {
                                             BoxWithConstraints(
                                                 modifier = Modifier
                                                     .weight(1f)
                                                     .fillMaxWidth()
-                                                    .padding(vertical = 8.dp),
+                                                    .padding(vertical = 4.dp),
                                                 contentAlignment = Alignment.Center,
                                             ) {
                                                 mediaShowcase(minOf(maxWidth, maxHeight).coerceIn(140.dp, 320.dp))

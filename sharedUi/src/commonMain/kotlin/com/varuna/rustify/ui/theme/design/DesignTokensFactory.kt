@@ -142,7 +142,7 @@ private fun buildSurfaces(
             dockAlpha = when {
                 !cfg.applyToDocks -> 0.96f
                 !realBlur -> maxOf(cfg.dockOpacity + 0.18f, 0.86f).coerceAtMost(0.96f)
-                else -> (cfg.dockOpacity + oledBoost + if (isDark) 0.02f else 0.10f).coerceIn(LiquidGlassConfig.MIN_OPACITY, 0.96f)
+                else -> (cfg.dockOpacity + oledBoost + if (isDark) 0.02f else 0.08f).coerceIn(LiquidGlassConfig.MIN_OPACITY, 0.96f)
             },
             cardAlpha = when {
                 !cfg.applyToCards -> 0.96f
@@ -183,12 +183,12 @@ private fun buildSurfaces(
             useGlassRefraction = false,
             useAmbientBackdrop = true,
             useLightFallback = !realBlur,
-            blurRadius = if (realBlur) 14.dp else 0.dp,
+            blurRadius = if (realBlur) 18.dp else 0.dp,
             dockAlpha = when {
                 !realBlur -> if (oled) 0.94f else if (isDark) 0.92f else 0.94f
-                oled -> 0.86f
-                isDark -> 0.80f
-                else -> 0.88f
+                oled -> 0.82f
+                isDark -> 0.74f
+                else -> 0.86f
             },
             cardAlpha = if (oled) 0.90f else if (isDark) 0.82f else 0.88f,
             chipAlpha = if (oled) 0.86f else if (isDark) 0.78f else 0.84f,

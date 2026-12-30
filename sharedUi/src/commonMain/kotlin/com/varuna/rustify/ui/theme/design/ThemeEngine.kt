@@ -92,10 +92,26 @@ object ThemeEngine {
         accentChoice = prefs.getString(KEY_ACCENT).orEmpty()
         accent = resolveAccent(accentChoice, systemAccent) ?: DEFAULT
         val def = LiquidGlassConfig.Default
-        val jsonRaw = prefs.getString(KEY_LG_CONFIG_JSON)?.takeIf { it.isNotBlank() }
-        val loadedConfig = if (jsonRaw != null) {
-            runCatching { RustifyJson.decodeFromString(LiquidGlassConfig.serializer(), jsonRaw) }
-                .getOrDefault(def)
+        var needsDiskRepair = false
+        val loadedConfig = if (prefs.contains(KEY_LG_CONFIG_JSON)) {
+            val jsonRaw = prefs.getString(KEY_LG_CONFIG_JSON)
+            if (jsonRaw.isNullOrBlank()) {
+                needsDiskRepair = true
+                def
+            } else {
+                val decoded = runCatching {
+                    RustifyJson.decodeFromString(LiquidGlassConfig.serializer(), jsonRaw)
+                }.getOrNull()
+                if (decoded == null) {
+                    needsDiskRepair = true
+                    def
+                } else {
+                    if (!decoded.isValid()) {
+                        needsDiskRepair = true
+                    }
+                    decoded.sanitizeLoaded()
+                }
+            }
         } else if (
             prefs.contains(KEY_LG_BLUR) ||
             prefs.contains(KEY_LG_OPACITY) ||
@@ -104,25 +120,49 @@ object ThemeEngine {
             prefs.contains(KEY_LG_RADIUS)
         ) {
             // Migrate legacy individual float keys to look_lg_config_v2 once.
-            val migratedOpacity = prefs.getFloat(KEY_LG_OPACITY, def.dockOpacity)
+            val rawOpacity = prefs.getFloat(KEY_LG_OPACITY, def.dockOpacity)
+            val safeOpacity = if (rawOpacity.isFinite() && rawOpacity in LiquidGlassConfig.MIN_OPACITY..LiquidGlassConfig.MAX_OPACITY) {
+                rawOpacity
+            } else {
+                def.dockOpacity
+            }
+            val rawCardOpacity = if (rawOpacity.isFinite() && rawOpacity in LiquidGlassConfig.MIN_OPACITY..LiquidGlassConfig.MAX_OPACITY) {
+                (safeOpacity - 0.04f).coerceIn(LiquidGlassConfig.MIN_OPACITY, LiquidGlassConfig.MAX_OPACITY)
+            } else {
+                def.cardOpacity
+            }
+            needsDiskRepair = true
             LiquidGlassConfig(
                 blurRadiusDp = prefs.getFloat(KEY_LG_BLUR, def.blurRadiusDp),
-                dockOpacity = migratedOpacity,
-                cardOpacity = (migratedOpacity - 0.04f).coerceIn(LiquidGlassConfig.MIN_OPACITY, LiquidGlassConfig.MAX_OPACITY),
+                dockOpacity = rawOpacity,
+                cardOpacity = rawCardOpacity,
                 borderGlow = prefs.getFloat(KEY_LG_GLOW, def.borderGlow),
                 surfaceTint = prefs.getFloat(KEY_LG_TINT, def.surfaceTint),
                 cornerRadiusDp = prefs.getFloat(KEY_LG_RADIUS, def.cornerRadiusDp),
-            ).also {
-                runCatching { prefs.putString(KEY_LG_CONFIG_JSON, RustifyJson.encodeToString(LiquidGlassConfig.serializer(), it.clamped())) }
-            }
+            ).sanitizeLoaded()
         } else {
             def
         }.clamped()
+        if (needsDiskRepair) {
+            persistLiquidGlassConfig(prefs, loadedConfig)
+        }
         liquidGlassConfig = loadedConfig
         _liquidGlassConfig.value = loadedConfig
         val loadedNav = NavBarStyle.fromKey(prefs.getString(KEY_NAV_BAR_STYLE)) ?: NavBarStyle.COMPACT_CAPSULE
         navBarStyle = loadedNav
         _navBarStyle.value = loadedNav
+    }
+
+    private fun persistLiquidGlassConfig(prefs: KeyValueStore, clean: LiquidGlassConfig) {
+        runCatching {
+            prefs.putString(KEY_LG_CONFIG_JSON, RustifyJson.encodeToString(LiquidGlassConfig.serializer(), clean))
+        }
+        // Keep legacy float keys synchronized for older backup readers.
+        prefs.putFloat(KEY_LG_BLUR, clean.blurRadiusDp)
+        prefs.putFloat(KEY_LG_OPACITY, clean.dockOpacity)
+        prefs.putFloat(KEY_LG_GLOW, clean.borderGlow)
+        prefs.putFloat(KEY_LG_TINT, clean.surfaceTint)
+        prefs.putFloat(KEY_LG_RADIUS, clean.cornerRadiusDp)
     }
 
     fun setThemeMode(prefs: KeyValueStore, mode: ThemeMode) {
@@ -155,15 +195,7 @@ object ThemeEngine {
 
     fun setLiquidGlassConfig(prefs: KeyValueStore, config: LiquidGlassConfig) {
         val clean = config.clamped()
-        runCatching {
-            prefs.putString(KEY_LG_CONFIG_JSON, RustifyJson.encodeToString(LiquidGlassConfig.serializer(), clean))
-        }
-        // Keep legacy float keys synchronized for older backup readers.
-        prefs.putFloat(KEY_LG_BLUR, clean.blurRadiusDp)
-        prefs.putFloat(KEY_LG_OPACITY, clean.dockOpacity)
-        prefs.putFloat(KEY_LG_GLOW, clean.borderGlow)
-        prefs.putFloat(KEY_LG_TINT, clean.surfaceTint)
-        prefs.putFloat(KEY_LG_RADIUS, clean.cornerRadiusDp)
+        persistLiquidGlassConfig(prefs, clean)
         liquidGlassConfig = clean
         _liquidGlassConfig.value = clean
     }

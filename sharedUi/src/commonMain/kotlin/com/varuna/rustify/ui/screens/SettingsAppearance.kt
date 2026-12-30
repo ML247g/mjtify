@@ -1069,9 +1069,12 @@ private fun GlassSliderRow(
                 fontWeight = FontWeight.SemiBold,
             )
         }
+        val safeValue = if (value.isFinite()) value.coerceIn(range.start, range.endInclusive) else range.start
         Slider(
-            value = value.coerceIn(range.start, range.endInclusive),
-            onValueChange = onValueChange,
+            value = safeValue,
+            onValueChange = { next ->
+                if (next.isFinite()) onValueChange(next.coerceIn(range.start, range.endInclusive))
+            },
             valueRange = range,
             enabled = enabled,
             colors = SliderDefaults.colors(

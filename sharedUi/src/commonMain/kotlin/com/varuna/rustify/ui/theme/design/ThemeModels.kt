@@ -20,10 +20,10 @@ import kotlinx.serialization.Serializable
 @Serializable
 @Immutable
 data class LiquidGlassConfig(
-    val blurRadiusDp: Float = 22f,
+    val blurRadiusDp: Float = 26f,
     val refractionStrength: Float = 0.62f,
-    val dockOpacity: Float = 0.56f,
-    val cardOpacity: Float = 0.52f,
+    val dockOpacity: Float = 0.70f,
+    val cardOpacity: Float = 0.66f,
     val vibrancy: Float = 1.20f,
     val borderGlow: Float = 0.60f,
     val specularIntensity: Float = 0.68f,
@@ -37,20 +37,70 @@ data class LiquidGlassConfig(
     val applyToOverlays: Boolean = true,
     val respectBatterySaver: Boolean = true,
 ) {
-    fun clamped(): LiquidGlassConfig = copy(
-        blurRadiusDp = blurRadiusDp.coerceIn(MIN_BLUR_DP, MAX_BLUR_DP),
-        refractionStrength = refractionStrength.coerceIn(0f, 1f),
-        dockOpacity = dockOpacity.coerceIn(MIN_OPACITY, MAX_OPACITY),
-        cardOpacity = cardOpacity.coerceIn(MIN_OPACITY, MAX_OPACITY),
-        vibrancy = vibrancy.coerceIn(MIN_VIBRANCY, MAX_VIBRANCY),
-        borderGlow = borderGlow.coerceIn(0f, 1f),
-        specularIntensity = specularIntensity.coerceIn(0f, 1f),
-        shadowIntensity = shadowIntensity.coerceIn(0f, 1f),
-        frostedTexture = frostedTexture.coerceIn(0f, MAX_FROST),
-        surfaceTint = surfaceTint.coerceIn(0f, MAX_TINT),
-        tintMode = if (tintMode in TINT_MODES) tintMode else TINT_ACCENT,
-        cornerRadiusDp = cornerRadiusDp.coerceIn(MIN_RADIUS_DP, MAX_RADIUS_DP),
-    )
+    /**
+     * Clamps every finite numeric parameter into its safe range and substitutes safe defaults
+     * for non-finite values (`NaN`, `Infinity`, `-Infinity`) or invalid tint modes.
+     */
+    fun clamped(): LiquidGlassConfig {
+        val def = Default
+        return copy(
+            blurRadiusDp = blurRadiusDp.clampFinite(def.blurRadiusDp, MIN_BLUR_DP, MAX_BLUR_DP),
+            refractionStrength = refractionStrength.clampFinite(def.refractionStrength, 0f, 1f),
+            dockOpacity = dockOpacity.clampFinite(def.dockOpacity, MIN_OPACITY, MAX_OPACITY),
+            cardOpacity = cardOpacity.clampFinite(def.cardOpacity, MIN_OPACITY, MAX_OPACITY),
+            vibrancy = vibrancy.clampFinite(def.vibrancy, MIN_VIBRANCY, MAX_VIBRANCY),
+            borderGlow = borderGlow.clampFinite(def.borderGlow, 0f, 1f),
+            specularIntensity = specularIntensity.clampFinite(def.specularIntensity, 0f, 1f),
+            shadowIntensity = shadowIntensity.clampFinite(def.shadowIntensity, 0f, 1f),
+            frostedTexture = frostedTexture.clampFinite(def.frostedTexture, 0f, MAX_FROST),
+            surfaceTint = surfaceTint.clampFinite(def.surfaceTint, 0f, MAX_TINT),
+            tintMode = if (tintMode in TINT_MODES) tintMode else def.tintMode,
+            cornerRadiusDp = cornerRadiusDp.clampFinite(def.cornerRadiusDp, MIN_RADIUS_DP, MAX_RADIUS_DP),
+        )
+    }
+
+    /** Returns true iff every numeric parameter is finite and inside its valid range, and tintMode is known. */
+    fun isValid(): Boolean =
+        blurRadiusDp.isFinite() && blurRadiusDp in MIN_BLUR_DP..MAX_BLUR_DP &&
+            refractionStrength.isFinite() && refractionStrength in 0f..1f &&
+            dockOpacity.isFinite() && dockOpacity in MIN_OPACITY..MAX_OPACITY &&
+            cardOpacity.isFinite() && cardOpacity in MIN_OPACITY..MAX_OPACITY &&
+            vibrancy.isFinite() && vibrancy in MIN_VIBRANCY..MAX_VIBRANCY &&
+            borderGlow.isFinite() && borderGlow in 0f..1f &&
+            specularIntensity.isFinite() && specularIntensity in 0f..1f &&
+            shadowIntensity.isFinite() && shadowIntensity in 0f..1f &&
+            frostedTexture.isFinite() && frostedTexture in 0f..MAX_FROST &&
+            surfaceTint.isFinite() && surfaceTint in 0f..MAX_TINT &&
+            tintMode in TINT_MODES &&
+            cornerRadiusDp.isFinite() && cornerRadiusDp in MIN_RADIUS_DP..MAX_RADIUS_DP
+
+    /**
+     * Sanitizes a configuration read from disk: any `NaN`, `Infinity`, `-Infinity`, negative,
+     * zero (when min > 0), or out-of-range value falls back to [Default]'s safe value.
+     */
+    fun sanitizeLoaded(): LiquidGlassConfig {
+        val def = Default
+        return copy(
+            blurRadiusDp = blurRadiusDp.sanitizeLoadedField(def.blurRadiusDp, MIN_BLUR_DP, MAX_BLUR_DP),
+            refractionStrength = refractionStrength.sanitizeLoadedField(def.refractionStrength, 0f, 1f),
+            dockOpacity = dockOpacity.sanitizeLoadedField(def.dockOpacity, MIN_OPACITY, MAX_OPACITY),
+            cardOpacity = cardOpacity.sanitizeLoadedField(def.cardOpacity, MIN_OPACITY, MAX_OPACITY),
+            vibrancy = vibrancy.sanitizeLoadedField(def.vibrancy, MIN_VIBRANCY, MAX_VIBRANCY),
+            borderGlow = borderGlow.sanitizeLoadedField(def.borderGlow, 0f, 1f),
+            specularIntensity = specularIntensity.sanitizeLoadedField(def.specularIntensity, 0f, 1f),
+            shadowIntensity = shadowIntensity.sanitizeLoadedField(def.shadowIntensity, 0f, 1f),
+            frostedTexture = frostedTexture.sanitizeLoadedField(def.frostedTexture, 0f, MAX_FROST),
+            surfaceTint = surfaceTint.sanitizeLoadedField(def.surfaceTint, 0f, MAX_TINT),
+            tintMode = if (tintMode in TINT_MODES) tintMode else def.tintMode,
+            cornerRadiusDp = cornerRadiusDp.sanitizeLoadedField(def.cornerRadiusDp, MIN_RADIUS_DP, MAX_RADIUS_DP),
+        )
+    }
+
+    private fun Float.clampFinite(default: Float, min: Float, max: Float): Float =
+        if (isFinite()) coerceIn(min, max) else default
+
+    private fun Float.sanitizeLoadedField(default: Float, min: Float, max: Float): Float =
+        if (isFinite() && this in min..max) this else default
 
     companion object {
         const val MIN_BLUR_DP = 6f

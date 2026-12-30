@@ -824,7 +824,7 @@ fun TravelScreen(
 
         // MiniPlayer over the map.
         if (currentTrack != null) {
-            Box(Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(start = 8.dp, end = 8.dp, bottom = 4.dp)) {
+            Box(Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(bottom = 8.dp)) {
                 MiniPlayer(
                     track = currentTrack,
                     isPlaying = isPlaying,

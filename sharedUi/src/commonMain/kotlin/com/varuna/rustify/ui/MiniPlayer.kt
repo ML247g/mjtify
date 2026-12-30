@@ -108,7 +108,7 @@ fun MiniPlayer(
     MjtDock(
         modifier = modifier
             .fillMaxWidth()
-            .padding(start = 10.dp, end = 10.dp, top = 4.dp, bottom = 2.dp)
+            .padding(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 0.dp)
             .swipeSong(hasPrevious, hasNext, onSkipPrevious, onSkipNext)
             .clickable(onClick = onClick),
         cornerRadiusDp = dockRadius,
