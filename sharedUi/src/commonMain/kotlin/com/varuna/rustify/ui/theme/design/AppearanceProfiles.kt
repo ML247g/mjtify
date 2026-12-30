@@ -20,6 +20,7 @@ data class AppearanceProfile(
     val accentChoice: String,
     val isOledBlack: Boolean,
     val builtIn: Boolean = false,
+    val liquidGlassConfig: LiquidGlassConfig? = null,
 ) {
     fun resolvedThemeMode(): ThemeMode = ThemeMode.fromKey(themeMode) ?: ThemeMode.LIQUID_GLASS
     fun resolvedBrightnessMode(): BrightnessMode = BrightnessMode.fromKey(brightnessMode) ?: BrightnessMode.DARK
@@ -99,6 +100,7 @@ object AppearanceProfileStore {
             accentChoice = ThemeEngine.accentChoice,
             isOledBlack = ThemeEngine.isOledBlack,
             builtIn = false,
+            liquidGlassConfig = ThemeEngine.liquidGlassConfig,
         )
         val updated = (listOf(profile) + existing).take(MAX_CUSTOM_PROFILES)
         persist(store, updated)
@@ -110,6 +112,7 @@ object AppearanceProfileStore {
         ThemeEngine.setBrightnessMode(store, profile.resolvedBrightnessMode())
         ThemeEngine.setOledBlack(store, profile.isOledBlack)
         ThemeEngine.setAccentChoice(store, profile.accentChoice, systemAccent)
+        profile.liquidGlassConfig?.let { ThemeEngine.setLiquidGlassConfig(store, it) }
     }
 
     fun delete(store: KeyValueStore, id: String): Boolean {
@@ -123,6 +126,7 @@ object AppearanceProfileStore {
 
     fun resetToDefaults(store: KeyValueStore, systemAccent: Color?) {
         apply(store, DEFAULT_PROFILE, systemAccent)
+        ThemeEngine.resetLiquidGlassConfig(store)
     }
 
     private fun persist(store: KeyValueStore, list: List<AppearanceProfile>) {

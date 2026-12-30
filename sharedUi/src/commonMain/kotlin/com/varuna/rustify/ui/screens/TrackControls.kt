@@ -1,6 +1,7 @@
 package com.varuna.rustify.ui.screens
 
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
@@ -36,10 +37,6 @@ import androidx.compose.material.icons.automirrored.filled.CallSplit
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.automirrored.filled.PlaylistPlay
 import androidx.compose.material.icons.automirrored.filled.Subject
-import androidx.compose.material.icons.automirrored.filled.VolumeDown
-import androidx.compose.material.icons.automirrored.filled.VolumeMute
-import androidx.compose.material.icons.automirrored.filled.VolumeOff
-import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material.icons.filled.Album
 import androidx.compose.material.icons.filled.MusicNote
 import androidx.compose.material.icons.filled.Pause
@@ -55,8 +52,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Slider
-import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -65,16 +60,18 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
@@ -317,6 +314,8 @@ fun TrackScreenControls(
             durationMs = totalDuration,
             insight = rememberSongInsight(track.id),
             accentColor = effectiveAccent,
+            isPlaying = isPlaying && isCurrentTrack,
+            seed = track.id?.hashCode() ?: track.name.hashCode(),
             onVisualizer = { Overlays.visualizer = true },
             onGoesWith = { Overlays.goesWith = track },
             onPractise = { Overlays.practise = true },
@@ -405,11 +404,9 @@ fun TrackScreenControls(
             }
         }
 
-        // ── Accessible Volume Slider (hidden on platforms that do not expose volume) ──
-        TrackVolumeBar(accentColor = effectiveAccent)
-
         // ── Contextual Action Row (source mapping, DJ mood, Queue, Lyrics — all >= 48.dp) ──
-        Spacer(modifier = Modifier.height(10.dp))
+        // Note: on-screen volume slider was removed per explicit user request (hardware keys control volume).
+        Spacer(modifier = Modifier.height(14.dp))
         val isLocal = TrackRef.isLocal(track.id) || TrackRef.isStream(track.id)
         val djServices = LocalAppServices.current
         val djActive = djServices.djActive()
@@ -502,21 +499,6 @@ fun TrackScreenControls(
             }
         }
 
-        // ── Isolated Lyrics Panel (reads positionMs only while open) ──
-        if (showLyrics) {
-            LyricsPanelHost(
-                track = track,
-                lyricsResult = lyricsResult,
-                lyricsLoading = lyricsLoading,
-                isPlaying = isPlaying,
-                isCurrentTrack = isCurrentTrack,
-                positionMs = positionMs,
-                accentColor = effectiveAccent,
-                audioPlayerService = audioPlayerService,
-                onPlayPause = onPlayPause,
-                onLyricsChanged = onLyricsChanged,
-            )
-        }
     }
 }
 
@@ -566,22 +548,35 @@ private fun PlayPauseHeroButton(
         label = "hero_play_scale",
     )
 
-    val onAccent = remember(accentColor) { ContrastUtils.bestOnColor(accentColor) }
     val shape = when (tokens.mode) {
         ThemeMode.MATERIAL_YOU -> RoundedCornerShape(percent = 36)
         ThemeMode.LIQUID_GLASS -> CircleShape
         ThemeMode.MATERIAL_GLASS -> RoundedCornerShape(percent = 42)
     }
-    val containerColor = when {
-        isBuffering -> accentColor.copy(alpha = 0.42f)
-        tokens.mode == ThemeMode.LIQUID_GLASS -> accentColor.copy(alpha = 0.92f)
-        else -> accentColor
+    val targetContainer = when {
+        isBuffering -> accentColor.copy(alpha = 0.48f)
+        tokens.mode == ThemeMode.LIQUID_GLASS -> accentColor.copy(alpha = if (isPlaying) 0.92f else 0.76f)
+        else -> if (isPlaying) accentColor else accentColor.copy(alpha = 0.88f)
     }
+    val animatedContainer by animateColorAsState(
+        targetValue = targetContainer,
+        animationSpec = tween(200),
+        label = "hero_play_bg",
+    )
+    val effectiveBg = remember(animatedContainer, colors.dockBackground, colors.background) {
+        animatedContainer.compositeOver(colors.dockBackground.compositeOver(colors.background))
+    }
+    val onAccent = remember(effectiveBg) { ContrastUtils.bestOnColor(effectiveBg) }
     val border = when (tokens.mode) {
         ThemeMode.MATERIAL_YOU -> null
         ThemeMode.LIQUID_GLASS -> BorderStroke(1.5.dp, Color.White.copy(alpha = if (colors.isDark) 0.55f else 0.85f))
         ThemeMode.MATERIAL_GLASS -> BorderStroke(1.dp, Color.White.copy(alpha = if (colors.isDark) 0.28f else 0.65f))
     }
+    val haloAlpha by animateFloatAsState(
+        targetValue = if (isPlaying) 0.28f else 0.14f,
+        animationSpec = tween(220),
+        label = "hero_play_halo",
+    )
 
     Box(
         modifier = Modifier
@@ -589,55 +584,74 @@ private fun PlayPauseHeroButton(
             .graphicsLayer {
                 scaleX = scale
                 scaleY = scale
+            }
+            .drawBehind {
+                // Soft outer accent glow only — avoids Modifier.shadow's dark silhouette bleeding
+                // through translucent Liquid Glass states.
+                drawCircle(
+                    brush = Brush.radialGradient(
+                        colors = listOf(
+                            accentColor.copy(alpha = haloAlpha),
+                            Color.Transparent,
+                        ),
+                        center = center,
+                        radius = this.size.maxDimension * 0.68f,
+                    ),
+                    radius = this.size.maxDimension * 0.68f,
+                    center = center,
+                )
             },
         contentAlignment = Alignment.Center,
     ) {
-        Surface(
+        Box(
             modifier = Modifier
                 .size(size)
-                .shadow(
-                    elevation = if (tokens.mode == ThemeMode.LIQUID_GLASS) 12.dp else 6.dp,
-                    shape = shape,
-                    ambientColor = accentColor.copy(alpha = 0.45f),
-                    spotColor = accentColor.copy(alpha = 0.50f),
-                )
                 .clip(shape)
+                .background(animatedContainer)
+                .then(
+                    if (tokens.mode == ThemeMode.LIQUID_GLASS) {
+                        Modifier.background(
+                            Brush.verticalGradient(
+                                colors = listOf(
+                                    colors.cardBorder.copy(alpha = 0.32f),
+                                    Color.Transparent,
+                                )
+                            )
+                        )
+                    } else {
+                        Modifier
+                    }
+                )
+                .then(if (border != null) Modifier.border(border, shape) else Modifier)
                 .clickable(
                     interactionSource = interaction,
                     indication = null,
                     role = Role.Button,
                     onClick = onClick,
                 ),
-            shape = shape,
-            color = containerColor,
-            border = border,
+            contentAlignment = Alignment.Center,
         ) {
-            Box(
-                modifier = Modifier.fillMaxSize(),
-                contentAlignment = Alignment.Center,
-            ) {
-                if (isBuffering) {
-                    CircularProgressIndicator(
-                        modifier = Modifier.size(30.dp),
-                        color = onAccent,
-                        strokeWidth = 3.dp,
+            if (isBuffering) {
+                CircularProgressIndicator(
+                    modifier = Modifier.size(30.dp),
+                    color = onAccent,
+                    strokeWidth = 3.dp,
+                )
+            } else {
+                AnimatedContent(
+                    targetState = isPlaying,
+                    transitionSpec = {
+                        (scaleIn(tween(170), initialScale = 0.72f) + fadeIn(tween(130))) togetherWith
+                            (scaleOut(tween(120), targetScale = 0.72f) + fadeOut(tween(90)))
+                    },
+                    label = "hero_play_icon",
+                ) { playing ->
+                    Icon(
+                        imageVector = if (playing) Icons.Default.Pause else Icons.Default.PlayArrow,
+                        contentDescription = playPauseLabel(playing),
+                        tint = onAccent,
+                        modifier = Modifier.size(38.dp),
                     )
-                } else {
-                    AnimatedContent(
-                        targetState = isPlaying,
-                        transitionSpec = {
-                            (scaleIn(tween(170), initialScale = 0.72f) + fadeIn(tween(130))) togetherWith
-                                (scaleOut(tween(120), targetScale = 0.72f) + fadeOut(tween(90)))
-                        },
-                        label = "hero_play_icon",
-                    ) { playing ->
-                        Icon(
-                            imageVector = if (playing) Icons.Default.Pause else Icons.Default.PlayArrow,
-                            contentDescription = playPauseLabel(playing),
-                            tint = onAccent,
-                            modifier = Modifier.size(38.dp),
-                        )
-                    }
                 }
             }
         }
@@ -660,94 +674,8 @@ private fun PlayPauseHeroButton(
     }
 }
 
-/** Accessible volume row backed by [com.varuna.rustify.ui.AppServices.volumeLevel]; omitted if unsupported. */
 @Composable
-private fun TrackVolumeBar(accentColor: Color) {
-    val services = LocalAppServices.current
-    val initial = remember(services) { services.volumeLevel() } ?: return
-    val colors = LocalDesignTokens.current.colors
-    val flow = remember(services) { services.volumeFlow() }
-    val observed by (flow?.collectAsState(initial = initial) ?: remember { mutableFloatStateOf(initial) })
-    var localVolume by remember { mutableFloatStateOf(observed) }
-    var dragging by remember { mutableStateOf(false) }
-    var lastNonZero by remember { mutableFloatStateOf(if (observed > 0.05f) observed else 0.5f) }
-
-    LaunchedEffect(observed, dragging) {
-        if (!dragging) {
-            localVolume = observed
-            if (observed > 0.05f) lastNonZero = observed
-        }
-    }
-
-    val shown = if (dragging) localVolume else observed
-    val volumeIcon = when {
-        shown <= 0.01f -> Icons.AutoMirrored.Filled.VolumeOff
-        shown < 0.35f -> Icons.AutoMirrored.Filled.VolumeMute
-        shown < 0.7f -> Icons.AutoMirrored.Filled.VolumeDown
-        else -> Icons.AutoMirrored.Filled.VolumeUp
-    }
-
-    Spacer(modifier = Modifier.height(10.dp))
-    Row(
-        modifier = Modifier.fillMaxWidth().padding(horizontal = 4.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        IconButton(
-            onClick = {
-                val target = if (shown > 0.01f) {
-                    lastNonZero = shown
-                    0f
-                } else {
-                    lastNonZero.coerceIn(0.1f, 1f)
-                }
-                localVolume = target
-                services.setVolumeLevel(target)
-            },
-            modifier = Modifier.size(48.dp),
-        ) {
-            Icon(
-                imageVector = volumeIcon,
-                contentDescription = stringResource(Res.string.player_volume_mute),
-                tint = colors.textSecondary,
-                modifier = Modifier.size(20.dp),
-            )
-        }
-        Slider(
-            value = shown,
-            onValueChange = {
-                dragging = true
-                localVolume = it
-                services.setVolumeLevel(it)
-            },
-            onValueChangeFinished = { dragging = false },
-            valueRange = 0f..1f,
-            colors = SliderDefaults.colors(
-                thumbColor = colors.textPrimary,
-                activeTrackColor = accentColor,
-                inactiveTrackColor = colors.textPrimary.copy(alpha = if (colors.isDark) 0.18f else 0.15f),
-            ),
-            modifier = Modifier.weight(1f).heightIn(min = 48.dp),
-        )
-        IconButton(
-            onClick = {
-                val target = (shown + 0.1f).coerceAtMost(1f)
-                localVolume = target
-                services.setVolumeLevel(target)
-            },
-            modifier = Modifier.size(48.dp),
-        ) {
-            Icon(
-                imageVector = Icons.AutoMirrored.Filled.VolumeUp,
-                contentDescription = stringResource(Res.string.player_volume_up),
-                tint = colors.textSecondary,
-                modifier = Modifier.size(20.dp),
-            )
-        }
-    }
-}
-
-@Composable
-private fun LyricsPanelHost(
+internal fun LyricsPanelHost(
     track: FullTrack,
     lyricsResult: LyricsResult?,
     lyricsLoading: Boolean,
@@ -758,6 +686,7 @@ private fun LyricsPanelHost(
     audioPlayerService: PlayerController,
     onPlayPause: () -> Unit,
     onLyricsChanged: (LyricsResult?) -> Unit,
+    embedded: Boolean = false,
 ) {
     val lyricsListState = rememberLazyListState()
     val lyricsDir = com.varuna.rustify.ui.LocalAppPlatform.current.filesDir
@@ -795,8 +724,9 @@ private fun LyricsPanelHost(
         } catch (_: Exception) {}
     }
 
-    Column(modifier = Modifier.fillMaxWidth()) {
-        Spacer(modifier = Modifier.height(14.dp))
+    val containerMod = if (embedded) Modifier.fillMaxSize() else Modifier.fillMaxWidth()
+    Column(modifier = containerMod) {
+        if (!embedded) Spacer(modifier = Modifier.height(14.dp))
         if (browsingLyrics && currentLyricIdx >= 0) {
             TextButton(
                 onClick = { browsingLyrics = false },
@@ -823,6 +753,7 @@ private fun LyricsPanelHost(
             large = large,
             onExpand = if (large) null else { { LyricsOpen.full = true } },
             onEdit = if (large || !isCurrentTrack || track.id == null || TrackRef.isStream(track.id)) null else { { timing = true } },
+            embedded = embedded && !large,
         )
 
         if (timing) LyricsTimer(track, lyricsResult, audioPlayerService, onChanged = onLyricsChanged) { timing = false }
@@ -831,8 +762,10 @@ private fun LyricsPanelHost(
                 Lyrics(large = true)
             }
         } else {
-            LyricsProviderSwitcher(track = track, current = lyricsResult, onChange = onLyricsChanged) {
-                Lyrics(large = false)
+            Box(modifier = if (embedded) Modifier.weight(1f).fillMaxWidth() else Modifier.fillMaxWidth()) {
+                LyricsProviderSwitcher(track = track, current = lyricsResult, onChange = onLyricsChanged) {
+                    Lyrics(large = false)
+                }
             }
         }
     }

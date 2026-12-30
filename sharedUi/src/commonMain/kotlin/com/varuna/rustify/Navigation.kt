@@ -254,13 +254,8 @@ suspend fun resumeListening(
     // No stand-in: a session stored before the title and artist were kept. The old path, which is
     // slower but still correct.
     val index = tracks.indexOfFirst { it.id == target }.takeIf { it >= 0 } ?: 0
-    // Only start mid-track when we landed on the track that was actually left off on -- dropping two
-    // minutes into a different song is worse than starting it. The position goes IN, rather than a
-    // seekTo() after the call: resolving a track is asynchronous, so by the time this returns the
-    // player is not holding it yet and the start position has already been read as zero. That is why
-    // resuming always began at the top of the song.
-    val startAt = if (tracks[index].id == target) session.positionMs.coerceAtLeast(0L) else 0L
-    audioPlayerService.loadPlaylist(tracks, index, context = context, startPositionMs = startAt)
+    // Always start tracks from 0:00 while preserving the restored queue and playback context.
+    audioPlayerService.loadPlaylist(tracks, index, context = context, startPositionMs = 0L)
     onPlaying()
 }
 

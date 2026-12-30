@@ -631,4 +631,20 @@ Ctrl + ↑ ↓：音量</string>
     <string name="settings_summary_artwork">動的アートワーク</string>
     <string name="settings_summary_on">オン</string>
     <string name="settings_summary_off">オフ</string>
+
+    <string name="look_lg_customize_title">Liquid Glass をカスタマイズ</string>
+    <string name="look_lg_preview_label">ライブプレビュー</string>
+    <string name="look_lg_blur">ぼかし強度</string>
+    <string name="look_lg_opacity">表面の不透明度</string>
+    <string name="look_lg_glow">縁の発光</string>
+    <string name="look_lg_tint">表面の色調</string>
+    <string name="look_lg_radius">角丸の半径</string>
+    <string name="look_lg_reset">リセット</string>
+    <string name="player_seekbar_style_title">シークバーのスタイル</string>
+    <string name="player_seekbar_style_desc">再生を中断せずフルプレーヤーに即座に反映されます。</string>
+    <string name="player_seekbar_classic">クラシック</string>
+    <string name="player_seekbar_minimal">ミニマル細線</string>
+    <string name="player_seekbar_capsule">太めカプセル</string>
+    <string name="player_seekbar_squiggly">波形アニメーション</string>
+    <string name="player_seekbar_waveform">リアクティブ波形</string>
 </resources>

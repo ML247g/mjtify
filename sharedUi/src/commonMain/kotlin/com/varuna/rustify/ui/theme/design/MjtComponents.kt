@@ -182,13 +182,14 @@ fun Modifier.mjtSurface(
                 SurfaceTier.TOP_BAR -> tokens.colors.topBarContainer
             }
             val strokeWidth = if (tier == SurfaceTier.DOCK) tokens.elevation.rimWidth else tokens.elevation.borderWidth
+            val rimStrength = tokens.surfaces.rimIntensity.coerceIn(0f, 1f)
             val highlightTop = when {
                 active -> effectiveTint.copy(alpha = if (isDark) 0.84f else 0.90f)
-                isDark -> Color.White.copy(alpha = if (tokens.surfaces.useLightFallback) 0.28f else 0.42f)
-                else -> Color.White.copy(alpha = 0.92f)
+                isDark -> Color.White.copy(alpha = ((if (tokens.surfaces.useLightFallback) 0.28f else 0.42f) * (0.45f + 0.95f * rimStrength)).coerceIn(0f, 0.72f))
+                else -> Color.White.copy(alpha = (0.55f + 0.40f * rimStrength).coerceIn(0f, 0.95f))
             }
-            val highlightMid = if (active) effectiveTint.copy(alpha = 0.50f) else effectiveTint.copy(alpha = if (isDark) 0.24f else 0.20f)
-            val highlightBot = if (isDark) Color.White.copy(alpha = 0.09f) else Color(0xFF2B2242).copy(alpha = 0.14f)
+            val highlightMid = if (active) effectiveTint.copy(alpha = 0.50f) else effectiveTint.copy(alpha = ((if (isDark) 0.24f else 0.20f) * (0.5f + 0.85f * rimStrength)).coerceIn(0f, 0.55f))
+            val highlightBot = if (isDark) Color.White.copy(alpha = (0.04f + 0.14f * rimStrength).coerceIn(0f, 0.24f)) else Color(0xFF2B2242).copy(alpha = 0.14f)
             val tintWash = effectiveTint.copy(alpha = if (active) tokens.surfaces.activeTintAlpha else tokens.surfaces.inactiveTintAlpha)
 
             this
@@ -538,11 +539,18 @@ fun MjtDock(
         val accent = tokens.colors.primary
         val dockBg = tokens.colors.dockBackground
         val fallback = tokens.colors.dockBackground.copy(alpha = 0.90f)
-        val glassStyle = remember(continuous, isDark, accent, dockBg, fallback, tokens.surfaces) {
+        val tintStrength = (tokens.surfaces.surfaceTintAlpha * 0.85f).coerceIn(0f, 0.34f)
+        val rimScale = tokens.surfaces.rimIntensity.coerceIn(0f, 1f)
+        val edgeColor = if (isDark) {
+            Color.White.copy(alpha = (0.06f + 0.30f * rimScale).coerceIn(0f, 0.50f))
+        } else {
+            Color.White.copy(alpha = (0.45f + 0.45f * rimScale).coerceIn(0f, 0.95f))
+        }
+        val glassStyle = remember(continuous, isDark, accent, dockBg, fallback, tintStrength, edgeColor, tokens.surfaces) {
             GlassStyle.regular.then {
                 shape(continuous)
                 backgroundColor(dockBg)
-                tint(accent.copy(alpha = if (isDark) 0.11f else 0.08f))
+                tint(accent.copy(alpha = tintStrength))
                 fallbackColor(fallback)
                 specularIntensity(tokens.surfaces.specularIntensity)
                 ambientResponse(tokens.surfaces.ambientResponse)
@@ -553,17 +561,19 @@ fun MjtDock(
                     sides = 0.35f,
                 )
                 edgeOutline(
-                    color = if (isDark) Color.White.copy(alpha = 0.22f) else Color.White.copy(alpha = 0.85f),
+                    color = edgeColor,
                     width = 0.75.dp,
                     topAndBottomStrength = 0.85f,
                 )
             }
         }
         Box(
-            modifier = modifier.hazeGlass(
-                input = HazeInput.Sources(hazeState),
-                style = glassStyle,
-            ),
+            modifier = modifier
+                .clip(continuous)
+                .hazeGlass(
+                    input = HazeInput.Sources(hazeState),
+                    style = glassStyle,
+                ),
             content = content,
         )
         return

@@ -621,4 +621,20 @@ Ctrl + ↑ ↓: głośność</string>
     <string name="settings_summary_artwork">Animowane okładki</string>
     <string name="settings_summary_on">Wł.</string>
     <string name="settings_summary_off">Wył.</string>
+
+    <string name="look_lg_customize_title">Dostosuj Liquid Glass</string>
+    <string name="look_lg_preview_label">Podgląd na żywo</string>
+    <string name="look_lg_blur">Intensywność rozmycia</string>
+    <string name="look_lg_opacity">Nieprzezroczystość powierzchni</string>
+    <string name="look_lg_glow">Poświata krawędzi</string>
+    <string name="look_lg_tint">Odcień powierzchni</string>
+    <string name="look_lg_radius">Zaokrąglenie rogów</string>
+    <string name="look_lg_reset">Resetuj</string>
+    <string name="player_seekbar_style_title">Styl paska postępu</string>
+    <string name="player_seekbar_style_desc">Stosuje się natychmiast w pełnym odtwarzaczu bez przerywania muzyki.</string>
+    <string name="player_seekbar_classic">Klasyczny</string>
+    <string name="player_seekbar_minimal">Minimalny cienki</string>
+    <string name="player_seekbar_capsule">Gruba kapsuła</string>
+    <string name="player_seekbar_squiggly">Falisty ekspresyjny</string>
+    <string name="player_seekbar_waveform">Reaktywna fala</string>
 </resources>

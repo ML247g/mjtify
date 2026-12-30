@@ -33,6 +33,7 @@ fun RustifyTheme(
     val accent = ThemeEngine.accent
     val accentChoice = ThemeEngine.accentChoice
     val isOledBlack = ThemeEngine.isOledBlack
+    val liquidGlassConfig = ThemeEngine.liquidGlassConfig
     val resolvedDark = when (brightness) {
         BrightnessMode.DARK -> true
         BrightnessMode.LIGHT -> false
@@ -47,7 +48,7 @@ fun RustifyTheme(
         }
     }
 
-    val tokens = remember(mode, brightness, systemInDark, accent, isOledBlack, hardwareBlur, dynamicColors) {
+    val tokens = remember(mode, brightness, systemInDark, accent, isOledBlack, hardwareBlur, dynamicColors, liquidGlassConfig) {
         buildDesignTokens(
             mode = mode,
             brightness = brightness,
@@ -56,6 +57,7 @@ fun RustifyTheme(
             isOledBlack = isOledBlack,
             hardwareBlurAvailable = hardwareBlur,
             systemColors = dynamicColors,
+            liquidGlassConfig = liquidGlassConfig,
         )
     }
 

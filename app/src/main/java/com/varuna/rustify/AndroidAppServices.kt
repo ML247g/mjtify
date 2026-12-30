@@ -201,8 +201,33 @@ class AndroidAppServices(context: Context) : AppServices {
 
     override fun translationTarget(): String = LyricsTranslator.targetLanguage()
 
-    override suspend fun resolveVideo(youtubeId: String, maxQuality: Boolean): Pair<String, String?>? =
-        YouTubeVideoResolver.resolve(youtubeId, maxQuality)
+    private data class CachedVideo(val pair: Pair<String, String?>, val expiresAtMs: Long)
+    private val videoCache = object : LinkedHashMap<String, CachedVideo>(32, 0.75f, true) {
+        override fun removeEldestEntry(eldest: MutableMap.MutableEntry<String, CachedVideo>?): Boolean = size > 40
+    }
+
+    override suspend fun resolveVideo(youtubeId: String, maxQuality: Boolean): Pair<String, String?>? {
+        val key = "$youtubeId:$maxQuality"
+        val now = System.currentTimeMillis()
+        synchronized(videoCache) {
+            val cached = videoCache[key]
+            if (cached != null && cached.expiresAtMs > now) return cached.pair
+            if (cached != null) videoCache.remove(key)
+        }
+        // Fast path: Rust InnerTube direct stream (~200-400 ms, no Python/yt-dlp spin-up).
+        val coreFast = runCatching { com.varuna.rustify.bridge.resolveVideoFromCore(youtubeId) }.getOrNull()
+        val resolved = if (coreFast != null && !maxQuality) {
+            coreFast
+        } else {
+            YouTubeVideoResolver.resolve(youtubeId, maxQuality) ?: coreFast
+        }
+        if (resolved != null) {
+            synchronized(videoCache) {
+                videoCache[key] = CachedVideo(resolved, now + 20L * 60L * 1000L)
+            }
+        }
+        return resolved
+    }
 
     @Composable
     override fun CanvasVideo(url: String, fitWidth: Boolean) = CanvasVideoPlayer(url, fitWidth)

@@ -165,3 +165,19 @@ Definidas en `sharedUi/src/commonMain/kotlin/com/varuna/rustify/Navigation.kt` y
 - [x] Matching, parseo de enlaces (`TrackRef`), búsqueda sin acentos (`search/`), reductor de cola (`player/`), métricas (`metrics/`)
 - [x] DSP / FFT / ONNX (`rten 0.28`: SCNet karaoke + `musicnn` feel), sandbox WASM (`wasmi 2.0`), adblock (`adblock 0.13`)
 - [x] Internacionalización completa en **12 idiomas** (`en`, `es`, `pt`, `fr`, `de`, `it`, `pl`, `tr`, `id`/`in`, `ru`, `ja`, `zh`)
+
+---
+
+## 5. Ronda de Pulido Visual y Funcional (Decisiones Explícitas del Usuario)
+
+### Retiradas / cambios de comportamiento autorizados explícitamente por el usuario
+- [x] **Barra de volumen en pantalla eliminada (`TrackScreen` / `TrackControls`)**: retirada `TrackVolumeBar` de la interfaz del reproductor abierto para limpiar la pantalla; el volumen continúa controlándose mediante los botones físicos del dispositivo.
+- [x] **Inicio de canciones siempre desde `0:00`**: eliminada la reanudación automática a mitad de pista al volver a abrir o reproducir canciones (`AudioPlayerService.applySavedState`, `AudioPlayerService.playTrack`, `Navigation.resumeContinueListening`, `QueuePlayer.restore` y `QueuePlayer.play`). La cola, orden, `shuffle`, `repeat` y preferencias se conservan intactas.
+
+### Nuevas mejoras y ajustes verificados
+- [x] **Minirreproductor (`MiniPlayer.kt` + `MjtComponents.kt`)**: `MjtDock` aplica `.clip(continuous)` en `Liquid Glass` y `MiniPlayer` añade margen horizontal proporcional a `tokens.shapes.dockRadius` para que `MiniSeekBar` nunca sobresalga por las esquinas redondeadas.
+- [x] **Personalización avanzada de `Liquid Glass` (`ThemeModels.kt`, `ThemeEngine.kt`, `DesignTokensFactory.kt`, `SettingsAppearance.kt`)**: 5 controles persistentes con vista previa en vivo y botón de restablecimiento (desenfoque `8–36 dp`, opacidad `42%–92%`, brillo de borde `0%–100%`, tinte de superficie `0%–38%` y radio de esquinas `12–32 dp`), garantizando contraste WCAG ≥ 4.5:1 incluso en extremos y fallback seguro en API < 31.
+- [x] **Estilos de barra de progreso (`TrackSeekBar.kt`, `SettingsRoot.kt`)**: 5 opciones seleccionables y persistentes con vista previa en Ajustes → Reproducción (`CLASSIC`, `MINIMAL`, `CAPSULE`, `SQUIGGLY` animada estilo Material 3 Expressive, y `WAVEFORM` reactiva).
+- [x] **Solo Audio vs. Video + transición rápida (`TrackScreen.kt`, `TrackVideo.kt`, `AndroidAppServices.kt`, `AudioPlayerService.kt`)**: sonda rápida no bloqueante vía Rust InnerTube (`resolveVideoFromCore`) con caché LRU en memoria (20 min TTL) y fallback a `yt-dlp`; la pestaña Video queda **totalmente oculta** en pistas solo audio; cambio atómico `exoPlayer.setMediaSource(mediaSource, pos)` reutilizando ExoPlayer; video centrado en el área multimedia con `TextureView` y bordes redondeados sin Haze encima.
+- [x] **Letras animadas sobre la portada + fondo dinámico (`TrackScreen.kt`, `TrackLyrics.kt`)**: transición fluida `AnimatedContent` entre portada y letras sincronizadas directamente en el hueco de la carátula; escala con resorte, opacidad jerárquica, desenfoque suave en líneas inactivas (API 31+) y máscara de fundido en bordes; fondo dinámico animado de gradientes radiales derivado del color de portada (`TrackDynamicBackdrop`); letras estáticas honestas cuando no existen timestamps reales.
+- [x] **Localización completa**: 15 nuevas claves añadidas en los **12** idiomas (`values`, `es`, `pt`, `fr`, `de`, `it`, `pl`, `tr`, `id`, `ru`, `ja`, `zh`) sin marcas visibles de Rustify.

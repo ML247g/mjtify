@@ -633,4 +633,20 @@ Ctrl + ↑ ↓: volume</string>
     <string name="settings_summary_artwork">Animated art</string>
     <string name="settings_summary_on">On</string>
     <string name="settings_summary_off">Off</string>
+
+    <string name="look_lg_customize_title">Customize Liquid Glass</string>
+    <string name="look_lg_preview_label">Live preview</string>
+    <string name="look_lg_blur">Blur intensity</string>
+    <string name="look_lg_opacity">Surface opacity</string>
+    <string name="look_lg_glow">Border glow</string>
+    <string name="look_lg_tint">Surface tint</string>
+    <string name="look_lg_radius">Corner radius</string>
+    <string name="look_lg_reset">Reset</string>
+    <string name="player_seekbar_style_title">Progress bar style</string>
+    <string name="player_seekbar_style_desc">Applies immediately in the full player without interrupting playback.</string>
+    <string name="player_seekbar_classic">Classic</string>
+    <string name="player_seekbar_minimal">Minimal thin</string>
+    <string name="player_seekbar_capsule">Thick capsule</string>
+    <string name="player_seekbar_squiggly">Squiggly expressive</string>
+    <string name="player_seekbar_waveform">Reactive waveform</string>
 </resources>

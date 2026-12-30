@@ -33,6 +33,8 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Slider
+import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
@@ -44,6 +46,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.blur
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -59,12 +62,14 @@ import com.varuna.rustify.ui.theme.RustifySwitch
 import com.varuna.rustify.ui.theme.design.AppearanceProfile
 import com.varuna.rustify.ui.theme.design.AppearanceProfileStore
 import com.varuna.rustify.ui.theme.design.BrightnessMode
+import com.varuna.rustify.ui.theme.design.LiquidGlassConfig
 import com.varuna.rustify.ui.theme.design.LocalDesignTokens
 import com.varuna.rustify.ui.theme.design.MjtChip
 import com.varuna.rustify.ui.theme.design.ThemeEngine
 import com.varuna.rustify.ui.theme.design.ThemeMode
 import com.varuna.rustify.ui.theme.design.buildDesignTokens
 import com.varuna.rustify.ui.toast
+import kotlin.math.roundToInt
 import org.jetbrains.compose.resources.stringResource
 
 /**
@@ -118,6 +123,7 @@ internal fun AppearanceSettings() {
                     isOledBlack = ThemeEngine.isOledBlack,
                     hardwareBlurAvailable = hardwareBlur,
                     systemColors = dynamic,
+                    liquidGlassConfig = ThemeEngine.liquidGlassConfig,
                 )
             }
             val selected = ThemeEngine.themeMode == mode
@@ -140,6 +146,11 @@ internal fun AppearanceSettings() {
             fontSize = 12.sp,
             lineHeight = 16.sp,
         )
+    }
+
+    if (ThemeEngine.themeMode == ThemeMode.LIQUID_GLASS) {
+        Spacer(Modifier.height(14.dp))
+        LiquidGlassCustomizationPanel(hardwareBlur = hardwareBlur)
     }
 
     Spacer(Modifier.height(16.dp))
@@ -624,5 +635,245 @@ private fun ThemePreviewCard(
                 overflow = TextOverflow.Ellipsis,
             )
         }
+    }
+}
+
+@Composable
+private fun LiquidGlassCustomizationPanel(hardwareBlur: Boolean) {
+    val prefs = LocalAppPlatform.current.prefs()
+    val tokens = LocalDesignTokens.current
+    val colors = tokens.colors
+    val cfg = ThemeEngine.liquidGlassConfig
+    val isDark = tokens.isDark
+    val panelShape = RoundedCornerShape(18.dp)
+    val previewShape = RoundedCornerShape(cfg.cornerRadiusDp.dp)
+    val previewDockShape = RoundedCornerShape((cfg.cornerRadiusDp + 4f).coerceIn(14f, 34f).dp)
+
+    Surface(
+        modifier = Modifier.fillMaxWidth(),
+        shape = panelShape,
+        color = colors.containerLow,
+        border = BorderStroke(1.dp, colors.cardBorder),
+    ) {
+        Column(modifier = Modifier.padding(14.dp)) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween,
+            ) {
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = stringResource(Res.string.look_lg_customize_title),
+                        color = colors.textPrimary,
+                        fontSize = 14.sp,
+                        fontWeight = FontWeight.SemiBold,
+                    )
+                    Text(
+                        text = stringResource(Res.string.look_lg_preview_label),
+                        color = colors.textMuted,
+                        fontSize = 11.sp,
+                    )
+                }
+                TextButton(
+                    onClick = { ThemeEngine.resetLiquidGlassConfig(prefs) },
+                    modifier = Modifier.heightIn(min = 48.dp),
+                ) {
+                    Icon(Icons.Default.RestartAlt, contentDescription = null, tint = colors.primary, modifier = Modifier.size(16.dp))
+                    Spacer(Modifier.width(4.dp))
+                    Text(stringResource(Res.string.look_lg_reset), color = colors.primary, fontSize = 12.sp)
+                }
+            }
+
+            Spacer(Modifier.height(10.dp))
+
+            // Live interactive miniature preview showing backdrop orbs + frosted dock & card.
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(112.dp)
+                    .clip(RoundedCornerShape(16.dp))
+                    .background(colors.background),
+            ) {
+                // Colorful background layer behind the glass surface (blurred when hardware blur is available).
+                Box(
+                    modifier = Modifier
+                        .matchParentSize()
+                        .then(if (hardwareBlur) Modifier.blur((cfg.blurRadiusDp * 0.45f).dp) else Modifier),
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .size(96.dp)
+                            .align(Alignment.TopStart)
+                            .padding(start = 8.dp, top = 4.dp)
+                            .clip(CircleShape)
+                            .background(colors.primary.copy(alpha = 0.65f)),
+                    )
+                    Box(
+                        modifier = Modifier
+                            .size(84.dp)
+                            .align(Alignment.BottomEnd)
+                            .padding(end = 12.dp, bottom = 4.dp)
+                            .clip(CircleShape)
+                            .background(colors.tertiary.copy(alpha = 0.58f)),
+                    )
+                    Box(
+                        modifier = Modifier
+                            .size(58.dp)
+                            .align(Alignment.Center)
+                            .clip(CircleShape)
+                            .background(colors.secondary.copy(alpha = 0.52f)),
+                    )
+                }
+
+                // Frosted mini-card + floating dock overlay reflecting the active LiquidGlassConfig.
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 12.dp, vertical = 10.dp)
+                        .align(Alignment.Center),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(40.dp)
+                            .clip(previewShape)
+                            .background(colors.cardBackground)
+                            .border(
+                                width = (0.75f + cfg.borderGlow * 1.1f).dp,
+                                brush = Brush.linearGradient(
+                                    listOf(
+                                        colors.cardBorder,
+                                        colors.primary.copy(alpha = (0.12f + cfg.borderGlow * 0.35f)),
+                                    )
+                                ),
+                                shape = previewShape,
+                            )
+                            .padding(horizontal = 10.dp),
+                        contentAlignment = Alignment.CenterStart,
+                    ) {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        ) {
+                            Box(Modifier.size(22.dp).clip(RoundedCornerShape(6.dp)).background(colors.primary))
+                            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                                Box(Modifier.width(92.dp).height(6.dp).clip(CircleShape).background(colors.textPrimary))
+                                Box(Modifier.width(56.dp).height(4.dp).clip(CircleShape).background(colors.textSecondary))
+                            }
+                        }
+                    }
+
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(34.dp)
+                            .clip(previewDockShape)
+                            .background(colors.dockBackground)
+                            .border(
+                                width = (0.75f + cfg.borderGlow * 1.1f).dp,
+                                color = colors.dockBorder,
+                                shape = previewDockShape,
+                            )
+                            .padding(horizontal = 14.dp),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                        ) {
+                            Box(Modifier.width(42.dp).height(10.dp).clip(CircleShape).background(colors.primary.copy(alpha = 0.85f)))
+                            Box(Modifier.size(8.dp).clip(CircleShape).background(colors.textSecondary))
+                            Box(Modifier.size(8.dp).clip(CircleShape).background(colors.textSecondary))
+                            Box(Modifier.size(8.dp).clip(CircleShape).background(colors.textSecondary))
+                        }
+                    }
+                }
+            }
+
+            Spacer(Modifier.height(10.dp))
+
+            GlassSliderRow(
+                label = stringResource(Res.string.look_lg_blur),
+                valueLabel = "${cfg.blurRadiusDp.roundToInt()} dp",
+                value = cfg.blurRadiusDp,
+                range = LiquidGlassConfig.MIN_BLUR_DP..LiquidGlassConfig.MAX_BLUR_DP,
+                onValueChange = { ThemeEngine.setLiquidGlassConfig(prefs, cfg.copy(blurRadiusDp = it)) },
+                enabled = hardwareBlur,
+            )
+            GlassSliderRow(
+                label = stringResource(Res.string.look_lg_opacity),
+                valueLabel = "${(cfg.surfaceOpacity * 100f).roundToInt()}%",
+                value = cfg.surfaceOpacity,
+                range = LiquidGlassConfig.MIN_OPACITY..LiquidGlassConfig.MAX_OPACITY,
+                onValueChange = { ThemeEngine.setLiquidGlassConfig(prefs, cfg.copy(surfaceOpacity = it)) },
+            )
+            GlassSliderRow(
+                label = stringResource(Res.string.look_lg_glow),
+                valueLabel = "${(cfg.borderGlow * 100f).roundToInt()}%",
+                value = cfg.borderGlow,
+                range = 0f..1f,
+                onValueChange = { ThemeEngine.setLiquidGlassConfig(prefs, cfg.copy(borderGlow = it)) },
+            )
+            GlassSliderRow(
+                label = stringResource(Res.string.look_lg_tint),
+                valueLabel = "${(cfg.surfaceTint * 100f).roundToInt()}%",
+                value = cfg.surfaceTint,
+                range = 0f..LiquidGlassConfig.MAX_TINT,
+                onValueChange = { ThemeEngine.setLiquidGlassConfig(prefs, cfg.copy(surfaceTint = it)) },
+            )
+            GlassSliderRow(
+                label = stringResource(Res.string.look_lg_radius),
+                valueLabel = "${cfg.cornerRadiusDp.roundToInt()} dp",
+                value = cfg.cornerRadiusDp,
+                range = LiquidGlassConfig.MIN_RADIUS_DP..LiquidGlassConfig.MAX_RADIUS_DP,
+                onValueChange = { ThemeEngine.setLiquidGlassConfig(prefs, cfg.copy(cornerRadiusDp = it)) },
+            )
+        }
+    }
+}
+
+@Composable
+private fun GlassSliderRow(
+    label: String,
+    valueLabel: String,
+    value: Float,
+    range: ClosedFloatingPointRange<Float>,
+    onValueChange: (Float) -> Unit,
+    enabled: Boolean = true,
+) {
+    val colors = LocalDesignTokens.current.colors
+    Column(modifier = Modifier.fillMaxWidth().padding(vertical = 2.dp)) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(
+                text = label,
+                color = if (enabled) colors.textPrimary else colors.textMuted,
+                fontSize = 13.sp,
+                fontWeight = FontWeight.Medium,
+            )
+            Text(
+                text = valueLabel,
+                color = if (enabled) colors.primary else colors.textMuted,
+                fontSize = 12.sp,
+                fontWeight = FontWeight.SemiBold,
+            )
+        }
+        Slider(
+            value = value.coerceIn(range.start, range.endInclusive),
+            onValueChange = onValueChange,
+            valueRange = range,
+            enabled = enabled,
+            colors = SliderDefaults.colors(
+                thumbColor = colors.primary,
+                activeTrackColor = colors.primary,
+                inactiveTrackColor = colors.outlineVariant,
+            ),
+            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+        )
     }
 }

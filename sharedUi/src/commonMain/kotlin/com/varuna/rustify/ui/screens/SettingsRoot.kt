@@ -403,6 +403,7 @@ private fun CategorySections(slot: SettingsSlot, shell: AppShell, host: ShellHos
             shell.SettingsSections(slot, host)
         }
         SettingsSlot.PLAYBACK -> {
+            SeekBarStyleSection()
             shell.SettingsSections(slot, host)
             if (LocalAppServices.current.hasAlarm()) {
                 SettingsTitle(stringResource(Res.string.alarm))

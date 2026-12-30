@@ -19,6 +19,11 @@ object ThemeEngine {
     const val KEY_BLACK = "look_black"
     /** Kept synchronized with [themeMode] so older backups/checks stay compatible. */
     const val KEY_LEGACY_GLASS = "look_liquid_glass"
+    const val KEY_LG_BLUR = "look_lg_blur"
+    const val KEY_LG_OPACITY = "look_lg_opacity"
+    const val KEY_LG_GLOW = "look_lg_glow"
+    const val KEY_LG_TINT = "look_lg_tint"
+    const val KEY_LG_RADIUS = "look_lg_radius"
 
     const val COVER = "cover"
     const val SYSTEM = "system"
@@ -48,6 +53,8 @@ object ThemeEngine {
         private set
     var isOledBlack by mutableStateOf(false)
         private set
+    var liquidGlassConfig by mutableStateOf(LiquidGlassConfig.Default)
+        private set
     /** Empty string means the default mjtify lavender accent. */
     var accentChoice by mutableStateOf("")
         private set
@@ -70,6 +77,14 @@ object ThemeEngine {
         brightnessMode = BrightnessMode.fromKey(prefs.getString(KEY_BRIGHTNESS_MODE)) ?: BrightnessMode.DARK
         accentChoice = prefs.getString(KEY_ACCENT).orEmpty()
         accent = resolveAccent(accentChoice, systemAccent) ?: DEFAULT
+        val def = LiquidGlassConfig.Default
+        liquidGlassConfig = LiquidGlassConfig(
+            blurRadiusDp = prefs.getFloat(KEY_LG_BLUR, def.blurRadiusDp),
+            surfaceOpacity = prefs.getFloat(KEY_LG_OPACITY, def.surfaceOpacity),
+            borderGlow = prefs.getFloat(KEY_LG_GLOW, def.borderGlow),
+            surfaceTint = prefs.getFloat(KEY_LG_TINT, def.surfaceTint),
+            cornerRadiusDp = prefs.getFloat(KEY_LG_RADIUS, def.cornerRadiusDp),
+        ).clamped()
     }
 
     fun setThemeMode(prefs: KeyValueStore, mode: ThemeMode) {
@@ -92,6 +107,20 @@ object ThemeEngine {
     fun setOledBlack(prefs: KeyValueStore, on: Boolean) {
         prefs.putBoolean(KEY_BLACK, on)
         isOledBlack = on
+    }
+
+    fun setLiquidGlassConfig(prefs: KeyValueStore, config: LiquidGlassConfig) {
+        val clean = config.clamped()
+        prefs.putFloat(KEY_LG_BLUR, clean.blurRadiusDp)
+        prefs.putFloat(KEY_LG_OPACITY, clean.surfaceOpacity)
+        prefs.putFloat(KEY_LG_GLOW, clean.borderGlow)
+        prefs.putFloat(KEY_LG_TINT, clean.surfaceTint)
+        prefs.putFloat(KEY_LG_RADIUS, clean.cornerRadiusDp)
+        liquidGlassConfig = clean
+    }
+
+    fun resetLiquidGlassConfig(prefs: KeyValueStore) {
+        setLiquidGlassConfig(prefs, LiquidGlassConfig.Default)
     }
 
     /** Updates the live accent from the current cover art when [COVER] is selected. */

@@ -229,20 +229,23 @@ fun CanvasVideoPlayer(url: String, fitWidth: Boolean = true) {
 }
 
 /**
- * Plays the matched YouTube video (with its own audio) on the track screen's "Video"
- * tab. Reuses the Canvas pattern (2nd ExoPlayer on a SurfaceView, no media3-ui dependency). Pauses
- * the main audio while shown to avoid double audio; tap toggles play/pause.
+ * Plays the matched YouTube video (with its own audio) centered inside the track screen's media
+ * area using a [TextureView] so it clips cleanly to rounded corners and never punches a hole
+ * through overlays or controls.
  */
 @Composable
 fun YouTubeVideoPlayer(videoUrlPair: Pair<String, String?>, audioPlayerService: AudioPlayerService) {
-    val videoRatio = audioPlayerService.shownState().value.videoSizeRatio
+    val shown by audioPlayerService.shownState()
+    val videoRatio = shown.videoSizeRatio?.takeIf { it in 0.35f..3.5f } ?: (16f / 9f)
+    var textureViewRef by remember { mutableStateOf<TextureView?>(null) }
 
     DisposableEffect(videoUrlPair) {
         audioPlayerService.switchToVideoStream(videoUrlPair.first, videoUrlPair.second)
         onDispose {
             audioPlayerService.switchToAudioStream()
-            // clear the surface view when leaving so the player doesn't hold onto a stale surface
-            AudioPlayerService.exoPlayerInstance?.clearVideoSurface()
+            val player = AudioPlayerService.exoPlayerInstance
+            textureViewRef?.let { player?.clearVideoTextureView(it) }
+            player?.clearVideoSurface()
         }
     }
 
@@ -250,11 +253,18 @@ fun YouTubeVideoPlayer(videoUrlPair: Pair<String, String?>, audioPlayerService: 
         AndroidView(
             modifier = Modifier
                 .fillMaxWidth()
-                .then(if (videoRatio != null) Modifier.aspectRatio(videoRatio) else Modifier),
+                .aspectRatio(videoRatio),
             factory = { ctx ->
-                SurfaceView(ctx).also {
-                    AudioPlayerService.exoPlayerInstance?.setVideoSurfaceView(it)
+                android.view.TextureView(ctx).also { tv ->
+                    textureViewRef = tv
+                    AudioPlayerService.exoPlayerInstance?.setVideoTextureView(tv)
                 }
+            },
+            update = { tv ->
+                if (textureViewRef !== tv) {
+                    textureViewRef = tv
+                }
+                AudioPlayerService.exoPlayerInstance?.setVideoTextureView(tv)
             },
         )
     }

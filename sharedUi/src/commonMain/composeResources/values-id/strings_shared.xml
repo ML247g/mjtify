@@ -621,4 +621,20 @@ Ctrl + ↑ ↓: volume</string>
     <string name="settings_summary_artwork">Sampul animasi</string>
     <string name="settings_summary_on">Aktif</string>
     <string name="settings_summary_off">Mati</string>
+
+    <string name="look_lg_customize_title">Sesuaikan Liquid Glass</string>
+    <string name="look_lg_preview_label">Pratinjau langsung</string>
+    <string name="look_lg_blur">Intensitas buram</string>
+    <string name="look_lg_opacity">Opasitas permukaan</string>
+    <string name="look_lg_glow">Kilau tepi</string>
+    <string name="look_lg_tint">Warna permukaan</string>
+    <string name="look_lg_radius">Radius sudut</string>
+    <string name="look_lg_reset">Atur ulang</string>
+    <string name="player_seekbar_style_title">Gaya bilah progres</string>
+    <string name="player_seekbar_style_desc">Langsung berlaku di pemutar penuh tanpa memutus pemutaran.</string>
+    <string name="player_seekbar_classic">Klasik</string>
+    <string name="player_seekbar_minimal">Minimalis tipis</string>
+    <string name="player_seekbar_capsule">Kapsul tebal</string>
+    <string name="player_seekbar_squiggly">Bergelombang ekspresif</string>
+    <string name="player_seekbar_waveform">Gelombang reaktif</string>
 </resources>

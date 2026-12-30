@@ -633,4 +633,20 @@ Ctrl + ↑ ↓ : volume</string>
     <string name="settings_summary_artwork">Pochettes animées</string>
     <string name="settings_summary_on">Activé</string>
     <string name="settings_summary_off">Désactivé</string>
+
+    <string name="look_lg_customize_title">Personnaliser Liquid Glass</string>
+    <string name="look_lg_preview_label">Aperçu en direct</string>
+    <string name="look_lg_blur">Intensité du flou</string>
+    <string name="look_lg_opacity">Opacité des surfaces</string>
+    <string name="look_lg_glow">Éclat des bordures</string>
+    <string name="look_lg_tint">Teinte de surface</string>
+    <string name="look_lg_radius">Rayon des coins</string>
+    <string name="look_lg_reset">Réinitialiser</string>
+    <string name="player_seekbar_style_title">Style de barre de progression</string>
+    <string name="player_seekbar_style_desc">S'applique immédiatement dans le lecteur sans couper la lecture.</string>
+    <string name="player_seekbar_classic">Classique</string>
+    <string name="player_seekbar_minimal">Minimale fine</string>
+    <string name="player_seekbar_capsule">Capsule épaisse</string>
+    <string name="player_seekbar_squiggly">Ondulée expressive</string>
+    <string name="player_seekbar_waveform">Onde réactive</string>
 </resources>

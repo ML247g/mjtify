@@ -1,6 +1,8 @@
 package com.varuna.rustify.ui.screens
 
+import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -49,10 +51,14 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.blur
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.graphics.BlendMode
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.graphics.graphicsLayer
@@ -203,6 +209,8 @@ fun LyricsView(
     onEdit: (() -> Unit)? = null,
     /** Opens the whole screen's; without it the button is not there. */
     onExpand: (() -> Unit)? = null,
+    /** When true, fills the cover showcase slot cleanly without fixed min/max heights. */
+    embedded: Boolean = false,
 ) {
     val tokens = LocalDesignTokens.current
     val colors = tokens.colors
@@ -277,20 +285,25 @@ fun LyricsView(
     }
     var sharing by remember(trackKey) { mutableStateOf<Int?>(null) }
 
-    val containerModifier = if (large) {
-        Modifier.fillMaxSize()
-    } else {
-        Modifier
+    val containerModifier = when {
+        large -> Modifier.fillMaxSize()
+        embedded -> Modifier
+            .fillMaxSize()
+            .mjtSurface(tier = SurfaceTier.CARD, tint = accentColor, tokens = tokens)
+        else -> Modifier
             .fillMaxWidth()
             .mjtSurface(tier = SurfaceTier.CARD, tint = accentColor, tokens = tokens)
     }
 
     Column(modifier = containerModifier) {
         Box(
-            modifier = if (large) {
-                Modifier.weight(1f).fillMaxWidth()
-            } else {
-                Modifier
+            modifier = when {
+                large -> Modifier.weight(1f).fillMaxWidth()
+                embedded -> Modifier
+                    .weight(1f)
+                    .fillMaxWidth()
+                    .padding(horizontal = 12.dp, vertical = 8.dp)
+                else -> Modifier
                     .fillMaxWidth()
                     .heightIn(min = 210.dp, max = 340.dp)
                     .padding(horizontal = 16.dp, vertical = 14.dp)
@@ -313,12 +326,27 @@ fun LyricsView(
                     }
                 }
                 hasSynced -> {
+                    val blurCapable = LocalAppServices.current.supportsRealtimeBlur()
+                    val fadeMask = remember {
+                        Brush.verticalGradient(
+                            0f to Color.Transparent,
+                            0.12f to Color.Black,
+                            0.88f to Color.Black,
+                            1f to Color.Transparent,
+                        )
+                    }
                     LazyColumn(
                         state = listState,
-                        modifier = Modifier.fillMaxSize(),
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .graphicsLayer(compositingStrategy = CompositingStrategy.Offscreen)
+                            .drawWithContent {
+                                drawContent()
+                                drawRect(brush = fadeMask, blendMode = BlendMode.DstIn)
+                            },
                         contentPadding = PaddingValues(
                             horizontal = if (large) 20.dp else 8.dp,
-                            vertical = if (large) 120.dp else 12.dp,
+                            vertical = if (large) 120.dp else if (embedded) 52.dp else 16.dp,
                         ),
                         horizontalAlignment = Alignment.CenterHorizontally,
                     ) {
@@ -333,6 +361,7 @@ fun LyricsView(
                                 offsetMs = offsetMs,
                                 playing = playing,
                                 large = large,
+                                blurCapable = blurCapable,
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     .then(
@@ -546,6 +575,7 @@ internal fun SyncedLine(
     playing: Boolean,
     large: Boolean,
     modifier: Modifier,
+    blurCapable: Boolean = false,
 ) {
     val colors = LocalDesignTokens.current.colors
     val timed = isActive && line.words.isNotEmpty()
@@ -554,11 +584,26 @@ internal fun SyncedLine(
 
     val targetAlpha = when {
         isActive -> 1f
-        distance == 1 -> 0.68f
-        else -> 0.38f
+        distance == 1 -> 0.60f
+        else -> 0.30f
     }
-    val lineAlpha by animateFloatAsState(targetAlpha, tween(220), label = "lyric_alpha")
-    val lineScale by animateFloatAsState(if (isActive) 1.03f else 1f, tween(220), label = "lyric_scale")
+    val targetScale = when {
+        isActive -> 1.06f
+        distance == 1 -> 0.97f
+        else -> 0.93f
+    }
+    val targetBlur = when {
+        !blurCapable || isActive -> 0.dp
+        distance == 1 -> 1.1.dp
+        else -> 2.1.dp
+    }
+    val lineAlpha by animateFloatAsState(targetAlpha, tween(260), label = "lyric_alpha")
+    val lineScale by animateFloatAsState(
+        targetScale,
+        spring(dampingRatio = 0.72f, stiffness = 320f),
+        label = "lyric_scale",
+    )
+    val lineBlur by animateDpAsState(targetBlur, tween(260), label = "lyric_blur")
 
     val baseColor = if (timed) colors.textPrimary.copy(alpha = 0.40f) else colors.textPrimary
     Text(
@@ -567,7 +612,7 @@ internal fun SyncedLine(
         fontSize = when {
             large && isActive -> 28.sp
             large -> 22.sp
-            isActive -> 18.sp
+            isActive -> 19.sp
             else -> 15.sp
         },
         lineHeight = if (large) 36.sp else TextUnit.Unspecified,
@@ -575,6 +620,7 @@ internal fun SyncedLine(
         textAlign = TextAlign.Center,
         onTextLayout = { if (timed) layout = it },
         modifier = modifier
+            .then(if (blurCapable && lineBlur > 0.dp) Modifier.blur(lineBlur) else Modifier)
             .graphicsLayer {
                 alpha = if (timed) 1f else lineAlpha
                 scaleX = lineScale

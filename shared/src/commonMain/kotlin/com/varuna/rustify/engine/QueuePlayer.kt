@@ -313,9 +313,11 @@ class QueuePlayer(
         savedTracks = tracks
         state = saved.state
         runCatching { store?.getString(PLACE_KEY)?.let { json.decodeFromString(Place.serializer(), it) } }.getOrNull()?.let {
-            if (state.queue.getOrNull(it.index) == it.id) state = state.copy(index = it.index, positionMs = it.positionMs, repeat = it.repeat, shuffle = it.shuffle)
+            if (state.queue.getOrNull(it.index) == it.id) {
+                state = state.copy(index = it.index, positionMs = 0L, repeat = it.repeat, shuffle = it.shuffle)
+            }
         }
-        _ui.update { it.copy(queue = tracks, index = state.index, positionMs = state.positionMs) }
+        _ui.update { it.copy(queue = tracks, index = state.index, positionMs = 0L) }
     }
 
     private fun save() {
@@ -910,17 +912,7 @@ class QueuePlayer(
         held = false
         _ui.update { it.copy(loading = true, positionMs = startMs, durationMs = null, error = null) }
         scope.launch {
-            // A long track started from the top picks up where it was left.
-            var startAt = startMs
-            if (startAt == 0L && !isAutoRetry && trackId != null) {
-                val place = placeOf(track)
-                if (token != currentToken) return@launch // Skipped while asking.
-                if (place > 0L) {
-                    startAt = place
-                    _resumedAt.value = trackId to place
-                    _ui.update { it.copy(positionMs = place) }
-                }
-            }
+            val startAt = startMs
             val audio = resolver.attempt(track, localCopy, hint)
             if (token != currentToken) return@launch // Skipped while resolving.
             if (audio?.plays != true) {
@@ -961,9 +953,6 @@ class QueuePlayer(
         preloadedToken = token
         preloadedIndex = index
         scope.launch {
-            // Not behind a track with a place: the engine would run into it from the top, and its first
-            // position would erase the place. Left out, the end of this song loads it, and load resumes.
-            if (placeOf(track) > 0L) return@launch
             val audio = resolve(track) ?: return@launch
             if (token != preloadedToken) return@launch
             preloadedUrl = audio.url

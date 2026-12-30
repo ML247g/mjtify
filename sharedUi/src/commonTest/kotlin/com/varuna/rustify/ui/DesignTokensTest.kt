@@ -2,6 +2,7 @@ package com.varuna.rustify.ui
 
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.compositeOver
+import androidx.compose.ui.unit.dp
 import com.varuna.rustify.platform.MemoryStore
 import com.varuna.rustify.ui.theme.Look
 import com.varuna.rustify.ui.theme.design.BrightnessMode
@@ -231,6 +232,72 @@ class DesignTokensTest {
         assertEquals(4, com.varuna.rustify.ui.theme.design.AppearanceProfileStore.list(store).size)
 
         // Leave clean defaults.
+        ThemeEngine.load(MemoryStore(), null)
+    }
+
+    @Test
+    fun liquidGlassExtremeConfigsMaintainWcagContrastAndPersist() {
+        val store = MemoryStore()
+        ThemeEngine.load(store, null)
+
+        val extremes = listOf(
+            com.varuna.rustify.ui.theme.design.LiquidGlassConfig(
+                blurRadiusDp = 8f,
+                surfaceOpacity = com.varuna.rustify.ui.theme.design.LiquidGlassConfig.MIN_OPACITY,
+                borderGlow = 0f,
+                surfaceTint = com.varuna.rustify.ui.theme.design.LiquidGlassConfig.MAX_TINT,
+                cornerRadiusDp = 12f,
+            ),
+            com.varuna.rustify.ui.theme.design.LiquidGlassConfig(
+                blurRadiusDp = 36f,
+                surfaceOpacity = com.varuna.rustify.ui.theme.design.LiquidGlassConfig.MAX_OPACITY,
+                borderGlow = 1f,
+                surfaceTint = 0f,
+                cornerRadiusDp = 32f,
+            ),
+        )
+        for (cfg in extremes) {
+            for (brightness in listOf(BrightnessMode.DARK, BrightnessMode.LIGHT)) {
+                for (blur in listOf(true, false)) {
+                    val tokens = buildDesignTokens(
+                        mode = ThemeMode.LIQUID_GLASS,
+                        brightness = brightness,
+                        systemInDark = brightness == BrightnessMode.DARK,
+                        accent = ThemeEngine.LAVENDER,
+                        isOledBlack = false,
+                        hardwareBlurAvailable = blur,
+                        liquidGlassConfig = cfg,
+                    )
+                    val c = tokens.colors
+                    val tag = "lg/$cfg/$brightness/blur=$blur"
+                    checkContrast("$tag textPrimary/card", c.textPrimary, c.cardBackground.compositeOver(c.background))
+                    checkContrast("$tag textPrimary/dock", c.textPrimary, c.dockBackground.compositeOver(c.background))
+                    checkContrast("$tag textSecondary/card", c.textSecondary, c.cardBackground.compositeOver(c.background))
+                    checkContrast("$tag textMuted/bg", c.textMuted, c.background)
+                    assertEquals(cfg.cornerRadiusDp.dp, tokens.shapes.cardRadius)
+                }
+            }
+        }
+
+        // Verify persistence and clamping.
+        val over = com.varuna.rustify.ui.theme.design.LiquidGlassConfig(
+            blurRadiusDp = 999f,
+            surfaceOpacity = 0.05f,
+            borderGlow = 5f,
+            surfaceTint = 0.9f,
+            cornerRadiusDp = 100f,
+        )
+        ThemeEngine.setLiquidGlassConfig(store, over)
+        ThemeEngine.load(MemoryStore(), null)
+        assertEquals(com.varuna.rustify.ui.theme.design.LiquidGlassConfig.Default, ThemeEngine.liquidGlassConfig)
+
+        ThemeEngine.load(store, null)
+        assertEquals(com.varuna.rustify.ui.theme.design.LiquidGlassConfig.MAX_BLUR_DP, ThemeEngine.liquidGlassConfig.blurRadiusDp)
+        assertEquals(com.varuna.rustify.ui.theme.design.LiquidGlassConfig.MIN_OPACITY, ThemeEngine.liquidGlassConfig.surfaceOpacity)
+        assertEquals(1f, ThemeEngine.liquidGlassConfig.borderGlow)
+        assertEquals(com.varuna.rustify.ui.theme.design.LiquidGlassConfig.MAX_TINT, ThemeEngine.liquidGlassConfig.surfaceTint)
+        assertEquals(com.varuna.rustify.ui.theme.design.LiquidGlassConfig.MAX_RADIUS_DP, ThemeEngine.liquidGlassConfig.cornerRadiusDp)
+
         ThemeEngine.load(MemoryStore(), null)
     }
 }

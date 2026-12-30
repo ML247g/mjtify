@@ -621,4 +621,20 @@ Ctrl + ↑ ↓: ses düzeyi</string>
     <string name="settings_summary_artwork">Hareketli kapaklar</string>
     <string name="settings_summary_on">Açık</string>
     <string name="settings_summary_off">Kapalı</string>
+
+    <string name="look_lg_customize_title">Liquid Glass'ı özelleştir</string>
+    <string name="look_lg_preview_label">Canlı önizleme</string>
+    <string name="look_lg_blur">Bulanıklık yoğunluğu</string>
+    <string name="look_lg_opacity">Yüzey opaklığı</string>
+    <string name="look_lg_glow">Kenar parıltısı</string>
+    <string name="look_lg_tint">Yüzey tonu</string>
+    <string name="look_lg_radius">Köşe yarıçapı</string>
+    <string name="look_lg_reset">Sıfırla</string>
+    <string name="player_seekbar_style_title">İlerleme çubuğu stili</string>
+    <string name="player_seekbar_style_desc">Çalmayı kesmeden tam oynatıcıda anında uygulanır.</string>
+    <string name="player_seekbar_classic">Klasik</string>
+    <string name="player_seekbar_minimal">Minimal ince</string>
+    <string name="player_seekbar_capsule">Kalın kapsül</string>
+    <string name="player_seekbar_squiggly">Dalgalı ifadeci</string>
+    <string name="player_seekbar_waveform">Tepkisel dalga formu</string>
 </resources>

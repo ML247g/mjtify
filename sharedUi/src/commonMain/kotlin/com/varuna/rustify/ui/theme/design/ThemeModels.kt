@@ -10,6 +10,41 @@ import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import kotlinx.serialization.Serializable
+
+/**
+ * User-tunable optical parameters for [ThemeMode.LIQUID_GLASS].
+ * All ranges are clamped inside safe WCAG-preserving bounds.
+ */
+@Serializable
+@Immutable
+data class LiquidGlassConfig(
+    val blurRadiusDp: Float = 22f,
+    val surfaceOpacity: Float = 0.62f,
+    val borderGlow: Float = 0.48f,
+    val surfaceTint: Float = 0.14f,
+    val cornerRadiusDp: Float = 24f,
+) {
+    fun clamped(): LiquidGlassConfig = copy(
+        blurRadiusDp = blurRadiusDp.coerceIn(MIN_BLUR_DP, MAX_BLUR_DP),
+        surfaceOpacity = surfaceOpacity.coerceIn(MIN_OPACITY, MAX_OPACITY),
+        borderGlow = borderGlow.coerceIn(0f, 1f),
+        surfaceTint = surfaceTint.coerceIn(0f, MAX_TINT),
+        cornerRadiusDp = cornerRadiusDp.coerceIn(MIN_RADIUS_DP, MAX_RADIUS_DP),
+    )
+
+    companion object {
+        const val MIN_BLUR_DP = 8f
+        const val MAX_BLUR_DP = 36f
+        const val MIN_OPACITY = 0.42f
+        const val MAX_OPACITY = 0.92f
+        const val MAX_TINT = 0.38f
+        const val MIN_RADIUS_DP = 12f
+        const val MAX_RADIUS_DP = 32f
+
+        val Default = LiquidGlassConfig()
+    }
+}
 
 /**
  * The three complete visual systems selectable in hot across mjtify.
@@ -235,6 +270,7 @@ data class SurfaceTokens(
     val coverBackdropAlpha: Float,
     val activeTintAlpha: Float,
     val inactiveTintAlpha: Float,
+    val surfaceTintAlpha: Float = 0f,
 )
 
 /** Motion durations and spring feel calibrated for each visual system. */

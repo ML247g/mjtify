@@ -407,7 +407,7 @@ class QueuePlayerTest {
     }
 
     @Test
-    fun `a long track with a saved place resumes where it was left`() {
+    fun `a long track with a saved place starts from zero`() {
         val backend = FakeBackend()
         val player = QueuePlayer(CoroutineScope(Dispatchers.Unconfined), backend)
         val longTrack = FullTrack(id = "ytm:long1", name = "Podcast Episode", durationMs = 25 * 60_000)
@@ -416,12 +416,12 @@ class QueuePlayerTest {
         player.playAll(listOf(longTrack), 0)
 
         val load = backend.sent.filterIsInstance<EngineCommand.Load>().lastOrNull()
-        assertEquals(600_000L, load?.startMs)
-        assertEquals("ytm:long1" to 600_000L, player.resumedAt.value)
+        assertEquals(0L, load?.startMs)
+        assertEquals(null, player.resumedAt.value)
     }
 
     @Test
-    fun `a long track does not resume when startMs is explicitly provided`() {
+    fun `a long track honours an explicitly provided startMs`() {
         val backend = FakeBackend()
         val player = QueuePlayer(CoroutineScope(Dispatchers.Unconfined), backend)
         val longTrack = FullTrack(id = "ytm:long2", name = "Podcast Episode", durationMs = 25 * 60_000)
@@ -478,7 +478,7 @@ class QueuePlayerTest {
     }
 
     @Test
-    fun `resumedAt is cleared when moving to another track`() {
+    fun `resumedAt stays null when moving between tracks`() {
         val backend = FakeBackend()
         val player = QueuePlayer(CoroutineScope(Dispatchers.Unconfined), backend)
         val longTrack = FullTrack(id = "ytm:long5", name = "Long Set", durationMs = 30 * 60_000)
@@ -486,40 +486,34 @@ class QueuePlayerTest {
         backend.places["ytm:long5"] = 500_000L
 
         player.playAll(listOf(longTrack, otherTrack), 0)
-        assertEquals("ytm:long5" to 500_000L, player.resumedAt.value)
+        assertEquals(null, player.resumedAt.value)
 
         player.next()
         assertEquals(null, player.resumedAt.value)
     }
 
     @Test
-    fun `startOver clears resumedAt seeks to zero and forgets the saved place`() {
+    fun `startOver is a no-op when track already starts at zero`() {
         val backend = FakeBackend()
         val player = QueuePlayer(CoroutineScope(Dispatchers.Unconfined), backend)
         val longTrack = FullTrack(id = "ytm:long6", name = "Long Set", durationMs = 30 * 60_000)
         backend.places["ytm:long6"] = 500_000L
 
         player.playAll(listOf(longTrack), 0)
-        assertEquals("ytm:long6" to 500_000L, player.resumedAt.value)
-
         player.startOver()
 
         assertEquals(null, player.resumedAt.value)
-        val seek = backend.sent.filterIsInstance<EngineCommand.Seek>().lastOrNull()
-        assertEquals(0L, seek?.positionMs)
-        assertEquals(-1L, backend.places["ytm:long6"] ?: -1L)
+        assertEquals(0L, player.ui.value.positionMs)
     }
 
     @Test
-    fun `dismissResumed clears resumedAt without forgetting the saved place`() {
+    fun `dismissResumed leaves saved place untouched`() {
         val backend = FakeBackend()
         val player = QueuePlayer(CoroutineScope(Dispatchers.Unconfined), backend)
         val longTrack = FullTrack(id = "ytm:long7", name = "Long Set", durationMs = 30 * 60_000)
         backend.places["ytm:long7"] = 500_000L
 
         player.playAll(listOf(longTrack), 0)
-        assertEquals("ytm:long7" to 500_000L, player.resumedAt.value)
-
         player.dismissResumed()
 
         assertEquals(null, player.resumedAt.value)
@@ -529,12 +523,12 @@ class QueuePlayerTest {
     private val longSet = FullTrack(id = "ytm:longset", name = "Long Set", durationMs = 30 * 60_000)
     private val song = FullTrack(id = "ytm:song", name = "Song", durationMs = 3 * 60_000)
 
-    /** A player resuming [longSet] at 500 s, its engine ready and not yet at the first position. */
+    /** A player starting [longSet] explicitly at 500 s, its engine ready and not yet at the first position. */
     private fun resuming(backend: FakeBackend, vararg queue: FullTrack = arrayOf(longSet, song)): Pair<QueuePlayer, Long> {
         val player = QueuePlayer(CoroutineScope(Dispatchers.Unconfined), backend)
         player.start()
         backend.places.getOrPut(longSet.id!!) { 500_000L }
-        player.playAll(queue.toList(), 0)
+        player.playAll(queue.toList(), 0, startMs = 500_000L)
         val token = backend.sent.filterIsInstance<EngineCommand.Load>().last().token
         backend.incoming.tryEmit(EngineEvent.Ready(token))
         backend.incoming.tryEmit(EngineEvent.State(playing = true))
@@ -601,7 +595,7 @@ class QueuePlayerTest {
     }
 
     @Test
-    fun `a long track with a place is not preloaded and resumes when the queue reaches it`() {
+    fun `a long track with a saved place is preloaded and starts from zero`() {
         val backend = FakeBackend()
         val player = QueuePlayer(CoroutineScope(Dispatchers.Unconfined), backend)
         player.start()
@@ -610,11 +604,11 @@ class QueuePlayerTest {
         val token = backend.sent.filterIsInstance<EngineCommand.Load>().last().token
 
         backend.incoming.tryEmit(EngineEvent.Ready(token))
-        assertTrue(backend.sent.none { it is EngineCommand.Preload })
+        assertEquals(1, backend.sent.count { it is EngineCommand.Preload })
 
         backend.incoming.tryEmit(EngineEvent.Ended(token))
-        assertEquals(500_000L, backend.sent.filterIsInstance<EngineCommand.Load>().last().startMs)
-        assertEquals(longSet.id to 500_000L, player.resumedAt.value)
+        assertEquals(0L, player.ui.value.positionMs)
+        assertEquals(null, player.resumedAt.value)
     }
 
     @Test
@@ -630,21 +624,17 @@ class QueuePlayerTest {
     }
 
     @Test
-    fun `skipping while the place is being read leaves no notice of the track left`() {
+    fun `skipping immediately loads only the new song starting at zero`() {
         val backend = FakeBackend()
-        val gate = CompletableDeferred<Unit>()
-        backend.placeGate = gate
         backend.places[longSet.id!!] = 500_000L
         val player = QueuePlayer(CoroutineScope(Dispatchers.Unconfined), backend)
 
         player.playAll(listOf(longSet, song), 0)
-        backend.placeGate = null
         player.next()
-        gate.complete(Unit)
 
         assertEquals(null, player.resumedAt.value)
         assertEquals(0L, player.ui.value.positionMs)
-        assertEquals(1, backend.sent.count { it is EngineCommand.Load }, "only the song is loaded")
+        assertEquals("https://audio.test/song", backend.sent.filterIsInstance<EngineCommand.Load>().last().uri)
     }
 
     @Test

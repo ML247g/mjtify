@@ -102,11 +102,8 @@ fun MiniPlayer(
         ThemeMode.MATERIAL_YOU -> RoundedCornerShape(12.dp)
         ThemeMode.MATERIAL_GLASS -> RoundedCornerShape(10.dp)
     }
-    val dockRadius = when (tokens.mode) {
-        ThemeMode.LIQUID_GLASS -> 24f
-        ThemeMode.MATERIAL_YOU -> 26f
-        ThemeMode.MATERIAL_GLASS -> 20f
-    }
+    val dockRadius = tokens.shapes.dockRadius.value
+    val seekInset = (dockRadius * 0.65f).dp.coerceAtLeast(12.dp)
 
     MjtDock(
         modifier = modifier
@@ -118,14 +115,21 @@ fun MiniPlayer(
         coverUrl = imgUrl,
     ) {
         Column(modifier = Modifier.fillMaxWidth()) {
-            // Integrated seek bar pinned cleanly to the top edge.
-            MiniSeekBar(
-                seek = seek,
-                positionMs = positionMs,
-                durationMs = durationMs,
-                onSeek = onSeek,
-                modifier = Modifier.fillMaxWidth().height(12.dp),
-            )
+            // Integrated seek bar inset horizontally to stay cleanly inside rounded capsule corners.
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(start = seekInset, end = seekInset, top = 1.dp)
+                    .clip(RoundedCornerShape(50)),
+            ) {
+                MiniSeekBar(
+                    seek = seek,
+                    positionMs = positionMs,
+                    durationMs = durationMs,
+                    onSeek = onSeek,
+                    modifier = Modifier.fillMaxWidth().height(12.dp),
+                )
+            }
 
             Row(
                 modifier = Modifier

@@ -633,4 +633,20 @@ Strg + ↑ ↓: Lautstärke</string>
     <string name="settings_summary_artwork">Animierte Cover</string>
     <string name="settings_summary_on">Ein</string>
     <string name="settings_summary_off">Aus</string>
+
+    <string name="look_lg_customize_title">Liquid Glass anpassen</string>
+    <string name="look_lg_preview_label">Live-Vorschau</string>
+    <string name="look_lg_blur">Unschärfeintensität</string>
+    <string name="look_lg_opacity">Oberflächendeckkraft</string>
+    <string name="look_lg_glow">Randleuchten</string>
+    <string name="look_lg_tint">Oberflächentönung</string>
+    <string name="look_lg_radius">Eckenradius</string>
+    <string name="look_lg_reset">Zurücksetzen</string>
+    <string name="player_seekbar_style_title">Stil der Fortschrittsleiste</string>
+    <string name="player_seekbar_style_desc">Wird sofort im Vollbild-Player ohne Unterbrechung angewendet.</string>
+    <string name="player_seekbar_classic">Klassisch</string>
+    <string name="player_seekbar_minimal">Minimalistisch dünn</string>
+    <string name="player_seekbar_capsule">Dicke Kapsel</string>
+    <string name="player_seekbar_squiggly">Wellenförmig expressiv</string>
+    <string name="player_seekbar_waveform">Reaktive Wellenform</string>
 </resources>

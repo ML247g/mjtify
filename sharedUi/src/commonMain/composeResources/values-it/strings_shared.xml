@@ -633,4 +633,20 @@ Ctrl + ↑ ↓: volume</string>
     <string name="settings_summary_artwork">Copertine animate</string>
     <string name="settings_summary_on">Attivo</string>
     <string name="settings_summary_off">Disattivo</string>
+
+    <string name="look_lg_customize_title">Personalizza Liquid Glass</string>
+    <string name="look_lg_preview_label">Anteprima dal vivo</string>
+    <string name="look_lg_blur">Intensità sfocatura</string>
+    <string name="look_lg_opacity">Opacità superfici</string>
+    <string name="look_lg_glow">Bagliore bordo</string>
+    <string name="look_lg_tint">Tinta superficie</string>
+    <string name="look_lg_radius">Raggio angoli</string>
+    <string name="look_lg_reset">Ripristina</string>
+    <string name="player_seekbar_style_title">Stile barra di avanzamento</string>
+    <string name="player_seekbar_style_desc">Si applica subito nel lettore completo senza interrompere la riproduzione.</string>
+    <string name="player_seekbar_classic">Classica</string>
+    <string name="player_seekbar_minimal">Minimale sottile</string>
+    <string name="player_seekbar_capsule">Capsula spessa</string>
+    <string name="player_seekbar_squiggly">Ondulata espressiva</string>
+    <string name="player_seekbar_waveform">Onda reattiva</string>
 </resources>

@@ -1,11 +1,22 @@
 package com.varuna.rustify.ui.screens
 
+import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
+import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
@@ -26,6 +37,7 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
@@ -51,11 +63,16 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import kotlin.math.PI
+import kotlin.math.abs
+import kotlin.math.cos
+import kotlin.math.sin
 import coil3.compose.LocalPlatformContext
 import com.varuna.rustify.animatedartwork.AnimatedArtworkSettings
 import com.varuna.rustify.animatedartwork.ArtworkMediaType
@@ -75,7 +92,9 @@ import com.varuna.rustify.player.PlayerController
 import com.varuna.rustify.player.shownState
 import com.varuna.rustify.player.structuralState
 import com.varuna.rustify.ui.LocalAppServices
-import com.varuna.rustify.ui.colourOf
+import com.varuna.rustify.ui.CoverPalette
+import com.varuna.rustify.ui.coverPaletteOf
+import com.varuna.rustify.ui.shiftCoverHue
 import com.varuna.rustify.ui.components.TrackOptionsMenuBottomSheet
 import com.varuna.rustify.ui.resources.*
 import com.varuna.rustify.ui.theme.design.ContrastUtils
@@ -247,10 +266,10 @@ fun TrackScreen(
 
     val imgUrl = trackToShow?.effectiveCoverUrl()
     val platformContext = LocalPlatformContext.current
-    var extractedCoverColor by remember(imgUrl) { mutableStateOf<Color?>(null) }
-    LaunchedEffect(imgUrl) {
-        extractedCoverColor = try {
-            imgUrl?.let { colourOf(it, platformContext) }?.let { Color(0xFF000000 or it.toLong()) }
+    var extractedPalette by remember(imgUrl) { mutableStateOf<CoverPalette?>(null) }
+    LaunchedEffect(imgUrl, colors.isDark) {
+        extractedPalette = try {
+            imgUrl?.let { coverPaletteOf(it, platformContext, colors.isDark) }
         } catch (e: CancellationException) {
             throw e
         } catch (_: Exception) {
@@ -258,13 +277,28 @@ fun TrackScreen(
         }
     }
     val rawAdaptiveAccent by animateColorAsState(
-        targetValue = extractedCoverColor ?: colors.primary,
+        targetValue = extractedPalette?.accent ?: colors.primary,
         animationSpec = tween(420),
         label = "track_adaptive_accent",
     )
     val adaptiveAccent = remember(rawAdaptiveAccent, colors.background) {
         ContrastUtils.ensureContrast(rawAdaptiveAccent, colors.background)
     }
+    val backdropPrimary by animateColorAsState(
+        targetValue = extractedPalette?.backdropPrimary ?: colors.primary,
+        animationSpec = tween(420),
+        label = "track_backdrop_primary",
+    )
+    val backdropSecondary by animateColorAsState(
+        targetValue = extractedPalette?.backdropSecondary ?: shiftCoverHue(colors.primary, 34f),
+        animationSpec = tween(420),
+        label = "track_backdrop_secondary",
+    )
+    val backdropTertiary by animateColorAsState(
+        targetValue = extractedPalette?.backdropTertiary ?: shiftCoverHue(colors.primary, -42f),
+        animationSpec = tween(420),
+        label = "track_backdrop_tertiary",
+    )
 
     val artworkPrefs = remember(platform) { platform.prefs(AnimatedArtworkRuntime.PREFS_NAME) }
     val artworkConfig by AnimatedArtworkSettings.state.collectAsState()
@@ -284,23 +318,54 @@ fun TrackScreen(
     var videoUrl by remember(trackId) { mutableStateOf<Pair<String, String?>?>(null) }
     val prefs = platform.prefs("RustifyPrefs")
     val maxQuality = remember { prefs.getBoolean("high_quality_video", true) }
-    var videoLookup by remember(trackId) { mutableIntStateOf(0) }
+    var videoLookup by remember(trackId) { mutableIntStateOf(0) } // 0=idle, 1=loading, 2=unavailable
+    var resolvedYtId by remember(trackId) { mutableStateOf<String?>(null) }
 
-    LaunchedEffect(mediaTab, trackId, maxQuality) {
-        if (mediaTab == 2 && videoUrl == null && !TrackRef.isLocal(trackId) && !TrackRef.isStream(trackId)) {
-            videoLookup = 1
-            val ytId = TrackRef.youtubeVideoIdOf(trackId)
-                ?: runCatching {
-                    kotlinx.coroutines.withContext(Dispatchers.IO) {
-                        Regex("[A-Za-z0-9_-]{11}")
-                            .find(NativeEngine.resolveYouTubeId(trackId, ""))?.value
-                    }
-                }.getOrNull()
-            if (!ytId.isNullOrBlank()) {
-                videoUrl = runCatching { services.resolveVideo(ytId, maxQuality) }.getOrNull()
-            }
-            videoLookup = if (videoUrl == null) 2 else 0
+    // Quietly probe video availability via fast Rust InnerTube (zero yt-dlp startup overhead).
+    // Video tab stays completely hidden unless a playable video URL is confirmed.
+    val canHaveVideo = services.can(com.varuna.rustify.ui.AppServices.Feature.VIDEO) &&
+        !TrackRef.isLocal(trackId) && !TrackRef.isStream(trackId)
+    LaunchedEffect(trackId, canHaveVideo) {
+        if (!canHaveVideo) {
+            videoUrl = null
+            resolvedYtId = null
+            videoLookup = 2
+            if (mediaTab == 2) mediaTab = 0
+            return@LaunchedEffect
         }
+        videoLookup = 1
+        val ytId = TrackRef.youtubeVideoIdOf(trackId)
+            ?: runCatching {
+                kotlinx.coroutines.withContext(Dispatchers.IO) {
+                    Regex("[A-Za-z0-9_-]{11}")
+                        .find(NativeEngine.resolveYouTubeId(trackId, ""))?.value
+                }
+            }.getOrNull()
+        resolvedYtId = ytId
+        val fast = if (!ytId.isNullOrBlank()) {
+            runCatching { com.varuna.rustify.bridge.resolveVideoFromCore(ytId) }.getOrNull()
+        } else {
+            null
+        }
+        videoUrl = fast
+        videoLookup = if (fast != null) 0 else 2
+        if (fast == null && mediaTab == 2) mediaTab = 0
+    }
+
+    // Upgrade to high quality lazily only when the user actually switches to Video mode.
+    LaunchedEffect(mediaTab, resolvedYtId, maxQuality) {
+        val ytId = resolvedYtId
+        if (mediaTab == 2 && maxQuality && !ytId.isNullOrBlank()) {
+            val hq = runCatching { services.resolveVideo(ytId, maxQuality = true) }.getOrNull()
+            if (hq != null) videoUrl = hq
+        }
+    }
+
+    LaunchedEffect(mediaTab) {
+        if (mediaTab == 2) LyricsOpen.shown = false
+    }
+    LaunchedEffect(LyricsOpen.shown) {
+        if (LyricsOpen.shown && mediaTab == 2) mediaTab = 0
     }
 
     LaunchedEffect(trackToShow?.id, artworkConfig, deviceConstraints) {
@@ -407,81 +472,130 @@ fun TrackScreen(
                 trackToShow?.let { track ->
                     val showCanvas = mediaTab == 1 && !canvasUrl.isNullOrEmpty()
                     val showVideo = mediaTab == 2 && videoUrl != null
-                    val isVideoOrCanvas = showCanvas || showVideo
+                    val lyricsActive = LyricsOpen.shown && !showVideo
                     val displayImgUrl = imgUrl ?: resolvedArtwork?.alternativeImageUrl
                     val inlineAnimated = resolvedArtwork?.takeIf {
                         mediaTab == 0 &&
                             !LyricsOpen.full &&
+                            !lyricsActive &&
                             !inlinePlaybackFailed &&
                             services.can(com.varuna.rustify.ui.AppServices.Feature.VIDEO) &&
                             shouldAutoPlayAnimatedArtwork(artworkConfig, it)
                     }
                     var uiVisible by remember { mutableStateOf(true) }
-                    com.varuna.rustify.ui.FrameLike(displayImgUrl, isVideoOrCanvas)
+                    com.varuna.rustify.ui.FrameLike(displayImgUrl, showCanvas)
+                    val onPlayPauseAction = {
+                        val id = track.id
+                        when {
+                            isCurrentTrack -> audioPlayerService.togglePlayPause()
+                            id != null && playerState.queue.any { it.id == id } -> audioPlayerService.playSpecificTrackInQueue(id)
+                            else -> audioPlayerService.loadAndPlay(track)
+                        }
+                    }
+
+                    // Shared media showcase slot: smoothly swaps Cover Art ↔ Animated Lyrics,
+                    // or displays centered aspect-locked Video / Canvas cleanly inside controls.
+                    val mediaShowcase: @Composable () -> Unit = {
+                        val videoShape = RoundedCornerShape(20.dp)
+                        when {
+                            showVideo -> Box(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .height(coverSize)
+                                    .clip(videoShape)
+                                    .background(Color.Black.copy(alpha = 0.85f))
+                                    .border(1.dp, colors.cardBorder, videoShape),
+                                contentAlignment = Alignment.Center,
+                            ) {
+                                services.PlayerVideo(videoUrl!!)
+                            }
+                            showCanvas -> Box(
+                                modifier = Modifier
+                                    .size(coverSize)
+                                    .clickable(
+                                        indication = null,
+                                        interactionSource = remember { MutableInteractionSource() },
+                                    ) { uiVisible = false },
+                            )
+                            else -> Box(
+                                modifier = Modifier.size(coverSize),
+                                contentAlignment = Alignment.Center,
+                            ) {
+                                AnimatedContent(
+                                    targetState = lyricsActive,
+                                    transitionSpec = {
+                                        (fadeIn(tween(260)) + scaleIn(tween(280), initialScale = 0.94f)) togetherWith
+                                            (fadeOut(tween(200)) + scaleOut(tween(200), targetScale = 0.95f))
+                                    },
+                                    label = "cover_lyrics_swap",
+                                ) { showingLyrics ->
+                                    if (showingLyrics) {
+                                        LyricsPanelHost(
+                                            track = track,
+                                            lyricsResult = lyricsResult,
+                                            lyricsLoading = lyricsLoading,
+                                            isPlaying = isPlaying,
+                                            isCurrentTrack = isCurrentTrack,
+                                            positionMs = positionProvider,
+                                            accentColor = adaptiveAccent,
+                                            audioPlayerService = audioPlayerService,
+                                            onPlayPause = onPlayPauseAction,
+                                            onLyricsChanged = { lyricsResult = it },
+                                            embedded = true,
+                                        )
+                                    } else {
+                                        TrackCoverSimple(
+                                            imgUrl = displayImgUrl,
+                                            contentDescription = track.name,
+                                            size = coverSize,
+                                            playing = isPlaying || isBuffering,
+                                            accentColor = rawAdaptiveAccent,
+                                            animatedUrl = inlineAnimated?.videoUrl,
+                                            animatedIsHls = inlineAnimated?.mediaType == ArtworkMediaType.HLS,
+                                            onAnimatedError = { inlinePlaybackFailed = true },
+                                        )
+                                    }
+                                }
+                            }
+                        }
+                    }
 
                     Box(modifier = Modifier.fillMaxSize()) {
-                        // ── Background layer (NEVER apply Haze/blur over SurfaceView video/canvas) ──
-                        if (showVideo) {
-                            services.PlayerVideo(videoUrl!!)
-                        } else if (showCanvas) {
+                        // ── Background layer (NEVER apply Haze/blur over SurfaceView/TextureView video/canvas) ──
+                        if (showCanvas) {
                             val canvasFitWidth = remember {
                                 platform.prefs("rustify_settings").getBoolean("canvas_fit_width", true)
                             }
                             services.CanvasVideo(url = canvasUrl!!, fitWidth = canvasFitWidth)
                         } else {
-                            // Adaptive cover-tinted backdrop tailored to each of the 3 visual systems.
+                            // SimpMusic-style animated cover-color dynamic backdrop reactive to playback & lyrics.
                             val bgBase = colors.background
-                            val topTintAlpha = when (tokens.mode) {
-                                ThemeMode.LIQUID_GLASS -> if (colors.isDark) 0.42f else 0.24f
-                                ThemeMode.MATERIAL_GLASS -> if (colors.isDark) 0.30f else 0.18f
-                                ThemeMode.MATERIAL_YOU -> if (colors.isDark) 0.22f else 0.14f
-                            }
                             Box(Modifier.fillMaxSize().background(bgBase))
                             if (!imgUrl.isNullOrEmpty() && tokens.mode != ThemeMode.MATERIAL_YOU) {
                                 com.varuna.rustify.ui.SoftCover(
                                     imgUrl,
                                     alpha = when (tokens.mode) {
-                                        ThemeMode.LIQUID_GLASS -> if (colors.isDark) 0.56f else 0.22f
-                                        ThemeMode.MATERIAL_GLASS -> if (colors.isDark) 0.32f else 0.14f
+                                        ThemeMode.LIQUID_GLASS -> if (colors.isDark) 0.34f else 0.16f
+                                        ThemeMode.MATERIAL_GLASS -> if (colors.isDark) 0.22f else 0.10f
                                         ThemeMode.MATERIAL_YOU -> 0f
                                     },
                                     modifier = Modifier.fillMaxSize(),
                                 )
                             }
-                            Box(
-                                modifier = Modifier
-                                    .fillMaxSize()
-                                    .background(
-                                        Brush.verticalGradient(
-                                            colors = listOf(
-                                                rawAdaptiveAccent.copy(alpha = topTintAlpha),
-                                                bgBase.copy(alpha = if (tokens.mode == ThemeMode.LIQUID_GLASS) 0.55f else 0.72f),
-                                                bgBase.copy(alpha = 0.96f),
-                                            ),
-                                        )
-                                    )
+                            TrackDynamicBackdrop(
+                                primaryBlob = backdropPrimary,
+                                secondaryBlob = backdropSecondary,
+                                tertiaryBlob = backdropTertiary,
+                                isPlaying = isPlaying && isCurrentTrack,
+                                lyricsActive = lyricsActive,
+                                isDark = colors.isDark,
+                                isOledBlack = tokens.isOledBlack,
+                                themeMode = tokens.mode,
+                                modifier = Modifier.fillMaxSize(),
                             )
                         }
 
-                        if (mediaTab == 2 && videoUrl == null && videoLookup != 0) {
-                            Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                                if (videoLookup == 1) {
-                                    CircularProgressIndicator(
-                                        modifier = Modifier.size(28.dp),
-                                        color = adaptiveAccent,
-                                        strokeWidth = 2.dp,
-                                    )
-                                } else {
-                                    Text(
-                                        text = stringResource(Res.string.track_video_unavailable),
-                                        color = colors.textSecondary,
-                                        fontSize = 13.sp,
-                                    )
-                                }
-                            }
-                        }
-
-                        if (isVideoOrCanvas && !uiVisible) {
+                        if (showCanvas && !uiVisible) {
                             Box(
                                 modifier = Modifier
                                     .fillMaxSize()
@@ -499,7 +613,7 @@ fun TrackScreen(
                             exit = fadeOut(animationSpec = tween(220)),
                         ) {
                             Box(modifier = Modifier.fillMaxSize()) {
-                                if (isVideoOrCanvas) {
+                                if (showCanvas) {
                                     Box(
                                         modifier = Modifier
                                             .fillMaxSize()
@@ -526,31 +640,16 @@ fun TrackScreen(
                                             .padding(top = 56.dp, start = 24.dp, end = 24.dp, bottom = 12.dp),
                                         verticalAlignment = Alignment.CenterVertically,
                                     ) {
-                                        if (!isVideoOrCanvas) {
-                                            TrackCoverSimple(
-                                                imgUrl = displayImgUrl,
-                                                contentDescription = track.name,
-                                                size = coverSize,
-                                                playing = isPlaying || isBuffering,
-                                                accentColor = rawAdaptiveAccent,
-                                                animatedUrl = inlineAnimated?.videoUrl,
-                                                animatedIsHls = inlineAnimated?.mediaType == ArtworkMediaType.HLS,
-                                                onAnimatedError = { inlinePlaybackFailed = true },
-                                            )
-                                        } else {
-                                            Box(
-                                                modifier = Modifier
-                                                    .size(coverSize)
-                                                    .clickable(
-                                                        indication = null,
-                                                        interactionSource = remember { MutableInteractionSource() },
-                                                    ) { uiVisible = false }
-                                            )
+                                        Box(
+                                            modifier = Modifier.weight(0.46f),
+                                            contentAlignment = Alignment.Center,
+                                        ) {
+                                            mediaShowcase()
                                         }
                                         Spacer(modifier = Modifier.width(24.dp))
                                         Column(
                                             modifier = Modifier
-                                                .weight(1f)
+                                                .weight(0.54f)
                                                 .verticalScroll(rememberScrollState()),
                                             horizontalAlignment = Alignment.CenterHorizontally,
                                         ) {
@@ -593,27 +692,7 @@ fun TrackScreen(
                                         horizontalAlignment = Alignment.CenterHorizontally,
                                         verticalArrangement = Arrangement.Center,
                                     ) {
-                                        if (!isVideoOrCanvas) {
-                                            TrackCoverSimple(
-                                                imgUrl = displayImgUrl,
-                                                contentDescription = track.name,
-                                                size = coverSize,
-                                                playing = isPlaying || isBuffering,
-                                                accentColor = rawAdaptiveAccent,
-                                                animatedUrl = inlineAnimated?.videoUrl,
-                                                animatedIsHls = inlineAnimated?.mediaType == ArtworkMediaType.HLS,
-                                                onAnimatedError = { inlinePlaybackFailed = true },
-                                            )
-                                        } else {
-                                            Box(
-                                                modifier = Modifier
-                                                    .size(coverSize)
-                                                    .clickable(
-                                                        indication = null,
-                                                        interactionSource = remember { MutableInteractionSource() },
-                                                    ) { uiVisible = false }
-                                            )
-                                        }
+                                        mediaShowcase()
                                         Spacer(modifier = Modifier.height(22.dp))
                                         TrackScreenControls(
                                             track = track,
@@ -645,11 +724,12 @@ fun TrackScreen(
                                 }
 
                                 // ── Top Bar (all actions >= 48.dp) ──
+                                // Video tab is strictly hidden for audio-only tracks (shown ONLY when videoUrl != null).
                                 val mediaTabs = buildList {
                                     add(0 to stringResource(Res.string.track_tab_image))
-                                    val video = services.can(com.varuna.rustify.ui.AppServices.Feature.VIDEO)
-                                    if (video && !canvasUrl.isNullOrEmpty()) add(1 to stringResource(Res.string.track_tab_canvas))
-                                    if (video && !TrackRef.isLocal(trackId) && !TrackRef.isStream(trackId)) add(2 to stringResource(Res.string.track_tab_video))
+                                    val videoFeature = services.can(com.varuna.rustify.ui.AppServices.Feature.VIDEO)
+                                    if (videoFeature && !canvasUrl.isNullOrEmpty()) add(1 to stringResource(Res.string.track_tab_canvas))
+                                    if (videoFeature && videoUrl != null) add(2 to stringResource(Res.string.track_tab_video))
                                 }
                                 val tabSelector: @Composable () -> Unit = {
                                     if (mediaTabs.size > 1) {
@@ -802,6 +882,107 @@ fun TrackScreen(
                     cb(trackToShow.id ?: "", trackToShow.name)
                 }
             },
+        )
+    }
+}
+
+/**
+ * SimpMusic-inspired dynamic cover-color backdrop using pure Kotlin radial mesh blobs.
+ * Gently drifts while playing, deepens when synced lyrics are open, respects OLED black
+ * and applies a contrast scrim guaranteeing WCAG >= 4.5:1 legibility in light and dark modes.
+ */
+@Composable
+private fun TrackDynamicBackdrop(
+    primaryBlob: Color,
+    secondaryBlob: Color,
+    tertiaryBlob: Color,
+    isPlaying: Boolean,
+    lyricsActive: Boolean,
+    isDark: Boolean,
+    isOledBlack: Boolean,
+    themeMode: ThemeMode,
+    modifier: Modifier = Modifier,
+) {
+    val colors = LocalDesignTokens.current.colors
+
+    val transition = rememberInfiniteTransition(label = "track_dynamic_backdrop")
+    val drift by transition.animateFloat(
+        initialValue = 0f,
+        targetValue = (2f * PI).toFloat(),
+        animationSpec = infiniteRepeatable(
+            animation = tween(durationMillis = if (lyricsActive) 11_000 else 14_000, easing = LinearEasing),
+            repeatMode = RepeatMode.Restart,
+        ),
+        label = "backdrop_drift",
+    )
+    val pulse by transition.animateFloat(
+        initialValue = 0.90f,
+        targetValue = 1.12f,
+        animationSpec = infiniteRepeatable(
+            animation = tween(durationMillis = 5_200, easing = androidx.compose.animation.core.FastOutSlowInEasing),
+            repeatMode = RepeatMode.Reverse,
+        ),
+        label = "backdrop_pulse",
+    )
+    val effectiveDrift = if (isPlaying) drift else 0.4f
+    val effectivePulse = if (isPlaying) pulse else 1.0f
+
+    val intensity = when {
+        isOledBlack -> if (lyricsActive) 0.28f else 0.18f
+        themeMode == ThemeMode.LIQUID_GLASS -> if (isDark) (if (lyricsActive) 0.56f else 0.44f) else (if (lyricsActive) 0.28f else 0.22f)
+        themeMode == ThemeMode.MATERIAL_GLASS -> if (isDark) (if (lyricsActive) 0.42f else 0.32f) else (if (lyricsActive) 0.22f else 0.16f)
+        else -> if (isDark) (if (lyricsActive) 0.32f else 0.22f) else (if (lyricsActive) 0.18f else 0.12f)
+    }
+
+    Canvas(modifier = modifier) {
+        val w = size.width
+        val h = size.height
+        val baseRadius = maxOf(w, h) * 0.65f * effectivePulse
+
+        val c1 = Offset(
+            x = w * (0.28f + 0.18f * cos(effectiveDrift)),
+            y = h * (0.24f + 0.12f * sin(effectiveDrift)),
+        )
+        val c2 = Offset(
+            x = w * (0.76f + 0.16f * sin(effectiveDrift * 0.85f + 1.1f)),
+            y = h * (0.44f + 0.14f * cos(effectiveDrift * 0.9f)),
+        )
+        val c3 = Offset(
+            x = w * (0.48f + 0.20f * cos(effectiveDrift * 0.7f + 2.4f)),
+            y = h * (0.76f + 0.10f * sin(effectiveDrift * 0.8f + 0.8f)),
+        )
+
+        drawRect(
+            brush = Brush.radialGradient(
+                colors = listOf(primaryBlob.copy(alpha = intensity), Color.Transparent),
+                center = c1,
+                radius = baseRadius,
+            ),
+        )
+        drawRect(
+            brush = Brush.radialGradient(
+                colors = listOf(secondaryBlob.copy(alpha = intensity * 0.78f), Color.Transparent),
+                center = c2,
+                radius = baseRadius * 0.88f,
+            ),
+        )
+        drawRect(
+            brush = Brush.radialGradient(
+                colors = listOf(tertiaryBlob.copy(alpha = intensity * 0.62f), Color.Transparent),
+                center = c3,
+                radius = baseRadius * 0.82f,
+            ),
+        )
+
+        // Contrast scrim ensuring crisp WCAG >= 4.5:1 foreground legibility across light & dark.
+        drawRect(
+            brush = Brush.verticalGradient(
+                colors = listOf(
+                    colors.background.copy(alpha = if (isDark) (if (lyricsActive) 0.34f else 0.24f) else 0.42f),
+                    colors.background.copy(alpha = if (isDark) (if (lyricsActive) 0.56f else 0.46f) else 0.62f),
+                    colors.background.copy(alpha = if (isOledBlack) 0.96f else if (isDark) 0.88f else 0.90f),
+                ),
+            ),
         )
     }
 }

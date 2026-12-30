@@ -633,4 +633,20 @@ Ctrl + ↑ ↓: громкость</string>
     <string name="settings_summary_artwork">Анимированные обложки</string>
     <string name="settings_summary_on">Вкл</string>
     <string name="settings_summary_off">Выкл</string>
+
+    <string name="look_lg_customize_title">Настроить Liquid Glass</string>
+    <string name="look_lg_preview_label">Предпросмотр</string>
+    <string name="look_lg_blur">Сила размытия</string>
+    <string name="look_lg_opacity">Непрозрачность поверхностей</string>
+    <string name="look_lg_glow">Свечение границ</string>
+    <string name="look_lg_tint">Оттенок поверхности</string>
+    <string name="look_lg_radius">Скругление углов</string>
+    <string name="look_lg_reset">Сбросить</string>
+    <string name="player_seekbar_style_title">Стиль полосы прогресса</string>
+    <string name="player_seekbar_style_desc">Применяется сразу в плеере без остановки воспроизведения.</string>
+    <string name="player_seekbar_classic">Классический</string>
+    <string name="player_seekbar_minimal">Минимальный тонкий</string>
+    <string name="player_seekbar_capsule">Толстая капсула</string>
+    <string name="player_seekbar_squiggly">Волнистый выразительный</string>
+    <string name="player_seekbar_waveform">Реактивная волна</string>
 </resources>

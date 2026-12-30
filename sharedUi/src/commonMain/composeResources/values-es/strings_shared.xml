@@ -631,4 +631,20 @@ Ctrl + ↑ ↓: volumen</string>
     <string name="settings_summary_artwork">Carátulas animadas</string>
     <string name="settings_summary_on">Activo</string>
     <string name="settings_summary_off">Inactivo</string>
+
+    <string name="look_lg_customize_title">Personalizar Liquid Glass</string>
+    <string name="look_lg_preview_label">Vista previa en vivo</string>
+    <string name="look_lg_blur">Intensidad de desenfoque</string>
+    <string name="look_lg_opacity">Opacidad de superficies</string>
+    <string name="look_lg_glow">Brillo de borde</string>
+    <string name="look_lg_tint">Tinte de superficie</string>
+    <string name="look_lg_radius">Radio de esquinas</string>
+    <string name="look_lg_reset">Restablecer</string>
+    <string name="player_seekbar_style_title">Estilo de barra de progreso</string>
+    <string name="player_seekbar_style_desc">Se aplica al instante en el reproductor abierto sin interrumpir la reproducción.</string>
+    <string name="player_seekbar_classic">Clásica</string>
+    <string name="player_seekbar_minimal">Minimalista delgada</string>
+    <string name="player_seekbar_capsule">Cápsula gruesa</string>
+    <string name="player_seekbar_squiggly">Ondulada expresiva</string>
+    <string name="player_seekbar_waveform">Ondas reactivas</string>
 </resources>

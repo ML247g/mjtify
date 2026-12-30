@@ -633,4 +633,20 @@ Ctrl + ↑ ↓：音量</string>
     <string name="settings_summary_artwork">动态封面</string>
     <string name="settings_summary_on">已启用</string>
     <string name="settings_summary_off">已关闭</string>
+
+    <string name="look_lg_customize_title">自定义 Liquid Glass</string>
+    <string name="look_lg_preview_label">实时预览</string>
+    <string name="look_lg_blur">模糊强度</string>
+    <string name="look_lg_opacity">表面不透明度</string>
+    <string name="look_lg_glow">边框辉光</string>
+    <string name="look_lg_tint">表面色调</string>
+    <string name="look_lg_radius">圆角半径</string>
+    <string name="look_lg_reset">重置</string>
+    <string name="player_seekbar_style_title">进度条样式</string>
+    <string name="player_seekbar_style_desc">无需中断播放，立即应用于完整播放器。</string>
+    <string name="player_seekbar_classic">经典</string>
+    <string name="player_seekbar_minimal">极简细线</string>
+    <string name="player_seekbar_capsule">加粗胶囊</string>
+    <string name="player_seekbar_squiggly">灵动波浪</string>
+    <string name="player_seekbar_waveform">动态频谱波形</string>
 </resources>

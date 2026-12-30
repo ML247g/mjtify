@@ -33,7 +33,9 @@ fun buildDesignTokens(
     isOledBlack: Boolean,
     hardwareBlurAvailable: Boolean,
     systemColors: SystemColorTokens? = null,
+    liquidGlassConfig: LiquidGlassConfig = LiquidGlassConfig.Default,
 ): DesignTokens {
+    val cfg = liquidGlassConfig.clamped()
     val isDark = when (brightness) {
         BrightnessMode.DARK -> true
         BrightnessMode.LIGHT -> false
@@ -56,7 +58,7 @@ fun buildDesignTokens(
         ContrastUtils.tonal(resolvedPrimaryRaw, Color(0xFF7B61FF), 0.35f)
     }
 
-    val surfaces = buildSurfaces(mode, isDark, effectiveOled, hardwareBlurAvailable)
+    val surfaces = buildSurfaces(mode, isDark, effectiveOled, hardwareBlurAvailable, cfg)
     val colors = buildColors(
         mode = mode,
         isDark = isDark,
@@ -67,7 +69,7 @@ fun buildDesignTokens(
         systemColors = if (mode == ThemeMode.MATERIAL_YOU) systemColors else null,
         surfaces = surfaces,
     )
-    val shapes = buildShapes(mode)
+    val shapes = buildShapes(mode, cfg)
     val elevation = buildElevation(mode)
     val typography = buildTypography(mode)
     val spacing = buildSpacing(mode)
@@ -96,6 +98,7 @@ private fun buildSurfaces(
     isDark: Boolean,
     oled: Boolean,
     hardwareBlurAvailable: Boolean,
+    cfg: LiquidGlassConfig,
 ): SurfaceTokens = when (mode) {
     ThemeMode.MATERIAL_YOU -> SurfaceTokens(
         useBlur = false,
@@ -119,39 +122,38 @@ private fun buildSurfaces(
 
     ThemeMode.LIQUID_GLASS -> {
         val realBlur = hardwareBlurAvailable
+        val oledBoost = if (oled) 0.10f else 0f
         SurfaceTokens(
             useBlur = realBlur,
             useGlassRefraction = realBlur,
             useAmbientBackdrop = true,
             useLightFallback = !realBlur,
-            blurRadius = if (realBlur) 22.dp else 0.dp,
-            dockAlpha = when {
-                !realBlur -> if (oled) 0.90f else if (isDark) 0.88f else 0.90f
-                oled -> 0.72f
-                isDark -> 0.56f
-                else -> 0.74f
+            blurRadius = if (realBlur) cfg.blurRadiusDp.dp else 0.dp,
+            dockAlpha = if (!realBlur) {
+                maxOf(cfg.surfaceOpacity + 0.18f, 0.86f).coerceAtMost(0.96f)
+            } else {
+                (cfg.surfaceOpacity + oledBoost + if (isDark) 0.04f else 0.12f).coerceIn(0.42f, 0.94f)
             },
-            cardAlpha = when {
-                !realBlur -> if (oled) 0.86f else if (isDark) 0.82f else 0.86f
-                oled -> 0.62f
-                isDark -> 0.48f
-                else -> 0.70f
+            cardAlpha = if (!realBlur) {
+                maxOf(cfg.surfaceOpacity + 0.14f, 0.82f).coerceAtMost(0.94f)
+            } else {
+                (cfg.surfaceOpacity + oledBoost).coerceIn(0.42f, 0.92f)
             },
-            chipAlpha = when {
-                !realBlur -> if (oled) 0.82f else if (isDark) 0.76f else 0.82f
-                oled -> 0.54f
-                isDark -> 0.40f
-                else -> 0.64f
+            chipAlpha = if (!realBlur) {
+                maxOf(cfg.surfaceOpacity + 0.08f, 0.76f).coerceAtMost(0.92f)
+            } else {
+                (cfg.surfaceOpacity + oledBoost - 0.06f).coerceIn(0.38f, 0.88f)
             },
-            sheetAlpha = if (oled) 0.92f else if (isDark) 0.86f else 0.92f,
-            specularIntensity = if (realBlur) 0.62f else 0.22f,
-            rimIntensity = if (oled) 0.38f else if (isDark) 0.48f else 0.42f,
+            sheetAlpha = if (oled) 0.92f else (cfg.surfaceOpacity + 0.24f).coerceIn(0.82f, 0.96f),
+            specularIntensity = if (realBlur) (0.16f + cfg.borderGlow * 0.76f).coerceIn(0f, 1f) else (cfg.borderGlow * 0.35f).coerceIn(0f, 0.5f),
+            rimIntensity = (0.06f + cfg.borderGlow * 0.82f).coerceIn(0f, 0.95f),
             ambientResponse = if (realBlur) 0.26f else 0f,
-            chromaticAberration = if (realBlur) 0.18f else 0f,
+            chromaticAberration = if (realBlur) (0.08f + cfg.borderGlow * 0.18f).coerceIn(0f, 0.28f) else 0f,
             ambientOrbAlpha = if (oled) 0.08f else if (isDark) 0.22f else 0.18f,
             coverBackdropAlpha = if (oled) 0.12f else if (isDark) 0.28f else 0.16f,
             activeTintAlpha = if (isDark) 0.28f else 0.20f,
-            inactiveTintAlpha = if (isDark) 0.08f else 0.06f,
+            inactiveTintAlpha = (if (isDark) 0.04f else 0.03f) + cfg.surfaceTint * 0.35f,
+            surfaceTintAlpha = cfg.surfaceTint,
         )
     }
 
@@ -271,17 +273,26 @@ private fun buildColors(
 
     val cardBaseSolid = when (mode) {
         ThemeMode.MATERIAL_YOU -> containerHigh
-        ThemeMode.LIQUID_GLASS -> if (isOledBlack) Color(0xFF0A0812) else if (isDark) Color(0xFF171326) else Color(0xFFFFFFFF)
+        ThemeMode.LIQUID_GLASS -> {
+            val base = if (isOledBlack) Color(0xFF0A0812) else if (isDark) Color(0xFF171326) else Color(0xFFFFFFFF)
+            ContrastUtils.tonal(base, primaryRaw, surfaces.surfaceTintAlpha)
+        }
         ThemeMode.MATERIAL_GLASS -> if (isOledBlack) Color(0xFF100E16) else if (isDark) Color(0xFF1D1A2B) else Color(0xFFFFFFFF)
     }
     val dockBaseSolid = when (mode) {
         ThemeMode.MATERIAL_YOU -> containerHigh
-        ThemeMode.LIQUID_GLASS -> if (isOledBlack) Color(0xFF0A0812) else if (isDark) Color(0xFF151226) else Color(0xFFFCFAFF)
+        ThemeMode.LIQUID_GLASS -> {
+            val base = if (isOledBlack) Color(0xFF0A0812) else if (isDark) Color(0xFF151226) else Color(0xFFFCFAFF)
+            ContrastUtils.tonal(base, primaryRaw, surfaces.surfaceTintAlpha)
+        }
         ThemeMode.MATERIAL_GLASS -> if (isOledBlack) Color(0xFF0F0D15) else if (isDark) Color(0xFF1A1728) else Color(0xFFFAF8FE)
     }
     val chipBaseSolid = when (mode) {
         ThemeMode.MATERIAL_YOU -> containerHighest
-        ThemeMode.LIQUID_GLASS -> if (isOledBlack) Color(0xFF12101A) else if (isDark) Color(0xFF1E1930) else Color(0xFFFFFFFF)
+        ThemeMode.LIQUID_GLASS -> {
+            val base = if (isOledBlack) Color(0xFF12101A) else if (isDark) Color(0xFF1E1930) else Color(0xFFFFFFFF)
+            ContrastUtils.tonal(base, primaryRaw, surfaces.surfaceTintAlpha)
+        }
         ThemeMode.MATERIAL_GLASS -> if (isOledBlack) Color(0xFF15131E) else if (isDark) Color(0xFF231F33) else Color(0xFFF5F2FB)
     }
 
@@ -338,19 +349,20 @@ private fun buildColors(
     val outlineVariant = if (isDark) Color.White.copy(alpha = 0.12f) else Color(0xFF2E2546).copy(alpha = 0.10f)
     val divider = if (isDark) Color.White.copy(alpha = 0.10f) else Color(0xFF2B2242).copy(alpha = 0.12f)
 
+    val rimScale = surfaces.rimIntensity.coerceIn(0f, 1f)
     val dockBorder = when (mode) {
         ThemeMode.MATERIAL_YOU -> outlineVariant
-        ThemeMode.LIQUID_GLASS -> if (isDark) Color.White.copy(alpha = 0.34f) else Color.White.copy(alpha = 0.85f)
+        ThemeMode.LIQUID_GLASS -> if (isDark) Color.White.copy(alpha = (0.08f + 0.44f * rimScale).coerceIn(0f, 0.65f)) else Color.White.copy(alpha = (0.45f + 0.45f * rimScale).coerceIn(0f, 0.95f))
         ThemeMode.MATERIAL_GLASS -> if (isDark) primary.copy(alpha = 0.24f) else primary.copy(alpha = 0.22f)
     }
     val cardBorder = when (mode) {
         ThemeMode.MATERIAL_YOU -> if (isDark) Color.White.copy(alpha = 0.08f) else Color(0xFF2E2546).copy(alpha = 0.09f)
-        ThemeMode.LIQUID_GLASS -> if (isDark) Color.White.copy(alpha = 0.26f) else Color.White.copy(alpha = 0.78f)
+        ThemeMode.LIQUID_GLASS -> if (isDark) Color.White.copy(alpha = (0.06f + 0.36f * rimScale).coerceIn(0f, 0.55f)) else Color.White.copy(alpha = (0.40f + 0.44f * rimScale).coerceIn(0f, 0.90f))
         ThemeMode.MATERIAL_GLASS -> if (isDark) Color.White.copy(alpha = 0.13f) else Color(0xFF2E2546).copy(alpha = 0.11f)
     }
     val chipBorder = when (mode) {
         ThemeMode.MATERIAL_YOU -> if (isDark) Color.White.copy(alpha = 0.16f) else Color(0xFF5D5374).copy(alpha = 0.28f)
-        ThemeMode.LIQUID_GLASS -> if (isDark) Color.White.copy(alpha = 0.30f) else Color.White.copy(alpha = 0.80f)
+        ThemeMode.LIQUID_GLASS -> if (isDark) Color.White.copy(alpha = (0.08f + 0.38f * rimScale).coerceIn(0f, 0.58f)) else Color.White.copy(alpha = (0.42f + 0.44f * rimScale).coerceIn(0f, 0.92f))
         ThemeMode.MATERIAL_GLASS -> if (isDark) Color.White.copy(alpha = 0.16f) else Color(0xFF473E5E).copy(alpha = 0.16f)
     }
 
@@ -413,7 +425,7 @@ private fun buildColors(
     )
 }
 
-private fun buildShapes(mode: ThemeMode): ShapeTokens = when (mode) {
+private fun buildShapes(mode: ThemeMode, cfg: LiquidGlassConfig): ShapeTokens = when (mode) {
     // Expressive pill-driven Material 3 geometry.
     ThemeMode.MATERIAL_YOU -> ShapeTokens.rounded(
         xs = 12.dp, sm = 16.dp, md = 20.dp, lg = 26.dp, xl = 32.dp,
@@ -421,13 +433,25 @@ private fun buildShapes(mode: ThemeMode): ShapeTokens = when (mode) {
         dialog = 28.dp, menu = 20.dp, button = 24.dp,
         pillChip = true, pillButton = true,
     )
-    // Continuous rounded corners aligned with Liquid Glass.
-    ThemeMode.LIQUID_GLASS -> ShapeTokens.rounded(
-        xs = 12.dp, sm = 16.dp, md = 22.dp, lg = 26.dp, xl = 30.dp,
-        dock = 30.dp, card = 22.dp, chip = 999.dp, sheet = 28.dp,
-        dialog = 26.dp, menu = 20.dp, button = 20.dp,
-        pillChip = true, pillButton = false,
-    )
+    // Continuous rounded corners aligned with Liquid Glass, dynamically scaled by user config.
+    ThemeMode.LIQUID_GLASS -> {
+        val r = cfg.cornerRadiusDp
+        ShapeTokens.rounded(
+            xs = (r * 0.50f).coerceAtLeast(8f).dp,
+            sm = (r * 0.72f).coerceAtLeast(10f).dp,
+            md = r.dp,
+            lg = (r + 2f).coerceAtMost(32f).dp,
+            xl = (r + 6f).coerceAtMost(34f).dp,
+            dock = (r + 4f).coerceIn(14f, 34f).dp,
+            card = r.dp,
+            chip = 999.dp,
+            sheet = (r + 4f).coerceAtMost(32f).dp,
+            dialog = (r + 2f).coerceAtMost(30f).dp,
+            menu = (r * 0.84f).coerceAtLeast(12f).dp,
+            button = (r * 0.85f).coerceAtLeast(12f).dp,
+            pillChip = true, pillButton = false,
+        )
+    }
     // Crisp, balanced architectural geometry unique to Material Glass.
     ThemeMode.MATERIAL_GLASS -> ShapeTokens.rounded(
         xs = 10.dp, sm = 12.dp, md = 16.dp, lg = 20.dp, xl = 24.dp,

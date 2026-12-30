@@ -1353,17 +1353,9 @@ class AudioPlayerService private constructor(private val context: Context) : Pla
                 exoPlayer.prepare()
                 // From here on the player really holds THIS track, so its live position is meaningful.
                 preparedTrackId = trackId
-                // Seek to the position captured at the top of playTrack (see desiredStartMs), never to
-                // the live _state.positionMs which the ticker may have advanced meanwhile.
-                // A long track started from the top picks up where it was left (4.9).
+                // Seek only when the caller explicitly requested a start position (or SongJoiner arrival).
+                // Songs always start from 0:00 instead of auto-resuming a saved mid-track offset.
                 var startAt = if (reached > 0L) reached else desiredStartMs
-                if (startAt == 0L && !isPreview && !isAutoRetry && isLong(track)) {
-                    val place = runCatching { NativeEngine.trackPlace(trackId) }.getOrDefault(-1L)
-                    if (place > 0L) {
-                        startAt = place
-                        _resumedAt.value = trackId to place
-                    }
-                }
                 if (startAt == 0L && arrival != null) startAt = arrival.startMs
                 if (startAt > 0L) {
                     exoPlayer.seekTo(startAt)
@@ -3397,7 +3389,7 @@ class AudioPlayerService private constructor(private val context: Context) : Pla
             currentTrack = saved.track,
             originalQueue = saved.originalQueue,
             queue = saved.queue,
-            positionMs = saved.positionMs,
+            positionMs = 0L,
             durationMs = saved.durationMs,
             isShuffle = saved.isShuffle,
             isRepeat = saved.isRepeat,
@@ -3406,9 +3398,12 @@ class AudioPlayerService private constructor(private val context: Context) : Pla
         )
     }
 
+    private var activeVideoUrl: String? = null
+
     override fun switchToVideoStream(videoUrl: String, audioUrl: String?) {
         mainScope.launch {
-            val pos = exoPlayer.currentPosition
+            if (_state.value.isVideoMode && activeVideoUrl == videoUrl) return@launch
+            val pos = exoPlayer.currentPosition.coerceAtLeast(0L)
             val isPlaying = exoPlayer.playWhenReady
             val currentItem = exoPlayer.currentMediaItem ?: return@launch
             val videoItem = currentItem.buildUpon().setUri(videoUrl).build()
@@ -3423,10 +3418,10 @@ class AudioPlayerService private constructor(private val context: Context) : Pla
             }
 
             AudioOffload.videoMode = true
+            activeVideoUrl = videoUrl
             applyAudioOffload()
-            exoPlayer.setMediaSource(mediaSource)
+            exoPlayer.setMediaSource(mediaSource, pos)
             exoPlayer.prepare()
-            exoPlayer.seekTo(pos)
             exoPlayer.playWhenReady = isPlaying
             _state.value = _state.value.copy(isVideoMode = true)
         }
@@ -3434,9 +3429,10 @@ class AudioPlayerService private constructor(private val context: Context) : Pla
 
     override fun switchToAudioStream() {
         mainScope.launch {
+            if (!_state.value.isVideoMode && activeVideoUrl == null) return@launch
             val trackId = _state.value.currentTrack?.id ?: return@launch
             val audioUrl = resolvedStreamUrls[trackId] ?: return@launch
-            val pos = exoPlayer.currentPosition
+            val pos = exoPlayer.currentPosition.coerceAtLeast(0L)
             val isPlaying = exoPlayer.playWhenReady
 
             val currentItem = exoPlayer.currentMediaItem ?: return@launch
@@ -3444,10 +3440,10 @@ class AudioPlayerService private constructor(private val context: Context) : Pla
 
             val mediaSource = mediaSourceFor(trackId, item)
             AudioOffload.videoMode = false
+            activeVideoUrl = null
             applyAudioOffload()
-            exoPlayer.setMediaSource(mediaSource)
+            exoPlayer.setMediaSource(mediaSource, pos)
             exoPlayer.prepare()
-            exoPlayer.seekTo(pos)
             exoPlayer.playWhenReady = isPlaying
             _state.value = _state.value.copy(isVideoMode = false)
         }
